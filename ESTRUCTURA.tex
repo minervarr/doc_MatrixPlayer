@@ -1,0 +1,15 @@
+\documentclass{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\begin{document}
+\section*{matrix-player: repository structure}
+Every project has three repositories: source (code and license only), tests and documentation.
+\begin{itemize}
+\item \texttt{src-matrix-player}: main source (portable code and the default Linux build);
+\item \texttt{test-matrix-player}: tests, examples, prototypes and demonstration applications (not products);
+\item \texttt{doc-matrix-player}: documentation.
+\item \texttt{src-android-matrix-player}: platform repository, mounted as a git submodule of \texttt{src-matrix-player} at \texttt{android} (same path as before, so no build path changed).
+\item \texttt{src-windows-matrix-player}: platform repository, mounted as a git submodule of \texttt{src-matrix-player} at \texttt{packaging/windows} (same path as before, so no build path changed).
+\end{itemize}
+To build a platform, initialise its submodule (\texttt{git submodule update --init <path>}) and build from that folder; a clone without submodules contains no code of other platforms.
+\end{document}
