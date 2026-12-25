@@ -1,6 +1,6 @@
-> **Split layout (2026-12-25).** This repository (`doc_MatrixPlayer`) only holds the documentation. The program is
-> `src_MatrixPlayer`, the tests `test_MatrixPlayer`; see the table at the top of `CLAUDE.md` for old-to-new paths.
-> Build: `cmake -S test_MatrixPlayer -B build -G Ninja && cmake --build build && ctest --test-dir build`.
+> **Split layout (2026-12-25).** This repository (`doc-matrix-player`) only holds the documentation. The program is
+> `src-matrix-player`, the tests `test-matrix-player`; see the table at the top of `CLAUDE.md` for old-to-new paths.
+> Build: `cmake -S test-matrix-player -B build -G Ninja && cmake --build build && ctest --test-dir build`.
 
 # Matrix_Player
 <img width="7680" height="4320" alt="10-grid-albums" src="https://github.com/user-attachments/assets/464422a2-f226-42e6-b1a1-76096d5d0221" />

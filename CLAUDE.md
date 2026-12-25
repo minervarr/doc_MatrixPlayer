@@ -6,32 +6,32 @@ of the author (Android and Linux only): what exists for Windows was distributed 
 
 | Old path (Matrix_Player) | New location |
 |---|---|
-| `core/{CMakeLists.txt,include,src}` `gui/` (sources, `CMakeLists.txt`) `android/` `cmake/` `patches/` `scripts/` `packaging/` `third_party/` (code) `assets/` `tools/{decoder_probe.cpp,ab_test.cpp,icon_preview,ui_capture,theme_pack,eq_index,icon_font,terminus}` `CMakeLists.txt manifest.json eq_profiles.json app.ico LICENSE .gitignore .gitmodules` | `src_MatrixPlayer/` (same relative path) |
-| `core/tests/*.cc` | `test_MatrixPlayer/tests/core/` |
-| `gui/src/*_test.cc`, `gui/src/panels/pixel_marks_test.cc`, `gui/tests_placeholder` | `test_MatrixPlayer/tests/gui/` (and `tests/gui/panels/`) |
-| `tools/fixture_gen.cpp`, `tools/vkc_bench_mp.cpp`, `tools/vkc_bench/` | `test_MatrixPlayer/tools/` |
-| `docs/*` (manual, UI_DESIGN_SYSTEM.md, ref_eq_pipeline.md, android-platform-reuse.md, vkc_p45.tex, superpowers/) | `doc_MatrixPlayer/` (without the `docs/` level: `manual/`, `superpowers/`) |
-| `CLAUDE.md README.md ESSENCE.md TODO.md USAGE_gitWrapper.md documentationApa.pdf .qwen/` and the READMEs of `packaging/arch`, `packaging/windows`, `third_party/aoas`, `tools/icon_font`, `tools/terminus` | `doc_MatrixPlayer/` (same relative path) |
-| `framework/audio_engine` (was `minervarr/audio_engine`) | submodule of `src_MatrixPlayer`, same path, URL `src_AudioEngine` |
-| `framework/archive_engine` (was `minervarr/archive_engine`) | submodule of `src_MatrixPlayer`, same path, URL `src_ArchiveEngine` |
-| `framework/xboom` (`reapj_lgSpeaker`, an own project with code and its own tests) | submodule of `src_MatrixPlayer`, unchanged (not divided in this task) |
-| `assets/fonts`, `third_party/soxr`, `third_party/libjpeg-turbo` | submodules of `src_MatrixPlayer`, unchanged |
-| `../Vk_Canvas_Lb_LAW`, `../vulkan_font_engine`, `../vk_compute` | sibling repositories `../src_VkCanvasLbLaw`, `../src_VulkanFontEngine`, `../src_VkCompute` (variables `VK_CANVAS_DIR`, `FONT_ENGINE_DIR`, `VKC_DIR` still override) |
+| `core/{CMakeLists.txt,include,src}` `gui/` (sources, `CMakeLists.txt`) `android/` `cmake/` `patches/` `scripts/` `packaging/` `third_party/` (code) `assets/` `tools/{decoder_probe.cpp,ab_test.cpp,icon_preview,ui_capture,theme_pack,eq_index,icon_font,terminus}` `CMakeLists.txt manifest.json eq_profiles.json app.ico LICENSE .gitignore .gitmodules` | `src-matrix-player/` (same relative path) |
+| `core/tests/*.cc` | `test-matrix-player/tests/core/` |
+| `gui/src/*_test.cc`, `gui/src/panels/pixel_marks_test.cc`, `gui/tests_placeholder` | `test-matrix-player/tests/gui/` (and `tests/gui/panels/`) |
+| `tools/fixture_gen.cpp`, `tools/vkc_bench_mp.cpp`, `tools/vkc_bench/` | `test-matrix-player/tools/` |
+| `docs/*` (manual, UI_DESIGN_SYSTEM.md, ref_eq_pipeline.md, android-platform-reuse.md, vkc_p45.tex, superpowers/) | `doc-matrix-player/` (without the `docs/` level: `manual/`, `superpowers/`) |
+| `CLAUDE.md README.md ESSENCE.md TODO.md USAGE_gitWrapper.md documentationApa.pdf .qwen/` and the READMEs of `packaging/arch`, `packaging/windows`, `third_party/aoas`, `tools/icon_font`, `tools/terminus` | `doc-matrix-player/` (same relative path) |
+| `framework/audio_engine` (was `minervarr/audio_engine`) | submodule of `src-matrix-player`, same path, URL `src-audio-engine` |
+| `framework/archive_engine` (was `minervarr/archive_engine`) | submodule of `src-matrix-player`, same path, URL `src-archive-engine` |
+| `framework/xboom` (`reapj_lgSpeaker`, an own project with code and its own tests) | submodule of `src-matrix-player`, unchanged (not divided in this task) |
+| `assets/fonts`, `third_party/soxr`, `third_party/libjpeg-turbo` | submodules of `src-matrix-player`, unchanged |
+| `../Vk_Canvas_Lb_LAW`, `../vulkan_font_engine`, `../vk_compute` | sibling repositories `../src-vulkan-canvas-engine`, `../src-vulkan-font-engine`, `../src-vulkan-compute-engine` (variables `VK_CANVAS_DIR`, `FONT_ENGINE_DIR`, `VKC_DIR` still override) |
 | `git_wrapper.exe`, `audio_engine.log` (stray run log) | not copied |
 | `android/bruno.jks` (release keystore) | NOT in any repository: put it anywhere and point `android/keystore.properties` (git-ignored) at it |
 
 Build and test now (siblings in one folder):
 ```
-git -C src_MatrixPlayer submodule update --init --recursive   # engines, soxr, libjpeg-turbo, fonts, xboom
-cmake -S test_MatrixPlayer -B build -G Ninja                  # Debug by default; builds the program and the tests
+git -C src-matrix-player submodule update --init --recursive   # engines, soxr, libjpeg-turbo, fonts, xboom
+cmake -S test-matrix-player -B build -G Ninja                  # Debug by default; builds the program and the tests
 cmake --build build && ctest --test-dir build --output-on-failure
 ```
-`test_MatrixPlayer` finds the program via cache variable `MP_SRC_DIR` (default `../src_MatrixPlayer`) and this
-repository via `MP_DOC_DIR` (default `../doc_MatrixPlayer`). In the monolith the tests were never registered with
+`test-matrix-player` finds the program via cache variable `MP_SRC_DIR` (default `../src-matrix-player`) and this
+repository via `MP_DOC_DIR` (default `../doc-matrix-player`). In the monolith the tests were never registered with
 ctest (run by hand from `build/*/core` and `build/*/gui`); now every test is a ctest test with the same name.
-The program alone: `cmake -S src_MatrixPlayer -B build`.
+The program alone: `cmake -S src-matrix-player -B build`.
 
-Android release signing: create `src_MatrixPlayer/android/keystore.properties` with `storeFile`, `storePassword`,
+Android release signing: create `src-matrix-player/android/keystore.properties` with `storeFile`, `storePassword`,
 `keyAlias`, `keyPassword` (the file and any `*.jks` are git-ignored). Without it the release build is unsigned.
 
 ---
