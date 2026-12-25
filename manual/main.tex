@@ -1,0 +1,28 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+\DocumentMetadata{lang=en, pdfstandard=ua-2, tagging=on}
+\documentclass[mode=long,lang=en]{apa7x}
+\addbibresource{refs.bib}
+
+\title{Matrix Player: Installation, Architecture, and Maintenance Manual}
+\author{nava}
+\affiliation{Matrix Player project}
+\documenttype{Technical Manual}
+\submissionnote{Revision of 2026-12-19, framework upgrade}
+\duedate{2026-12-19}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+Matrix Player is a native C++17 music player whose single goal is to play each track in the most faithful way the available hardware allows. It sends samples straight to a USB digital-to-analog converter, bypassing the operating system mixer, and draws its interface with a first-party Vulkan engine. This manual explains what the program is, how a listener installs it from one package file, how its parts fit together, how a maintainer builds and tests it, and what changed in the framework upgrade of 2026-12-19: text now goes through an explicit text library, the font engine is a separate repository, and the window is drawn only when something asks for a frame.
+\end{abstract}
+\tableofcontents
+\listoftables
+
+\include{chapters/01-overview}
+\include{chapters/02-installation}
+\include{chapters/03-architecture}
+\include{chapters/04-build-test}
+\include{chapters/05-changelog}
+
+\printreferences
+\end{document}

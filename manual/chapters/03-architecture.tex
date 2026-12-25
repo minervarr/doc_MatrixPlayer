@@ -1,0 +1,25 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+\chapter{Architecture}
+\section{Layers}
+The source tree separates what is portable from what touches an operating system.
+
+\begin{description}
+  \item[\texttt{core/}] Portable application logic with no operating system headers: the library scanner, album variant grouping, guided search, listening statistics, the database, and the decoder. Its tests need no window.
+  \item[\texttt{gui/}] The window code. \texttt{player\_view.cc} draws and hit-tests the whole interface and talks to the system only through the \texttt{Host} interface, which is why the phone runs the same window as the desktop.
+  \item[\texttt{framework/}] Five first-party submodules: \texttt{audio\_engine} (USB, ALSA, JACK, DSP), \texttt{vk\_canvas} (the Vulkan 2D engine and \texttt{app\_shell}), \texttt{vulkan\_font\_engine} (fonts), \texttt{archive\_engine} (storage vocabulary), and \texttt{xboom} (speaker volume link).
+  \item[\texttt{android/}] A Gradle project whose native build reaches up into \texttt{core/} and \texttt{gui/}.
+\end{description}
+
+\section{Drawing}
+The interface is drawn with the Vulkan engine \parencite{khronos2024}. The engine is split into targets that the program links explicitly: \texttt{vk\_canvas\_engine} (shapes, images, the renderer), \texttt{vk\_canvas\_text} (text), and \texttt{vk\_canvas\_ui} (widgets). The old umbrella target \texttt{vk\_canvas\_core} still exists but is deprecated, and this program no longer links it.
+
+\subsection{Text}
+Text has three paths in the framework: Sharp, MTSDF, and Exact. Matrix Player uses \textbf{Sharp}, the per-size rasterized glyph cache (\texttt{RasterFont}), for all live interface text, because its text is static. The only rotated text is a fixed quarter turn on the side rail and the transport bar, which keeps the pixel grid aligned and stays crisp. Calls go through \texttt{textOf(canvas)}, which returns the text half of the canvas.
+
+A glyph size that has not been baked yet is baked by the renderer itself: the font is handed once to \texttt{vce::uploadTextAtlas} as a non-const reference, and each frame begins by baking what the previous layout missed. The program asks the renderer whether a bake happened and, if so, draws exactly one more frame. The former hand-written loop that checked for misses, baked them, and re-uploaded the atlas was removed.
+
+\subsection{Render on Demand}
+The program draws only when something asks. The host wakes the event loop for input, resize, exposure, timers, and cross-thread requests; the application feeds that request into its own redraw flag. While music plays, a 250~ms timer advances the clock display, so the window redraws at most four times per second. When playback is paused and nothing is touched, the process blocks and uses no processor time. In a measurement of this revision under Wayland, the processor time of the idle program did not change over nine seconds after startup.
+
+\section{Audio Path}
+Audio changes are gated by \texttt{dsp\_null\_test}, which holds frozen copies of the equalizer, the USB wire packing, and the dither and quantize stage and asserts that the live code gives identical output. The build forbids fused multiply-add contraction globally so that faster processor variants do not change the result.

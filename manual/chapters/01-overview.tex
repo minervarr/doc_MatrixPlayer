@@ -1,0 +1,26 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+\chapter{Overview}
+\section{What Matrix Player Is}
+Matrix Player is a music player for people who care how a recording reaches the speakers. It reads a folder of music, groups the files into albums, and plays them through a first-party audio library, \texttt{audio\_engine}, that talks to a USB digital-to-analog converter (DAC) directly. Because the program writes the samples to the device itself, the operating system mixer, resampler, and volume stage never touch them.
+
+The rule that governs every decision is stated in the project guide: play each track the most audiophile way the hardware can. Where a path is sample-exact, the program says so. Where it is not, it names the stage that alters the signal and labels itself \texttt{ALTERED}, or, in strict bit-perfect mode, it refuses to play instead of quietly degrading.
+
+\section{Who It Is For}
+The listener needs no technical knowledge. The program is installed from one package file and started from the application menu. The remaining chapters are for the person who maintains it.
+
+\section{Supported Systems}
+Linux and Windows are equal peers: both build a real graphical program from the same source tree. Android is a third host of the same window code, not a third application. On Linux the secondary outputs are ALSA and JACK2; on Windows, WASAPI. USB direct is primary everywhere.
+
+\section{Audio Formats}
+The decoder reads FLAC \parencite{vanbeurden2024}, WAV, MP3, and DSD. In a test of this revision, a 24-bit 96~kHz FLAC, a 16-bit 44.1~kHz WAV, and a 48~kHz MP3 each opened with the player's own decoder and delivered every frame the file announced (Table~\ref{tab:probe}).
+
+\begin{apatable}{Decoder Probe Results on Generated Test Tones}{tab:probe}
+  \begin{tabular}{@{}lCCC@{}}\toprule \stubhead{File} & Rate (Hz) & Bits & Frames \\ \midrule
+    FLAC & 96000 & 24 & 192000 \\
+    WAV & 44100 & 16 & 88200 \\
+    MP3 & 48000 & 16 & 96000 \\ \bottomrule
+  \end{tabular}
+  \tablenote{Two-second stereo sine tones. Frames announced and frames delivered were equal in every case.}
+\end{apatable}
+
+The USB path follows the audio class specification \parencite{usbif2006}.

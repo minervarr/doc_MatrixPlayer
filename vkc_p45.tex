@@ -1,0 +1,51 @@
+% SPDX-License-Identifier: AGPL-3.0-only
+\documentclass{article}
+\usepackage[utf8]{inputenc}
+\usepackage{booktabs}
+\title{P4.5: Does vk\_compute beat the CPU path in Matrix Player?}
+\date{2026-12-19}
+\begin{document}
+\maketitle
+
+\section*{Verdict}
+Nothing was adopted. The audio path stays off the GPU by rule (vk\_compute documents a latency tail that needs a ring of at least 16~ms). Of the three candidates, two do not exist in the code, and the one that does (album art) loses end to end once the real, already DCT-scaled input sizes are used.
+
+\section*{What was found}
+\begin{itemize}
+\item \textbf{Visualiser FFT}: there is none. No FFT, spectrum or analyser exists in \texttt{gui/} or \texttt{core/}.
+\item \textbf{EQ convolution}: the EQ is an IIR biquad cascade (\texttt{framework/audio\_engine/core/include/core/dsp/eq\_processor.h}); there is no FIR and no \texttt{Convolver} in the engine, so there is nothing to offload (and it runs on the audio thread, where the GPU is forbidden).
+\item \textbf{Album art}: \texttt{decodeImageScaled()} in \texttt{framework/vk\_canvas/first\_party/img\_decode\_kit} decodes JPEG with turbojpeg's DCT scaling (1/2, 1/4, 1/8) and then resamples with Magic Kernel Sharp 2013 (\texttt{resampleRGBA}, multithreaded). It already runs on a worker pool off the UI thread.
+\end{itemize}
+
+\section*{Method}
+\texttt{tools/vkc\_bench\_mp.cpp} (target \texttt{matrix\_vkc\_bench}, built only when vk\_compute and glslc are found, Linux only) times the shipped CPU functions against a vk\_compute port of the same MKS2013 resample (two kernels, \texttt{tools/vkc\_bench/*.comp}). The GPU figure includes upload, both kernels and download (blocking calls, \texttt{Device::upload/run/download}). Median of 7 runs, Release, 16-thread laptop CPU. The test cover is synthetic (3000$\times$3000, JPEG q90, 4:2:0, 0.94~MB); it is smoother than a typical photograph, so absolute decode times are optimistic, but the ratios hold. GPU and CPU results agree within 1 LSB (8-bit).
+
+\section*{Results (ms)}
+Real CPU path, JPEG 3000$\times$3000 to tile size, decode plus resample: 160 px 10.2; 240 px 10.8; 320 px 11.3; 480 px 16.1. Full-resolution decode alone (what a GPU resize would need first): 17.7.
+
+\begin{tabular}{lrrrr}
+\toprule
+resample src$\to$dst & CPU & Intel UHD (total) & RTX 3050 (total) & RTX upload+kernel+download \\
+\midrule
+3000$\to$240 & 15.7 & 23.9 & 5.8 & 4.3 + 1.4 + 0.1 \\
+1500$\to$240 & 5.0 & 4.6 & 1.55 & 1.1 + 0.4 + 0.05 \\
+750$\to$240 & 3.0 & 2.3 & 0.51 & 0.3 + 0.17 + 0.05 \\
+375$\to$240 & 2.0 & 2.2 & 0.24 & 0.1 + 0.09 + 0.05 \\
+\bottomrule
+\end{tabular}
+
+First-use costs: RTX 3050 device creation 77 ms and cold pipelines 47 ms (first resize call 15 ms); Intel UHD 1.3 ms, 20 ms, first call 67 ms.
+
+Hypothetical visualiser frame (2048-point complex FFT, f32): CPU naive radix-2 0.033 ms; GPU upload+run+download 0.070 ms (RTX), 0.23 ms (Intel). The CPU wins, and the frame budget at 60 Hz is 16.7 ms.
+
+\section*{Why not adopted}
+\begin{itemize}
+\item The decode, not the resample, dominates. A GPU resize needs the full-resolution decode (17.7 ms, CPU anyway), which costs more than the whole current path (10--16 ms). The only fair GPU comparison uses the DCT-scaled sizes the real path produces (about 375 to 750 px); there the RTX saves about 1.8 to 2.8 ms per cover, on a worker thread that does not block the UI, against 125 ms of one-time device cost, a wake-up of the discrete GPU on a laptop, and a second Vulkan device next to the renderer's.
+\item The integrated GPU does not beat the CPU at those sizes.
+\item Matching the CPU kernel bit for bit is not possible (float versus double taps); 1 LSB differences are acceptable for art but it adds a second code path to keep in step.
+\end{itemize}
+Revisit if covers become far larger than 3000 px at decode time, or if a visualiser with many simultaneous FFTs is added. Re-run \texttt{matrix\_vkc\_bench} then.
+
+\section*{Integration, for the record}
+vk\_compute is a local sibling checkout found through \texttt{VKC\_DIR} (default \texttt{../vk\_compute}); it is never a submodule. The root \texttt{CMakeLists.txt} includes \texttt{cmake/vk\_compute\_optional.cmake} if present, defines no-op stand-ins otherwise, and only builds the benchmark on Linux. With \texttt{-DVKC\_DIR=/nonexistent} the build is unchanged and succeeds. The Android build files are untouched, and the player itself links nothing from vk\_compute.
+\end{document}

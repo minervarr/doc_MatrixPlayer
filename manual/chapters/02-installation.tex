@@ -1,0 +1,28 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+\chapter{Installation}
+\section{Installing From the Package}
+The program ships as a single self-contained package file whose name ends in \texttt{.pkg.tar.zst}. Everything the program needs, including its fonts, shaders, and equalizer profiles, is inside that one file. Nothing else has to be downloaded.
+
+\begin{enumerate}
+  \item Download the one package that matches the computer (Table~\ref{tab:variants}). When in doubt, take the universal one.
+  \item Open the file with the system's graphical software installer (for example, ``Install local package'' in Pamac or Octopi), and confirm.
+  \item Start \emph{Matrix Player} from the application menu.
+\end{enumerate}
+
+\begin{apatable}{Package Variants}{tab:variants}
+  \begin{tabular}{@{}ll@{}}\toprule \stubhead{Package} & Choose it for \\ \midrule
+    universal & Any 64-bit computer \\
+    v3 & Processors from about 2013 with AVX2 \\
+    v4 & Processors with AVX-512 \\
+    zen4 & AMD Zen 4 processors \\ \bottomrule
+  \end{tabular}
+  \tablenote{All four play identically. The audio math is verified to give the same results in each variant.}
+\end{apatable}
+
+The package places the program under \texttt{/opt/matrix\_player} and adds a menu entry, an icon, and a rule that lets the signed-in user open the USB DAC without administrator rights. The database, log, and glyph cache are kept in the user's home folder, in \texttt{.matrix\_player}, so a normal user can run the program from the read-only install location.
+
+\section{First Run}
+On first start the window says that there are no albums yet. Use the gear icon to add a music folder; the program scans it in the background and the grid fills in as albums are found. The program is idle when nothing changes: it draws a new picture only after a click, a key, a resize, or while the clock is running during playback.
+
+\section{Removing}
+Remove the package with the same graphical installer. The \texttt{.matrix\_player} folder in the home folder holds only the library database and caches and can be deleted by hand.

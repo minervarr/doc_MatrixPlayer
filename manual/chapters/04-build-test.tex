@@ -1,0 +1,27 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+\chapter{Building and Testing}
+\section{Getting the Source}
+The project is split in three sibling repositories, \texttt{src\_MatrixPlayer} (program), \texttt{test\_MatrixPlayer} (tests) and \texttt{doc\_MatrixPlayer} (this manual). Clone them side by side, together with the shared engines \texttt{src\_VkCanvasLbLaw} and \texttt{src\_VulkanFontEngine} (and, optionally, \texttt{src\_VkCompute}), and fetch the submodules of the program:
+\begin{quote}
+\texttt{git -C src\_MatrixPlayer submodule update --init --recursive}
+\end{quote}
+The MP3 decoder source is downloaded once by \texttt{framework/audio\_engine/initialize\_files.py}. The canvas and font engines are reached through the variables \texttt{VK\_CANVAS\_DIR} and \texttt{FONT\_ENGINE\_DIR}, whose defaults are the sibling folders \texttt{../src\_VkCanvasLbLaw} and \texttt{../src\_VulkanFontEngine}; the root \texttt{CMakeLists.txt} and the Android build both read them.
+
+\section{Building}
+On Linux, \texttt{scripts/linux/build.sh --release} produces the optimized program and \texttt{--debug} produces the Debug build with the developer tools \texttt{icon\_preview} and \texttt{matrix\_ui\_capture} (the tests are built from \texttt{test\_MatrixPlayer}). The Android project builds with \texttt{./gradlew assembleDebug} inside \texttt{android/}. The package is built from \texttt{packaging/arch/PKGBUILD}, which clones the latest pushed commit, or a local copy when \texttt{MATRIX\_LOCAL\_SRC} is set.
+
+\section{Tests}
+Tests are plain \texttt{assert()} programs. Build and run them from the test repository with \texttt{cmake -S test\_MatrixPlayer -B build -G Ninja}, \texttt{cmake --build build} and \texttt{ctest --test-dir build}; every test is registered under the name of its executable. Table~\ref{tab:tests} lists the groups; the engine tests now live in the repositories of the engines.
+
+\begin{apatable}{Test Groups and Their Results}{tab:tests}
+  \begin{tabular}{@{}ll@{}}\toprule \stubhead{Group} & Result \\ \midrule
+    Core (variants, stats, facets, credits, streamer database, scan source, MP3 scan) & Passed \\
+    Audio engine (\texttt{dsp\_null\_test}, requantizer, SBC) & Passed \\
+    Interface logic (layouts, themes, icons, glyphs, text, scrolling) & Passed \\
+    Font engine (raster font, glyph raster, kerning, outline cache, packer) & Passed \\ \bottomrule
+  \end{tabular}
+  \tablenote{The audio-engine and font-engine rows were run from the monolith; those tests now belong to \texttt{test\_AudioEngine} and \texttt{test\_VulkanFontEngine}.}
+\end{apatable}
+
+\section{Runtime Checks Without a Device}
+Starting the Debug build under Wayland for several seconds must not trip an assertion, and the processor time must stay constant once startup ends. The tool \texttt{matrix\_decoder\_probe} opens a file with the real decoder and reports its format and frame count. Output to a real DAC cannot be checked without the hardware; \texttt{MATRIX\_ISO\_TEST=1} runs a 20-second tone through the isochronous path when a DAC is connected, and the log should then contain no \texttt{underrun} or \texttt{Transfer status} lines.

@@ -1,0 +1,12 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+\chapter{Changelog}
+\section{2026-12-19: Framework Upgrade}
+\begin{itemize}
+  \item \textbf{Submodules.} \texttt{vk\_canvas} moved to commit \texttt{e7bb0a0}. The font engine, which used to live inside \texttt{vk\_canvas}, is now its own submodule \texttt{framework/vulkan\_font\_engine} at commit \texttt{c7e514a}, with FreeType and msdfgen inside it.
+  \item \textbf{Build.} The root and Android \texttt{CMakeLists.txt} set \texttt{FONT\_ENGINE\_DIR}; the executable links \texttt{vk\_canvas\_engine}, \texttt{vk\_canvas\_text}, and \texttt{vk\_canvas\_ui}. The shader lists follow the framework: the composite, tiling, and coverage shaders come from \texttt{vk\_canvas}, and only the \texttt{msdf\_*} and \texttt{glyph\_*} shaders come from the font engine. Pure-logic tests that include the colour header link \texttt{vce\_color}.
+  \item \textbf{Text.} Calls use \texttt{textOf(canvas)}. The font engine is read through \texttt{VfeAssets}, which wraps the host reader. The unused vector fallback font and the \texttt{Font*} canvas argument were removed. \texttt{useMsdf} became \texttt{useTextAtlas}, and \texttt{initMsdf} and \texttt{msdfReady} became \texttt{vce::uploadTextAtlas} and \texttt{vce::textAtlasReady}. Vulkan handles come from \texttt{vce::vk::device} and its siblings.
+  \item \textbf{Automatic bake.} The manual bake loop was deleted from the main window and the artwork window. The renderer bakes missing sizes and the program draws one extra frame when it does. The optional GPU glyph baker (\texttt{MATRIX\_GPU\_GLYPHS=1}) keeps its own small path because the font reports no pending bakes in that mode.
+  \item \textbf{Render on demand.} The host's frame request now feeds the redraw flag. No continuous loop exists; a paused, untouched window draws nothing.
+  \item \textbf{Packaging.} License files for the font engine and its two libraries are collected from their new location.
+  \item \textbf{Documentation.} This manual was created.
+\end{itemize}
