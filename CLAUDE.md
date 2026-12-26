@@ -1,38 +1,26 @@
-# SPLIT LAYOUT (2026-12-25) - read this first
+# LAYOUT (updated 2026-12-26) - read this first
 
-`Matrix_Player` was divided into three independent sibling repositories. The body of this file below is
-kept as it was and uses the OLD paths; translate them with this table. Windows is out of scope by decision
-of the author (Android and Linux only): what exists for Windows was distributed unchanged and is not maintained.
+Matrix Player is split in: `src_MatrixPlayer` (essential code, libraries only), `src_linux_MatrixPlayer` (Linux
+application), `src_android_MatrixPlayer` (Android application), `src_windows_MatrixPlayer` (intentionally
+incomplete, untouched), `test_MatrixPlayer` (tests, tools, top-level build) and this repository (`doc_`).
+The GUI is shared by desktop and phone (directive of THIS project only), so it is in `src_MatrixPlayer/gui`.
+Platform repositories CONTAIN `src_MatrixPlayer` as a submodule; the essential repository contains no
+platform code. Details and the old-to-new path table: `ESTRUCTURA.tex`; what a platform provides and what is
+pending: `PLATFORM_REPOS.tex`; the boundary: `src_MatrixPlayer/ESSENCE.tex`.
 
-| Old path (Matrix_Player) | New location |
-|---|---|
-| `core/{CMakeLists.txt,include,src}` `gui/` (sources, `CMakeLists.txt`) `android/` `cmake/` `patches/` `scripts/` `packaging/` `third_party/` (code) `assets/` `tools/{decoder_probe.cpp,ab_test.cpp,icon_preview,ui_capture,theme_pack,eq_index,icon_font,terminus}` `CMakeLists.txt manifest.json eq_profiles.json app.ico LICENSE .gitignore .gitmodules` | `src_MatrixPlayer/` (same relative path) |
-| `core/tests/*.cc` | `test_MatrixPlayer/tests/core/` |
-| `gui/src/*_test.cc`, `gui/src/panels/pixel_marks_test.cc`, `gui/tests_placeholder` | `test_MatrixPlayer/tests/gui/` (and `tests/gui/panels/`) |
-| `tools/fixture_gen.cpp`, `tools/vkc_bench_mp.cpp`, `tools/vkc_bench/` | `test_MatrixPlayer/tools/` |
-| `docs/*` (manual, UI_DESIGN_SYSTEM.md, ref_eq_pipeline.md, android-platform-reuse.md, vkc_p45.tex, superpowers/) | `doc_MatrixPlayer/` (without the `docs/` level: `manual/`, `superpowers/`) |
-| `CLAUDE.md README.md ESSENCE.md TODO.md USAGE_gitWrapper.md documentationApa.pdf .qwen/` and the READMEs of `packaging/arch`, `packaging/windows`, `third_party/aoas`, `tools/icon_font`, `tools/terminus` | `doc_MatrixPlayer/` (same relative path) |
-| `framework/audio_engine` (was `minervarr/audio_engine`) | submodule of `src_MatrixPlayer`, same path, URL `src_AudioEngine` |
-| `framework/archive_engine` (was `minervarr/archive_engine`) | submodule of `src_MatrixPlayer`, same path, URL `src_ArchiveEngine` |
-| `framework/xboom` (`reapj_lgSpeaker`, an own project with code and its own tests) | submodule of `src_MatrixPlayer`, unchanged (not divided in this task) |
-| `assets/fonts`, `third_party/soxr`, `third_party/libjpeg-turbo` | submodules of `src_MatrixPlayer`, unchanged |
-| `../Vk_Canvas_Lb_LAW`, `../vulkan_font_engine`, `../vk_compute` | sibling repositories `../src_VkCanvasLbLaw`, `../src_VulkanFontEngine`, `../src_VkCompute` (variables `VK_CANVAS_DIR`, `FONT_ENGINE_DIR`, `VKC_DIR` still override) |
-| `git_wrapper.exe`, `audio_engine.log` (stray run log) | not copied |
-| `android/bruno.jks` (release keystore) | NOT in any repository: put it anywhere and point `android/keystore.properties` (git-ignored) at it |
+The body of this file below still uses OLD paths (the monolith `Matrix_Player`); translate with the table in
+`ESTRUCTURA.tex`: `core/include` -> `include`, `core/src` -> `src`, `framework/audio_engine` ->
+`framework/AudioEngine`, `framework/xboom` -> `framework/LgSpeakerControl`, `framework/sony` ->
+`framework/SonyHeadphones`, `scripts/linux/build.sh` -> `src_linux_MatrixPlayer/scripts/build.sh`,
+`packaging/arch` -> `src_linux_MatrixPlayer/packaging/arch`, `android/` -> `src_android_MatrixPlayer`.
 
-Build and test now (siblings in one folder):
+Build and test (siblings in one folder; the canvas and font engines are siblings too):
 ```
-git -C src_MatrixPlayer submodule update --init --recursive   # engines, soxr, libjpeg-turbo, fonts, xboom
-cmake -S test_MatrixPlayer -B build -G Ninja                  # Debug by default; builds the program and the tests
+git -C src_MatrixPlayer submodule update --init --recursive
+cmake -S test_MatrixPlayer -B build -G Ninja       # Debug; builds the Linux program (if src_linux_MatrixPlayer is there) and the tests
 cmake --build build && ctest --test-dir build --output-on-failure
+src_linux_MatrixPlayer/scripts/build.sh            # the program alone;  scripts/make-package.sh -> the Arch .zst
 ```
-`test_MatrixPlayer` finds the program via cache variable `MP_SRC_DIR` (default `../src_MatrixPlayer`) and this
-repository via `MP_DOC_DIR` (default `../doc_MatrixPlayer`). In the monolith the tests were never registered with
-ctest (run by hand from `build/*/core` and `build/*/gui`); now every test is a ctest test with the same name.
-The program alone: `cmake -S src_MatrixPlayer -B build`.
-
-Android release signing: create `src_MatrixPlayer/android/keystore.properties` with `storeFile`, `storePassword`,
-`keyAlias`, `keyPassword` (the file and any `*.jks` are git-ignored). Without it the release build is unsigned.
 
 ---
 
