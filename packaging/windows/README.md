@@ -1,3 +1,6 @@
+> NOTE (2026-12-26): Windows is incomplete and untouched; its leftovers wait in `test_MatrixPlayer/windows_pending`. See `ESTRUCTURA.tex`.
+
+
 # Windows packaging
 
 Builds the installer produced by `scripts\windows\package.ps1`. Mirrors

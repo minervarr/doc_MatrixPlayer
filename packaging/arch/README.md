@@ -1,3 +1,5 @@
+> NOTE (2026-12-26): the package recipe now lives in `src_linux_MatrixPlayer/packaging/arch` and is built with `src_linux_MatrixPlayer/scripts/make-package.sh` (universal variant by default). This text describes the old monolith layout; see `ESTRUCTURA.tex`.
+
 # Arch packages
 
 Four microarchitecture variants, built in one pass, meant to be **uploaded**.
