@@ -10,11 +10,11 @@ pending: `PLATFORM_REPOS.tex`; the boundary: `src_MatrixPlayer/ESSENCE.tex`.
 
 The body of this file below still uses OLD paths (the monolith `Matrix_Player`); translate with the table in
 `ESTRUCTURA.tex`: `core/include` -> `include`, `core/src` -> `src`, `framework/audio_engine` ->
-`framework/AudioEngine`, `framework/xboom` -> `framework/LgSpeakerControl`, `framework/sony` ->
-`framework/SonyHeadphones`, `scripts/linux/build.sh` -> `src_linux_MatrixPlayer/scripts/build.sh`,
+`framework/src_AudioEngine`, `framework/xboom` -> `framework/src_LgSpeakerControl`, `framework/sony` ->
+`framework/src_SonyHeadphones`, `scripts/linux/build.sh` -> `src_linux_MatrixPlayer/scripts/build.sh`,
 `packaging/arch` -> `src_linux_MatrixPlayer/packaging/arch`, `android/` -> `src_android_MatrixPlayer`.
 
-Build and test (siblings in one folder; the canvas and font engines are siblings too):
+Build and test (siblings in one folder; the canvas and font engines are bundled submodules of src_MatrixPlayer; min_text_size needs the sibling test_VulkanFontEngine):
 ```
 git -C src_MatrixPlayer submodule update --init --recursive
 cmake -S test_MatrixPlayer -B build -G Ninja       # Debug; builds the Linux program (if src_linux_MatrixPlayer is there) and the tests

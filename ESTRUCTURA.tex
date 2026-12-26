@@ -6,14 +6,14 @@
 \begin{document}\maketitle
 \section{The repositories}
 \begin{description}[nosep]
-\item[\code{src\_MatrixPlayer}] the essential code: library engine (\code{matrix\_core}) and the whole shared GUI (\code{matrix\_gui}), for desktop and phone; \code{LICENSE}, \code{ESSENCE.tex}. It defines libraries only, never an executable. Submodules: \code{framework/AudioEngine}, \code{ArchiveEngine}, \code{LgSpeakerControl}, \code{SonyHeadphones}, \code{third\_party/soxr}, \code{third\_party/libjpeg-turbo}, \code{assets/fonts}.
+\item[\code{src\_MatrixPlayer}] the essential code: library engine (\code{matrix\_core}) and the whole shared GUI (\code{matrix\_gui}), for desktop and phone; \code{LICENSE}, \code{ESSENCE.tex}. It defines libraries only, never an executable. Submodules: \code{framework/src\_AudioEngine}, \code{ArchiveEngine}, \code{LgSpeakerControl}, \code{SonyHeadphones}, \code{third\_party/soxr}, \code{third\_party/libjpeg-turbo}, \code{assets/fonts}.
 \item[\code{src\_linux\_MatrixPlayer}] the Linux application: submodule \code{src\_MatrixPlayer}; Wayland glue and the Host that owns \code{main()} (\code{glue/wayland}), audio back-ends and system links (\code{glue/os}: ALSA, JACK, BlueZ A2DP, PipeWire codec probe, second window), the LG speaker transport (\code{glue/lg\_speaker}), the Sony headphone transport (\code{glue/sony}), \code{scripts/}, the Arch package (\code{packaging/arch}), the udev rule (\code{packaging/udev}). Local repository, no remote yet.
 \item[\code{src\_android\_MatrixPlayer}] the Android application: submodule \code{src\_MatrixPlayer}; Gradle project, Java, \code{native/} (audio back-ends AAudio and AOAS, media session and codec bridges, the Android Host and canvas glue, the MediaStore index of ArchiveEngine), \code{third\_party/aoas}.
 \item[\code{src\_windows\_MatrixPlayer}] intentionally incomplete (needs paid certificates); untouched. Its pieces wait in \code{test\_MatrixPlayer/windows\_pending}.
 \item[\code{test\_MatrixPlayer}] tests (ctest), developer tools (\code{decoder\_probe}, \code{fixture\_gen}, \code{theme\_pack}, \code{icon\_preview}, \code{ui\_capture}, the Python generators of icons, Terminus glyphs and the EQ index), benchmarks, dev scripts, and the top-level build that compiles \code{src\_MatrixPlayer} (through \code{src\_linux\_MatrixPlayer} on Linux).
 \item[\code{doc\_MatrixPlayer}] this repository.
 \end{description}
-Dependency direction is upward: platform repositories contain the essential one; it never contains them. The canvas and font engines (\code{src\_VkCanvasLbLaw}, \code{src\_VulkanFontEngine}) are sibling checkouts until both finish their own refactor (see \code{PLATFORM\_REPOS.tex}, section ``What is left'').
+Dependency direction is upward: platform repositories contain the essential one; it never contains them. The canvas and font engines (\code{src\_VkCanvasLbLaw}, \code{src\_VulkanFontEngine}) are bundled as submodules (\code{third\_party/src\_VkCanvasLbLaw}, which nests \code{src\_VulkanFontEngine}); the \code{framework/} folders carry the exact repository names.
 
 \section{Where things moved (2026-12-26)}
 \begin{longtable}{p{6.2cm}p{9cm}}\toprule

@@ -32,7 +32,7 @@ The CMake project defines the native library from the same sources through \code
 
 \section{What is left}
 \begin{enumerate}[nosep]
-\item Add \code{src\_VkCanvasLbLaw} and \code{src\_VulkanFontEngine} as submodules of \code{src\_MatrixPlayer} (folders with those exact names) when both repositories have finished their refactor, drop the sibling defaults, and re-verify \code{matrix\_gui} against the committed engines (this pass built against the working tree of the canvas as it was, with its flat root and \code{app\_shell} without hosts).
+\item DONE (P2b): \code{src\_VkCanvasLbLaw} is the submodule \code{third\_party/src\_VkCanvasLbLaw} of \code{src\_MatrixPlayer} and nests the single copy of \code{src\_VulkanFontEngine}; the sibling defaults are gone and everything was rebuilt against the committed engines. The \code{framework/} submodule folders are named exactly like their repositories (\code{framework/src\_AudioEngine}, \dots). The generator \code{min\_text\_size} still comes from a sibling \code{test\_VulkanFontEngine} (or \code{-DFONT\_ENGINE\_TEST\_DIR}).
 \item \code{src\_linux\_MatrixPlayer} has no remote; the submodule URL of \code{src\_MatrixPlayer} is the GitHub one. Create the GitHub repository only when the author asks.
 \item \code{src\_windows\_MatrixPlayer}: take the files of \code{test\_MatrixPlayer/windows\_pending} when it is finished (paid certificates).
 \item The Android project needs a real build (NDK 29) to confirm the rewritten paths.
