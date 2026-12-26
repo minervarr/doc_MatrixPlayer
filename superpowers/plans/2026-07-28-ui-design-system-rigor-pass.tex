@@ -1,0 +1,1756 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\newenvironment{Shaded}{}{}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.49,0.56,0.16}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.53,0.00,0.00}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.56,0.13,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.73,0.13,0.13}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.02,0.16,0.49}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{\textbf{#1}}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.40,0.40,0.40}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.74,0.48,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.73,0.40,0.53}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.10,0.09,0.49}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\usepackage{longtable,booktabs,array}
+\usepackage{caption}
+\captionsetup[table]{skip=6pt}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\section{UI Design System Rigor Pass --- Implementation Plan}\label{ui-design-system-rigor-pass--implementation-plan}
+
+\begin{quote}
+\textbf{For agentic workers:} REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (\texttt{-\ {[}\ {]}}) syntax for tracking.
+\end{quote}
+
+\textbf{Goal:} Make Matrix Player\textquotesingle s GUI code produce the design system its documentation already describes --- a real typographic hierarchy, one honest scale factor for all geometry, and a correctly ordered text-color ladder --- while fixing two pre-existing Essential-mode defects found along the way.
+
+\textbf{Architecture:} A new pure-arithmetic module \texttt{gui/src/ui\_metrics.\{hh,cc\}} owns the type scale and the geometry scale, derived from one factor anchored at the app\textquotesingle s real render height (1080). It is introduced \emph{alongside} the existing \texttt{uiScale\_}, call sites migrate file by file, and the legacy factor is deleted last --- so every intermediate commit builds and renders correctly.
+
+\textbf{Tech Stack:} C++17, CMake + Ninja, vk\_canvas (\texttt{Canvas}, \texttt{UiScale} from \texttt{core/layout.hh}, \texttt{textCenteredStyled} from \texttt{core/text\_util.hh}), assert-based tests (no framework).
+
+\subsection{Global Constraints}\label{global-constraints}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Spec:} \texttt{docs/superpowers/specs/2026-07-28-ui-design-system-rigor-pass-design.md} is authoritative. Where this plan and the spec disagree, stop and ask.
+\item
+  \textbf{\texttt{kMinReadableTextSizePx} = 18.2857f} --- from \texttt{ui\_min\_text\_size.gen.h} (build-generated). Never hardcode the literal; always include the header.
+\item
+  \textbf{Reference height = 1080.0f}, ratio \textbf{1.18f}, \texttt{floorScale} \textbf{1.0f}.
+\item
+  \textbf{Legacy factor = 1.63389} (\texttt{max(13.0f/661.0f*1080,\ 18.2857)\ /\ 13.0f}). Used only to derive re-authored values; never appears in shipped code.
+\item
+  \textbf{Re-authoring rule: \texttt{trunc(X\ ×\ 1.63389)}, NOT \texttt{round}.} The original code casts with \texttt{(int)}, which truncates. Rounding shifts values up by a pixel each and compounded to an 8px drift on the settings rows --- caught by the layout-dump verification in Task 3. Earlier drafts of this plan said \texttt{round}; every table below has been recomputed with truncation.
+\item
+  \textbf{Two values keep their fraction:} \texttt{navRowH} (65.3556) and \texttt{navTop} (166.6568), plus \texttt{gearOffset} (13.0711). They are consumed as floats and accumulated across five sidebar rows, so truncating them early drifts the last row by 1px.
+\item
+  \textbf{Commits:} use \texttt{./git\_wrapper\ commit\ "\textless{}msg\textgreater{}"} --- \textbf{never} plain \texttt{git\ commit}. It runs \texttt{git\ add\ -A} itself, so do not stage manually. Do \textbf{not} push; the user pushes.
+\item
+  \textbf{Build:} \texttt{scripts/linux/build.sh\ -\/-debug} → \texttt{build/linux\_debug/}. Release → \texttt{build/linux/}.
+\item
+  \textbf{\texttt{core/} rule:} unchanged --- this plan touches only \texttt{gui/}.
+\item
+  \textbf{No behavior changes beyond the spec.} Geometry must be pixel-identical at H=1080 except where the spec names an intended change.
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{File Structure}\label{file-structure}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+file & responsibility \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{gui/src/ui\_metrics.hh} & \textbf{new} --- \texttt{UiTextSizes}, \texttt{UiMetrics}, \texttt{computeUiMetrics()}. Pure; includes only \texttt{\textless{}algorithm\textgreater{}}, \texttt{\textless{}cmath\textgreater{}}, \texttt{layout.hh}, \texttt{ui\_min\_text\_size.gen.h}. \\
+\texttt{gui/src/ui\_metrics.cc} & \textbf{new} --- implementation. \\
+\texttt{gui/src/ui\_metrics\_test.cc} & \textbf{new} --- assert-based test, \texttt{main()} returns 0 on success. \\
+\texttt{gui/src/theme.hh} & color ladder values + re-authored \texttt{SP\_*}. \\
+\texttt{gui/src/player\_view.hh} & drop the 7 \texttt{kTextSize*Pct} constants and local \texttt{UiTextSizes}; hold \texttt{UiMetrics\ metrics\_}. \\
+\texttt{gui/src/player\_view.cc} & \texttt{recalcLayout()} + \texttt{drawFrame()} + panel draws migrated; Essential fixes; empty-state centering. \\
+\texttt{gui/src/panels/settings\_panels.cc} & \texttt{drawHeader}/\texttt{drawScrollbar} re-authored values. \\
+\texttt{gui/CMakeLists.txt} & compile \texttt{ui\_metrics.cc}; add \texttt{ui\_metrics\_test} target. \\
+\texttt{docs/UI\_DESIGN\_SYSTEM.md} & rewritten §2--§5, §7, §8, §10; \texttt{file:line} re-anchored. \\
+\end{longtable}
+}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{\texorpdfstring{Task 1: \texttt{ui\_metrics} module and its test}{Task 1: ui\_metrics module and its test}}\label{task-1-ui_metrics-module-and-its-test}
+
+\textbf{Files:}
+
+\begin{itemize}
+\tightlist
+\item
+  Create: \texttt{gui/src/ui\_metrics.hh}
+\item
+  Create: \texttt{gui/src/ui\_metrics.cc}
+\item
+  Create: \texttt{gui/src/ui\_metrics\_test.cc}
+\item
+  Modify: \texttt{gui/CMakeLists.txt}
+\end{itemize}
+
+\textbf{Interfaces:}
+
+\begin{itemize}
+\tightlist
+\item
+  Consumes: \texttt{UiScale} (\texttt{framework/vk\_canvas/core/layout.hh}), \texttt{kMinReadableTextSizePx} (\texttt{ui\_min\_text\_size.gen.h}, generated into \texttt{\$\{CMAKE\_BINARY\_DIR\}/generated}).
+\item
+  Produces: \texttt{struct\ UiTextSizes\ \{\ float\ caption,\ secondary,\ body,\ title,\ header;\ \}}; \texttt{struct\ UiMetrics\ \{\ float\ scale;\ UiTextSizes\ text;\ float\ space(float)\ const;\ float\ stroke(float)\ const;\ \}}; \texttt{UiMetrics\ computeUiMetrics(float\ contentHeight)}; \texttt{constexpr\ float\ kUiTypeRatio\ =\ 1.18f;}, \texttt{constexpr\ float\ kUiReferenceHeight\ =\ 1080.0f;}
+\end{itemize}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 1: Write the failing test}
+\end{itemize}
+
+Create \texttt{gui/src/ui\_metrics\_test.cc}:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{// Asserts must stay live even though the app builds Release (NDEBUG).}
+\PreprocessorTok{\#undef NDEBUG}
+\PreprocessorTok{\#include }\ImportTok{\textless{}cassert\textgreater{}}
+\PreprocessorTok{\#include }\ImportTok{\textless{}cmath\textgreater{}}
+\PreprocessorTok{\#include }\ImportTok{\textless{}cstdio\textgreater{}}
+
+\PreprocessorTok{\#include }\ImportTok{"ui\_metrics.hh"}
+
+\AttributeTok{static} \DataTypeTok{bool}\NormalTok{ nearlyEqual}\OperatorTok{(}\DataTypeTok{float}\NormalTok{ a}\OperatorTok{,} \DataTypeTok{float}\NormalTok{ b}\OperatorTok{)} \OperatorTok{\{} \ControlFlowTok{return} \BuiltInTok{std::}\NormalTok{fabs}\OperatorTok{(}\NormalTok{a }\OperatorTok{{-}}\NormalTok{ b}\OperatorTok{)} \OperatorTok{\textless{}} \FloatTok{0.001}\BuiltInTok{f}\OperatorTok{;} \OperatorTok{\}}
+
+\DataTypeTok{int}\NormalTok{ main}\OperatorTok{()} \OperatorTok{\{}
+    \CommentTok{// ── The factor floors at 1.0 and grows only above the reference height ──}
+    \OtherTok{assert}\OperatorTok{(}\NormalTok{nearlyEqual}\OperatorTok{(}\NormalTok{computeUiMetrics}\OperatorTok{(}\FloatTok{700.0}\BuiltInTok{f}\OperatorTok{).}\NormalTok{scale}\OperatorTok{,}  \FloatTok{1.0}\BuiltInTok{f}\OperatorTok{));}
+    \OtherTok{assert}\OperatorTok{(}\NormalTok{nearlyEqual}\OperatorTok{(}\NormalTok{computeUiMetrics}\OperatorTok{(}\FloatTok{900.0}\BuiltInTok{f}\OperatorTok{).}\NormalTok{scale}\OperatorTok{,}  \FloatTok{1.0}\BuiltInTok{f}\OperatorTok{));}
+    \OtherTok{assert}\OperatorTok{(}\NormalTok{nearlyEqual}\OperatorTok{(}\NormalTok{computeUiMetrics}\OperatorTok{(}\FloatTok{1080.0}\BuiltInTok{f}\OperatorTok{).}\NormalTok{scale}\OperatorTok{,} \FloatTok{1.0}\BuiltInTok{f}\OperatorTok{));}
+    \OtherTok{assert}\OperatorTok{(}\NormalTok{nearlyEqual}\OperatorTok{(}\NormalTok{computeUiMetrics}\OperatorTok{(}\FloatTok{1440.0}\BuiltInTok{f}\OperatorTok{).}\NormalTok{scale}\OperatorTok{,} \FloatTok{1440.0}\BuiltInTok{f} \OperatorTok{/} \FloatTok{1080.0}\BuiltInTok{f}\OperatorTok{));}
+    \OtherTok{assert}\OperatorTok{(}\NormalTok{nearlyEqual}\OperatorTok{(}\NormalTok{computeUiMetrics}\OperatorTok{(}\FloatTok{2160.0}\BuiltInTok{f}\OperatorTok{).}\NormalTok{scale}\OperatorTok{,} \FloatTok{2.0}\BuiltInTok{f}\OperatorTok{));}
+
+    \CommentTok{// ── Roles at the reference height: floor * ratio\^{}n ──}
+\NormalTok{    UiMetrics m }\OperatorTok{=}\NormalTok{ computeUiMetrics}\OperatorTok{(}\FloatTok{1080.0}\BuiltInTok{f}\OperatorTok{);}
+    \OtherTok{assert}\OperatorTok{(}\NormalTok{nearlyEqual}\OperatorTok{(}\NormalTok{m}\OperatorTok{.}\NormalTok{text}\OperatorTok{.}\NormalTok{caption}\OperatorTok{,}   \FloatTok{18.2857}\BuiltInTok{f}\OperatorTok{));}
+    \OtherTok{assert}\OperatorTok{(}\NormalTok{nearlyEqual}\OperatorTok{(}\NormalTok{m}\OperatorTok{.}\NormalTok{text}\OperatorTok{.}\NormalTok{secondary}\OperatorTok{,} \FloatTok{18.2857}\BuiltInTok{f}\OperatorTok{));}
+    \OtherTok{assert}\OperatorTok{(}\NormalTok{nearlyEqual}\OperatorTok{(}\NormalTok{m}\OperatorTok{.}\NormalTok{text}\OperatorTok{.}\NormalTok{body}\OperatorTok{,}      \FloatTok{18.2857}\BuiltInTok{f} \OperatorTok{*} \FloatTok{1.18}\BuiltInTok{f}\OperatorTok{));}
+    \OtherTok{assert}\OperatorTok{(}\NormalTok{nearlyEqual}\OperatorTok{(}\NormalTok{m}\OperatorTok{.}\NormalTok{text}\OperatorTok{.}\NormalTok{title}\OperatorTok{,}     \FloatTok{18.2857}\BuiltInTok{f} \OperatorTok{*} \FloatTok{1.18}\BuiltInTok{f} \OperatorTok{*} \FloatTok{1.18}\BuiltInTok{f}\OperatorTok{));}
+    \OtherTok{assert}\OperatorTok{(}\NormalTok{nearlyEqual}\OperatorTok{(}\NormalTok{m}\OperatorTok{.}\NormalTok{text}\OperatorTok{.}\NormalTok{header}\OperatorTok{,}    \FloatTok{18.2857}\BuiltInTok{f} \OperatorTok{*} \FloatTok{1.18}\BuiltInTok{f} \OperatorTok{*} \FloatTok{1.18}\BuiltInTok{f} \OperatorTok{*} \FloatTok{1.18}\BuiltInTok{f}\OperatorTok{));}
+
+    \CommentTok{// ── The invariant the OLD system violated: adjacent roles keep an exact}
+    \CommentTok{//    ratio at EVERY height, so the hierarchy never distorts. ──}
+    \ControlFlowTok{for} \OperatorTok{(}\DataTypeTok{float}\NormalTok{ h }\OperatorTok{:} \OperatorTok{\{} \FloatTok{400.0}\BuiltInTok{f}\OperatorTok{,} \FloatTok{700.0}\BuiltInTok{f}\OperatorTok{,} \FloatTok{900.0}\BuiltInTok{f}\OperatorTok{,} \FloatTok{1080.0}\BuiltInTok{f}\OperatorTok{,} \FloatTok{1440.0}\BuiltInTok{f}\OperatorTok{,} \FloatTok{2160.0}\BuiltInTok{f}\OperatorTok{,} \FloatTok{4320.0}\BuiltInTok{f} \OperatorTok{\})} \OperatorTok{\{}
+\NormalTok{        UiMetrics k }\OperatorTok{=}\NormalTok{ computeUiMetrics}\OperatorTok{(}\NormalTok{h}\OperatorTok{);}
+        \OtherTok{assert}\OperatorTok{(}\NormalTok{nearlyEqual}\OperatorTok{(}\NormalTok{k}\OperatorTok{.}\NormalTok{text}\OperatorTok{.}\NormalTok{body   }\OperatorTok{/}\NormalTok{ k}\OperatorTok{.}\NormalTok{text}\OperatorTok{.}\NormalTok{caption}\OperatorTok{,} \FloatTok{1.18}\BuiltInTok{f}\OperatorTok{));}
+        \OtherTok{assert}\OperatorTok{(}\NormalTok{nearlyEqual}\OperatorTok{(}\NormalTok{k}\OperatorTok{.}\NormalTok{text}\OperatorTok{.}\NormalTok{title  }\OperatorTok{/}\NormalTok{ k}\OperatorTok{.}\NormalTok{text}\OperatorTok{.}\NormalTok{body}\OperatorTok{,}    \FloatTok{1.18}\BuiltInTok{f}\OperatorTok{));}
+        \OtherTok{assert}\OperatorTok{(}\NormalTok{nearlyEqual}\OperatorTok{(}\NormalTok{k}\OperatorTok{.}\NormalTok{text}\OperatorTok{.}\NormalTok{header }\OperatorTok{/}\NormalTok{ k}\OperatorTok{.}\NormalTok{text}\OperatorTok{.}\NormalTok{title}\OperatorTok{,}   \FloatTok{1.18}\BuiltInTok{f}\OperatorTok{));}
+        \CommentTok{// caption is the smallest role and never drops under the legibility floor}
+        \OtherTok{assert}\OperatorTok{(}\NormalTok{k}\OperatorTok{.}\NormalTok{text}\OperatorTok{.}\NormalTok{caption }\OperatorTok{\textgreater{}=}\NormalTok{ kMinReadableTextSizePx }\OperatorTok{{-}} \FloatTok{0.001}\BuiltInTok{f}\OperatorTok{);}
+        \CommentTok{// hairlines never vanish}
+        \OtherTok{assert}\OperatorTok{(}\NormalTok{k}\OperatorTok{.}\NormalTok{stroke}\OperatorTok{(}\FloatTok{1.0}\BuiltInTok{f}\OperatorTok{)} \OperatorTok{\textgreater{}=} \FloatTok{1.0}\BuiltInTok{f}\OperatorTok{);}
+    \OperatorTok{\}}
+
+    \CommentTok{// ── space() is linear in the factor; stroke() snaps to whole pixels ──}
+    \OtherTok{assert}\OperatorTok{(}\NormalTok{nearlyEqual}\OperatorTok{(}\NormalTok{m}\OperatorTok{.}\NormalTok{space}\OperatorTok{(}\FloatTok{65.0}\BuiltInTok{f}\OperatorTok{),} \FloatTok{65.0}\BuiltInTok{f}\OperatorTok{));}
+    \OtherTok{assert}\OperatorTok{(}\NormalTok{nearlyEqual}\OperatorTok{(}\NormalTok{computeUiMetrics}\OperatorTok{(}\FloatTok{2160.0}\BuiltInTok{f}\OperatorTok{).}\NormalTok{space}\OperatorTok{(}\FloatTok{65.0}\BuiltInTok{f}\OperatorTok{),} \FloatTok{130.0}\BuiltInTok{f}\OperatorTok{));}
+    \OtherTok{assert}\OperatorTok{(}\NormalTok{nearlyEqual}\OperatorTok{(}\NormalTok{m}\OperatorTok{.}\NormalTok{stroke}\OperatorTok{(}\FloatTok{1.0}\BuiltInTok{f}\OperatorTok{),} \FloatTok{1.0}\BuiltInTok{f}\OperatorTok{));}
+    \OtherTok{assert}\OperatorTok{(}\NormalTok{nearlyEqual}\OperatorTok{(}\NormalTok{m}\OperatorTok{.}\NormalTok{stroke}\OperatorTok{(}\FloatTok{3.0}\BuiltInTok{f}\OperatorTok{),} \FloatTok{3.0}\BuiltInTok{f}\OperatorTok{));}
+    \OtherTok{assert}\OperatorTok{(}\NormalTok{nearlyEqual}\OperatorTok{(}\NormalTok{computeUiMetrics}\OperatorTok{(}\FloatTok{1440.0}\BuiltInTok{f}\OperatorTok{).}\NormalTok{stroke}\OperatorTok{(}\FloatTok{1.0}\BuiltInTok{f}\OperatorTok{),} \FloatTok{1.0}\BuiltInTok{f}\OperatorTok{));}  \CommentTok{// round(1.333)}
+    \OtherTok{assert}\OperatorTok{(}\NormalTok{nearlyEqual}\OperatorTok{(}\NormalTok{computeUiMetrics}\OperatorTok{(}\FloatTok{1440.0}\BuiltInTok{f}\OperatorTok{).}\NormalTok{stroke}\OperatorTok{(}\FloatTok{2.0}\BuiltInTok{f}\OperatorTok{),} \FloatTok{3.0}\BuiltInTok{f}\OperatorTok{));}  \CommentTok{// round(2.667)}
+    \OtherTok{assert}\OperatorTok{(}\NormalTok{nearlyEqual}\OperatorTok{(}\NormalTok{computeUiMetrics}\OperatorTok{(}\FloatTok{1440.0}\BuiltInTok{f}\OperatorTok{).}\NormalTok{stroke}\OperatorTok{(}\FloatTok{3.0}\BuiltInTok{f}\OperatorTok{),} \FloatTok{4.0}\BuiltInTok{f}\OperatorTok{));}  \CommentTok{// round(4.0)}
+    \OtherTok{assert}\OperatorTok{(}\NormalTok{nearlyEqual}\OperatorTok{(}\NormalTok{computeUiMetrics}\OperatorTok{(}\FloatTok{2160.0}\BuiltInTok{f}\OperatorTok{).}\NormalTok{stroke}\OperatorTok{(}\FloatTok{1.0}\BuiltInTok{f}\OperatorTok{),} \FloatTok{2.0}\BuiltInTok{f}\OperatorTok{));}
+    \OtherTok{assert}\OperatorTok{(}\NormalTok{nearlyEqual}\OperatorTok{(}\NormalTok{computeUiMetrics}\OperatorTok{(}\FloatTok{2160.0}\BuiltInTok{f}\OperatorTok{).}\NormalTok{stroke}\OperatorTok{(}\FloatTok{3.0}\BuiltInTok{f}\OperatorTok{),} \FloatTok{6.0}\BuiltInTok{f}\OperatorTok{));}
+
+    \BuiltInTok{std::}\NormalTok{printf}\OperatorTok{(}\StringTok{"ui\_metrics\_test: all assertions passed}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\OperatorTok{);}
+    \ControlFlowTok{return} \DecValTok{0}\OperatorTok{;}
+\OperatorTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 2: Run it to make sure it fails}
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{scripts/linux/build.sh} \AttributeTok{{-}{-}debug}
+\end{Highlighting}
+\end{Shaded}
+
+Expected: FAIL at configure or compile --- \texttt{ui\_metrics.hh:\ No\ such\ file\ or\ directory} (the target does not exist yet).
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 3: Write the header}
+\end{itemize}
+
+Create \texttt{gui/src/ui\_metrics.hh}:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\PreprocessorTok{\#pragma once}
+\PreprocessorTok{\#include }\ImportTok{"layout.hh"}\PreprocessorTok{                 }\CommentTok{// vk\_canvas: UiScale}
+\PreprocessorTok{\#include }\ImportTok{"ui\_min\_text\_size.gen.h"}\PreprocessorTok{    }\CommentTok{// build{-}generated: kMinReadableTextSizePx}
+
+\CommentTok{// ── The one scale ────────────────────────────────────────────────────────────}
+\CommentTok{//}
+\CommentTok{// Text sizes and geometry derive from a SINGLE factor anchored at the app\textquotesingle{}s}
+\CommentTok{// real render height. Complete mode force{-}fullscreens (os/linux\_host.cc), so}
+\CommentTok{// 1080 is what this app actually draws at, not a historical reference size.}
+\CommentTok{//}
+\CommentTok{// The smallest role is PINNED to kMinReadableTextSizePx (the font\textquotesingle{}s own}
+\CommentTok{// geometric legibility floor, generated at build time). Every other role is}
+\CommentTok{// that floor times kUiTypeRatio\^{}n. This is what keeps the hierarchy honest:}
+\CommentTok{// because all roles derive from one clamped value, the scale clamps}
+\CommentTok{// UNIFORMLY below the reference height instead of the smallest role clamping}
+\CommentTok{// alone and squashing the scale flat — the defect this module replaces.}
+\CommentTok{//}
+\CommentTok{// See docs/superpowers/specs/2026{-}07{-}28{-}ui{-}design{-}system{-}rigor{-}pass{-}design.md.}
+
+\AttributeTok{static} \KeywordTok{constexpr} \DataTypeTok{float}\NormalTok{ kUiReferenceHeight }\OperatorTok{=} \FloatTok{1080.0}\BuiltInTok{f}\OperatorTok{;}
+\AttributeTok{static} \KeywordTok{constexpr} \DataTypeTok{float}\NormalTok{ kUiTypeRatio       }\OperatorTok{=} \FloatTok{1.18}\BuiltInTok{f}\OperatorTok{;}
+
+\KeywordTok{struct}\NormalTok{ UiTextSizes }\OperatorTok{\{}
+    \DataTypeTok{float}\NormalTok{ caption}\OperatorTok{;}    \CommentTok{// badges, hints, placeholders, section captions}
+    \DataTypeTok{float}\NormalTok{ secondary}\OperatorTok{;}  \CommentTok{// artist, time, duration, search text}
+    \DataTypeTok{float}\NormalTok{ body}\OperatorTok{;}       \CommentTok{// grid titles, track titles, nav, settings rows}
+    \DataTypeTok{float}\NormalTok{ title}\OperatorTok{;}      \CommentTok{// now{-}playing title, album{-}view title}
+    \DataTypeTok{float}\NormalTok{ header}\OperatorTok{;}     \CommentTok{// page + panel headers}
+\OperatorTok{\};}
+
+\CommentTok{// caption and secondary share a size deliberately — they are separated by the}
+\CommentTok{// text{-}color ladder (theme.hh) and font style, not by size.}
+
+\KeywordTok{struct}\NormalTok{ UiMetrics }\OperatorTok{\{}
+    \DataTypeTok{float}\NormalTok{       scale }\OperatorTok{=} \FloatTok{1.0}\BuiltInTok{f}\OperatorTok{;}   \CommentTok{// 1.0 at H \textless{}= 1080, H/1080 above}
+\NormalTok{    UiTextSizes text}\OperatorTok{\{\};}
+
+    \CommentTok{// Spacing/size: pads, gaps, row heights, widths, icon boxes.}
+    \DataTypeTok{float}\NormalTok{ space}\OperatorTok{(}\DataTypeTok{float}\NormalTok{ authored}\OperatorTok{)} \AttributeTok{const} \OperatorTok{\{} \ControlFlowTok{return}\NormalTok{ authored }\OperatorTok{*}\NormalTok{ scale}\OperatorTok{;} \OperatorTok{\}}
+
+    \CommentTok{// Stroke weight: hairlines, borders, bars. Snapped to whole device pixels}
+    \CommentTok{// so a 1px rule never lands blurred across two pixels on a taller display.}
+    \DataTypeTok{float}\NormalTok{ stroke}\OperatorTok{(}\DataTypeTok{float}\NormalTok{ authored}\OperatorTok{)} \AttributeTok{const}\OperatorTok{;}
+\OperatorTok{\};}
+
+\NormalTok{UiMetrics computeUiMetrics}\OperatorTok{(}\DataTypeTok{float}\NormalTok{ contentHeight}\OperatorTok{);}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 4: Write the implementation}
+\end{itemize}
+
+Create \texttt{gui/src/ui\_metrics.cc}:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\PreprocessorTok{\#include }\ImportTok{"ui\_metrics.hh"}
+
+\PreprocessorTok{\#include }\ImportTok{\textless{}algorithm\textgreater{}}
+\PreprocessorTok{\#include }\ImportTok{\textless{}cmath\textgreater{}}
+
+\DataTypeTok{float}\NormalTok{ UiMetrics}\OperatorTok{::}\NormalTok{stroke}\OperatorTok{(}\DataTypeTok{float}\NormalTok{ authored}\OperatorTok{)} \AttributeTok{const} \OperatorTok{\{}
+    \ControlFlowTok{return} \BuiltInTok{std::}\NormalTok{max}\OperatorTok{(}\FloatTok{1.0}\BuiltInTok{f}\OperatorTok{,} \BuiltInTok{std::}\NormalTok{round}\OperatorTok{(}\NormalTok{authored }\OperatorTok{*}\NormalTok{ scale}\OperatorTok{));}
+\OperatorTok{\}}
+
+\NormalTok{UiMetrics computeUiMetrics}\OperatorTok{(}\DataTypeTok{float}\NormalTok{ contentHeight}\OperatorTok{)} \OperatorTok{\{}
+\NormalTok{    UiMetrics m}\OperatorTok{;}
+
+    \CommentTok{// floorScale = 1.0 (not UiScale\textquotesingle{}s 0.5 default): "never smaller than the}
+    \CommentTok{// reference" — the app has a minimum window height and force{-}fullscreens}
+    \CommentTok{// in Complete mode, so shrinking below the reference is not a case worth}
+    \CommentTok{// serving, and allowing it is what let the type scale collapse.}
+\NormalTok{    UiScale s}\OperatorTok{\{}\NormalTok{ kUiReferenceHeight}\OperatorTok{,} \CommentTok{/*floorScale=*/}\FloatTok{1.0}\BuiltInTok{f} \OperatorTok{\};}
+\NormalTok{    m}\OperatorTok{.}\NormalTok{scale }\OperatorTok{=}\NormalTok{ s}\OperatorTok{.}\NormalTok{factor}\OperatorTok{(}\NormalTok{contentHeight}\OperatorTok{);}
+
+    \AttributeTok{const} \DataTypeTok{float}\NormalTok{ caption }\OperatorTok{=}\NormalTok{ kMinReadableTextSizePx }\OperatorTok{*}\NormalTok{ m}\OperatorTok{.}\NormalTok{scale}\OperatorTok{;}
+\NormalTok{    m}\OperatorTok{.}\NormalTok{text}\OperatorTok{.}\NormalTok{caption   }\OperatorTok{=}\NormalTok{ caption}\OperatorTok{;}
+\NormalTok{    m}\OperatorTok{.}\NormalTok{text}\OperatorTok{.}\NormalTok{secondary }\OperatorTok{=}\NormalTok{ caption}\OperatorTok{;}
+\NormalTok{    m}\OperatorTok{.}\NormalTok{text}\OperatorTok{.}\NormalTok{body      }\OperatorTok{=}\NormalTok{ caption }\OperatorTok{*}\NormalTok{ kUiTypeRatio}\OperatorTok{;}
+\NormalTok{    m}\OperatorTok{.}\NormalTok{text}\OperatorTok{.}\NormalTok{title     }\OperatorTok{=}\NormalTok{ m}\OperatorTok{.}\NormalTok{text}\OperatorTok{.}\NormalTok{body  }\OperatorTok{*}\NormalTok{ kUiTypeRatio}\OperatorTok{;}
+\NormalTok{    m}\OperatorTok{.}\NormalTok{text}\OperatorTok{.}\NormalTok{header    }\OperatorTok{=}\NormalTok{ m}\OperatorTok{.}\NormalTok{text}\OperatorTok{.}\NormalTok{title }\OperatorTok{*}\NormalTok{ kUiTypeRatio}\OperatorTok{;}
+    \ControlFlowTok{return}\NormalTok{ m}\OperatorTok{;}
+\OperatorTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 5: Wire up the build}
+\end{itemize}
+
+In \texttt{gui/CMakeLists.txt}, add \texttt{src/ui\_metrics.cc} to the shared source list (line 7-11):
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\KeywordTok{set}\NormalTok{(MATRIX\_PLAYER\_PORTABLE\_SOURCES}
+\NormalTok{    src/gui\_main.cc}
+\NormalTok{    src/player\_view.cc}
+\NormalTok{    src/art\_view.cc}
+\NormalTok{    src/ui\_metrics.cc}
+\NormalTok{    src/panels/settings\_panels.cc)}
+\end{Highlighting}
+\end{Shaded}
+
+Then append the test target at the end of the file (after the font-copy
+\texttt{add\_custom\_command}). It is Debug-only, matching how this repo gates its other
+dev tooling (\texttt{MATRIX\_BUILD\_AB\_TEST}, see root \texttt{CMakeLists.txt:230}):
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# {-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}}
+\CommentTok{\# ui\_metrics\_test — the app\textquotesingle{}s only automated test. Pure arithmetic (no Vulkan,}
+\CommentTok{\# no window), so it runs anywhere. Debug{-}only; asserts survive via \#undef NDEBUG}
+\CommentTok{\# in the test source itself. Convention matches framework/vk\_canvas/core/tests/.}
+\CommentTok{\# {-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}}
+\ControlFlowTok{if}\NormalTok{(}\DecValTok{CMAKE\_BUILD\_TYPE} \OtherTok{STREQUAL} \StringTok{"Debug"}\NormalTok{)}
+    \KeywordTok{add\_executable}\NormalTok{(}\BaseNTok{ui\_metrics\_test}\NormalTok{ src/ui\_metrics\_test.cc src/ui\_metrics.cc)}
+    \KeywordTok{target\_include\_directories}\NormalTok{(}\BaseNTok{ui\_metrics\_test} \OtherTok{PRIVATE}
+\NormalTok{        src}
+        \DecValTok{$\{CMAKE\_BINARY\_DIR\}}\NormalTok{/generated}
+        \DecValTok{$\{CMAKE\_SOURCE\_DIR\}}\NormalTok{/framework/vk\_canvas/core)}
+    \KeywordTok{add\_dependencies}\NormalTok{(}\BaseNTok{ui\_metrics\_test} \BaseNTok{generate\_ui\_min\_text\_size}\NormalTok{)}
+    \ControlFlowTok{if}\NormalTok{(}\OtherTok{NOT} \DecValTok{WIN32}\NormalTok{)}
+        \KeywordTok{target\_compile\_options}\NormalTok{(}\BaseNTok{ui\_metrics\_test} \OtherTok{PRIVATE}\NormalTok{ {-}Wall)}
+    \ControlFlowTok{endif}\NormalTok{()}
+\ControlFlowTok{endif}\NormalTok{()}
+\end{Highlighting}
+\end{Shaded}
+
+\texttt{layout.hh} lives in \texttt{framework/vk\_canvas/core/}, which the app target already
+reaches transitively via \texttt{vk\_canvas\_core}; the test does not link that library,
+so it needs the include directory explicitly.
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 6: Run the test and make sure it passes}
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{scripts/linux/build.sh} \AttributeTok{{-}{-}debug} \KeywordTok{\&\&} \ExtensionTok{./build/linux\_debug/gui/ui\_metrics\_test}
+\end{Highlighting}
+\end{Shaded}
+
+Expected: \texttt{ui\_metrics\_test:\ all\ assertions\ passed}, exit code 0.
+
+If \texttt{stroke(2.0f)} at 1440 fails: \texttt{std::round(2.6667)\ ==\ 3.0}. If it returned 2, the implementation used truncation rather than \texttt{std::round}.
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 7: Commit}
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{./git\_wrapper}\NormalTok{ commit }\StringTok{"Add ui\_metrics: single{-}factor type + geometry scale, with tests"}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{\texorpdfstring{Task 2: Adopt \texttt{UiMetrics} for text sizes}{Task 2: Adopt UiMetrics for text sizes}}\label{task-2-adopt-uimetrics-for-text-sizes}
+
+Text sizes migrate first and alone, because this is the one intentionally
+visible change --- isolating it means the next tasks can claim "no visual change"
+and be checked against it.
+
+\textbf{Files:}
+
+\begin{itemize}
+\tightlist
+\item
+  Modify: \texttt{gui/src/player\_view.hh:46-102} (constants + \texttt{UiTextSizes}), \texttt{:639} (\texttt{textSizes\_} member)
+\item
+  Modify: \texttt{gui/src/player\_view.cc:1453-1472} (\texttt{recalcLayout()} head), plus every \texttt{textSizes\_.*} read
+\end{itemize}
+
+\textbf{Interfaces:}
+
+\begin{itemize}
+\tightlist
+\item
+  Consumes: \texttt{computeUiMetrics()}, \texttt{UiMetrics}, \texttt{UiTextSizes} from Task 1.
+\item
+  Produces: \texttt{PlayerWindow::metrics\_} (a \texttt{UiMetrics}), replacing \texttt{textSizes\_}. \textbf{\texttt{uiScale\_} keeps its name and its current value} so \texttt{drawFrame()} and the panel draws go on compiling untouched; Tasks 3-5 migrate its uses away and Task 5 deletes it.
+\end{itemize}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 1: Replace the constants block in \texttt{player\_view.hh}}
+\end{itemize}
+
+Delete \texttt{player\_view.hh:61-102} (from \texttt{static\ constexpr\ float\ kReferenceWindowHeight} through \texttt{struct\ UiTextSizes\ \{\ ...\ \};}, inclusive --- the seven \texttt{kTextSize*Pct} constants, \texttt{kMinWindowContentH}, the \texttt{static\_assert}, and the local \texttt{UiTextSizes}). Replace the whole block with:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{// UI text sizing and geometry scale now live in ui\_metrics.hh — one factor}
+\CommentTok{// anchored at the app\textquotesingle{}s real render height, with the smallest role pinned to}
+\CommentTok{// the font\textquotesingle{}s legibility floor. See that header\textquotesingle{}s comment for why.}
+
+\CommentTok{// The smallest role IS the floor, so the minimum content height at which the}
+\CommentTok{// scale is not clamped is exactly the reference height. Complete mode\textquotesingle{}s window}
+\CommentTok{// sizing must be at least this tall (see UiMode in host.hh).}
+\AttributeTok{static} \KeywordTok{constexpr} \DataTypeTok{float}\NormalTok{ kMinWindowContentH }\OperatorTok{=}\NormalTok{ kUiReferenceHeight}\OperatorTok{;}
+\end{Highlighting}
+\end{Shaded}
+
+\textbf{This changes a startup behavior, deliberately.} \texttt{player\_view.cc:279} picks the
+initial UI mode with \texttt{monitorH\ \textgreater{}=\ ceil(kMinWindowContentH)\ ?\ Complete\ :\ Essential}.
+The threshold moves \textbf{1051 → 1080}, so a monitor 1051-1079px tall now opens in
+Essential mode where it previously opened in Complete. No common display height
+falls in that band (768, 800, 864, 900, 1024, 1050, then 1080), so this is a
+boundary tidy-up rather than a real regression --- but it \emph{is} a behavior change,
+and the old justification for 1051 ("the height at which the smallest role clears
+the legibility floor") no longer exists, because under the new model the smallest
+role is \emph{always} at the floor. The threshold\textquotesingle s meaning becomes "is this monitor
+tall enough for the full browsing UI", which is a layout question, and 1080 is
+the honest answer to it.
+
+Also delete the \texttt{static\_assert(kMinWindowContentH\ \textless{}=\ 2000.0f,\ ...)} at
+\texttt{player\_view.hh:95-98}: it guarded against a bad font recalibration blowing up a
+\emph{derived} value, and \texttt{kMinWindowContentH} is now a plain constant.
+
+Add \texttt{\#include\ "ui\_metrics.hh"} to the include block (after \texttt{\#include\ "theme.hh"}, line 43).
+
+Remove \texttt{\#include\ "responsive\_text.hh"} and \texttt{\#include\ "ui\_min\_text\_size.gen.h"} from \texttt{player\_view.hh} \textbf{only if} no other declaration in that header uses them --- \texttt{ui\_metrics.hh} includes the latter itself. Grep first: \texttt{grep\ -n\ "ResponsiveTextScale\textbackslash{}\textbar{}kMinReadableTextSizePx"\ gui/src/player\_view.hh\ gui/src/player\_view.cc}.
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 2: Replace the member}
+\end{itemize}
+
+In \texttt{player\_view.hh}, replace the trailing member (line \textasciitilde639):
+
+\begin{Shaded}
+\begin{Highlighting}[]
+    \CommentTok{// Computed once per recalcLayout() call from the window\textquotesingle{}s current}
+    \CommentTok{// content height and the *Pct constants above.}
+\NormalTok{    UiTextSizes }\VariableTok{textSizes\_}\OperatorTok{\{\};}
+\end{Highlighting}
+\end{Shaded}
+
+with:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+    \CommentTok{// Recomputed once per recalcLayout() from the window\textquotesingle{}s content height.}
+    \CommentTok{// metrics\_.text.* are the type roles; metrics\_.space()/stroke() are the}
+    \CommentTok{// geometry helpers. See ui\_metrics.hh.}
+\NormalTok{    UiMetrics }\VariableTok{metrics\_}\OperatorTok{\{\};}
+\end{Highlighting}
+\end{Shaded}
+
+Leave the existing \texttt{uiScale\_} member (\texttt{player\_view.hh:395}) \textbf{in place and
+unchanged}. It is the pre-rigor-pass geometry factor, and every remaining use of
+it is a call site still to migrate --- Task 5 deletes it once there are none. Only
+its declaring comment changes:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+    \CommentTok{// LEGACY, being retired: the pre{-}rigor{-}pass geometry factor. Every}
+    \CommentTok{// remaining \textasciigrave{}* uiScale\_\textasciigrave{} is a call site not yet migrated to}
+    \CommentTok{// metrics\_.space()/stroke(). Deleted when the last one is gone.}
+    \DataTypeTok{float} \VariableTok{uiScale\_} \OperatorTok{=} \FloatTok{1.0}\BuiltInTok{f}\OperatorTok{;}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 3: Update \texttt{recalcLayout()}\textquotesingle s head}
+\end{itemize}
+
+Replace \texttt{player\_view.cc:1456-1473} (from the \texttt{ResponsiveTextScale\ scale\{...\}} line through \texttt{const\ float\ us\ =\ uiScale\_;}) with:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+    \VariableTok{metrics\_} \OperatorTok{=}\NormalTok{ computeUiMetrics}\OperatorTok{((}\DataTypeTok{float}\OperatorTok{)}\NormalTok{H}\OperatorTok{);}
+
+    \CommentTok{// LEGACY, being retired: reproduce the old factor exactly so that call}
+    \CommentTok{// sites not yet migrated keep rendering at their current size. 13.0f was}
+    \CommentTok{// the old "nav" role\textquotesingle{}s calibration size and 661.0f its reference height —}
+    \CommentTok{// both are gone from the type scale now, so the formula is spelled out}
+    \CommentTok{// here rather than derived. Deleted once nothing multiplies by uiScale\_.}
+    \VariableTok{uiScale\_} \OperatorTok{=} \BuiltInTok{std::}\NormalTok{max}\OperatorTok{(}\FloatTok{13.0}\BuiltInTok{f} \OperatorTok{/} \FloatTok{661.0}\BuiltInTok{f} \OperatorTok{*} \OperatorTok{(}\DataTypeTok{float}\OperatorTok{)}\NormalTok{H}\OperatorTok{,}\NormalTok{ kMinReadableTextSizePx}\OperatorTok{)} \OperatorTok{/} \FloatTok{13.0}\BuiltInTok{f}\OperatorTok{;}
+    \AttributeTok{const} \DataTypeTok{float}\NormalTok{ us }\OperatorTok{=} \VariableTok{uiScale\_}\OperatorTok{;}
+\end{Highlighting}
+\end{Shaded}
+
+\texttt{uiScale\_} keeps both its name and its value, so \texttt{drawFrame()} and all four
+panel draws compile and render \textbf{exactly} as before this task. Keep
+\texttt{const\ float\ us} too --- every existing \texttt{*\ us} inside \texttt{recalcLayout()} is
+unaffected.
+
+\texttt{kMinReadableTextSizePx} comes in via \texttt{ui\_metrics.hh}. Add \texttt{\#include\ \textless{}algorithm\textgreater{}} to \texttt{player\_view.cc} if \texttt{std::max} is not already available there (it is --- grep to confirm).
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 4: Migrate every text-size read}
+\end{itemize}
+
+Mechanically replace across \texttt{gui/src/player\_view.cc} (57 occurrences):
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+old & new \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{textSizes\_.badge} & \texttt{metrics\_.text.caption} \\
+\texttt{textSizes\_.secondary} & \texttt{metrics\_.text.secondary} \\
+\texttt{textSizes\_.body} & \texttt{metrics\_.text.body} \\
+\texttt{textSizes\_.nav} & \texttt{metrics\_.text.body} \\
+\texttt{textSizes\_.transportTitle} & \texttt{metrics\_.text.title} \\
+\texttt{textSizes\_.trackPanelTitle} & \texttt{metrics\_.text.title} \\
+\texttt{textSizes\_.header} & \texttt{metrics\_.text.header} \\
+\end{longtable}
+}
+
+Find them all with:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{grep} \AttributeTok{{-}n} \StringTok{"textSizes\_\textbackslash{}."}\NormalTok{ gui/src/player\_view.cc}
+\end{Highlighting}
+\end{Shaded}
+
+Verify zero remain afterwards:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{grep} \AttributeTok{{-}rn} \StringTok{"textSizes\_"}\NormalTok{ gui/src/ }\KeywordTok{\&\&} \BuiltInTok{echo} \StringTok{"STILL PRESENT — fix before continuing"}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 5: Build and run}
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{scripts/linux/build.sh} \AttributeTok{{-}{-}debug} \KeywordTok{\&\&} \ExtensionTok{./build/linux\_debug/gui/matrix\_player}
+\end{Highlighting}
+\end{Shaded}
+
+Expected --- the intended visible change from spec §3, and nothing else:
+
+\begin{itemize}
+\tightlist
+\item
+  page/panel headers noticeably larger (27.77 → 30.04)
+\item
+  now-playing title in the transport bar larger (22.87 → 25.46)
+\item
+  grid album titles and track titles slightly larger (20.42/21.24 → 21.58)
+\item
+  artist, time, duration, badges slightly smaller (18.79 → 18.29)
+\item
+  \textbf{all spacing, row heights, and box sizes unchanged} --- \texttt{uiScale\_} still drives them
+\end{itemize}
+
+If chrome moved, the rewritten \texttt{uiScale\_} formula does not reproduce the old
+derived value. It must evaluate to \textbf{1.63389} at H=1080; check by temporarily
+printing it, or by hand: \texttt{max(13/661*1080,\ 18.2857)\ /\ 13\ =\ 21.2406\ /\ 13}.
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 6: Commit}
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{./git\_wrapper}\NormalTok{ commit }\StringTok{"Adopt ui\_metrics type roles: 5 roles from one ratio, hierarchy restored"}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{\texorpdfstring{Task 3: Migrate \texttt{recalcLayout()} geometry}{Task 3: Migrate recalcLayout() geometry}}\label{task-3-migrate-recalclayout-geometry}
+
+\textbf{Files:}
+
+\begin{itemize}
+\tightlist
+\item
+  Modify: \texttt{gui/src/player\_view.cc:1453-1618} (\texttt{recalcLayout()})
+\item
+  Modify: \texttt{gui/src/player\_view.hh} (\texttt{gridPadX\_}, \texttt{gridPadY\_} stay ints; no signature change)
+\end{itemize}
+
+\textbf{Interfaces:}
+
+\begin{itemize}
+\tightlist
+\item
+  Consumes: \texttt{metrics\_.space()}, \texttt{metrics\_.stroke()} from Task 1; \texttt{uiScale\_} from Task 2.
+\item
+  Produces: nothing new. \texttt{recalcLayout()} no longer references \texttt{us}/\texttt{uiScale\_} when this task is done --- but \texttt{drawFrame()} and the panels still do, so the member stays until Task 5.
+\end{itemize}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 1: Re-author the scaled literals}
+\end{itemize}
+
+In \texttt{recalcLayout()}, replace each \texttt{X\ *\ us} with \texttt{metrics\_.space(Y)} where \textbf{Y = round(X × 1.63389)}:
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lll@{}}
+\toprule\noalign{}
+line & now & becomes \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+1502 & \texttt{(int)(80\ *\ us)} & \texttt{(int)metrics\_.space(130.0f)} \\
+1508 & \texttt{std::max(170,\ (int)(170.0f\ *\ us))} & \texttt{(int)metrics\_.space(277.0f)} \\
+1544-45 & \texttt{+\ 18.0f\ *\ us} & \texttt{+\ metrics\_.space(29.41f)} \\
+1548 & \texttt{(int)(40\ *\ us)} & \texttt{(int)metrics\_.space(65.0f)} \\
+1556 & \texttt{(int)(50\ *\ us)} & \texttt{(int)metrics\_.space(81.0f)} \\
+1557 & \texttt{(int)(58\ *\ us)}, \texttt{(int)(90\ *\ us)} & \texttt{(int)metrics\_.space(94.0f)}, \texttt{(int)metrics\_.space(147.0f)} \\
+1558 & \texttt{40.0f\ *\ us}, \texttt{102.0f\ *\ us} & \texttt{metrics\_.space(65.3556f)}, \texttt{metrics\_.space(166.6568f)} \\
+1563-64 & \texttt{8.0f\ *\ us} & \texttt{metrics\_.space(13.0711f)} \\
+1568 & \texttt{(int)(12\ *\ us)} & \texttt{(int)metrics\_.space(19.0f)} \\
+1575 & \texttt{(int)(28\ *\ us)} & \texttt{(int)metrics\_.space(45.0f)} \\
+1581 & \texttt{(int)(44\ *\ us)} & \texttt{(int)metrics\_.space(71.0f)} \\
+1582 & \texttt{(int)(12\ *\ us)} & \texttt{(int)metrics\_.space(19.0f)} \\
+1595 & \texttt{(int)(16\ *\ us)} & \texttt{(int)metrics\_.space(26.0f)} \\
+1605 & \texttt{(int)(90.0f\ *\ us)} & \texttt{(int)metrics\_.space(147.0f)} \\
+1606 & \texttt{(int)(220.0f\ *\ us)} & \texttt{(int)metrics\_.space(359.0f)} \\
+1607 & \texttt{(int)(52.0f\ *\ us)} & \texttt{(int)metrics\_.space(84.0f)} \\
+1608 & \texttt{(int)(14.0f\ *\ us)} & \texttt{(int)metrics\_.space(22.0f)} \\
+\end{longtable}
+}
+
+\textbf{Write plain float literals in this task, never \texttt{SP\_*}.} The \texttt{SP\_*} tokens
+still hold their old values (4/8/12/20/40) until Task 6 re-authors them, so
+using a token here would render the wrong size for three commits. Task 6 swaps
+literals for tokens once the values coincide.
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 2: Wrap the bare literals}
+\end{itemize}
+
+These render at face value today and must keep their number, gaining only \texttt{space()}:
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lll@{}}
+\toprule\noalign{}
+line & now & becomes \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+1524 & \texttt{kTargetTilePitch\ =\ 250} & keep the constant; at use site (1529) \texttt{gridW\ /\ (int)metrics\_.space(kTargetTilePitch)} \\
+1525 & \texttt{kMinGridArtSize\ =\ 80} & at uses (1530, 1533) \texttt{(int)metrics\_.space(kMinGridArtSize)} \\
+1526 & \texttt{kGridArtMargin\ =\ 30} & at uses (1530, 1533, 1540) \texttt{(int)metrics\_.space(kGridArtMargin)} \\
+1528, 1551 & \texttt{gridPadX\_}, \texttt{gridPadY\_} & \texttt{(int)metrics\_.space((float)gridPadX\_)}, same for Y \\
+1557 & \texttt{12}, \texttt{sidebarW\ -\ 12} & \texttt{(int)metrics\_.space(12.0f)}, \texttt{sidebarW\ -\ (int)metrics\_.space(12.0f)} \\
+1596 & \texttt{rcBtnPrev\_.left\ -\ 76} & \texttt{rcBtnPrev\_.left\ -\ (int)metrics\_.space(76.0f)} \\
+\end{longtable}
+}
+
+For the grid constants, compute each once into a local before the column math so
+the expression stays readable:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+    \AttributeTok{const} \DataTypeTok{int}\NormalTok{ tilePitch  }\OperatorTok{=} \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)}\VariableTok{metrics\_}\OperatorTok{.}\NormalTok{space}\OperatorTok{((}\DataTypeTok{float}\OperatorTok{)}\NormalTok{kTargetTilePitch}\OperatorTok{);}
+    \AttributeTok{const} \DataTypeTok{int}\NormalTok{ minArtSize }\OperatorTok{=} \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)}\VariableTok{metrics\_}\OperatorTok{.}\NormalTok{space}\OperatorTok{((}\DataTypeTok{float}\OperatorTok{)}\NormalTok{kMinGridArtSize}\OperatorTok{);}
+    \AttributeTok{const} \DataTypeTok{int}\NormalTok{ artMargin  }\OperatorTok{=} \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)}\VariableTok{metrics\_}\OperatorTok{.}\NormalTok{space}\OperatorTok{((}\DataTypeTok{float}\OperatorTok{)}\NormalTok{kGridArtMargin}\OperatorTok{);}
+
+    \DataTypeTok{int}\NormalTok{ gridW }\OperatorTok{=} \VariableTok{rcGrid\_}\OperatorTok{.}\NormalTok{right }\OperatorTok{{-}} \VariableTok{rcGrid\_}\OperatorTok{.}\NormalTok{left }\OperatorTok{{-}} \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)}\VariableTok{metrics\_}\OperatorTok{.}\NormalTok{space}\OperatorTok{((}\DataTypeTok{float}\OperatorTok{)}\VariableTok{gridPadX\_}\OperatorTok{)} \OperatorTok{*} \DecValTok{2}\OperatorTok{;}
+    \DataTypeTok{int}\NormalTok{ desiredCols }\OperatorTok{=} \BuiltInTok{std::}\NormalTok{clamp}\OperatorTok{(}\NormalTok{gridW }\OperatorTok{/}\NormalTok{ tilePitch}\OperatorTok{,} \DecValTok{2}\OperatorTok{,} \DecValTok{8}\OperatorTok{);}
+    \ControlFlowTok{while} \OperatorTok{(}\NormalTok{desiredCols }\OperatorTok{\textgreater{}} \DecValTok{1} \OperatorTok{\&\&} \OperatorTok{(}\NormalTok{gridW }\OperatorTok{/}\NormalTok{ desiredCols}\OperatorTok{)} \OperatorTok{{-}}\NormalTok{ artMargin }\OperatorTok{\textless{}}\NormalTok{ minArtSize}\OperatorTok{)}\NormalTok{ desiredCols}\OperatorTok{{-}{-};}
+    \VariableTok{gridCols\_} \OperatorTok{=} \BuiltInTok{std::}\NormalTok{max}\OperatorTok{(}\DecValTok{1}\OperatorTok{,}\NormalTok{ desiredCols}\OperatorTok{);}
+
+    \DataTypeTok{int}\NormalTok{ newGridArtSize }\OperatorTok{=} \BuiltInTok{std::}\NormalTok{max}\OperatorTok{(}\NormalTok{minArtSize}\OperatorTok{,}\NormalTok{ gridW }\OperatorTok{/} \VariableTok{gridCols\_} \OperatorTok{{-}}\NormalTok{ artMargin}\OperatorTok{);}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 3: Remove \texttt{us} from \texttt{recalcLayout()}}
+\end{itemize}
+
+Delete \texttt{const\ float\ us\ =\ uiScale\_;} once no \texttt{*\ us} remains in the function:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{sed} \AttributeTok{{-}n} \StringTok{\textquotesingle{}1453,1620p\textquotesingle{}}\NormalTok{ gui/src/player\_view.cc }\KeywordTok{|} \FunctionTok{grep} \AttributeTok{{-}n} \StringTok{"\textbackslash{}bus\textbackslash{}b"}
+\end{Highlighting}
+\end{Shaded}
+
+Expected: no output before deleting the declaration. Keep the \texttt{uiScale\_}
+\textbf{member} and its assignment --- \texttt{drawFrame()} and the panels still use it until
+Task 5.
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 4: Build and compare}
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{scripts/linux/build.sh} \AttributeTok{{-}{-}debug} \KeywordTok{\&\&} \ExtensionTok{./build/linux\_debug/gui/matrix\_player}
+\end{Highlighting}
+\end{Shaded}
+
+Expected: \textbf{identical to the end of Task 2.} Sidebar width, transport bar height, nav row spacing, search box, settings rows, button sizes --- all unchanged.
+
+If the sidebar or transport bar visibly changed size, a re-authored value is wrong. Check it against \texttt{round(old\ ×\ 1.63389)}.
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 5: Commit}
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{./git\_wrapper}\NormalTok{ commit }\StringTok{"Migrate recalcLayout geometry to metrics\_.space(), re{-}anchored at 1080"}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{\texorpdfstring{Task 4: Migrate \texttt{drawFrame()} geometry}{Task 4: Migrate drawFrame() geometry}}\label{task-4-migrate-drawframe-geometry}
+
+\textbf{Files:}
+
+\begin{itemize}
+\tightlist
+\item
+  Modify: \texttt{gui/src/player\_view.cc:793-1449} (\texttt{drawFrame()})
+\end{itemize}
+
+\textbf{Interfaces:}
+
+\begin{itemize}
+\tightlist
+\item
+  Consumes: \texttt{metrics\_.space()}, \texttt{metrics\_.stroke()}.
+\item
+  Produces: nothing new.
+\end{itemize}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 1: Re-author the scaled literals}
+\end{itemize}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lll@{}}
+\toprule\noalign{}
+line & now & becomes \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+896 & \texttt{4.0f\ *\ uiScale\_} & \texttt{metrics\_.space(7.0f)} \\
+907 & \texttt{9.0f\ *\ uiScale\_} & \texttt{metrics\_.space(15.0f)} \\
+908-09 & \texttt{16.0f\ *\ uiScale\_} (×2) & \texttt{metrics\_.space(26.0f)} \\
+985 & \texttt{2.0f\ *\ uiScale\_} & \texttt{metrics\_.stroke(3.0f)} \\
+1023 & \texttt{10.0f\ *\ uiScale\_} & \texttt{metrics\_.space(16.0f)} \\
+1114 & \texttt{SP\_XL\ *\ uiScale\_} & \texttt{metrics\_.space(65.0f)} \\
+1126 & \texttt{40.0f\ *\ uiScale\_} & \texttt{metrics\_.space(65.0f)} \\
+1224 & \texttt{1.5f\ *\ uiScale\_} & \texttt{metrics\_.stroke(2.0f)} \\
+1238 & \texttt{30.0f\ *\ uiScale\_}, \texttt{46.0f\ *\ uiScale\_} & \texttt{metrics\_.space(49.0f)}, \texttt{metrics\_.space(75.0f)} \\
+1245 & \texttt{16.0f\ *\ uiScale\_} & \texttt{metrics\_.space(26.0f)} \\
+1266 & \texttt{2.0f\ *\ uiScale\_} & \texttt{metrics\_.stroke(3.0f)} \\
+1310 & \texttt{120.0f\ *\ uiScale\_} & \texttt{metrics\_.space(196.0f)} \\
+\end{longtable}
+}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 2: Wrap the bare spacing literals}
+\end{itemize}
+
+Keep the number, add \texttt{space()}:
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lll@{}}
+\toprule\noalign{}
+line & now & becomes \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+859-62 & \texttt{sb.w\ -\ 32}, x \texttt{16} & \texttt{sb.w\ -\ metrics\_.space(32.0f)}, \texttt{metrics\_.space(16.0f)} \\
+882-86, 901-05 & \texttt{r.x\ +\ 4}, \texttt{r.w\ -\ 8} & \texttt{r.x\ +\ metrics\_.space(4.0f)}, \texttt{r.w\ -\ metrics\_.space(8.0f)} \\
+888 & \texttt{r.x\ +\ 20} & \texttt{r.x\ +\ metrics\_.space(20.0f)} \\
+968 & \texttt{x\ -\ 6,\ y\ -\ 6,\ a\ +\ 12,\ a\ +\ 12} & each via \texttt{metrics\_.space(6.0f)} / \texttt{space(12.0f)} \\
+973-75 & \texttt{-9/+18\ r12}, \texttt{-6/+12\ r10}, \texttt{-3/+6\ r8} & \texttt{space()} on every inset and radius \\
+977 & \texttt{-3/+6\ r8} & \texttt{space()} on each \\
+1005 & \texttt{y\ +\ a\ +\ 2}, height \texttt{2} & \texttt{y\ +\ a\ +\ metrics\_.space(2.0f)}, \texttt{metrics\_.stroke(2.0f)} \\
+1118 & \texttt{pad\ +\ 16} & \texttt{pad\ +\ metrics\_.space(16.0f)} \\
+1128 & \texttt{artY\ +\ 4} & \texttt{artY\ +\ metrics\_.space(4.0f)} \\
+1172, 1174 & \texttt{y\ +=\ 6}, \texttt{y\ +=\ 12} & \texttt{metrics\_.space(6.0f)}, \texttt{metrics\_.space(12.0f)} \\
+1173 & separator height \texttt{1} & \texttt{metrics\_.stroke(1.0f)} \\
+1209 & \texttt{colX\ -\ 12}, \texttt{colW\ +\ 24} & \texttt{metrics\_.space(12.0f)}, \texttt{metrics\_.space(24.0f)} \\
+1215 & bar width \texttt{3.0f} & \texttt{metrics\_.stroke(3.0f)} \\
+1275 & \texttt{+\ 36.0f} & \texttt{+\ metrics\_.space(36.0f)} \\
+1302 & \texttt{yy\ +=\ 28.0f} & \texttt{metrics\_.space(28.0f)} \\
+1313 & \texttt{imgSize\ +\ 16.0f} & \texttt{imgSize\ +\ metrics\_.space(16.0f)} \\
+1330, 1435-36 & hairlines \texttt{1} & \texttt{metrics\_.stroke(1.0f)} \\
+1378 & \texttt{t.x\ +\ t.w\ -\ 16} & \texttt{-\ metrics\_.space(16.0f)} \\
+1385-86 & \texttt{-\ tagW\ -\ 8}, \texttt{+\ 8} & \texttt{metrics\_.space(8.0f)} \\
+1422 & \texttt{-\ tagW\ -\ 24\ -\ timeW} & \texttt{metrics\_.space(24.0f)} \\
+1438-43 & \texttt{w.h\ -\ 8.0f}, \texttt{w.x\ +\ 8}, \texttt{w.y\ +\ 4}, \texttt{+\ 8.0f} & \texttt{space()} on each \\
+854 & sidebar rule \texttt{1} wide & \texttt{metrics\_.stroke(1.0f)} \\
+\end{longtable}
+}
+
+\textbf{Line 1215\textquotesingle s \texttt{3.0f} is the accent selection bar} --- a stroke, not a gap. Line 884/903\textquotesingle s \texttt{3.0f} (sidebar/gear selection bar) likewise: \texttt{metrics\_.stroke(3.0f)}.
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 3: Handle the mixed-argument draws carefully}
+\end{itemize}
+
+Line 1005 carries both classes in one call:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{// before}
+\NormalTok{canvas}\OperatorTok{.}\NormalTok{rect}\OperatorTok{(}\NormalTok{x}\OperatorTok{,}\NormalTok{ y }\OperatorTok{+}\NormalTok{ a }\OperatorTok{+} \DecValTok{2}\OperatorTok{,}\NormalTok{ a}\OperatorTok{,} \DecValTok{2}\OperatorTok{,}\NormalTok{ toColor}\OperatorTok{(}\NormalTok{CLR\_ACCENT}\OperatorTok{,} \FloatTok{0.4}\BuiltInTok{f}\OperatorTok{));}
+\CommentTok{// after — the +2 is a GAP below the art, the trailing 2 is the bar\textquotesingle{}s THICKNESS}
+\NormalTok{canvas}\OperatorTok{.}\NormalTok{rect}\OperatorTok{(}\NormalTok{x}\OperatorTok{,}\NormalTok{ y }\OperatorTok{+}\NormalTok{ a }\OperatorTok{+} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{space}\OperatorTok{(}\FloatTok{2.0}\BuiltInTok{f}\OperatorTok{),}\NormalTok{ a}\OperatorTok{,} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{stroke}\OperatorTok{(}\FloatTok{2.0}\BuiltInTok{f}\OperatorTok{),}
+\NormalTok{            toColor}\OperatorTok{(}\NormalTok{CLR\_ACCENT}\OperatorTok{,} \FloatTok{0.4}\BuiltInTok{f}\OperatorTok{));}
+\end{Highlighting}
+\end{Shaded}
+
+Line 1091-94 (settings row outline) is all stroke:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\DataTypeTok{float}\NormalTok{ bt }\OperatorTok{=}\NormalTok{ isActiveModeRow }\OperatorTok{?} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{stroke}\OperatorTok{(}\FloatTok{2.0}\BuiltInTok{f}\OperatorTok{)} \OperatorTok{:} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{stroke}\OperatorTok{(}\FloatTok{1.0}\BuiltInTok{f}\OperatorTok{);}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 4: Verify no \texttt{uiScale\_} remains in \texttt{drawFrame()}}
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{sed} \AttributeTok{{-}n} \StringTok{\textquotesingle{}793,1449p\textquotesingle{}}\NormalTok{ gui/src/player\_view.cc }\KeywordTok{|} \FunctionTok{grep} \AttributeTok{{-}n} \StringTok{"uiScale\_"} \KeywordTok{\&\&} \BuiltInTok{echo} \StringTok{"STILL PRESENT"}
+\end{Highlighting}
+\end{Shaded}
+
+Expected: no output.
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 5: Build and compare}
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{scripts/linux/build.sh} \AttributeTok{{-}{-}debug} \KeywordTok{\&\&} \ExtensionTok{./build/linux\_debug/gui/matrix\_player}
+\end{Highlighting}
+\end{Shaded}
+
+Expected: \textbf{identical to the end of Task 3.} Grid tile spacing, hover halo, now-playing glow, quality borders, selection bars, transport layout, album-view columns --- all unchanged.
+
+Check the now-playing glow specifically: it is the most layered geometry in the app (three rects at radii 12/10/8) and the easiest to get subtly wrong.
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 6: Commit}
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{./git\_wrapper}\NormalTok{ commit }\StringTok{"Migrate drawFrame geometry to metrics\_.space()/stroke()"}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{Task 5: Migrate the settings panels}\label{task-5-migrate-the-settings-panels}
+
+\textbf{Files:}
+
+\begin{itemize}
+\tightlist
+\item
+  Modify: \texttt{gui/src/panels/settings\_panels.cc:47-83} (\texttt{drawHeader}, \texttt{drawScrollbar})
+\item
+  Modify: \texttt{gui/src/panels/settings\_panels.hh:36-49} (parameter docs only)
+\item
+  Modify: \texttt{gui/src/player\_view.cc:2592-2620,\ 2695-2835,\ 2931-2990,\ 3039-3072} (the four panel draws)
+\end{itemize}
+
+\textbf{Interfaces:}
+
+\begin{itemize}
+\tightlist
+\item
+  Consumes: \texttt{metrics\_.space()}, \texttt{metrics\_.stroke()}, \texttt{metrics\_.scale}.
+\item
+  Produces: \texttt{panels::drawHeader} and \texttt{panels::drawScrollbar} keep their \texttt{float\ uiScale} parameter --- callers now pass \texttt{metrics\_.scale} instead of \texttt{uiScale\_}. The parameter is renamed \texttt{scale} for clarity; \textbf{signature and argument order are unchanged.}
+\end{itemize}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 1: Re-author \texttt{settings\_panels.cc}}
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{LayoutRect drawHeader}\OperatorTok{(}\NormalTok{Canvas}\OperatorTok{\&}\NormalTok{ canvas}\OperatorTok{,} \AttributeTok{const}\NormalTok{ LayoutRect}\OperatorTok{\&}\NormalTok{ area}\OperatorTok{,} \AttributeTok{const} \BuiltInTok{std::}\NormalTok{string}\OperatorTok{\&}\NormalTok{ title}\OperatorTok{,}
+                      \DataTypeTok{float}\NormalTok{ scale}\OperatorTok{,} \DataTypeTok{float}\NormalTok{ headerTextSize}\OperatorTok{,}\NormalTok{ LayoutRect}\OperatorTok{\&}\NormalTok{ closeRc}\OperatorTok{)} \OperatorTok{\{}
+\NormalTok{    Rect a }\OperatorTok{=}\NormalTok{ toRect}\OperatorTok{(}\NormalTok{area}\OperatorTok{);}
+\NormalTok{    canvas}\OperatorTok{.}\NormalTok{rect}\OperatorTok{(}\NormalTok{a}\OperatorTok{.}\NormalTok{x}\OperatorTok{,}\NormalTok{ a}\OperatorTok{.}\NormalTok{y}\OperatorTok{,}\NormalTok{ a}\OperatorTok{.}\NormalTok{w}\OperatorTok{,}\NormalTok{ a}\OperatorTok{.}\NormalTok{h}\OperatorTok{,}\NormalTok{ toColor}\OperatorTok{(}\NormalTok{CLR\_BG\_MAIN}\OperatorTok{));}
+
+    \DataTypeTok{float}\NormalTok{ headerH }\OperatorTok{=} \FloatTok{91.0}\BuiltInTok{f} \OperatorTok{*}\NormalTok{ scale}\OperatorTok{;}
+\NormalTok{    canvas}\OperatorTok{.}\NormalTok{textStyled}\OperatorTok{(}\NormalTok{title}\OperatorTok{,}\NormalTok{ a}\OperatorTok{.}\NormalTok{x }\OperatorTok{+} \FloatTok{39.0}\BuiltInTok{f} \OperatorTok{*}\NormalTok{ scale}\OperatorTok{,}\NormalTok{ a}\OperatorTok{.}\NormalTok{y }\OperatorTok{+}\NormalTok{ headerH }\OperatorTok{*} \FloatTok{0.5}\BuiltInTok{f} \OperatorTok{{-}}\NormalTok{ headerTextSize }\OperatorTok{*} \FloatTok{0.5}\BuiltInTok{f}\OperatorTok{,}
+\NormalTok{                      headerTextSize}\OperatorTok{,}\NormalTok{ toColor}\OperatorTok{(}\NormalTok{CLR\_TEXT\_PRIMARY}\OperatorTok{),}\NormalTok{ FontStyle}\OperatorTok{::}\NormalTok{Bold}\OperatorTok{);}
+\NormalTok{    canvas}\OperatorTok{.}\NormalTok{rect}\OperatorTok{(}\NormalTok{a}\OperatorTok{.}\NormalTok{x}\OperatorTok{,}\NormalTok{ a}\OperatorTok{.}\NormalTok{y }\OperatorTok{+}\NormalTok{ headerH}\OperatorTok{,}\NormalTok{ a}\OperatorTok{.}\NormalTok{w}\OperatorTok{,} \BuiltInTok{std::}\NormalTok{max}\OperatorTok{(}\FloatTok{1.0}\BuiltInTok{f}\OperatorTok{,} \BuiltInTok{std::}\NormalTok{round}\OperatorTok{(}\NormalTok{scale}\OperatorTok{)),}\NormalTok{ toColor}\OperatorTok{(}\NormalTok{CLR\_SEPARATOR}\OperatorTok{));}
+
+    \DataTypeTok{float}\NormalTok{ closeW }\OperatorTok{=} \FloatTok{147.0}\BuiltInTok{f} \OperatorTok{*}\NormalTok{ scale}\OperatorTok{,}\NormalTok{ closeH }\OperatorTok{=} \FloatTok{52.0}\BuiltInTok{f} \OperatorTok{*}\NormalTok{ scale}\OperatorTok{;}
+\NormalTok{    closeRc }\OperatorTok{=} \OperatorTok{\{} \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)(}\NormalTok{area}\OperatorTok{.}\NormalTok{right }\OperatorTok{{-}}\NormalTok{ closeW }\OperatorTok{{-}} \FloatTok{33.0}\BuiltInTok{f} \OperatorTok{*}\NormalTok{ scale}\OperatorTok{),} \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)(}\NormalTok{area}\OperatorTok{.}\NormalTok{top }\OperatorTok{+} \OperatorTok{(}\NormalTok{headerH }\OperatorTok{{-}}\NormalTok{ closeH}\OperatorTok{)} \OperatorTok{*} \FloatTok{0.5}\BuiltInTok{f}\OperatorTok{),}
+                \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)(}\NormalTok{area}\OperatorTok{.}\NormalTok{right }\OperatorTok{{-}} \FloatTok{33.0}\BuiltInTok{f} \OperatorTok{*}\NormalTok{ scale}\OperatorTok{),} \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)(}\NormalTok{area}\OperatorTok{.}\NormalTok{top }\OperatorTok{+} \OperatorTok{(}\NormalTok{headerH }\OperatorTok{+}\NormalTok{ closeH}\OperatorTok{)} \OperatorTok{*} \FloatTok{0.5}\BuiltInTok{f}\OperatorTok{)} \OperatorTok{\};}
+
+    \ControlFlowTok{return} \OperatorTok{\{}\NormalTok{ area}\OperatorTok{.}\NormalTok{left}\OperatorTok{,} \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)(}\NormalTok{area}\OperatorTok{.}\NormalTok{top }\OperatorTok{+}\NormalTok{ headerH}\OperatorTok{),}\NormalTok{ area}\OperatorTok{.}\NormalTok{right}\OperatorTok{,}\NormalTok{ area}\OperatorTok{.}\NormalTok{bottom }\OperatorTok{\};}
+\OperatorTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+\texttt{drawScrollbar}\textquotesingle s three values are all \textbf{scaled} today
+(\texttt{settings\_panels.cc:69-76}: \texttt{6.0f\ *\ uiScale}, \texttt{SP\_XS\ *\ uiScale},
+\texttt{24.0f\ *\ uiScale}), so all three get re-authored:
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+now & becomes \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{barW\ =\ 6.0f\ *\ uiScale} & \texttt{barW\ =\ 10.0f\ *\ scale} \\
+\texttt{SP\_XS\ *\ uiScale} (inset) & \texttt{6.0f\ *\ scale} (becomes \texttt{SP\_XS} in Task 6) \\
+\texttt{thumbH} floor \texttt{24.0f\ *\ uiScale} & \texttt{39.0f\ *\ scale} \\
+\end{longtable}
+}
+
+Rename the parameter \texttt{uiScale} → \texttt{scale} throughout both functions.
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 2: Re-author the four panel draws in \texttt{player\_view.cc}}
+\end{itemize}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+now & becomes \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{SP\_LG\ *\ uiScale\_} (pad, ×4 sites) & \texttt{metrics\_.space(33.0f)} \\
+\texttt{36.0f\ *\ uiScale\_} (btnH, ×4 sites) & \texttt{metrics\_.space(59.0f)} \\
+\texttt{14.0f\ *\ uiScale\_} (empty-state inset, ×5 sites) & \texttt{metrics\_.space(23.0f)} \\
+\texttt{170.0f\ *\ uiScale\_} (btnW, ×2 sites) & \texttt{metrics\_.space(278.0f)} \\
+\texttt{120.0f\ *\ uiScale\_} (Apply btnW) & \texttt{metrics\_.space(196.0f)} \\
+\texttt{200.0f\ *\ uiScale\_} (Select btnW) & \texttt{metrics\_.space(327.0f)} \\
+\texttt{34.0f\ *\ uiScale\_} (rowH, eq search h) & \texttt{metrics\_.space(56.0f)} \\
+\texttt{12.0f\ *\ uiScale\_} (×8 sites) & \texttt{metrics\_.space(20.0f)} \\
+\texttt{10.0f\ *\ uiScale\_} (eq search gap) & \texttt{metrics\_.space(16.0f)} \\
+\texttt{60.0f\ *\ uiScale\_} (JACK empty state y) & \texttt{metrics\_.space(98.0f)} \\
+\texttt{uiScale\_} passed to \texttt{drawHeader}/\texttt{drawScrollbar} & \texttt{metrics\_.scale} \\
+\end{longtable}
+}
+
+\textbf{\texttt{kPanelRowH} stays 44.} It is passed bare (\texttt{(float)kPanelRowH} to
+\texttt{drawScrollList}, \texttt{rowCount\ *\ kPanelRowH} to the scrollbar) and renders at 44px
+today. Wrap its uses in \texttt{metrics\_.space((float)kPanelRowH)} --- do \textbf{not}
+re-author the constant. Sites: \texttt{player\_view.cc:2600,\ 2603,\ 2745,\ 2766,\ 2798,\ 2816,\ 2969,\ 2973,\ 3057,\ 3061}, plus the scroll-clamp arithmetic at \texttt{:2532-2568}.
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 3: Verify no \texttt{uiScale\_} remains anywhere}
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{grep} \AttributeTok{{-}rn} \StringTok{"uiScale\_"}\NormalTok{ gui/src/ }\KeywordTok{\&\&} \BuiltInTok{echo} \StringTok{"STILL PRESENT"}
+\end{Highlighting}
+\end{Shaded}
+
+Expected: no output. If any remain, migrate them before continuing.
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 4: Delete the legacy factor}
+\end{itemize}
+
+Now that nothing references it, remove the \texttt{uiScale\_} member from
+\texttt{player\_view.hh} and its assignment in \texttt{recalcLayout()}. Build must still
+succeed. If it does not, a call site was missed --- Step 3\textquotesingle s grep should have
+caught it.
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 5: Build and check every panel}
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{scripts/linux/build.sh} \AttributeTok{{-}{-}debug} \KeywordTok{\&\&} \ExtensionTok{./build/linux\_debug/gui/matrix\_player}
+\end{Highlighting}
+\end{Shaded}
+
+Open all four panels (gear → each row) and confirm they look identical to
+before: header height, Close button, list rows, scrollbar, action buttons.
+Scroll the Audio Settings device list to confirm the scrollbar still tracks.
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 6: Commit}
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{./git\_wrapper}\NormalTok{ commit }\StringTok{"Migrate settings panels to metrics\_; retire the legacy uiScale\_ factor"}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{\texorpdfstring{Task 6: \texttt{theme.hh} --- color ladder and \texttt{SP\_*} adoption}{Task 6: theme.hh --- color ladder and SP\_* adoption}}\label{task-6-themehh--color-ladder-and-sp_-adoption}
+
+\textbf{Files:}
+
+\begin{itemize}
+\tightlist
+\item
+  Modify: \texttt{gui/src/theme.hh:12-22} (colors), \texttt{:44-48} (\texttt{SP\_*})
+\item
+  Modify: \texttt{gui/src/player\_view.cc}, \texttt{gui/src/panels/settings\_panels.cc} (adopt tokens)
+\end{itemize}
+
+\textbf{Interfaces:}
+
+\begin{itemize}
+\tightlist
+\item
+  Consumes: nothing new.
+\item
+  Produces: re-authored \texttt{SP\_XS/SM/MD/LG/XL} = \texttt{6/13/20/33/65}; \texttt{CLR\_TEXT\_SECONDARY} = 170, \texttt{CLR\_TEXT\_DIM} = 128.
+\end{itemize}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 1: Fix the color ladder}
+\end{itemize}
+
+Replace \texttt{theme.hh:12-17}:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\AttributeTok{static} \KeywordTok{constexpr}\NormalTok{ ColorRef CLR\_TEXT\_PRIMARY    }\OperatorTok{=}\NormalTok{ RGB}\OperatorTok{(}\DecValTok{242}\OperatorTok{,} \DecValTok{242}\OperatorTok{,} \DecValTok{242}\OperatorTok{);}
+\CommentTok{// The ladder is ORDERED: PRIMARY 242 (17.7:1 on CLR\_BG\_MAIN) \textgreater{} SECONDARY 170}
+\CommentTok{// (8.5:1) \textgreater{} DIM 128 (5.0:1). It was previously inverted — DIM sat at 140 and}
+\CommentTok{// SECONDARY at 128, so badges and hints read LOUDER than artist names and}
+\CommentTok{// durations. Raising DIM for WCAG without re{-}spacing SECONDARY is what caused}
+\CommentTok{// it; keep the ordering in mind before changing either value.}
+\AttributeTok{static} \KeywordTok{constexpr}\NormalTok{ ColorRef CLR\_TEXT\_SECONDARY  }\OperatorTok{=}\NormalTok{ RGB}\OperatorTok{(}\DecValTok{170}\OperatorTok{,} \DecValTok{170}\OperatorTok{,} \DecValTok{170}\OperatorTok{);}
+\CommentTok{// TIGHTEST CONTRAST IN THE APP: the DSP badge draws DIM on CLR\_BG\_TRANSPORT}
+\CommentTok{// (22), which is 4.58:1 — above WCAG AA (4.5:1) but with almost no margin.}
+\CommentTok{// Do not lower this value without re{-}checking that pair.}
+\AttributeTok{static} \KeywordTok{constexpr}\NormalTok{ ColorRef CLR\_TEXT\_DIM        }\OperatorTok{=}\NormalTok{ RGB}\OperatorTok{(}\DecValTok{128}\OperatorTok{,} \DecValTok{128}\OperatorTok{,} \DecValTok{128}\OperatorTok{);}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 2: Re-author the spacing scale}
+\end{itemize}
+
+Replace \texttt{theme.hh:44-48}:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{// Base pixel rhythm, authored at the 1080 reference height (see ui\_metrics.hh).}
+\CommentTok{// Callers pass these through UiMetrics::space(), never multiply by hand.}
+\AttributeTok{static} \KeywordTok{constexpr} \DataTypeTok{float}\NormalTok{ SP\_XS }\OperatorTok{=}  \FloatTok{6.0}\BuiltInTok{f}\OperatorTok{;}
+\AttributeTok{static} \KeywordTok{constexpr} \DataTypeTok{float}\NormalTok{ SP\_SM }\OperatorTok{=} \FloatTok{13.0}\BuiltInTok{f}\OperatorTok{;}
+\AttributeTok{static} \KeywordTok{constexpr} \DataTypeTok{float}\NormalTok{ SP\_MD }\OperatorTok{=} \FloatTok{20.0}\BuiltInTok{f}\OperatorTok{;}
+\AttributeTok{static} \KeywordTok{constexpr} \DataTypeTok{float}\NormalTok{ SP\_LG }\OperatorTok{=} \FloatTok{33.0}\BuiltInTok{f}\OperatorTok{;}
+\AttributeTok{static} \KeywordTok{constexpr} \DataTypeTok{float}\NormalTok{ SP\_XL }\OperatorTok{=} \FloatTok{65.0}\BuiltInTok{f}\OperatorTok{;}
+\end{Highlighting}
+\end{Shaded}
+
+Update the block comment above them (\texttt{theme.hh:41-43}) to drop the stale
+"callers multiply by uiScale\_ (the one proportion factor, = textSizes\_.nav / 13)"
+sentence.
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 3: Adopt the tokens where values now coincide}
+\end{itemize}
+
+Replace the bare numbers written in Tasks 3-5 with the matching token ---
+\texttt{metrics\_.space(6.0f)} → \texttt{metrics\_.space(SP\_XS)}, \texttt{13.0f} → \texttt{SP\_SM}, \texttt{20.0f} →
+\texttt{SP\_MD}, \texttt{33.0f} → \texttt{SP\_LG}, \texttt{65.0f} → \texttt{SP\_XL}. Only where the value matches
+exactly; leave 16, 23, 26, 29 etc. as literals.
+
+Sites: \texttt{player\_view.cc} transport pad and button gap (was \texttt{20.0f}), album-view
+\texttt{pad} (was \texttt{65.0f}), album art gap (was \texttt{65.0f}), gear rule gap (was \texttt{13.0f}),
+all four panel \texttt{pad}s (was \texttt{33.0f}), and \texttt{settings\_panels.cc}\textquotesingle s scrollbar inset
+(was \texttt{6.0f}).
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 4: Build and check}
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{scripts/linux/build.sh} \AttributeTok{{-}{-}debug} \KeywordTok{\&\&} \ExtensionTok{./build/linux\_debug/gui/matrix\_player}
+\end{Highlighting}
+\end{Shaded}
+
+Expected --- the intended change from spec §5, and no geometry movement:
+
+\begin{itemize}
+\tightlist
+\item
+  artist lines under grid tiles, the \texttt{m:ss\ /\ m:ss} clock, and track durations \textbf{brighter}
+\item
+  \texttt{BITPERFECT}/\texttt{REF\ EQ} tag, \texttt{Search} placeholder, quality badge, \texttt{ABOUT\ THIS\ ALBUM} caption, empty-state hints \textbf{dimmer}
+\end{itemize}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 5: Commit}
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{./git\_wrapper}\NormalTok{ commit }\StringTok{"Un{-}invert the text{-}color ladder; re{-}author SP\_* at the 1080 reference"}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{Task 7: Essential-mode fixes}\label{task-7-essential-mode-fixes}
+
+\textbf{Files:}
+
+\begin{itemize}
+\tightlist
+\item
+  Modify: \texttt{gui/src/player\_view.cc:1475-1500} (Essential branch of \texttt{recalcLayout()}), \texttt{:1534-1539} (grid cache guard)
+\end{itemize}
+
+\textbf{Interfaces:}
+
+\begin{itemize}
+\tightlist
+\item
+  Consumes: \texttt{metrics\_}, \texttt{uiMode\_}.
+\item
+  Produces: \texttt{rcEssentialArt\_} is populated in \textbf{both} UI modes, which
+  \texttt{loadTransportArtTexture()} (\texttt{:1893-1898}) already reads.
+\end{itemize}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 1: Restructure \texttt{recalcLayout()} so both modes compute}
+\end{itemize}
+
+Remove the \texttt{return} at \texttt{player\_view.cc:1499}. Convert the function so the
+Essential geometry is computed unconditionally, then the Complete geometry, with
+only the \emph{cache side effect} gated. Replace the Essential branch head:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+    \CommentTok{// Essential{-}mode geometry is computed in BOTH modes, not just when}
+    \CommentTok{// Essential is active: loadTransportArtTexture() sizes the now{-}playing}
+    \CommentTok{// texture for max(transport, essential) so a mode switch never stretches}
+    \CommentTok{// it, and rcEssentialArt\_ being \{\} in Complete mode made that max() pick}
+    \CommentTok{// the \textasciitilde{}92px transport thumb — which then got scaled 5.4x on Alt+L.}
+    \OperatorTok{\{}
+        \DataTypeTok{int}\NormalTok{ margin }\OperatorTok{=} \BuiltInTok{std::}\NormalTok{max}\OperatorTok{(}\DecValTok{12}\OperatorTok{,}\NormalTok{ W }\OperatorTok{/} \DecValTok{20}\OperatorTok{);}
+        \DataTypeTok{int}\NormalTok{ bottomReserve }\OperatorTok{=} \BuiltInTok{std::}\NormalTok{max}\OperatorTok{(}\DecValTok{120}\OperatorTok{,}\NormalTok{ H }\OperatorTok{/} \DecValTok{5}\OperatorTok{);}
+
+        \CommentTok{// btnSize is derived from bottomReserve, NOT from W. Deriving it from}
+        \CommentTok{// W let it exceed the reserve at the mode\textquotesingle{}s own default size}
+        \CommentTok{// (1200x700 {-}\textgreater{} btnSize 150 vs reserve 140), so the controls overlapped}
+        \CommentTok{// the bottom of the album art and sat on top of the title band.}
+        \CommentTok{// The reserve holds a title line plus the button row plus their gaps.}
+        \DataTypeTok{int}\NormalTok{ titleH }\OperatorTok{=} \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)(}\VariableTok{metrics\_}\OperatorTok{.}\NormalTok{text}\OperatorTok{.}\NormalTok{title }\OperatorTok{*} \FloatTok{1.6}\BuiltInTok{f}\OperatorTok{);}
+        \DataTypeTok{int}\NormalTok{ btnSize }\OperatorTok{=} \BuiltInTok{std::}\NormalTok{max}\OperatorTok{(}\DecValTok{40}\OperatorTok{,}\NormalTok{ bottomReserve }\OperatorTok{{-}}\NormalTok{ titleH }\OperatorTok{{-}}\NormalTok{ margin}\OperatorTok{);}
+        \DataTypeTok{int}\NormalTok{ btnGap  }\OperatorTok{=} \BuiltInTok{std::}\NormalTok{max}\OperatorTok{(}\DecValTok{16}\OperatorTok{,}\NormalTok{ btnSize }\OperatorTok{/} \DecValTok{2}\OperatorTok{);}
+
+        \DataTypeTok{int}\NormalTok{ artSize }\OperatorTok{=} \BuiltInTok{std::}\NormalTok{min}\OperatorTok{(\{}\NormalTok{ W }\OperatorTok{{-}}\NormalTok{ margin }\OperatorTok{*} \DecValTok{2}\OperatorTok{,}\NormalTok{ H }\OperatorTok{{-}}\NormalTok{ bottomReserve }\OperatorTok{{-}}\NormalTok{ margin}\OperatorTok{,}\NormalTok{ H }\OperatorTok{\});}
+        \DataTypeTok{int}\NormalTok{ artX }\OperatorTok{=} \OperatorTok{(}\NormalTok{W }\OperatorTok{{-}}\NormalTok{ artSize}\OperatorTok{)} \OperatorTok{/} \DecValTok{2}\OperatorTok{;}
+        \DataTypeTok{int}\NormalTok{ artY }\OperatorTok{=}\NormalTok{ margin}\OperatorTok{;}
+        \VariableTok{rcEssentialArt\_} \OperatorTok{=} \OperatorTok{\{}\NormalTok{ artX}\OperatorTok{,}\NormalTok{ artY}\OperatorTok{,}\NormalTok{ artX }\OperatorTok{+}\NormalTok{ artSize}\OperatorTok{,}\NormalTok{ artY }\OperatorTok{+}\NormalTok{ artSize }\OperatorTok{\};}
+
+        \DataTypeTok{int}\NormalTok{ titleY }\OperatorTok{=} \VariableTok{rcEssentialArt\_}\OperatorTok{.}\NormalTok{bottom }\OperatorTok{+} \DecValTok{12}\OperatorTok{;}
+        \VariableTok{rcEssentialTitle\_} \OperatorTok{=} \OperatorTok{\{}\NormalTok{ margin}\OperatorTok{,}\NormalTok{ titleY}\OperatorTok{,}\NormalTok{ W }\OperatorTok{{-}}\NormalTok{ margin}\OperatorTok{,}\NormalTok{ titleY }\OperatorTok{+}\NormalTok{ titleH }\OperatorTok{\};}
+
+        \DataTypeTok{int}\NormalTok{ totalBtnW }\OperatorTok{=}\NormalTok{ btnSize }\OperatorTok{*} \DecValTok{3} \OperatorTok{+}\NormalTok{ btnGap }\OperatorTok{*} \DecValTok{2}\OperatorTok{;}
+        \DataTypeTok{int}\NormalTok{ btnX }\OperatorTok{=} \OperatorTok{(}\NormalTok{W }\OperatorTok{{-}}\NormalTok{ totalBtnW}\OperatorTok{)} \OperatorTok{/} \DecValTok{2}\OperatorTok{;}
+        \DataTypeTok{int}\NormalTok{ btnY }\OperatorTok{=}\NormalTok{ H }\OperatorTok{{-}}\NormalTok{ margin }\OperatorTok{{-}}\NormalTok{ btnSize}\OperatorTok{;}
+        \VariableTok{rcEssentialPrev\_}     \OperatorTok{=} \OperatorTok{\{}\NormalTok{ btnX}\OperatorTok{,}\NormalTok{ btnY}\OperatorTok{,}\NormalTok{ btnX }\OperatorTok{+}\NormalTok{ btnSize}\OperatorTok{,}\NormalTok{ btnY }\OperatorTok{+}\NormalTok{ btnSize }\OperatorTok{\};}
+\NormalTok{        btnX }\OperatorTok{+=}\NormalTok{ btnSize }\OperatorTok{+}\NormalTok{ btnGap}\OperatorTok{;}
+        \VariableTok{rcEssentialPlayStop\_} \OperatorTok{=} \OperatorTok{\{}\NormalTok{ btnX}\OperatorTok{,}\NormalTok{ btnY}\OperatorTok{,}\NormalTok{ btnX }\OperatorTok{+}\NormalTok{ btnSize}\OperatorTok{,}\NormalTok{ btnY }\OperatorTok{+}\NormalTok{ btnSize }\OperatorTok{\};}
+\NormalTok{        btnX }\OperatorTok{+=}\NormalTok{ btnSize }\OperatorTok{+}\NormalTok{ btnGap}\OperatorTok{;}
+        \VariableTok{rcEssentialNext\_}     \OperatorTok{=} \OperatorTok{\{}\NormalTok{ btnX}\OperatorTok{,}\NormalTok{ btnY}\OperatorTok{,}\NormalTok{ btnX }\OperatorTok{+}\NormalTok{ btnSize}\OperatorTok{,}\NormalTok{ btnY }\OperatorTok{+}\NormalTok{ btnSize }\OperatorTok{\};}
+    \OperatorTok{\}}
+
+    \ControlFlowTok{if} \OperatorTok{(}\VariableTok{uiMode\_} \OperatorTok{==}\NormalTok{ UiMode}\OperatorTok{::}\NormalTok{Essential}\OperatorTok{)} \ControlFlowTok{return}\OperatorTok{;}
+\end{Highlighting}
+\end{Shaded}
+
+The early \texttt{return} now sits \emph{after} the Essential block, so Complete-mode
+geometry is skipped in Essential mode as before --- but \texttt{rcEssentialArt\_} is
+always fresh. \texttt{rcTransportArt\_} is still stale while in Essential mode; that is
+harmless, because \texttt{loadTransportArtTexture()} takes the \texttt{max()} of the two and
+the Essential rect is the larger one.
+
+At 1200x700 this now yields: \texttt{titleH\ ≈\ 41}, \texttt{btnSize\ =\ max(40,\ 140-41-60)\ =\ 40},
+\texttt{btnY\ =\ 600}, art \texttt{60..560}, title \texttt{572..613} --- no overlap.
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 2: Guard the grid art cache}
+\end{itemize}
+
+At \texttt{player\_view.cc:1534-1539}, \texttt{clearGridArtTexCache()} fires whenever
+\texttt{gridArtSize\_} changes. That block is inside the Complete-only section, so it is
+already unreachable in Essential mode after Step 1 --- \textbf{verify this} rather than
+adding a redundant guard:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{grep} \AttributeTok{{-}n} \StringTok{"clearGridArtTexCache"}\NormalTok{ gui/src/player\_view.cc}
+\end{Highlighting}
+\end{Shaded}
+
+Confirm the call at \textasciitilde1538 sits below the \texttt{if\ (uiMode\_\ ==\ UiMode::Essential)\ return;}
+line. If the restructure placed it above, add \texttt{if\ (uiMode\_\ ==\ UiMode::Complete)}
+around it.
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 3: Test the overlap fix}
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{scripts/linux/build.sh} \AttributeTok{{-}{-}debug} \KeywordTok{\&\&} \ExtensionTok{./build/linux\_debug/gui/matrix\_player}
+\end{Highlighting}
+\end{Shaded}
+
+Press \textbf{Alt+L}. Expected: the three transport buttons sit below the title, with
+no part of them over the album art or the title text.
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 4: Test the blur fix}
+\end{itemize}
+
+With the app still running in Complete mode: play a track, \textbf{then} press Alt+L.
+
+Expected: the album art is \textbf{sharp immediately} --- not blurry-until-next-track.
+This is the exact signature from spec §6.2; if it is still blurry on the first
+switch and sharp after skipping a track, \texttt{rcEssentialArt\_} is still not being
+populated in Complete mode.
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 5: Commit}
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{./git\_wrapper}\NormalTok{ commit }\StringTok{"Fix Essential mode: control overlap at 1200x700, and blurry art on mode switch"}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{Task 8: Empty states --- measured centering, and the art window\textquotesingle s fallback size}\label{task-8-empty-states--measured-centering-and-the-art-windows-fallback-size}
+
+\textbf{Files:}
+
+\begin{itemize}
+\tightlist
+\item
+  Modify: \texttt{gui/src/player\_view.cc:926-940}
+\item
+  Modify: \texttt{gui/src/art\_view.cc:365-373}
+\end{itemize}
+
+\textbf{Interfaces:}
+
+\begin{itemize}
+\tightlist
+\item
+  Consumes: \texttt{canvas.textWidthStyled()}; \texttt{computeUiMetrics()} from Task 1.
+\item
+  Produces: nothing new.
+\end{itemize}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 1: Replace the guessed offsets}
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+        \ControlFlowTok{if} \OperatorTok{(}\VariableTok{albums\_}\OperatorTok{.}\NormalTok{empty}\OperatorTok{())} \OperatorTok{\{}
+            \CommentTok{// Measured centering — the old "g.w * 0.5f {-} 160" guessed this}
+            \CommentTok{// string\textquotesingle{}s half{-}width at one text size and drifted the moment}
+            \CommentTok{// either changed.}
+            \AttributeTok{const} \DataTypeTok{char}\OperatorTok{*}\NormalTok{ msg }\OperatorTok{=} \StringTok{"No albums yet. Use the gear icon below to add a music folder."}\OperatorTok{;}
+            \DataTypeTok{float}\NormalTok{ w }\OperatorTok{=}\NormalTok{ canvas}\OperatorTok{.}\NormalTok{textWidthStyled}\OperatorTok{(}\NormalTok{msg}\OperatorTok{,} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{text}\OperatorTok{.}\NormalTok{body}\OperatorTok{,}\NormalTok{ FontStyle}\OperatorTok{::}\NormalTok{Roman}\OperatorTok{);}
+\NormalTok{            canvas}\OperatorTok{.}\NormalTok{textStyled}\OperatorTok{(}\NormalTok{msg}\OperatorTok{,}\NormalTok{ g}\OperatorTok{.}\NormalTok{x }\OperatorTok{+} \OperatorTok{(}\NormalTok{g}\OperatorTok{.}\NormalTok{w }\OperatorTok{{-}}\NormalTok{ w}\OperatorTok{)} \OperatorTok{*} \FloatTok{0.5}\BuiltInTok{f}\OperatorTok{,}\NormalTok{ g}\OperatorTok{.}\NormalTok{y }\OperatorTok{+} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{space}\OperatorTok{(}\FloatTok{100.0}\BuiltInTok{f}\OperatorTok{),}
+                              \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{text}\OperatorTok{.}\NormalTok{body}\OperatorTok{,}\NormalTok{ toColor}\OperatorTok{(}\NormalTok{CLR\_TEXT\_DIM}\OperatorTok{),}\NormalTok{ FontStyle}\OperatorTok{::}\NormalTok{Roman}\OperatorTok{);}
+        \OperatorTok{\}} \ControlFlowTok{else} \ControlFlowTok{if} \OperatorTok{(}\VariableTok{gridIndices\_}\OperatorTok{.}\NormalTok{empty}\OperatorTok{())} \OperatorTok{\{}
+            \BuiltInTok{std::}\NormalTok{string msg}\OperatorTok{;}
+            \ControlFlowTok{if} \OperatorTok{(!}\VariableTok{searchQuery\_}\OperatorTok{.}\NormalTok{empty}\OperatorTok{())} \OperatorTok{\{}
+\NormalTok{                msg }\OperatorTok{=} \StringTok{"No matches for }\SpecialCharTok{\textbackslash{}"}\StringTok{"} \OperatorTok{+} \VariableTok{searchQuery\_} \OperatorTok{+} \StringTok{"}\SpecialCharTok{\textbackslash{}"}\StringTok{"}\OperatorTok{;}
+            \OperatorTok{\}} \ControlFlowTok{else} \OperatorTok{\{}
+                \AttributeTok{const} \DataTypeTok{char}\OperatorTok{*}\NormalTok{ filterLabel }\OperatorTok{=}
+                    \VariableTok{albumTypeFilter\_} \OperatorTok{==}\NormalTok{ AlbumTypeFilter}\OperatorTok{::}\NormalTok{Ep     }\OperatorTok{?} \StringTok{"EPs"} \OperatorTok{:}
+                    \VariableTok{albumTypeFilter\_} \OperatorTok{==}\NormalTok{ AlbumTypeFilter}\OperatorTok{::}\NormalTok{Single }\OperatorTok{?} \StringTok{"Singles"} \OperatorTok{:}
+                    \VariableTok{albumTypeFilter\_} \OperatorTok{==}\NormalTok{ AlbumTypeFilter}\OperatorTok{::}\NormalTok{Remix  }\OperatorTok{?} \StringTok{"Remixes"} \OperatorTok{:} \StringTok{"Albums"}\OperatorTok{;}
+\NormalTok{                msg }\OperatorTok{=} \BuiltInTok{std::}\NormalTok{string}\OperatorTok{(}\StringTok{"No "}\OperatorTok{)} \OperatorTok{+}\NormalTok{ filterLabel }\OperatorTok{+} \StringTok{" yet"}\OperatorTok{;}
+            \OperatorTok{\}}
+            \DataTypeTok{float}\NormalTok{ w }\OperatorTok{=}\NormalTok{ canvas}\OperatorTok{.}\NormalTok{textWidthStyled}\OperatorTok{(}\NormalTok{msg}\OperatorTok{,} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{text}\OperatorTok{.}\NormalTok{body}\OperatorTok{,}\NormalTok{ FontStyle}\OperatorTok{::}\NormalTok{Roman}\OperatorTok{);}
+\NormalTok{            canvas}\OperatorTok{.}\NormalTok{textStyled}\OperatorTok{(}\NormalTok{msg}\OperatorTok{,}\NormalTok{ g}\OperatorTok{.}\NormalTok{x }\OperatorTok{+} \OperatorTok{(}\NormalTok{g}\OperatorTok{.}\NormalTok{w }\OperatorTok{{-}}\NormalTok{ w}\OperatorTok{)} \OperatorTok{*} \FloatTok{0.5}\BuiltInTok{f}\OperatorTok{,}\NormalTok{ g}\OperatorTok{.}\NormalTok{y }\OperatorTok{+} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{space}\OperatorTok{(}\FloatTok{100.0}\BuiltInTok{f}\OperatorTok{),}
+                              \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{text}\OperatorTok{.}\NormalTok{body}\OperatorTok{,}\NormalTok{ toColor}\OperatorTok{(}\NormalTok{CLR\_TEXT\_DIM}\OperatorTok{),}\NormalTok{ FontStyle}\OperatorTok{::}\NormalTok{Roman}\OperatorTok{);}
+        \OperatorTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+Using \texttt{textWidthStyled} + explicit placement rather than \texttt{textCenteredStyled}
+keeps this consistent with the \texttt{centered}/\texttt{centeredIn} lambdas already used
+elsewhere in \texttt{drawFrame()}, and avoids a second centering convention.
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 2: Make the art window\textquotesingle s fallback text scale}
+\end{itemize}
+
+\texttt{art\_view.cc:372} draws the "No artwork" placeholder at
+\texttt{std::max(18.0f,\ kMinReadableTextSizePx)} --- which is always 18.2857, since the
+floor wins. On a 2160px-tall monitor (the exact case a fullscreen art window is
+for) it stays 18px and is nearly invisible. \texttt{ArtWindow} has its own renderer and
+no \texttt{PlayerWindow} to borrow from, but \texttt{computeUiMetrics()} is a free function, so
+it can just call it:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{        canvas}\OperatorTok{.}\NormalTok{clear}\OperatorTok{(}\NormalTok{toColor}\OperatorTok{(}\NormalTok{CLR\_BG\_MAIN}\OperatorTok{));}
+        \CommentTok{// One rarely{-}shown placeholder string, so this window doesn\textquotesingle{}t need the}
+        \CommentTok{// full per{-}role scale — but it does need to scale: the old}
+        \CommentTok{// max(18.0f, kMinReadableTextSizePx) was always 18.29px, invisible on}
+        \CommentTok{// the 4K display a fullscreen art window is actually for.}
+\NormalTok{        canvas}\OperatorTok{.}\NormalTok{textCentered}\OperatorTok{(}\StringTok{"No artwork"}\OperatorTok{,}\NormalTok{ canvas}\OperatorTok{.}\NormalTok{w}\OperatorTok{()} \OperatorTok{*} \FloatTok{0.5}\BuiltInTok{f}\OperatorTok{,}\NormalTok{ canvas}\OperatorTok{.}\NormalTok{h}\OperatorTok{()} \OperatorTok{*} \FloatTok{0.5}\BuiltInTok{f}\OperatorTok{,}
+\NormalTok{                            computeUiMetrics}\OperatorTok{(}\NormalTok{canvas}\OperatorTok{.}\NormalTok{h}\OperatorTok{()).}\NormalTok{text}\OperatorTok{.}\NormalTok{body}\OperatorTok{,}
+\NormalTok{                            toColor}\OperatorTok{(}\NormalTok{CLR\_TEXT\_DIM}\OperatorTok{));}
+\end{Highlighting}
+\end{Shaded}
+
+Add \texttt{\#include\ "ui\_metrics.hh"} to \texttt{art\_view.cc}. The \texttt{kMinReadableTextSizePx}
+include may become unused --- check with
+\texttt{grep\ -n\ "kMinReadableTextSizePx"\ gui/src/art\_view.cc} and remove the
+now-redundant \texttt{ui\_min\_text\_size.gen.h} include only if nothing else uses it
+(\texttt{ui\_metrics.hh} provides it transitively either way).
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 3: Test both empty states}
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{scripts/linux/build.sh} \AttributeTok{{-}{-}debug} \KeywordTok{\&\&} \ExtensionTok{./build/linux\_debug/gui/matrix\_player}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{itemize}
+\tightlist
+\item
+  Type nonsense into the sidebar search → \texttt{No\ matches\ for\ "..."} should be centered in the content area.
+\item
+  Click \textbf{EPs}/\textbf{Singles}/\textbf{Remixes} with no such releases → \texttt{No\ EPs\ yet} centered.
+\end{itemize}
+
+The art window\textquotesingle s fallback is Windows-only (\texttt{ArtWindow} has no Wayland
+implementation yet --- see \texttt{CLAUDE.md}), so on Linux verify it \textbf{compiles} only;
+it cannot be exercised here.
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 4: Commit}
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{./git\_wrapper}\NormalTok{ commit }\StringTok{"Center grid empty states by measurement; scale the art window\textquotesingle{}s fallback text"}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{\texorpdfstring{Task 9: Update \texttt{docs/UI\_DESIGN\_SYSTEM.md}}{Task 9: Update docs/UI\_DESIGN\_SYSTEM.md}}\label{task-9-update-docsui_design_systemmd}
+
+\textbf{Files:}
+
+\begin{itemize}
+\tightlist
+\item
+  Modify: \texttt{docs/UI\_DESIGN\_SYSTEM.md}
+\end{itemize}
+
+\textbf{Interfaces:} none --- documentation only.
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 1: Re-anchor every \texttt{file:line} citation}
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{grep} \AttributeTok{{-}n} \StringTok{"drawFrame\textbackslash{}|drawUiIcon\textbackslash{}|recalcLayout\textbackslash{}|drawWarningIcon\textbackslash{}|drawSearchField"}\NormalTok{ gui/src/player\_view.cc }\KeywordTok{|} \FunctionTok{grep} \StringTok{"\^{}[0{-}9]*:void\textbackslash{}|\^{}[0{-}9]*:static"}
+\end{Highlighting}
+\end{Shaded}
+
+Update every \texttt{player\_view.cc:NNN} in the doc to the real line.
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 2: Rewrite §2 (color tokens)}
+\end{itemize}
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{CLR\_TEXT\_SECONDARY} 170, \texttt{CLR\_TEXT\_DIM} 128, with contrast figures 8.5:1 and 5.0:1.
+\item
+  Add a \texttt{CLR\_WARNING} row: \texttt{224,180,40} --- non-blocking warnings (bitperfect mismatch).
+\item
+  Correct the sentence claiming \texttt{CLR\_ERROR} is the only reserved semantic color.
+\item
+  Add: "the ladder is ordered 242 \textgreater{} 170 \textgreater{} 128; the tightest pair in the app is DIM on \texttt{CLR\_BG\_TRANSPORT} at 4.58:1."
+\end{itemize}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 3: Rewrite §3 (typography)}
+\end{itemize}
+
+Replace the seven-percentage table with the five roles and the single model:
+\texttt{caption\ =\ kMinReadableTextSizePx\ ×\ uiScale}, \texttt{role(n)\ =\ caption\ ×\ 1.18ⁿ},
+\texttt{uiScale\ =\ UiScale\{1080,\ floorScale\ 1.0\}.factor(H)}. State the uniform-clamp
+property explicitly, and that \texttt{caption}/\texttt{secondary} share a size by design.
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 4: Rewrite §4 (spacing)}
+\end{itemize}
+
+New \texttt{SP\_*} values \texttt{6\ ·\ 13\ ·\ 20\ ·\ 33\ ·\ 65}, authored at the 1080 reference.
+Replace the "adoption is in progress" caveat with the space/stroke rule:
+spacing through \texttt{space()}, stroke weights through \texttt{stroke()} (whole device
+pixels), never a bare literal.
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 5: Add the missing components}
+\end{itemize}
+
+\begin{itemize}
+\tightlist
+\item
+  §7: add \texttt{drawWarningIcon} (triangle + \texttt{!} bar + dot, same 36-unit grid).
+\item
+  §8: add the bitperfect warning banner (full-width strip above the transport bar, \texttt{CLR\_WARNING} tint + hairlines + icon) and \texttt{panels::drawScrollbar} (track + proportional thumb, \texttt{CLR\_TEXT\_SECONDARY}, affordance only --- not draggable).
+\end{itemize}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 6: Extend the §10 checklist}
+\end{itemize}
+
+Add:
+8. \textbf{Spacing through \texttt{space()}, strokes through \texttt{stroke()}.} Never a bare pixel literal, never a hand-written \texttt{*\ scale}.
+9. \textbf{The text-color ladder is ordered} 242 \textgreater{} 170 \textgreater{} 128. Check contrast before changing any of the three.
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 7: Commit}
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{./git\_wrapper}\NormalTok{ commit }\StringTok{"Update UI\_DESIGN\_SYSTEM.md to the rigor{-}pass model"}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{Task 10: Full verification pass}\label{task-10-full-verification-pass}
+
+\textbf{Files:} none modified (unless a defect is found).
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 1: Run the test}
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{scripts/linux/build.sh} \AttributeTok{{-}{-}debug} \KeywordTok{\&\&} \ExtensionTok{./build/linux\_debug/gui/ui\_metrics\_test}
+\end{Highlighting}
+\end{Shaded}
+
+Expected: \texttt{ui\_metrics\_test:\ all\ assertions\ passed}.
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 2: Confirm nothing references the retired symbols}
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{grep} \AttributeTok{{-}rn} \StringTok{"uiScale\_\textbackslash{}|textSizes\_\textbackslash{}|kTextSize.*Pct\textbackslash{}|kReferenceWindowHeight\textbackslash{}|ResponsiveTextScale"}\NormalTok{ gui/src/}
+\end{Highlighting}
+\end{Shaded}
+
+Expected: no output.
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 3: Release build}
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{scripts/linux/build.sh} \AttributeTok{{-}{-}release} \KeywordTok{\&\&} \ExtensionTok{./build/linux/gui/matrix\_player}
+\end{Highlighting}
+\end{Shaded}
+
+Walk the full UI against spec §9\textquotesingle s expected-delta list:
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+area & expected \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+grid & tile size/spacing/hover halo/glow \textbf{unchanged}; titles slightly larger; artist lines brighter \\
+sidebar & width, row heights, selection bar \textbf{unchanged}; brand unchanged \\
+transport & bar height, button size/spacing \textbf{unchanged}; now-playing title larger; clock brighter; DSP tag dimmer \\
+album view & column layout, art size, row heights \textbf{unchanged}; title larger; durations brighter \\
+settings panels & header/rows/buttons/scrollbar \textbf{unchanged}; header text larger \\
+empty states & centered \\
+Essential (Alt+L) & no overlap; art sharp on first switch \\
+\end{longtable}
+}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 4: Confirm the tight contrast pair by eye}
+\end{itemize}
+
+The \texttt{REF\ EQ} tag on the transport bar is the 4.58:1 pair. It should read as
+clearly de-emphasized but still legible. If it disappears against the bar,
+stop --- \texttt{CLR\_TEXT\_DIM} needs revisiting and the spec\textquotesingle s §5 assumption was wrong.
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 5: Commit any fixes, then report}
+\end{itemize}
+
+Report to the user: the six text-size deltas, the color change, both Essential
+fixes, and anything that moved which should not have.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{Notes for the implementer}\label{notes-for-the-implementer}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{\texttt{git\_wrapper} runs \texttt{git\ add\ -A}.} Check \texttt{git\ status} before each commit; if unrelated files are dirty, ask the user rather than sweeping them in.
+\item
+  \textbf{The "no visual change" claim is per-task.} Tasks 3, 4 and 5 must each be run and eyeballed \emph{individually}. Batching them defeats the only verification available for the re-authoring arithmetic.
+\item
+  \textbf{When a re-authored value looks wrong}, the check is \texttt{round(old\_literal\ ×\ 1.63389)}. If that does not match what the plan says, trust the arithmetic and flag the discrepancy.
+\item
+  \textbf{There is no Windows machine here.} \texttt{windows\_host.cc} and \texttt{wasapi\_output.cc} are untouched by this plan, but \texttt{player\_view.cc}\textquotesingle s \texttt{\#ifdef\ \_WIN32} blocks in \texttt{drawAudioSettings} do contain \texttt{uiScale\_} uses --- migrate them by inspection; they cannot be compile-checked on this machine.
+\end{itemize}
+
+\end{document}

@@ -1,0 +1,2464 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\newenvironment{Shaded}{}{}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.49,0.56,0.16}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.53,0.00,0.00}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.56,0.13,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.73,0.13,0.13}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.02,0.16,0.49}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{\textbf{#1}}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.40,0.40,0.40}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.74,0.48,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.73,0.40,0.53}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.10,0.09,0.49}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\usepackage{longtable,booktabs,array}
+\usepackage{caption}
+\captionsetup[table]{skip=6pt}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\ifLuaTeX
+  \usepackage{luacolor}
+  \usepackage[soul]{lua-ul}
+\else
+  \usepackage{soul}
+\fi
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\section{LAYOUT (updated 2026-12-26) - read this first}\label{layout-updated-2026-12-26---read-this-first}
+
+Matrix Player is split in: \texttt{src\_MatrixPlayer} (essential code, libraries only), \texttt{src\_linux\_MatrixPlayer} (Linux
+application), \texttt{src\_android\_MatrixPlayer} (Android application), \texttt{src\_windows\_MatrixPlayer} (intentionally
+incomplete, untouched), \texttt{test\_MatrixPlayer} (tests, tools, top-level build) and this repository (\texttt{doc\_}).
+The GUI is shared by desktop and phone (directive of THIS project only), so it is in \texttt{src\_MatrixPlayer/gui}.
+Platform repositories CONTAIN \texttt{src\_MatrixPlayer} as a submodule; the essential repository contains no
+platform code. Details and the old-to-new path table: \texttt{ESTRUCTURA.tex}; what a platform provides and what is
+pending: \texttt{PLATFORM\_REPOS.tex}; the boundary: \texttt{src\_MatrixPlayer/ESSENCE.tex}.
+
+The body of this file below still uses OLD paths (the monolith \texttt{Matrix\_Player}); translate with the table in
+\texttt{ESTRUCTURA.tex}: \texttt{core/include} -\textgreater{} \texttt{include}, \texttt{core/src} -\textgreater{} \texttt{src}, \texttt{framework/audio\_engine} -\textgreater{}
+\texttt{framework/src\_AudioEngine}, \texttt{framework/xboom} -\textgreater{} \texttt{framework/src\_LgSpeakerControl}, \texttt{framework/sony} -\textgreater{}
+\texttt{framework/src\_SonyHeadphones}, \texttt{scripts/linux/build.sh} -\textgreater{} \texttt{src\_linux\_MatrixPlayer/scripts/build.sh},
+\texttt{packaging/arch} -\textgreater{} \texttt{src\_linux\_MatrixPlayer/packaging/arch}, \texttt{android/} -\textgreater{} \texttt{src\_android\_MatrixPlayer}.
+
+Build and test (siblings in one folder; the canvas and font engines are bundled submodules of src\_MatrixPlayer; min\_text\_size needs the sibling test\_VulkanFontEngine):
+
+\begin{verbatim}
+git -C src_MatrixPlayer submodule update --init --recursive
+cmake -S test_MatrixPlayer -B build -G Ninja       # Debug; builds the Linux program (if src_linux_MatrixPlayer is there) and the tests
+cmake --build build && ctest --test-dir build --output-on-failure
+src_linux_MatrixPlayer/scripts/build.sh            # the program alone;  scripts/make-package.sh -> the Arch .zst
+\end{verbatim}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{CLAUDE.md}\label{claudemd}
+
+Guidance for Claude Code (claude.ai/code) working in this repository.
+
+\subsection{Goal of the app}\label{goal-of-the-app}
+
+\textbf{Play each track the most audiophile way the available hardware can.} That is
+the single purpose every other decision here serves. Concretely:
+
+\begin{itemize}
+\tightlist
+\item
+  Take the most direct path to the DAC the hardware allows (USB direct first,
+  then the least-processed secondary backend), and never let the OS mixer,
+  resampler or volume stage touch the samples when a better path exists.
+\item
+  Where the path is sample-exact, say so; where it is not, say that too and
+  name the stage that alters it. The app never overclaims: if a mode cannot be
+  bit-perfect it refuses (strict bit-perfect) or labels itself honestly
+  (\texttt{ALTERED}, the signal-chain page) rather than quietly degrading.
+\item
+  Degrade gracefully to the best the hardware offers: the ceiling differs per
+  device (a USB DAC, ALSA/JACK/WASAPI, a phone over AAudio or Bluetooth), but
+  the aim is always "as good as this hardware can do", never a lowest common
+  denominator.
+\item
+  Audio-path changes are gated by \texttt{dsp\_null\_test}; speed comes from removing
+  overhead, never from touching the signal.
+\end{itemize}
+
+The library, GUI and analytics exist to serve listening; they must never trade
+away signal integrity for convenience.
+
+\subsection{What this project is}\label{what-this-project-is}
+
+Matrix Player --- a native C++17 music player that drives a USB DAC \textbf{directly}
+via a first-party \texttt{audio\_engine} library (libusbK/libusb, bypassing the OS
+audio mixer entirely) and renders its GUI through a first-party Vulkan engine,
+\texttt{vk\_canvas}. \textbf{Windows and Linux are equal peers} --- both build a real,
+running GUI from this same source tree. ALSA and JACK2 are Linux\textquotesingle s secondary
+output backends (parallel to WASAPI on Windows); USB direct is primary and
+bit-perfect everywhere. \texttt{android/} is a \textbf{third \texttt{Host}, not a third app}: the
+phone runs this same \texttt{PlayerWindow} --- same bars, same grid, same album view,
+same panels --- because \texttt{player\_view.cc} includes no OS header and only ever
+talks to the OS through \texttt{host.hh}. See its own section below.
+
+Both engines are consumed as git submodules, each authored by "minervarr" and
+developed independently --- read their own \texttt{CLAUDE.md} files
+(\texttt{framework/audio\_engine/CLAUDE.md}, \texttt{framework/vk\_canvas/CLAUDE.md}) before
+touching anything inside them.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{Repository layout}\label{repository-layout}
+
+\begin{verbatim}
+matrix_player/
+  core/                       — pure C++17 app logic, zero OS headers (one exception, see below)
+    include/core/             — public headers: library.h, variants.h, decoder.h, db.h,
+                                 stats.h, eq_manager.h, eq_profiles.h
+    src/                      — library.cpp, variants.cpp, decoder.cpp, db.cpp,
+                                 db_stats.cpp, eq_manager.cpp, eq_profiles.cpp
+    src/variants.cpp           — album-variant grouping: one release held twice (another
+                                 edition, another quality, or another remix set) becomes
+                                 ONE grid tile, the rest listed in the album view. Also
+                                 holds two things moved here to be testable —
+                                 splitNameModifier() (out of player_view.cc: grouping and
+                                 drawing must split names identically) and
+                                 classifyReleaseType() (out of library.cpp), plus the
+                                 multilingual edition/remix term tables classifyModifier()
+                                 reads and the compilation table isCompilationAlbum()
+                                 reads — a release type decided by NAME alone, because
+                                 the two obvious signals (year spread, titles reused from
+                                 other records) were measured on the real library and both
+                                 rank ordinary albums ABOVE actual anthologies; see the
+                                 comment on isCompilationAlbum() in core/variants.h.
+                                 isLiveAlbum() is the sixth type and shares the REMIX
+                                 machinery — everyDiscIsMajority(), the per-disc rule the
+                                 Genesys II case forced — because "Edición Especial"
+                                 reissues pair a studio disc with a live bonus disc and
+                                 read 32-48% live when counted flat Also trackKey() — the stable identity the
+                                 LISTENING LOG is recorded against, folded from
+                                 albumArtist ⨯ album ⨯ title ⨯ disc ⨯ track with
+                                 Edition modifiers stripped, so renaming a folder or
+                                 re-ripping at a higher rate never orphans history.
+                                 PURE: no OS, no Canvas, no sqlite — variants_test
+                                 links it alone. Keep it that way
+    include/core/facets.h      — GUIDED SEARCH's vocabulary: Chip/Suggestion/EmptyReason.
+    src/facets.cpp             — ...and its whole implementation. The search box does not
+                                 parse a sentence — the listener builds the query out of
+                                 CHIPS accepted from suggestions computed against the REAL
+                                 library, so a value that does not exist can never be
+                                 typed in. Chips of the SAME kind OR together, chips of
+                                 DIFFERENT kinds AND; the listener never picks the
+                                 connective (sameGroup() only tells the UI which word to
+                                 DRAW). Two rules carry the design: a value present
+                                 nowhere is never suggested at all, and a value present
+                                 but not ALONGSIDE the chips already placed IS suggested,
+                                 disabled, and can name the chip that killed it — "24-bit
+                                 (0)" alone cannot tell those two apart, which is the
+                                 confusion the split exists to remove. albumYear() is here
+                                 because Album carries no year: it is the modal non-zero
+                                 Track::year, and 0 means UNKNOWN, never 1970. PURE — no
+                                 sqlite, no Canvas, no OS; facets_test links this TU alone,
+                                 and Android consumes the same code. Keep it that way
+    include/core/streamer_db.h — read-only reader for a FOREIGN database:
+    src/streamer_db.cpp          <download_dir>/.streamer/library.db, belonging to an
+                                 external Qobuz-style download tool. Artist bios/photos
+                                 and extra album metadata come from it, keyed by
+                                 Album::name (== that DB's albums.id == the folder name).
+                                 Never written, never migrated, never merged into Db's
+                                 schema, and "no match" is the expected common case rather
+                                 than an error — most libraries have no such folder at all.
+                                 <download_dir> IS NOT ASSUMED TO BE A MUSIC ROOT, and
+                                 that is the whole design: the downloader states where the
+                                 file sits relative to ITS OWN tree, and where that tree
+                                 sits under a music root is the listener's filing. This
+                                 used to probe two fixed depths (<root>/.streamer and
+                                 <root>/../.streamer) — which is a guess, and on Android it
+                                 guessed wrong in the one direction it never looked: the
+                                 downloader writes <external>/Music/streamer while the app
+                                 is seeded with <external>/Music, so EVERY artist bio and
+                                 photo was silently missing on the phone while album
+                                 descriptions (a sidecar inside the album folder) kept
+                                 working and made the page look merely sparse. So the
+                                 depth is not assumed: streamerSearchPath() walks UP from
+                                 the ALBUM's folder to one level above the music root —
+                                 pure path arithmetic, no filesystem, asserted in
+                                 core/tests/streamer_db_test.cc for all three real layouts
+                                 — and openAt() opens an already-resolved directory with
+                                 no probing of its own. PlayerWindow caches one per
+                                 DOWNLOADER root (streamerDbs_, keyed by the directory
+                                 holding .streamer, NOT by the music root), opened lazily
+                                 on the first album view inside it. UI thread only — see
+                                 the comment on streamerDbs_ before reaching it elsewhere
+    include/core/stats.h       — listening-analytics vocabulary: StartCause/EndCause,
+                                 the aggregate result types (Totals, TopEntry,
+                                 HourBucket, DayBucket, PlayEvent, SessionStats) and
+                                 the knobs the queries take (TopSort, RangePreset,
+                                 StatsRange). No sqlite, no OS
+    src/stats.cpp              — the PURE half of the above: Hinnant civil-date
+                                 arithmetic plus rangeFor(), which turns "the last
+                                 seven days" into unix seconds on LOCAL midnights.
+                                 Integer math only — no <ctime>, no TZ database — so
+                                 the answer is the same in every zone and can be
+                                 asserted exactly. This is deliberately not in the
+                                 GUI: a range boundary looks obvious, is not, and is
+                                 invisible when wrong
+    src/db_stats.cpp           — the play_events log and EVERY query derived from it.
+                                 Split out of db.cpp, which was already carrying the
+                                 library/settings/roots/EQ halves. Both define methods
+                                 on the same Db over one connection; the seam is the
+                                 src-private db_schema.h. The rule this file enforces:
+                                 play_events is the ONLY stored truth about listening,
+                                 so no derived counter is written anywhere and nothing
+                                 can drift out of step with the log
+    src/os/                   — the ONE platform split in core/: FolderWatcher's backend
+                                 (windows_folder_watch.cpp: ReadDirectoryChangesW;
+                                  linux_folder_watch.cpp: inotify) behind a PIMPL'd
+                                 FolderWatcher::Impl — library.h itself has no OS types.
+    tests/variants_test.cc     — assert-based, Debug-only, same convention as gui/'s two
+    tests/stats_test.cc        — the listening log + its queries, over an in-memory DB.
+                                 Links db.cpp + db_stats.cpp + variants.cpp + sqlite3
+                                 and DELIBERATELY nothing else — no matrix_core, no
+                                 ae_core, no library.cpp. The data layer must not need
+                                 a decoder or a filesystem walk to answer a question
+                                 about history; if this target ever needs another
+                                 source, something leaked in
+    tests/facets_test.cc       — guided search: what is suggested, what is suggested
+                                 DISABLED, and which chip an empty result blames.
+                                 Links src/facets.cpp and NOTHING else — not even
+                                 variants.cpp
+    tests/streamer_db_test.cc  — WHERE the foreign library.db is looked for: the
+                                 three real layouts (root above the downloader
+                                 library — the phone; root == it — this desktop;
+                                 root below it), nearest-first ordering, and the
+                                 refusal to climb when the root is not an ancestor.
+                                 Pure: streamerSearchPath() opens nothing, so this
+                                 needs no fixture and no downloader installed
+    CMakeLists.txt             — builds matrix_core (STATIC), links ae_core + sqlite3
+  gui/
+    src/
+      gui_main.cc              — portable entry point: env/self-test parsing, constructs
+                                  PlayerWindow, calls create()/run()
+      player_view.hh/.cc        — the app: layout, drawing (Canvas), hit-testing, playback
+                                  orchestration, gapless coordinator. Never touches a raw
+                                  HWND/HMONITOR/wl_* type directly — everything real-OS goes
+                                  through host_ (a Host*) and app_view.hh — BOTH now in
+                                  framework/app_shell, along with all three Host
+                                  implementations. See that section below; what is left
+                                  in gui/ is this application and nothing else
+      os/alsa_output.cc/.hh     — Linux secondary output: thin AudioOutput adapter over
+                                  audio_engine's AlsaSink (only built if ALSA was found —
+                                  see MATRIX_HAVE_ALSA)
+      os/jack_output.cc/.hh     — Linux secondary output: thin AudioOutput adapter over
+                                  audio_engine's JackSink (MATRIX_HAVE_JACK)
+      os/aaudio_output.cc/.hh   — Android's output: thin AudioOutput adapter over
+                                  audio_engine's AAudioSink (MATRIX_HAVE_AAUDIO). No
+                                  device list (the system owns the route) and always
+                                  16-bit, so strictBitperfect on a deeper source is
+                                  REFUSED rather than silently dithered
+      wasapi_output.cc/.hh      — Windows secondary output (unchanged, Windows-only)
+      panels/settings_panels.hh/.cc — shared row-list/button/panel-header widgets used by
+                                  all four settings panels (see "Settings panels" below)
+      theme.hh                  — the color palette; player_view.cc and the panels both
+                                  draw from this one place
+      hotkey_ids.hh             — WHICH KEY MEANS WHAT: Alt+F/J/C/U/G/H/L. Stays here
+                                  because that is an application's decision — create()
+                                  hands the table to host_->registerHotkey() and
+                                  onHotkey() turns an id into a SnapEdge. The hosts used
+                                  to hold these ids themselves
+      rail_layout.hh/.cc        — where everything in BAR A goes: the seven filter
+                                  initials, the search cell, Settings, the AutoEQ box.
+                                  Computed once along the bar's LONG AXIS and mapped at
+                                  the end, so horizontal is vertical rotated 90° CCW and
+                                  there is one layout rather than two. Settings is pinned
+                                  at the near end and never moves — opening search must
+                                  not cost what was typed. Cells SHRINK uniformly when
+                                  nine of them plus the box will not fit, which is the
+                                  ordinary vertical bar (its long extent is the window's
+                                  WIDTH). PURE: no Canvas, no theme, no metrics —
+                                  rail_layout_test asserts every anchor in all states,
+                                  including that the two orientations ARE that rotation
+                                  of each other, rect by rect
+      bar_a.hh/.cc              — bar A's DRAWING and HIT-TESTING, from plain values.
+                                  Extracted when Android still had a UI of its own and
+                                  needed the real rail; that caller is gone (the phone
+                                  runs PlayerWindow now), but the split EARNED ITS KEEP
+                                  and stays: it is the one part of the frame proven to
+                                  draw from plain data, which is what the framework will
+                                  want. It takes a Canvas and a struct and nothing
+                                  else. The rule is checkable on its INCLUDES (the prose mentions
+                                  player_view.cc on purpose, so a grep over the whole
+                                  file would only ever match itself) and must stay empty:
+                                    grep '^#include' gui/src/bar_a.* | grep -E 'player_view|host|core/db|audio_output'
+                                  Anything it would need from those is APP STATE and
+                                  belongs in the caller, arriving as a value. BarAItem is
+                                  deliberately NOT PlayerWindow's integer kSidebar*Hit
+                                  vocabulary, whose low end IS AlbumTypeFilter — an enum
+                                  frozen by the albums table and meaningless to a layer
+                                  that draws letters; PlayerWindow translates at its own
+                                  edge (sidebarHitToPick/pickToSidebarHit). drawSearchField
+                                  lives here too, because bar A's search and the EQ panel's
+                                  must not drift apart. The extraction was verified by
+                                  byte-comparing all 20 ui_capture states in BOTH
+                                  orientations against the previous build: identical
+      ui_fonts.hh               — the ONE place the UI face paths and the atlas cache
+                                  name live. PlayerWindow and ArtWindow share that cache,
+                                  so both must agree on it; they used to keep duplicate
+                                  literals (three copies, counting ArtWindow's Windows
+                                  branch). The cache name embeds the icon-set fingerprint
+                                  so redrawn icons can't be served from a stale bake
+      ui_icons.hh/.cc           — UI icons as MTSDF atlas glyphs: codepoint table +
+                                  placement math. PURE (no Canvas/Vulkan) so
+                                  ui_icons_test.cc links it directly — keep it that way
+      ui_icons_draw.cc          — the Canvas-dependent half (drawUiIconGlyph), split off
+                                  purely to keep the above testable
+      ui_icons.gen.h            — GENERATED by tools/icon_font/build_icon_font.py
+      hotkey_ids.hh, art_view.hh/.cc, audio_output.h, log_util.h
+    CMakeLists.txt              — builds the matrix_player executable, per-platform source/lib lists
+  framework/
+    app_shell/                  — git submodule (github.com/minervarr/App_shell).
+                                  The application shell: the Host/AppView seam
+                                  and all THREE of its implementations (Win32,
+                                  Wayland, Android), plus app_paths, ui_metrics,
+                                  ui_orientation, layout_rect and color. Lifted out of
+                                  gui/ so a second app can LINK the desktop+Android
+                                  plumbing instead of copying it — vk_canvas makes the
+                                  DRAWING portable, this makes the PROGRAM portable.
+                                  Read its own CLAUDE.md first. Targets: app_shell
+                                  (portable, links nothing) plus exactly one of
+                                  app_shell_win32 / app_shell_wayland /
+                                  app_shell_android. First-party, same as
+                                  `audio_engine` and `vk_canvas` — a second app adds
+                                  it the same way: `git submodule add` the repo, then
+                                  `add_subdirectory()` it. Committed and pushed with
+                                  its OWN `git_wrapper`, from inside the submodule,
+                                  before the parent repo's own push — see its CLAUDE.md
+    archive_engine/             — git submodule (github.com/minervarr/archive_engine).
+                                  Only arc_fs is built here: the STORAGE vocabulary.
+                                  arc::fs::Layout separates the listener's files
+                                  (home/config/data) from the machine's
+                                  (state/cache) — on Android the first group is
+                                  shared storage, a FUSE mount since Android 11
+                                  where every metadata operation is a round trip
+                                  through a userspace daemon, and the second is
+                                  the app's private directory, real ext4. The
+                                  database belongs in the second, and the split
+                                  is in the TYPE so it cannot be got wrong per
+                                  caller. arc::fs::walk() is the scan's
+                                  enumeration and CANNOT THROW (see the scanner
+                                  note below); arc::fs::MediaIndex is the seam
+                                  Android's MediaStore installs itself into, and
+                                  ancestorsUpTo() is streamerSearchPath()'s walk,
+                                  moved out because it is not about music. Its
+                                  other three modules (net/tag/archive) are for
+                                  the downloader stack and are FORCE'd OFF in
+                                  both this repo's root CMakeLists.txt and
+                                  android/CMakeLists.txt — arc_archive in
+                                  particular downloads libarchive at configure
+                                  time. Read its own CLAUDE.md. NOTE the target
+                                  prefix: this library was ae_* until it collided
+                                  with audio_engine below, which is why it is arc_*
+    audio_engine/               — git submodule (github.com/minervarr/audio_engine).
+                                  core/ (pure C++) + backends/{usb,alsa,jack,wasapi,flac,mp3,dsd}/
+                                  + api/ (C ABI, not used by this app — we link the C++ targets
+                                  ae_core/ae_usb/ae_alsa/ae_jack directly)
+    vk_canvas/                  — git submodule (github.com/minervarr/Vk_Canvas_Lb_LAW).
+                                  core/ (Renderer, Canvas, MSDF text, platform.hh seam) +
+                                  platform/windows/ (Win32SurfaceProvider) +
+                                  platform/linux/ (WaylandDisplay/WaylandWindow — real, not a stub)
+  third_party/
+    dr_wav.h                    — single-header WAV decoder (mackron/dr_libs), vendored
+    dr_flac.h                   — no longer used by the player (decoding moved to
+                                  audio_engine's libFLAC); still included by
+                                  tools/ab_test.cpp, which is Windows-only and opt-in
+    sqlite3.c/.h                — SQLite amalgamation, vendored
+    soxr/                       — git submodule (resampler)
+    libjpeg-turbo/              — git submodule (JPEG art decode, built via ExternalProject_Add)
+  assets/fonts/                 — New Computer Modern (UI face; see gui/src/ui_fonts.hh, the ONE
+                                  place font paths + the atlas cache name live) + multi-script
+                                  fallback faces (CJK/Hangul). Greek/Cyrillic come from NewCM
+                                  itself, so base and fallback text are one design
+    icons/matrix-icons.otf      — the UI icon glyphs, generated (see tools/icon_font/)
+  android/                      — the Android BUILD (see its own section below): Gradle +
+                                  NDK, its own CMakeLists.txt reaching UP into core/,
+                                  gui/ and framework/. src/ holds exactly ONE file now —
+                                  main.cc, which constructs the desktop PlayerWindow,
+                                  hands it an AndroidHost and runs it. AndroidHost and
+                                  its JNI substrate (permissions, safe area, launch
+                                  intent, app paths) moved to framework/app_shell/os/,
+                                  none of it being about music. AndroidPlayerView, the
+                                  flat-track-list lookalike this all used to be, is
+                                  deleted
+  packaging/
+    arch/                        — PKGBUILD + .desktop + icon (Arch package)
+    windows/matrix-player.iss    — Inno Setup installer script (built by
+                                  scripts/windows/package.ps1)
+  scripts/
+    linux/build.sh               — cmake+ninja -> build/linux/ (see flags below)
+    windows/build.ps1            — MSYS2/Clang -> cmake+ninja -> build/windows/ or build/windows_debug/
+    windows/package.ps1          — Release build + Inno Setup -> the Windows installer
+  docs/
+    UI_DESIGN_SYSTEM.md          — the GUI's visual language (colors, type, layout rules) —
+                                  single source of truth alongside theme.hh
+    ref_eq_pipeline.md           — Reference EQ signal chain (biquad → resample → dither/quantize)
+    superpowers/specs/*.md       — the design doc PER FEATURE, dated, written before the
+                                  code. Read the matching one before reopening a decision:
+                                  the release-type/quality colors, the two UI typography
+                                  passes, the raster glyph cache, the Android port, the
+                                  audio startup notice, fixture-gen, the Windows installer.
+                                  2026-08-08-android-native-port-design.md is SUPERSEDED
+                                  IN PART by 2026-08-14-android-runs-the-real-app.md and
+                                  says so at the top — it is kept unedited because a spec
+                                  with its history rewritten can no longer explain how the
+                                  project got here
+  tools/
+    ab_test.cpp                  — Windows-only A/B EQ listening-test tool (matrix_ab_test),
+                                  opt-in via -DMATRIX_BUILD_AB_TEST=ON — not built by default
+    icon_font/                   — UI icon pipeline: Inkscape SVGs (icons/*.svg) ->
+                                  build_icon_font.py -> assets/fonts/icons/matrix-icons.otf
+                                  + gui/src/ui_icons.gen.h. Both outputs are COMMITTED, so
+                                  the C++ build never needs Python. See its README.md —
+                                  Path>Union is mandatory (MSDFGEN_USE_SKIA=OFF, no
+                                  overlap resolver), and each icon's design box is sized
+                                  to where it's drawn (denser is NOT better — over-baking
+                                  causes minification smear)
+    fixture_gen.cpp              — writes a small SYNTHETIC library (real sine-tone WAVs
+                                  in a real folder layout) so every release-type view and
+                                  the variant grouping can be exercised without a music
+                                  collection. Debug-only, both platforms, built by
+                                  core/CMakeLists.txt as matrix_fixture_gen — it links
+                                  variants.cpp alone and self-verifies each album it
+                                  writes against the REAL classifyReleaseType(), so the
+                                  fixtures cannot drift from the classifier they exercise
+    ui_capture/                  — headless screenshotter: injects its own Host into the
+                                  REAL PlayerWindow (see create()'s injectedHost) and
+                                  reaches a named UI state by SYNTHESIZING the clicks on
+                                  the rects recalcLayout() itself computed, so captures
+                                  follow the layout instead of drifting behind it.
+                                  DETERMINISTIC GIVEN THE SAME BUILD *AND THE SAME
+                                  HARDWARE*: 32-audio-settings enumerates real ALSA
+                                  and USB devices, so plugging a DAC in between two
+                                  runs changes that PNG and nothing else. A lone diff
+                                  on that state is the machine talking, not the code —
+                                  check it before hunting a regression
+    icon_preview/                — Debug+Linux-only standalone window drawing ONLY the
+                                  icons, at a size ladder + the app's real sizes. Run
+                                  ./build/linux_debug/gui/icon_preview to judge icon
+                                  sharpness without launching the player
+  manifest.json                 — name/version/platforms/audio backends, machine-readable
+  CMakeLists.txt                 — root: third-party targets (sqlite3/soxr/libjpeg-turbo/shaders),
+                                  add_subdirectory(framework/...), add_subdirectory(core), add_subdirectory(gui)
+  git_wrapper[.exe]              — mandatory commit tool, see USAGE_gitWrapper.md
+\end{verbatim}
+
+\textbf{The \texttt{core/} rule}: zero OS headers, checked by \texttt{grep\ -rn\ "windows.h"\ core/} returning
+nothing except inside \texttt{\#ifdef\ \_WIN32} blocks. The one intentional platform split is
+\texttt{FolderWatcher}: its public interface (\texttt{core/include/core/library.h}) holds only an
+opaque \texttt{std::unique\_ptr\textless{}Impl\textgreater{}}; the real HANDLE/inotify-fd state lives in
+\texttt{core/src/os/\{windows,linux\}\_folder\_watch.cpp}, picked by CMake\textquotesingle s
+\texttt{\$\textless{}IF:\$\textless{}PLATFORM\_ID:Windows\textgreater{},...\textgreater{}} generator expression.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{Build}\label{build}
+
+\textbf{Linux} (this machine): needs cmake ≥ 3.22, ninja, GCC/Clang with C++17, ALSA
+headers, jack2 dev headers (\textbf{never} pipewire-jack --- verify with \texttt{ldd} + \texttt{pacman\ -Qo}
+after building), wayland-client/wayland-cursor/xkbcommon dev headers, a Vulkan
+loader + headers, and the Slang shader compiler (\texttt{slangc}).
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{scripts/linux/build.sh}                 \CommentTok{\# interactive: prompts for microarch, then Release/Debug}
+\ExtensionTok{scripts/linux/build.sh} \AttributeTok{{-}{-}release}       \CommentTok{\# non{-}interactive Release {-}\textgreater{} build/linux/}
+\ExtensionTok{scripts/linux/build.sh} \AttributeTok{{-}{-}debug}         \CommentTok{\# non{-}interactive Debug {-}\textgreater{} build/linux\_debug/}
+                                        \CommentTok{\#   (also builds audio\_engine\textquotesingle{}s smoke{-}test tools + matrix\_ab\_test)}
+\ExtensionTok{scripts/linux/build.sh} \AttributeTok{{-}{-}clean}         \CommentTok{\# wipe the target build dir first (combine with a mode flag)}
+\ExtensionTok{scripts/linux/build.sh} \AttributeTok{{-}{-}share}         \CommentTok{\# Release: universal + v3 + v4 + znver4 variants,}
+                                        \CommentTok{\#   packaged as tarballs under dist/linux/}
+\end{Highlighting}
+\end{Shaded}
+
+Any non-interactive invocation (mode flag passed, or stdin not a TTY --- e.g. CI)
+defaults to Release/Universal. Extra args after the flags above pass straight
+through to \texttt{cmake} (e.g. \texttt{-DMATRIX\_ARCH\_LEVEL=v4}, \texttt{-DMATRIX\_BUILD\_AB\_TEST=ON}).
+
+\texttt{vk\_canvas}\textquotesingle s \texttt{VceShaders.cmake} has a hardcoded \textbf{Windows} SDK path as its fallback
+(that cmake file belongs to the vk\_canvas submodule --- never patched in place). Both
+top-level projects therefore call \texttt{cmake/MatrixSlangc.cmake} first, which resolves
+\texttt{slangc} from (in order) \texttt{-DVCE\_SLANGC}, \texttt{\$SLANGC}, \texttt{PATH}, \texttt{\$VULKAN\_SDK}, the two Arch
+prefixes (\texttt{/opt/shader-slang\{,-bin\}/bin}) and any installed Windows SDK. A plain
+\texttt{cmake\ -S\ .\ -B\ build} works without \texttt{VULKAN\_SDK}; pass
+\texttt{-DVCE\_SLANGC=/path/to/slangc} only if the compiler lives somewhere unusual.
+
+Output: \texttt{build/linux/gui/matrix\_player} (plus \texttt{matrix\_player.log} and \texttt{eq\_profiles.json}/
+\texttt{fonts/}/\texttt{assets/} copied next to it by the build\textquotesingle s POST\_BUILD steps).
+
+\textbf{Windows}: \href{https://www.msys2.org/}{MSYS2} (UCRT64 environment) --- Clang, not MSVC,
+invoked directly (\texttt{clang.exe}/\texttt{clang++.exe} targeting \texttt{x86\_64-w64-windows-gnu}, \textbf{not}
+\texttt{clang-cl}; no Visual Studio involved at all). From an MSYS2 UCRT64 shell:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{pacman} \AttributeTok{{-}S}\NormalTok{ mingw{-}w64{-}ucrt{-}x86\_64{-}clang mingw{-}w64{-}ucrt{-}x86\_64{-}cmake }\DataTypeTok{\textbackslash{}}
+\NormalTok{          mingw{-}w64{-}ucrt{-}x86\_64{-}ninja mingw{-}w64{-}ucrt{-}x86\_64{-}libc++ }\DataTypeTok{\textbackslash{}}
+\NormalTok{          mingw{-}w64{-}ucrt{-}x86\_64{-}llvm mingw{-}w64{-}ucrt{-}x86\_64{-}lld}
+\end{Highlighting}
+\end{Shaded}
+
+\texttt{llvm} (for \texttt{llvm-ar}/\texttt{llvm-ranlib}) and \texttt{lld} are both required, not optional: Release
+enables LTO (\texttt{-flto=thin} under Clang), and MSYS2\textquotesingle s default GNU \texttt{ar}/\texttt{ranlib}/\texttt{ld} can\textquotesingle t
+archive or link the resulting LLVM-bitcode objects --- confirmed by an actual failed
+Release build (\texttt{CMAKE\_CXX\_COMPILER\_AR-NOTFOUND}, then a \texttt{LLVMgold.dll} plugin-load
+failure) before both packages were installed. Also needs the \href{https://vulkan.lunarg.com/}{Vulkan
+SDK} (\texttt{VULKAN\_SDK} env var set --- the installer does this)
+and the \textbf{Microsoft Visual C++ Redistributable} (\texttt{winget\ install\ -\/-id\ Microsoft.VCRedist.2015+.x64\ -e}) --- the latter is a free runtime, not a build tool: the
+Vulkan SDK\textquotesingle s \texttt{slangc.exe} shader compiler is itself an MSVC-built binary and won\textquotesingle t run
+without it, regardless of what compiles the app itself. libusbK driver bound to the
+target USB DAC via Zadig, same as always.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{scripts\textbackslash{}windows\textbackslash{}build.ps1            :: no mode flag, interactive console {-}}\KeywordTok{\textgreater{}}\NormalTok{ asks microarch, then build type}
+\NormalTok{scripts\textbackslash{}windows\textbackslash{}build.ps1 }\AttributeTok{{-}Release}\NormalTok{   :: Release {-}}\KeywordTok{\textgreater{}}\NormalTok{ build\textbackslash{}windows\textbackslash{} (skips both prompts}\KeywordTok{)}
+\NormalTok{scripts\textbackslash{}windows\textbackslash{}build.ps1 }\AttributeTok{{-}Debug}\NormalTok{     :: Debug {-}}\KeywordTok{\textgreater{}}\NormalTok{ build\textbackslash{}windows\_debug\textbackslash{} (smoke}\AttributeTok{{-}test}\NormalTok{ tools + matrix\_ab\_test}\KeywordTok{)}
+\NormalTok{scripts\textbackslash{}windows\textbackslash{}build.ps1 }\AttributeTok{{-}Clean}\NormalTok{     :: wipe the target build dir first}
+\NormalTok{scripts\textbackslash{}windows\textbackslash{}build.ps1 }\AttributeTok{{-}Native}\NormalTok{    :: }\AttributeTok{{-}march}\NormalTok{=native, tuned to this exact CPU}
+\NormalTok{scripts\textbackslash{}windows\textbackslash{}build.ps1 }\AttributeTok{{-}V3}\NormalTok{        :: or }\AttributeTok{{-}V4}\NormalTok{, x86}\AttributeTok{{-}64}\NormalTok{ psABI microarch level}
+\NormalTok{scripts\textbackslash{}windows\textbackslash{}build.ps1 }\AttributeTok{{-}Custom}\NormalTok{ znver4   :: any }\AttributeTok{{-}march}\NormalTok{ value CMake can validate}
+\NormalTok{scripts\textbackslash{}windows\textbackslash{}build.ps1 }\AttributeTok{{-}Msys2Root}\NormalTok{ D:\textbackslash{}msys64   :: only if MSYS2 isn\textquotesingle{}t at the default C:\textbackslash{}msys64}
+\end{Highlighting}
+\end{Shaded}
+
+Bare \texttt{build.ps1} on an interactive console mirrors \texttt{scripts/linux/build.sh}\textquotesingle s two-question
+prompt (microarch target, then build type) instead of defaulting silently --- pass any mode
+flag above (or run from a non-interactive caller, like \texttt{package.ps1}, which always passes
+\texttt{-Release}) to skip straight to the build.
+
+Output: \texttt{build\textbackslash{}windows\textbackslash{}gui\textbackslash{}matrix\_player.exe} (Release) or \texttt{build\textbackslash{}windows\_debug\textbackslash{}gui\textbackslash{}matrix\_player.exe} (Debug),
+plus three sibling DLLs (\texttt{libc++.dll}, \texttt{libgcc\_s\_seh-1.dll}, \texttt{libwinpthread-1.dll}) ---
+everything else the app itself needs (libgcc, libstdc++, winpthread, its own code)
+links in fully static (\texttt{-static\ -static-libgcc\ -static-libstdc++}, confirmed by an
+isolated \texttt{std::thread}/\texttt{mutex}/\texttt{condition\_variable} smoke test to actually eliminate
+those DLLs --- see root \texttt{CMakeLists.txt}\textquotesingle s Windows/Clang block). The three DLLs survive
+only because a vendored libFLAC CMake rule (\texttt{-Wl,-Bstatic\ ...\ -Wl,-Bdynamic\ -lm},
+untouched --- see \texttt{framework/audio\_engine/CLAUDE.md} on keeping libFLAC pristine) resets
+the linker\textquotesingle s static/dynamic mode without restoring it, so Clang\textquotesingle s own auto-appended
+C++ runtime resolves dynamically; shipping the three DLLs (\texttt{gui/CMakeLists.txt}\textquotesingle s
+POST\_BUILD step, resolved from wherever \texttt{clang++.exe} itself lives --- not hardcoded)
+was the pragmatic call over more invasive linker-ordering surgery for one DLL chain.
+No MSYS2 install is needed on an end-user machine either way --- only these three files
+next to the exe, \texttt{vulkan-1.dll} (GPU-driver-provided), and the OS\textquotesingle s own
+\texttt{api-ms-win-crt-*.dll}/\texttt{KERNEL32.dll}.
+
+\texttt{core/src/decoder.cpp}\textquotesingle s \texttt{openBinary()} uses \texttt{\_wsopen\_s}/\texttt{\_SH\_DENYNO} (needs
+\texttt{\textless{}share.h\textgreater{}}, easy to miss since it\textquotesingle s not needed for the sibling \texttt{\textless{}io.h\textgreater{}}/\texttt{\textless{}sys/stat.h\textgreater{}}
+calls in the same block) and \texttt{gui/src/color.hh} \texttt{\#undef}s \texttt{RGB}/\texttt{GetRValue}/
+\texttt{GetGValue}/\texttt{GetBValue} before declaring its own portable versions of the same names ---
+\texttt{\textless{}windows.h\textgreater{}}\textquotesingle s \texttt{wingdi.h} macros of those names, if already in scope from an earlier
+include in the same translation unit, collide by text substitution, not just shadow.
+Both were latent bugs nobody had hit before this toolchain existed to compile them.
+
+\textbf{Both platforms}: submodules first if empty ---
+\texttt{git\ submodule\ update\ -\/-init\ -\/-recursive}.
+
+\textbf{And then, once}, or the player silently cannot decode MP3:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\BuiltInTok{cd}\NormalTok{ framework/audio\_engine }\KeywordTok{\&\&} \ExtensionTok{python3}\NormalTok{ initialize\_files.py}
+\end{Highlighting}
+\end{Shaded}
+
+libmpg123 has no official Git repository (upstream is SVN + release tarballs),
+so audio\_engine downloads the pinned tarball instead of vendoring it. Without
+that step \texttt{ae\_mp3} is never defined, \texttt{core/CMakeLists.txt} degrades
+\texttt{MATRIX\_HAVE\_MP3} to off, and \textbf{every} platform builds a player that opens no
+MP3 at all. It is a \texttt{message(WARNING)} in a wall of configure output ---
+\texttt{third\_party/mpg123\ not\ fetched} followed by \texttt{will\ not\ decode\ MP3} --- which is
+exactly how it went unnoticed until an MP3 misnamed \texttt{.flac} surfaced it on a
+phone. The generated \texttt{config.h} for both linux and android IS committed; only
+the sources are fetched.
+
+\textbf{Tests}: there is no ctest/gtest framework. The assert-based
+pure-logic test executables are built \textbf{Debug-only} (see the bottom of
+\texttt{gui/CMakeLists.txt} and of \texttt{core/CMakeLists.txt}) and run directly. Convention
+matches \texttt{framework/vk\_canvas/core/tests/*.cc}: plain \texttt{assert()}, \texttt{\#undef\ NDEBUG}
+in the test source so asserts survive an optimized build, no framework or
+linkage against the engine.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{scripts/linux/build.sh} \AttributeTok{{-}{-}debug}
+\ExtensionTok{./build/linux\_debug/app\_shell\_build/ui\_metrics\_test}     \CommentTok{\# type scale + spacing/stroke}
+\ExtensionTok{./build/linux\_debug/gui/ui\_icons\_test}      \CommentTok{\# icon codepoints + placement math}
+\ExtensionTok{./build/linux\_debug/gui/ui\_text\_test}       \CommentTok{\# ordinal suffixes (the teens: 11th, not 11st)}
+\ExtensionTok{./build/linux\_debug/app\_shell\_build/ui\_orientation\_test} \CommentTok{\# Horizontal/Vertical from shape}
+\ExtensionTok{./build/linux\_debug/app\_shell\_build/touch\_hover\_test}    \CommentTok{\# finger highlight: follow, drop, stay dropped}
+\ExtensionTok{./build/linux\_debug/gui/rail\_layout\_test}   \CommentTok{\# bar A\textquotesingle{}s anchors, and the 90{-}degree rotation}
+\ExtensionTok{./build/linux\_debug/core/variants\_test}     \CommentTok{\# album{-}variant grouping, edition terms, trackKey()}
+\ExtensionTok{./build/linux\_debug/core/stats\_test}        \CommentTok{\# listening log, aggregate queries, schema migration}
+\ExtensionTok{./build/linux\_debug/core/facets\_test}       \CommentTok{\# guided search: suggestions, counts, empty reasons}
+\ExtensionTok{./build/linux\_debug/core/credits\_test}      \CommentTok{\# who a release names: composer, label, the rest}
+\ExtensionTok{./build/linux\_debug/core/streamer\_db\_test}  \CommentTok{\# where the foreign .streamer/library.db is looked for}
+\ExtensionTok{./build/linux\_debug/core/scan\_source\_test}  \CommentTok{\# the media index and the walk must agree}
+\ExtensionTok{./build/linux\_debug/gui/scroll\_test}        \CommentTok{\# scroll direction + discrete steps, one rule for every surface}
+\ExtensionTok{./build/linux\_debug/gui/grid\_layout\_test}   \CommentTok{\# the grid\textquotesingle{}s shape (whole rows) and its row{-}snapped scroll}
+\ExtensionTok{./build/linux\_debug/gui/terminus\_glyph\_test} \CommentTok{\# the baked Terminus glyph, and its pixel runs}
+\end{Highlighting}
+\end{Shaded}
+
+\textbf{Terminus is a BITMAP face, baked into a committed header.} Settings
+panels are drawn from it (see the Settings-chrome paragraph). It cannot go
+through the text engine --- \texttt{RasterFont} bakes from outlines and \texttt{FontStyle}\textquotesingle s
+four slots are all taken --- so \texttt{tools/terminus/bake\_glyphs.py} turns the glyphs
+the UI needs into \texttt{gui/src/terminus\_glyphs.gen.h}, one bit per pixel, and
+\texttt{terminus\_glyph.cc} draws them as run-length rectangles at an INTEGER scale
+(a fractional one resamples a 1-bit face into grey, which is the whole thing
+it must not be).
+The header is committed, so a normal C++ build never needs Python; add a
+character to \texttt{GLYPHS}, rerun, and commit both. Terminus is SIL OFL 1.1 ---
+\texttt{tools/terminus/LICENSE}.
+
+\texttt{scan\_source\_test} is the one that would otherwise need a phone. The scan takes
+its file list either from the platform\textquotesingle s media catalogue (Android\textquotesingle s MediaStore)
+or from a directory walk, and the whole design rests on those being
+interchangeable --- the walk is what the index falls back to whenever it has
+nothing useful to say. \texttt{arc::fs::MediaIndex} takes its backend as an INSTALLED
+POINTER rather than a compile-time \texttt{\#ifdef} precisely so a fake one can be
+installed here and the Android path exercised on the desktop, over real WAV
+files. Do not turn that seam into an \texttt{\#ifdef}; the test dies with it.
+
+Keep them pure. \texttt{ui\_icons.cc} is deliberately split from \texttt{ui\_icons\_draw.cc}
+precisely so the test links the real placement code without dragging in
+Canvas/Vulkan --- don\textquotesingle t collapse them back together.
+
+The audio\_engine submodule adds two more, same convention, same Debug-only
+gating:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{./build/linux\_debug/framework/audio\_engine/dsp\_null\_test}   \CommentTok{\# DSP bit{-}exactness gate}
+\ExtensionTok{./build/linux\_debug/framework/audio\_engine/dsp\_bench}       \CommentTok{\# ns/sample for the same paths}
+\end{Highlighting}
+\end{Shaded}
+
+\textbf{\texttt{dsp\_null\_test} is the gate for any change to the audio path.} It holds
+frozen copies of the EQ, the USB wire packing, and the dither/quantize stage as
+they stood before optimization, and asserts the live code still produces
+identical output. If it fails, the audio changed --- that is the whole point.
+Speed on this path comes from removing overhead, never from touching the
+signal; see rule 9 in \texttt{framework/audio\_engine/CLAUDE.md}.
+
+\textbf{\texttt{-ffp-contract=off} is why \texttt{MATRIX\_ARCH\_LEVEL} is safe} (root
+\texttt{CMakeLists.txt}, next to \texttt{-fno-math-errno}). GCC defaults to
+\texttt{-ffp-contract=fast}, which fuses \texttt{a*b\ +\ c} into a single FMA wherever the ISA
+has one. At the generic baseline there is no FMA to fuse into; at v3/v4/native/
+znver4 there is, and the EQ\textquotesingle s biquad accumulator then carries a wider
+intermediate than the frozen oracle. Measured, not assumed: \texttt{-march=native}
+with contraction at the default \textbf{fails} \texttt{dsp\_null\_test} test {[}2{]} at
+\texttt{dsp\_null\_test.cpp:481}; with the flag it passes all 15681922 checks. This was
+found while packaging, and it means every \texttt{-\/-share} v3/v4/znver4 tarball built
+before this flag existed shipped an EQ that did not match the reference. The
+flag is global rather than scoped to the \texttt{ae\_*} targets on purpose --- the DSP
+primitives are headers, so they compile into consumers like \texttt{player\_view.cc}
+too, and a per-target flag would miss exactly the copies that matter.
+
+Hardware smoke tests, when a DAC is plugged in:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\VariableTok{MATRIX\_ISO\_TEST}\OperatorTok{=}\NormalTok{1 }\ExtensionTok{./build/linux/gui/matrix\_player}   \CommentTok{\# 20 s 440 Hz through the iso path}
+\end{Highlighting}
+\end{Shaded}
+
+then check \texttt{matrix\_player.log} for \texttt{underrun} / \texttt{Transfer\ status} lines --- a
+clean run logs neither.
+
+Everything else is manual. \texttt{tools/ab\_test.cpp} (\texttt{matrix\_ab\_test}, Windows-only,
+opt-in via \texttt{-DMATRIX\_BUILD\_AB\_TEST=ON} or the Debug build presets above) is an
+A/B listening-comparison tool for EQ changes, not an automated check. Validate
+audio/DSP changes by building and listening; validate GUI changes by building
+and running \texttt{matrix\_player}, then exercising the affected panel directly.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{\texorpdfstring{The library scan (\texttt{core/src/library.cpp})}{The library scan (core/src/library.cpp)}}\label{the-library-scan-coresrclibrarycpp}
+
+Five things here are load-bearing and easy to undo by accident.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  \textbf{\texttt{scanLibraryIncremental()} returns the WHOLE library, not the part it
+  re-parsed.} It used to return only the changed albums, which is a partial
+  view and unusable on its own --- so \texttt{startBackgroundScan()} had no choice but
+  to run a full \texttt{scanLibraryParallel()} straight after and discard the result.
+  Every launch walked each root twice and re-opened every file. The counter it
+  printed was the lie: on 2318 files with nothing changed it reported \emph{2318
+  skipped} and parsed 2318. An unchanged file now contributes the \texttt{Track} the
+  database already holds, because metadata in a file nobody touched cannot have
+  changed either. An empty cache therefore IS the full parallel scan;
+  \texttt{scanLibraryParallel()} is only for a deliberate rebuild.
+\item
+  \textbf{The stat is taken ONCE, by the walk, and passed to the parsers.} They used
+  to stat each file again to fill \texttt{fileSize}/\texttt{fileMtime}. Beyond the wasted
+  syscall, the two answers had to agree exactly --- a walk-derived mtime compared
+  against a parser-derived one would never match, and the whole library would
+  re-parse on every launch, looking exactly like the cache simply not working.
+\item
+  \textbf{\texttt{Track::fileMtime} is an opaque token, and its DOMAIN depends on the
+  source.} The walk fills it with \texttt{std::filesystem} ticks; the media index
+  fills it with unix seconds. They are not interchangeable, and that is safe
+  only because a device uses one source or the other. A device that has the
+  index and then loses it (a revoked storage grant) mismatches every token and
+  re-parses once --- one slow scan, then stable, which is the right trade. Do not
+  "fix" this by converting between them; there is no portable conversion in
+  C++17 and the comparison never crosses devices.
+\item
+  \textbf{The enumeration goes through \texttt{arc::fs::walk()}, which cannot throw.} The
+  \texttt{std::filesystem} iterator it replaced throws on an unreadable directory ---
+  from the constructor and from \texttt{operator++} --- and the caller is a detached
+  scan thread with no \texttt{try}/\texttt{catch} above it. A permission change or a card
+  pulled mid-scan took the process down. It also reports, rather than silently
+  swallowing, directories it could not read: a scan that quietly skipped part
+  of the library gets blamed on the library.
+\item
+  \textbf{The media index has THREE outcomes, not two, and they are different
+  values.} An error means the query was refused (usually: no storage grant
+  yet). An empty success means the index knows nothing under this root (a
+  \texttt{.nomedia} folder, files copied over MTP moments ago). Both fall back to the
+  walk --- but collapsing them, or collapsing either into "no music", is how a
+  working library renders as an empty screen. The walk is the floor the whole
+  design rests on; an unindexed folder must be slower, never invisible.
+\end{enumerate}
+
+See \texttt{docs/superpowers/specs/2026-09-04-storage-framework-design.md} for the
+measurements and for why FUSE, not SAF, is what costs on Android.
+
+\subsection{\texorpdfstring{Listening analytics (\texttt{core/src/db\_stats.cpp}, \texttt{core/include/core/stats.h})}{Listening analytics (core/src/db\_stats.cpp, core/include/core/stats.h)}}\label{listening-analytics-coresrcdb_statscpp-coreincludecorestatsh}
+
+\texttt{play\_events} is the \textbf{only stored truth} about listening --- one row per
+listen, opened when a track reaches the transport and closed when it leaves.
+Nothing writes a derived counter anywhere, so no aggregate can drift out of
+step with the log. Play counts, rankings and histograms are all computed on
+demand from it.
+
+These things are load-bearing and easy to undo by accident:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Keyed on \texttt{trackKey()}, never on \texttt{file\_path}.} A path is rewritten
+  whenever a folder is renamed, and history keyed on it orphans silently and
+  unrecoverably. \texttt{file\_path} rides along as \emph{provenance} --- which copy of the
+  track actually played --- but it is not the identity.
+\item
+  \textbf{\texttt{utc\_offset\_min} is stored per event, not derived at query time.} "What
+  hour do you listen at" is a question about local clocks; deriving it later
+  smears every answer across a daylight-saving change or a move between
+  timezones. \texttt{stats\_test} pins this with two events at one UTC instant and
+  two offsets.
+\item
+  \textbf{\texttt{start\_cause} cannot be recovered after the fact.} A track the listener
+  \emph{chose} says far more about taste than one that merely played next, which
+  is why it is recorded rather than inferred --- and why \texttt{onNext()}\textquotesingle s seamless
+  path has to bank its own outgoing event before handing off to the gapless
+  coordinator (otherwise a listener\textquotesingle s skip logs as an ordinary advance).
+\item
+  \textbf{Every join to \texttt{tracks} goes through \texttt{TRACK\_REP}, never straight on
+  \texttt{track\_key}.} Because \texttt{trackKey()} merges editions and qualities on
+  purpose, \texttt{tracks} holds several rows per key --- so a plain
+  \texttt{JOIN\ tracks\ ON\ track\_key} fans out and counts one listen once per copy on
+  disk. This is not hypothetical: on the test library it read 52 plays where
+  the log held 43, and 27 of 518 track rows shared a key with another. The
+  regression case in \texttt{stats\_test} puts three copies of one track behind one
+  key and asserts no ranking totals more than the log holds.
+\item
+  \textbf{A calendar day is grouped by its LOCAL DATE (\texttt{LOCAL\_DAY}), never by the
+  UTC instant of local midnight.} That instant \emph{moves with the offset}, so
+  grouping on it splits one calendar day into two rows whenever the offset
+  changes inside it --- a daylight-saving Sunday, or a day spent flying --- and
+  makes \texttt{Totals::activeDays} count that day twice. \texttt{DayBucket::dayLocal} is
+  therefore a \textbf{local} second, already shifted, always a multiple of 86400:
+  convert it with \texttt{statsCivilFromLocalDay()}, never with \texttt{localtime()}, which
+  would shift it a second time. \texttt{stats\_test} pins both directions --- one
+  calendar day stays one bucket across two offsets, and two genuinely
+  different local dates still split.
+\item
+  \textbf{An album\textquotesingle s identity is title AND artist.} \texttt{topAlbums()} groups on both.
+  Two artists can each have a record called "Live", and grouping on the title
+  alone merged them into one row whose artist column then read as whichever
+  \texttt{MAX()} happened to pick --- a wrong count under a misleading name. Same class
+  of mistake as the fan-out above, in the other direction. \texttt{TopEntry::key}
+  carries the pair joined by U+001F; \texttt{label}/\texttt{subLabel} carry the halves.
+\item
+  \textbf{Calendar arithmetic lives in \texttt{core/src/stats.cpp}, and is pure.} Integer
+  math (Hinnant\textquotesingle s civil algorithms), no \texttt{\textless{}ctime\textgreater{}}, no TZ database consulted
+  behind its back --- which is the only reason \texttt{rangeFor()}\textquotesingle s "last seven days"
+  can be asserted to land on an exact local midnight. Range presets belong
+  there and not in the GUI, where nothing can test them.
+\end{enumerate}
+
+\subsection{\texorpdfstring{The AutoEQ catalogue (\texttt{eq\_profiles.json}, \texttt{tools/eq\_index/})}{The AutoEQ catalogue (eq\_profiles.json, tools/eq\_index/)}}\label{the-autoeq-catalogue-eq_profilesjson-toolseq_index}
+
+8850 profiles over \textbf{6033 headphone models}, generated from an AutoEq checkout
+by \texttt{tools/eq\_index/build\_eq\_index.py} --- which lives here now precisely because
+a 5 MB shipped asset whose generator was in a different project is an asset
+nobody can reproduce or check.
+
+\textbf{A model has several measurements and the app shows one, the same one
+autoeq.app shows.} AutoEq ranks its sources by measured unit-to-unit standard
+deviation in a 50-entry list, \texttt{ResultPath.priorities}
+(\texttt{dbtools/update\_result\_indexes.py}), with oratory1990 first in all three form
+factors; its website emits its JSON in that order and its dropdown keeps the
+first of each repeated label. We read that list \textbf{out of the AutoEq checkout}
+rather than copying it, stamp each profile with its \texttt{rank}, and emit the file
+sorted \texttt{(name,\ rank)}. So the first row of a name IS the recommended
+measurement, \texttt{eqRefilter()}\textquotesingle s Best-only view is a take-first-of-run, and
+nothing sorts 8850 entries at startup. Verified against AutoEq\textquotesingle s own
+\texttt{results/README.md}: \textbf{6032 of 6032 models agree.}
+
+Three things here are load-bearing:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Nothing is hidden from the DATA, only from the default view.} \texttt{Best\ only}
+  toggles to \texttt{Every\ source}, which is what the website\textquotesingle s \texttt{all} button does ---
+  "which measurement" is a real question for someone who owns a rig or
+  disagrees with a target. In that view the row label gains \texttt{·\ \textless{}source\textgreater{}} and
+  the rig, because otherwise it is unreadable: 3036 rows of the old catalogue
+  shared an identical on-screen label with another row.
+\item
+  \textbf{The rig is part of the directory name and must be split out of it.} AutoEq
+  stores \texttt{results/\textless{}source\textgreater{}/\textless{}rig\textgreater{}\ \textless{}form\textgreater{}/\textless{}model\textgreater{}/} --- \texttt{711\ in-ear},
+  \texttt{HMS\ II.3\ over-ear}. The previous generator looked for a path component that
+  was exactly a form, so 2827 profiles (33\%) shipped with \textbf{no form at all},
+  and two rigs of one form collided onto one key where whichever sorted first
+  won --- AutoEq\textquotesingle s accuracy ranking silently replaced by alphabetical order.
+  \texttt{split\_form\_rig()} does what AutoEq\textquotesingle s own \texttt{ResultPath.\_\_init\_\_} does.
+\item
+  \textbf{\texttt{(name,\ source,\ form)} is a PERSISTED key} --- \texttt{eq\_assignments} and
+  \texttt{eq\_headphones} store it --- so restoring those missing forms changed it for
+  every crinacle/Rtings/HypetheSonics row. \texttt{findByKey} therefore falls back to
+  \texttt{(name,\ source)}, which recovers a listener\textquotesingle s saved profile instead of
+  dropping it, and makes the next catalogue update non-breaking. Do not remove
+  that fallback.
+\end{enumerate}
+
+\subsection{\texorpdfstring{Driver AutoEQ profiles (\texttt{eq\_headphones})}{Driver AutoEQ profiles (eq\_headphones)}}\label{driver-autoeq-profiles-eq_headphones}
+
+\texttt{eq\_assignments} is keyed by \textbf{device} --- VID:PID, \texttt{"alsa"}, \texttt{"jack"}. That was
+never the real relationship: a DAC has no frequency response, the DRIVERS do, and
+several pairs take turns on one output. So the two tables split the job:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{\texttt{eq\_assignments}} --- which pair is on \emph{this output} right now. Read by
+  \texttt{applyDeviceEq()} on every track start; unchanged in shape.
+\item
+  \textbf{\texttt{eq\_headphones}} --- the listener\textquotesingle s inventory, global across outputs. What
+  the sidebar quick-switcher lists. (Table and method names still say
+  \emph{headphone}; the UI says \textbf{DRIVER\textquotesingle S AUTOEQ}, because the list serves IEMs and
+  speakers too and "drivers" alone would read as an output driver here. Renaming
+  the schema would be a migration bought for nothing.)
+\end{itemize}
+
+Five things here are load-bearing:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{A row is earned, not selected.} \texttt{selectEqProfile()} applies a profile
+  immediately, but \texttt{creditEqHeadphone()} only runs after \texttt{kEqCreditMs} (60 s)
+  of audio that actually reached the DAC. This exists because the list is
+  worthless once a stray click can occupy a row permanently. The gate rides on
+  \texttt{statsMsHeard\_}, which the listening log already accrues every 250 ms --- there
+  is no second timer, and adding one would be the wrong fix.
+\item
+  \textbf{\texttt{eqCreditBaselineMs\_} is not optional.} \texttt{statsMsHeard\_} counts the
+  \emph{track}, so swapping profiles three minutes in would credit the new pair
+  instantly without a baseline taken at selection time.
+\item
+  \textbf{\texttt{creditEqHeadphone()} is two statements, never \texttt{INSERT\ OR\ REPLACE}.}
+  Replacing the row would wipe \texttt{pinned} and \texttt{use\_count}, silently unpinning a
+  pair every time it played --- and the prune would then be free to evict it.
+\item
+  \textbf{\texttt{clearEqProfile()} deletes the \texttt{"global"} assignment as well as the active
+  device\textquotesingle s.} It is the sidebar\textquotesingle s \texttt{No\ AutoEQ} row and the EQ panel\textquotesingle s \texttt{Clear}
+  button, one implementation. \texttt{applyDeviceEq()} runs at EVERY track start and
+  falls back to a \texttt{"global"} row when the device key has none, so clearing only
+  the device key lets such a row put the profile back on the next song --- "off"
+  that un-sticks by itself. Nothing has ever \emph{written} \texttt{"global"}
+  (\texttt{saveEqAssignment} has one call site and it always passes
+  \texttt{getActiveDeviceKey()}), so any such row is legacy.
+\item
+  \textbf{The switcher is a full-page SCENE, and bar A only carries its handle.}
+  The box shows one thing --- the active profile\textquotesingle s NAME (\texttt{No\ AutoEQ} when there
+  is none) --- and touching it opens \texttt{ContentOverlay::EqSwitcher}
+  (\texttt{drawEqSwitcher}), which replaces the content area with full-width rows:
+  \texttt{No\ EQ}, the profile on trial, the saved pairs in their stored order, then
+  \texttt{All\ profiles…} into the EQ panel. A pick applies and closes, touching the
+  box again closes it, and so does Escape or any bar A navigation. It replaced
+  a list that unfurled ALONG bar A, where every profile got a segment the size
+  of a filter letter and a name drew as \texttt{S...} --- sideways, in the horizontal
+  layout. The discreet \texttt{×} that used to mean \emph{no profile} is gone with it:
+  \texttt{No\ EQ} is a row in the scene now, where it can say so in words. Order is
+  still pinned → most-used → most-recent (\texttt{loadEqHeadphones}).
+\item
+  \textbf{Bar A navigation closes whatever scene is open.} The \texttt{closeOverlay()} at
+  the top of the Playlists, Settings and filter branches is not tidiness: a
+  filter tap under an open scene changed the grid while the scene stayed drawn
+  over it, so the change was real and invisible. It is a no-op when nothing is
+  open.
+\end{enumerate}
+
+The prune keeps 12 unpinned rows; pinned rows are exempt and are not counted
+against that budget. Pinning and removing happen only in the EQ panel\textquotesingle s
+\texttt{My\ Drivers} tab --- the EqSwitcher scene is a switcher and nothing else, its
+\texttt{No\ EQ} row being a switch position rather than an edit.
+
+\subsubsection{Schema versioning}\label{schema-versioning}
+
+Two mechanisms in \texttt{db.cpp}, with a strict division of labour:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{\texttt{MIGRATIONS{[}{]}}} --- blind \texttt{ALTER\ TABLE\ ...\ ADD\ COLUMN}, fired one statement
+  at a time with errors ignored, because a re-run failing with "duplicate
+  column name" \emph{is} the "already applied" signal. Right for adding a column
+  and nothing else. \textbf{Never fold these into \texttt{SCHEMA}}: \texttt{sqlite3\_exec} stops a
+  multi-statement string at the first error, so one expected failure would
+  silently skip everything after it.
+\item
+  \textbf{\texttt{SCHEMA\_STEPS{[}{]}}} --- one-shot data work, gated on \texttt{PRAGMA\ user\_version},
+  each step in its own transaction. Re-running the \texttt{play\_history} backfill
+  would duplicate the entire listening log on every launch, which is exactly
+  what the version guard exists to prevent. Version 1 is the baseline (the
+  schema before analytics); a fresh database is stamped current and skips
+  every step.
+\end{itemize}
+
+\subsubsection{Documented gaps}\label{documented-gaps}
+
+\begin{itemize}
+\tightlist
+\item
+  Only Vorbis comments are read, so \textbf{MP3s carry no genre and no year} ---
+  nothing parses ID3 yet. \texttt{topGenres()} excludes empty genres rather than
+  bucketing them as "Unknown", which would otherwise top the chart meaning
+  nothing.
+\item
+  \textbf{The scanner indexes \texttt{.flac}, \texttt{.wav} and \texttt{.mp3}} (MP3 since 2026-12-19:
+  \texttt{quickParseMP3()} in \texttt{core/src/library.cpp} reads ID3v2.3/2.4 + ID3v1 with
+  bounded reads, duration from Xing/Info/VBRI or bitrate; pinned by
+  \texttt{core/tests/mp3\_scan\_test.cc}). MP3 tracks carry \texttt{bitDepth\ =\ 0} on purpose
+  (lossy audio has no honest bit depth; the quality badge stays empty). \texttt{.dsf}/
+  \texttt{.dff} are still not indexed (see TODO.md).
+\item
+  \texttt{topAlbums}/\texttt{topArtists}/\texttt{topGenres} need the join to \texttt{tracks}, so a track
+  deleted from the library drops out of \emph{those} rankings. Its plays survive
+  everywhere else, including \texttt{topTracks} --- that is the one place a deletion
+  costs history, and it is asserted in \texttt{stats\_test}.
+\item
+  \texttt{play\_history} and \texttt{track\_stats} are left on disk untouched, with no
+  writers. They are the only remaining copy of the pre-migration aggregates,
+  and a migration nothing can be checked against is one nobody can trust.
+\item
+  \texttt{StartCause::Shuffle} has no producer yet --- the app has no shuffle.
+  (\texttt{StartCause::Playlist} DOES have one now: the Playlists panel, see below.)
+\end{itemize}
+
+\subsection{\texorpdfstring{Playlists (\texttt{drawPlaylistSection} in \texttt{gui/src/player\_view.cc})}{Playlists (drawPlaylistSection in gui/src/player\_view.cc)}}\label{playlists-drawplaylistsection-in-guisrcplayer_viewcc}
+
+The consumer of the generated-playlist queries. Three lists --- Heavy Rotation,
+Forgotten Favourites, Never Heard --- behind one sidebar row.
+
+\textbf{It is a SECTION, not a panel.} \texttt{PlayerWindow::NavSection} says which of the
+seven sidebar rows is showing; Albums/EPs/Singles/Compilations/Live/Remixes are
+one section over six release types (\texttt{albumTypeFilter\_}), Playlists is the
+other. That row order is deliberate and is NOT the enum\textquotesingle s order (the enum is
+frozen by the \texttt{albums} table); it lives in \texttt{recalcLayout()}. It draws into
+the same content area with the same two levels the album section has --- a grid
+of tiles, then one of them opened full-page --- and everything outside that area
+keeps working.
+
+It used to be \texttt{SettingsPanel::Playlists}, borrowing the settings overlay. Do
+not put it back: the panel dispatchers (\texttt{onPanelClick}/\texttt{onPanelMouseMove}/
+\texttt{onPanelWheel}/\texttt{onPanelKeyDown}) divert every event before the sidebar or the
+transport bar is hit-tested, so while a playlist was up you could not click
+Singles, could not click Settings, and could not press Space to stop the music.
+Deliberately NOT another \texttt{AlbumTypeFilter} value either --- that enum is cast
+straight to \texttt{Album::ReleaseType}, and a value with no release type behind it
+would empty \texttt{gridIndices\_}, which \texttt{nextAlbumInSection()} also reads.
+
+A tile\textquotesingle s artwork is generated (\texttt{drawPlaylistTileArt}): for an ordered list a
+2×2 mosaic of its top entries\textquotesingle{} covers, \textbf{quadrant 1 = top-right = first place},
+then anticlockwise; the fourth quadrant is the fourth record\textquotesingle s cover at exactly
+four, and a fade to black past that. Covers are distinct RECORDS, not rows.
+Unordered lists get a flat treatment instead (custom image / solid colour /
+gradient --- Never Heard is generated, so it gets the gradient).
+
+Two more things here are load-bearing:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  \textbf{\texttt{neverHeard()} takes \texttt{limit\ =\ 0} meaning UNLIMITED}, the opposite of every
+  other query in \texttt{Db}, where \texttt{limit\ \textless{}=\ 0} returns nothing. The call sites use
+  separate named constants precisely so a later edit cannot collapse the two
+  conventions into one shared variable.
+\item
+  \textbf{Every manual track pick calls \texttt{clearQueue()} first.} Without it
+  \texttt{queueActive()} stays true after the first playlist play, and every later
+  manual choice is logged as \texttt{StartCause::Playlist} --- which \texttt{IS\_AFFINITY}
+  excludes, so the generated lists quietly stop learning from real choices.
+  Nothing crashes; only the history goes wrong.
+\item
+  \textbf{A tile\textquotesingle s \texttt{albums{[}{]}} holds album INDICES, so \texttt{onScanDone()} has to rebuild
+  it.} Every index into \texttt{albums\_} dies on a rescan; a stale one paints some
+  other record\textquotesingle s cover into a rank quadrant, which looks like working art and
+  is simply wrong. \texttt{loadPlaylistCovers()} takes \texttt{albumsMu\_} itself, so it must
+  run outside the scope that just held it --- that lock is not reentrant.
+\end{enumerate}
+
+\texttt{TopEntry} carries no duration, so each row\textquotesingle s key is resolved through
+\texttt{trackKeyIndex\_} once per load under a single \texttt{albumsMu\_} lock --- never per row
+per frame, since that lock is shared with the gapless thread.
+
+\textbf{Playing from a playlist does not move the view.} \texttt{onPlay()} retargets the
+album view at whatever started, but never while the listener is in this
+section: starting a track from a list is not a request to leave the list, and
+the transport bar already says what is playing. \texttt{applyTrackMetadata()} follows
+the same rule at a gapless boundary --- it only re-points the album view when
+that view was already following the music.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{\texorpdfstring{Guided search (\texttt{core/src/facets.cpp}, the sidebar\textquotesingle s search box)}{Guided search (core/src/facets.cpp, the sidebar\textquotesingle s search box)}}\label{guided-search-coresrcfacetscpp-the-sidebars-search-box}
+
+The box does \textbf{not} parse a sentence. The listener types, the app offers
+values that exist in \emph{this} library, and an accepted suggestion becomes a
+\textbf{chip}:
+
+\begin{verbatim}
+[ Björk ]  AND  [ 1990–1999 ]  AND  [ 24-bit ]
+\end{verbatim}
+
+Chips of the same \textbf{group} OR together, chips of different groups AND. The
+listener never picks the connective --- \texttt{matches()} applies it and the UI only
+\emph{draws} the word \texttt{sameGroup()} implies. Year and Decade are deliberately one
+group: both answer "when".
+
+What is load-bearing:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Two kinds of nothing, and they must not be confused.} A value present
+  nowhere in the library is never suggested at all; a value present but not
+  \emph{alongside the chips already placed} IS suggested, \textbf{disabled}, and can
+  name the chip that killed it. \texttt{"24-bit\ (0)"} alone cannot tell those two
+  apart --- which is exactly the confusion the split exists to remove. Both
+  rules are asserted in \texttt{core/tests/facets\_test.cc}.
+\item
+  \textbf{A suggestion is counted against the chips NOT in its own group}
+  (\texttt{withoutGroup()}). Counting it against its own siblings would make picking
+  one option grey out all the alternatives to it, which is backwards.
+\item
+  \textbf{\texttt{explainEmpty()} blames the CONSTRAINT, not the wish.} The last chip is
+  the subject of the sentence (it is what the listener just asked for); the
+  culprit is whichever \emph{earlier} chip, removed, brings results back. So the
+  screen reads "No 24-bit in 1990s --- your 24-bit releases are from 2002
+  onward", never "24-bit matched nothing". When no single removal helps, the
+  combination itself is impossible and it says so.
+\item
+  \textbf{The suggestions come from the WHOLE library, never from the section on
+  screen.} Asking for "1990s" while Singles is open is a question about the
+  library; filtering the menu by the open tab would hide most of the answer
+  and report counts that mean nothing.
+\item
+  \textbf{A chip is indivisible.} Backspace on an empty box takes the last chip
+  back \emph{whole} --- deleting it letter by letter would pass through half-values
+  that were never valid queries. Tab and Enter both accept, because the box
+  behaves like a completion field.
+\item
+  \textbf{\texttt{albumYear()} is derived and 0 means UNKNOWN.} \texttt{Album} carries no year;
+  it is the modal non-zero \texttt{Track::year}. Nothing reads ID3, so an MP3-only
+  album genuinely has none --- it must render as "Unknown" and never as 1970.
+\item
+  \textbf{The grid filter matches ANY member of a variant group}
+  (\texttt{rebuildGridIndices()}), for the same reason search always has: grouping
+  must not HIDE a result whose track title only exists on the variant sitting
+  behind the tile.
+\item
+  \textbf{\texttt{facets.cpp} links nothing.} Not even \texttt{variants.cpp}. It reads
+  \texttt{Album}/\texttt{Track} as plain data, which is what lets the Android build consume
+  the search unchanged.
+\item
+  \textbf{\texttt{normalize()} is the ONE definition of "matches by name"} --- the
+  suggestions and \texttt{rebuildGridIndices()}\textquotesingle s live filter both go through it.
+  They did not always: the grid used to compare raw bytes, so typing \texttt{bjork}
+  offered Björk as a chip while simultaneously filtering the grid to nothing.
+  The needle is normalized once per rebuild, never per album.
+\end{enumerate}
+
+\subsubsection{\texorpdfstring{Why \texttt{suggest()} is shaped the way it is}{Why suggest() is shaped the way it is}}\label{why-suggest-is-shaped-the-way-it-is}
+
+It runs on the UI thread on \textbf{every keystroke}, so its cost is a UI
+property, not an implementation detail. It was quadratic (measured: 344 ms per
+keystroke at 2000 albums, 1443 ms at 4000, from re-deriving each album\textquotesingle s
+year/quality/genre once per \emph{candidate}). Three things keep it linear, and all
+three are easy to undo by accident:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{\texttt{Facts} is derived once per album.} The public \texttt{matches()} is a one-album
+  adapter over the same internal matcher the fast path uses --- deliberately, so
+  there is no second implementation that could drift from it and make the grid
+  and the counts beside it disagree.
+\item
+  \textbf{Counting is bucketed, one library pass per chip GROUP.} For every kind
+  except Name a chip test is an equality on one derived value, so an album
+  contributes to exactly one candidate of that group --- two in the Year/Decade
+  group, which is why those two kinds share a group \emph{and} share a pass. Going
+  back to "one full library scan per candidate" is what made it quadratic.
+\item
+  \textbf{Name candidates are CAPPED (\texttt{kMaxNameCands}), and that is a real
+  narrowing.} A fuzzy match cannot be bucketed, and one common letter typed
+  into a large library matches most artists and most titles. The cap keeps the
+  best matches by how well they match what was typed (prefix beats middle,
+  shorter label beats longer, ties alphabetically) --- and the survivors are the
+  only rows built, because a row whose count was never computed would render as
+  "exists but blocked", the one thing a disabled row is supposed to mean.
+\end{itemize}
+
+\texttt{explainEmpty()} walks the library once per chip, and the GUI\textquotesingle s
+\texttt{searchEmptyReason()} calls it again per blocked suggestion row --- up to nine
+scans. It used to run \textbf{every frame} the grid was empty; the sentence is now
+cached behind \texttt{markSearchEmptyDirty()}, the same pattern as the EQ panel\textquotesingle s
+header lines. \texttt{refreshSuggestions()} is the funnel that invalidates it;
+\texttt{onScanDone()} marks it separately, since a rescan changes the answer with
+nothing typed.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{\texorpdfstring{Audio engine (\texttt{framework/audio\_engine/})}{Audio engine (framework/audio\_engine/)}}\label{audio-engine-frameworkaudio_engine}
+
+\textbf{\texttt{UsbAudioDriver}} (\texttt{framework/audio\_engine/backends/usb/usb\_audio.h}) --- the
+primary, bit-perfect path on both platforms:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{UsbAudioDriver driver}\OperatorTok{;}
+\NormalTok{driver}\OperatorTok{.}\NormalTok{open}\OperatorTok{(}\BaseNTok{0x32BB}\OperatorTok{,} \BaseNTok{0x0004}\OperatorTok{);}   \CommentTok{// Hiby FC4: VID=0x32BB PID=0x0004}
+\NormalTok{driver}\OperatorTok{.}\NormalTok{parseDescriptors}\OperatorTok{();}
+\NormalTok{driver}\OperatorTok{.}\NormalTok{configure}\OperatorTok{(}\DecValTok{44100}\OperatorTok{,} \DecValTok{2}\OperatorTok{,} \DecValTok{16}\OperatorTok{);}
+\NormalTok{driver}\OperatorTok{.}\NormalTok{start}\OperatorTok{();}
+\NormalTok{driver}\OperatorTok{.}\NormalTok{writeFloat32}\OperatorTok{(}\NormalTok{pcmData}\OperatorTok{,}\NormalTok{ numSamples}\OperatorTok{);}  \CommentTok{// call from the decode loop}
+\NormalTok{driver}\OperatorTok{.}\NormalTok{stop}\OperatorTok{();}
+\NormalTok{driver}\OperatorTok{.}\NormalTok{close}\OperatorTok{();}
+\end{Highlighting}
+\end{Shaded}
+
+\texttt{open(vid,\ pid)} is the same signature on Windows and Linux (both go through
+libusb/libusbK); this app wires it into \texttt{PlayerWindow::onPlay()} via the
+\texttt{AudioOutput} interface (\texttt{gui/src/audio\_output.h}) --- see \texttt{UsbAudioOutput}.
+
+\subsubsection{Secondary output backends (Audio Settings panel)}\label{secondary-output-backends-audio-settings-panel}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lll@{}}
+\toprule\noalign{}
+Platform & Secondary backend(s) & Adapter \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Windows & WASAPI (shared/exclusive) & \texttt{gui/src/wasapi\_output.hh/.cc} \\
+Linux & ALSA (system default device) & \texttt{gui/src/os/alsa\_output.hh/.cc} --- wraps \texttt{AlsaSink} \\
+Linux & JACK (auto-connects to physical outputs) & \texttt{gui/src/os/jack\_output.hh/.cc} --- wraps \texttt{JackSink} \\
+Linux & Bluetooth A2DP (our own BlueZ endpoint) & \texttt{gui/src/os/bt\_output.hh/.cc} --- wraps \texttt{ae::BluetoothSink} \\
+\end{longtable}
+}
+
+ALSA/JACK/Bluetooth are only compiled in when \texttt{audio\_engine}\textquotesingle s own CMake found
+their dev headers (\texttt{ae\_alsa}/\texttt{ae\_jack}/\texttt{ae\_bluetooth} targets exist) ---
+\texttt{gui/CMakeLists.txt} checks \texttt{if(TARGET\ ae\_alsa)} and defines
+\texttt{MATRIX\_HAVE\_ALSA}/\texttt{MATRIX\_HAVE\_JACK}/\texttt{MATRIX\_HAVE\_BLUETOOTH} accordingly, so
+the Audio Settings panel only ever offers backends this build actually has.
+
+\subsubsection{\texorpdfstring{Bluetooth A2DP on Linux (\texttt{AudioBackend::Bluetooth})}{Bluetooth A2DP on Linux (AudioBackend::Bluetooth)}}\label{bluetooth-a2dp-on-linux-audiobackendbluetooth}
+
+We register \textbf{our own} \texttt{org.bluez.MediaEndpoint1} as an A2DP source, negotiate
+SBC ourselves, encode in-process with libsbc, and write RTP packets to the
+AVDTP socket. Not a client of PipeWire\textquotesingle s A2DP --- the same move the USB backend
+makes against the OS mixer, for the same reason: a sound server\textquotesingle s codec switch
+means the samples reach the radio through its resampler, its mixer and its
+volume stage.
+
+The engine half is \texttt{framework/audio\_engine/backends/bluetooth/}, in four files
+that each do one thing: \texttt{a2dp\_sbc} negotiates (PURE, and \texttt{a2dp\_sbc\_test} links
+it alone against capability bytes read off real hardware), \texttt{sbc\_encoder} wraps
+libsbc, \texttt{bluez\_a2dp} reads what BlueZ knows, \texttt{bluez\_endpoint} owns the object
+and the socket, and \texttt{bluetooth\_sink} is where they meet.
+
+Five things here are load-bearing:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{One transport per device, and its owner is whoever registered the endpoint
+  BlueZ configured.} On an ordinary desktop PipeWire takes the headphones the
+  moment they connect, and then this backend cannot have them. That is
+  reported in words --- the device list marks the row \emph{in use by another app},
+  and \texttt{lastError()} names PipeWire --- rather than discovered as silence.
+  Releasing ONE card (\texttt{pactl\ set-card-profile\ bluez\_card.XX\_XX\_…\ off}) does
+  NOT work: measured 3 of 3 failures on PipeWire 1.6.12 / BlueZ 5.88, the
+  transport stays configured with PipeWire\textquotesingle s endpoint, which is registered
+  adapter-wide.
+  The reverse also bites: BlueZ publishes a remote\textquotesingle s SBC endpoints only after
+  the A2DP profile has connected, and PipeWire is normally what connects it.
+  Disable the card in WirePlumber and the speaker is connected but has no
+  endpoints, so it used to vanish from the list. \texttt{listSinks} therefore keeps a
+  connected device whose UUIDs include Audio Sink (\texttt{offersSink}), and
+  \texttt{BluetoothSink::open()} registers our endpoint, calls \texttt{ConnectProfile}
+  itself and waits for the SBC endpoint to appear. \texttt{ConnectProfile} goes out on
+  its OWN short-lived bus connection: BlueZ answers it only after calling
+  \texttt{SelectConfiguration} back on our endpoint, and sending it on the pumped
+  connection under \texttt{busMu\_} deadlocked until BlueZ timed out (25 s).
+  PipeWire must also not register A2DP \emph{source} endpoints, or BlueZ gives it
+  the stream first, so the app drops \texttt{a2dp\_source} from \texttt{bluez5.roles} itself.
+  \texttt{hfp\_ag} must STAY in the roles (measured: without it this speaker\textquotesingle s
+  host-initiated connect fails 3/3 with \texttt{br-connection-create-socket}); instead
+  a \texttt{monitor.bluez.rules} entry disables every \texttt{bluez\_card.*}, so Handsfree
+  cannot be switched to (that tears A2DP down), at the cost of no Bluetooth
+  microphone for other apps while held. An older file of ours is rewritten by
+  \texttt{claim()}:
+  \texttt{gui/src/os/bt\_claim.\{hh,cc\}} writes the WirePlumber drop-in
+  \texttt{matrix-player-bt-release.conf} (first line \texttt{\#\ managed\ by\ Matrix\ Player}, which
+  IS the state: \texttt{btclaim::held()} reads it) and restarts WirePlumber. \textbf{Claim}
+  runs only on Apply with Bluetooth chosen, after the panel\textquotesingle s warning (a 1-2 s
+  audio-server restart; other apps lose Bluetooth output). \textbf{Release} runs when
+  another output is applied, on \texttt{shutdown()}, and at startup if a crash left the
+  file behind with Bluetooth no longer the saved output. Never at launch for a
+  Bluetooth user. No \texttt{disable-lg-audio}-style card hiding is needed, and no
+  manual reconnect: \texttt{BluetoothSink::negotiate()} re-asks BlueZ on open.
+  \texttt{bt\_claim\_test} covers the pure half (path, contents, marker).
+\item
+  \textbf{\texttt{Acquire()} must go out on the connection that registered the endpoint.}
+  BlueZ authorises the transport by the registrant\textquotesingle s unique name. That is why
+  \texttt{bluez\_endpoint.cpp} pumps the bus with \texttt{poll()} under a mutex instead of the
+  one-line \texttt{sd\_bus\_wait()}: the loop has to be able to give the connection up.
+\item
+  \textbf{\texttt{SelectConfiguration} is only asked during profile connect}, so changing
+  the rate means \texttt{DisconnectProfile} + \texttt{ConnectProfile}
+  (\texttt{BluetoothSink::negotiate}). It deliberately does NOT do that when the
+  current configuration already matches --- otherwise every track boundary in an
+  album at one rate would drop the stream.
+\item
+  \textbf{The pacing is ours and it lives on the decode thread.} An A2DP socket has
+  no clock, so \texttt{write()} sleeps to stay \texttt{kBufferAheadMs} (400 ms) ahead and no
+  further --- the same trade \texttt{AlsaSink}\textquotesingle s blocking \texttt{snd\_pcm\_writei} makes, and
+  the reason there is no writer thread and no second ring to get wrong on
+  \texttt{flush()}. 120 ms was tried first and was too thin: a stall longer than the
+  cushion was heard as a brief stop every \textasciitilde30 s. Cushion-empty events log as
+  \texttt{underrun\ \#N}; a gap with no such line is the radio, not this buffer.
+  \textbf{How to prove a gap} (do this before guessing): \texttt{bt\_stream\_probe\ \textless{}MAC\textgreater{}\ -\/-seconds\ 120\ -\/-verify} streams a known tone with no decoder/UI and prints
+  per-second worst-case telemetry (caller gap, sleep lateness, send time,
+  socket queue, cushion); \texttt{scripts/linux/bt-capture.sh} records the HCI trace
+  and RSSI on the same clock. \texttt{-\/-stall\ 600@15} proves the instrument. It found
+  the real cause of the \textasciitilde30 s dropouts: RTP timestamps/pacing used a
+  truncated frame duration (127 samples per SBC frame instead of 128), so
+  audio was sent 0.78\% fast and the speaker\textquotesingle s buffer overflowed. Samples per
+  frame is now \texttt{codeSize()/(2*channels)}; \texttt{-\/-verify} asserts zero timestamp
+  errors.
+  \textbf{Start order matters:} \texttt{onPlay()} starts the decoder BEFORE
+  \texttt{output\_-\textgreater{}start()}, and \texttt{BtOutput} has no ring, so anything written before
+  the transport is acquired is refused. A decoder runs far faster than real
+  time, so a manually started track began \textasciitilde10 s in. \texttt{BtOutput::configure()}
+  therefore acquires the transport itself (\texttt{start()} is then a no-op), and
+  \texttt{BluetoothSink::write()} logs once if it is ever called before \texttt{start()}.
+\item
+  \textbf{This is the one output that cannot be bit-perfect, and it says so three
+  times.} \texttt{strictBitperfect} is refused outright, \texttt{getConfiguredBits()}
+  answers 16 (SBC\textquotesingle s input is S16), and \texttt{wireFormat()} names the codec and the
+  bitpool. The signal chain therefore reports the truncation and the encode
+  instead of drawing a chain that stops at the socket.
+\end{enumerate}
+
+\texttt{getActiveDeviceKey()} returns \texttt{a2dp:\textless{}MAC\textgreater{}} here, the \textbf{same key the Android
+side produces}, so one AutoEQ profile follows a pair of headphones across the
+phone and the desktop.
+
+Bring-up tools, both Debug-only and both needing real hardware:
+\texttt{list\_bluetooth\_sinks} (what BlueZ knows and what we would negotiate) and
+\texttt{play\_wav\_to\_bluetooth\ \textless{}MAC\textbar{}name\textgreater{}\ \textless{}in.wav\textgreater{}} (a 16-bit WAV, encoded and streamed
+by us). LDAC (\texttt{libldacBT\_enc}) and aptX (\texttt{libfreeaptx}) slot in beside
+\texttt{a2dp\_sbc} behind the same two functions and are not built yet.
+
+Three things about switching between them are load-bearing:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{A backend is closed by NAME, never by a destructor.}
+  \texttt{applyAudioSettingsPanel()} and \texttt{shutdown()} call \texttt{output\_-\textgreater{}stop()} +
+  \texttt{output\_-\textgreater{}close()} and then \texttt{reset()}. Leaving it to \texttt{unique\_ptr}\textquotesingle s
+  assignment ran a whole backend\textquotesingle s teardown inside a Wayland click callback,
+  and switching JACK → ALSA there killed the app outright. \texttt{onStop()} alone is
+  not enough --- it stops the output and never closes it.
+\item
+  \textbf{A JACK client handle can die while the pointer still looks fine.} When
+  the server goes, libjack frees the client object; \texttt{client} is then dangling,
+  every \texttt{if\ (client)} guard still passes, and the next \texttt{jack\_*} call jumps
+  through a freed vtable. \texttt{JackSink::live()} is the only legal way to reach
+  that handle and deliberately \textbf{leaks} it once \texttt{serverGone} is set --- read
+  its comment before "fixing" the missing \texttt{jack\_client\_close()}.
+  \texttt{jack\_on\_shutdown} is registered in \texttt{open()}, not \texttt{start()}, because a
+  client opened only to enumerate ports (which the settings panel does) must
+  learn about it too.
+\item
+  \textbf{An audio failure must reach the screen.} It goes through
+  \texttt{audioNotice\_} (§8.7 of \texttt{UI\_DESIGN\_SYSTEM.md}) carrying
+  \texttt{AudioOutput::lastError()} --- the driver\textquotesingle s own words. \texttt{Host::showErrorMessage}
+  is stderr-only on Linux and is the log-side companion, not the report. And
+  stderr only survives because \texttt{openLogFile()} \texttt{dup2}s it onto stdout\textquotesingle s
+  descriptor: opening the same log path twice gave the two streams independent
+  offsets, and stdout\textquotesingle s writes silently erased every \texttt{{[}AlsaSink{]}}/\texttt{{[}JackSink{]}}
+  line.
+\end{enumerate}
+
+\subsubsection{Tested device}\label{tested-device}
+
+\begin{itemize}
+\tightlist
+\item
+  Hiby FC4 --- VID \texttt{0x32BB}, PID \texttt{0x0004}, UAC2, High-Speed USB
+\item
+  Windows: MI\_00 (interface 0) must have \textbf{libusbK} bound via Zadig
+\item
+  Linux: no driver \emph{binding} needed (libusb talks to the kernel\textquotesingle s usbfs
+  directly, and \texttt{UsbAudioDriver::open()} auto-detaches \texttt{snd-usb-audio} itself ---
+  don\textquotesingle t blacklist the module), but the device node \textbf{does} need permissions:
+  \texttt{/dev/bus/usb/*} is root:root 0664, so a normal user can\textquotesingle t open it
+  read-write and the USB backend fails with \texttt{LIBUSB\_ERROR\_ACCESS}. Install
+  \texttt{scripts/linux/70-matrix-player-usb.rules} (one-time, needs root once --- see
+  the header comment in that file); adding another DAC is one line there.
+\item
+  Supports: 44.1k--768kHz PCM, 16/24/32-bit, DSD native (alt=4)
+\end{itemize}
+
+\subsubsection{DoP (DSD-over-PCM)}\label{dop-dsd-over-pcm}
+
+The packing itself is already implemented --- not a \texttt{UsbAudioDriver} method.
+It happens one layer up, at the decoder: \texttt{DsdPackager::packDop}
+(\texttt{framework/audio\_engine/core/dsp/dsd/dsd\_packager.h}, called from
+\texttt{backends/dsd/dsd\_decoder.cpp}) produces pre-packed DoP bytes, which flow
+straight through \texttt{UsbAudioSink::write()}\textquotesingle s existing raw-passthrough branch
+(\texttt{backends/usb/usb\_sink.cpp}) --- the same path any other pre-packed PCM takes.
+\texttt{UsbAudioDriver} itself needs no DoP-specific method, and \texttt{core/src/decoder.cpp:203}
+already instantiates \texttt{ae::DsdDecoder} for DSD magic bytes.
+
+What\textquotesingle s still genuinely missing is one layer further up: the library
+\textbf{scanner} (\texttt{core/src/library.cpp}) does not index \texttt{.dsf}/\texttt{.dff} at all, so
+no DSD track is ever discovered and no file ever reaches the decoder this
+way --- that\textquotesingle s why \texttt{hasDsd} is hardcoded \texttt{false}
+(\texttt{core/src/library.cpp:66}). See TODO.md\textquotesingle s "MP3 and DSD are not indexed at
+all" item; that\textquotesingle s the real remaining gap, not a missing \texttt{writeDop()}.
+
+\subsubsection{Reference EQ signal chain}\label{reference-eq-signal-chain}
+
+Full detail in \texttt{docs/ref\_eq\_pipeline.md}: Reference EQ (the non-bit-perfect
+playback mode) runs biquads in 64-bit double precision, then quantizes to
+int32 exactly once --- before soxr resampling if the device rate differs from
+the source, never before it --- to avoid a second rounding error. Bit-perfect
+mode is unrelated to this path and aborts outright on any format mismatch
+rather than resampling.
+
+The DSP primitives it rests on live in \texttt{framework/audio\_engine/core/dsp/}:
+\texttt{eq\_processor.h} (cascade, SSE2/NEON stereo, no FMA), \texttt{dither.h}
+(\texttt{ae::TpdfQuantizer}), and \texttt{round.h} (exact inline \texttt{llround}/\texttt{lrint}
+replacements --- both are libm \emph{calls} otherwise, once per sample). All of it is
+pinned by \texttt{dsp\_null\_test}.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{\texorpdfstring{GUI engine (\texttt{framework/vk\_canvas/})}{GUI engine (framework/vk\_canvas/)}}\label{gui-engine-frameworkvk_canvas}
+
+The GUI is \textbf{entirely vk\_canvas-rendered} --- no native OS controls anywhere in
+the app (the four settings panels, described below, replaced the last native
+Win32 dialogs). \texttt{player\_view.cc} draws through \texttt{Canvas} (rect/text/image
+primitives, MSDF text) and never allocates a raw window/control itself --- the
+real window, message pump, and monitor queries live behind \texttt{Host}
+(\texttt{framework/app\_shell/host.hh}).
+
+\subsubsection{\texorpdfstring{The application shell (\texttt{framework/app\_shell/})}{The application shell (framework/app\_shell/)}}\label{the-application-shell-frameworkapp_shell}
+
+\textbf{The Host seam and all three of its implementations are not in this repository
+any more} --- they are a first-party library, because they are not about music.
+Read \texttt{framework/app\_shell/CLAUDE.md}; what follows is only what a reader of THIS
+app needs.
+
+\texttt{PlayerWindow} implements \texttt{AppView} (\texttt{app\_shell/app\_view.hh}) and calls
+\texttt{host\_-\textgreater{}} for anything OS-real. \texttt{Host::pump()} dispatches back into those
+\texttt{on*()} methods, so \texttt{player\_view.cc}\textquotesingle s layout/drawing/hit-testing is identical
+on all three platforms.
+
+Three couplings had to be cut for that seam to be a library, and each left a
+shape here worth knowing:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{\texttt{AppEvent} and \texttt{TimerId} are declared in \texttt{player\_view.hh} now}, not in
+  \texttt{host.hh}, and travel through \texttt{Host} as plain \texttt{int}. \texttt{PlayerWindow::\ onAppEvent()} is the ONE place either is decoded --- that switch used to be
+  written out four times over, once per backend plus once in \texttt{ui\_capture}.
+\item
+  \textbf{\texttt{create()} registers this app\textquotesingle s hotkeys} (\texttt{host\_-\textgreater{}registerHotkey(id,\ \textquotesingle{}F\textquotesingle{})}, seven of them, right after \texttt{host\_-\textgreater{}init()}), and \texttt{onHotkey()} turns
+  an id into a \texttt{SnapEdge}. Both hosts used to hold the Alt+F/J/C/U/G/H/L table
+  themselves. \texttt{hotkey\_ids.hh} stays in \texttt{gui/src}, which is the point.
+\item
+  \textbf{\texttt{onHostReady()} is where the launch argument becomes a music root.}
+  \texttt{AndroidHost} used to read the intent\textquotesingle s \texttt{"scan\_root"} extra and call
+  \texttt{commitAddFolder()} itself; now it is TOLD that key by \texttt{android/src/main.cc}
+  and merely states the string through \texttt{Host::launchArgument()}.
+\end{enumerate}
+
+\textbf{Two rules this seam enforces, both learned by crashing on a phone:}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Nothing decided before \texttt{pump()} may be trusted after it.} \texttt{pump()} is
+  where a platform delivers "your surface is gone" (\texttt{APP\_CMD\_TERM\_WINDOW} →
+  \texttt{onSurfaceLost} → \texttt{renderer\_.reset()}). \texttt{run()} caches nothing across that
+  call; it re-tests \texttt{renderer\_} after it. A \texttt{bool\ canDraw} computed before the
+  pump and used after it segfaulted on the first launch that hid the system
+  bars, because hiding them recreates the window.
+\item
+  \textbf{\texttt{safeInsets()} is the CUTOUT and never a system bar.} A bar is software
+  and gets hidden (\texttt{enable\_immersive}); insetting for one that is not on
+  screen leaves a permanent empty strip. A cutout is glass. \texttt{recalcLayout()}
+  applies it in exactly one place --- the three frame rects --- and everything
+  else derives from those.
+\end{enumerate}
+
+\textbf{Mouse back/forward} (the two thumb buttons) reach \texttt{PlayerWindow::onNavBack()}
+/ \texttt{onNavForward()} from both hosts. Windows needs only \texttt{windows\_host.cc}
+(now \texttt{app\_shell/os/win32\_host.cc}), but Linux needed the vk\_canvas submodule: \texttt{PointerEvent::\ button} only knew left/right/middle, so \texttt{input.hh} gained \texttt{3\ =\ back,\ 4\ =\ forward} and \texttt{wayland\_display.cc} gained the \texttt{BTN\_SIDE}/\texttt{BTN\_EXTRA} mapping.
+That is a submodule change --- commit it with \texttt{git\_wrapper}, which pushes
+submodules before the parent.
+
+\textbf{What has no Wayland equivalent, by design} (documented narrowing, not a
+silent gap): the hotkeys this app registers (Alt+F/J/C/U/G/H edge-snap) become
+system-wide \texttt{RegisterHotKey} calls on Windows but focused-window-only checks on
+Linux (no cross-compositor equivalent); \texttt{adaptToCurrentMonitor()}/
+\texttt{snapToEdge()} are no-ops on Linux (Wayland clients cannot query "which
+monitor" or reposition themselves).
+
+\textbf{Alt+L is NOT in that list any more}, and that is the point of the
+orientation work: it used to ask the compositor for a window size and wait for
+an asynchronous \texttt{configure}, which is why it felt slow on KDE. It now flips a
+layout the app draws itself, and needs nothing from the OS.
+
+\subsubsection{\texorpdfstring{The frame: two symmetric bars (\texttt{ui\_orientation.hh}, \texttt{rail\_layout.hh})}{The frame: two symmetric bars (ui\_orientation.hh, rail\_layout.hh)}}\label{the-frame-two-symmetric-bars-ui_orientationhh-rail_layouthh}
+
+The GUI is \textbf{two bars of one thickness facing each other, with the content
+centred between them}. Bar A is navigation, bar B is the transport. That
+thickness is \texttt{space(130)} --- the transport bar\textquotesingle s own height, the value this app
+has always drawn its now-playing strip at.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lll@{}}
+\toprule\noalign{}
+& bar A (navigation) & bar B (transport) \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Vertical & top & bottom \\
+Horizontal & left & right \\
+\end{longtable}
+}
+
+\textbf{Horizontal is Vertical rotated 90° counter-clockwise, and that is enforced,
+not intended.} \texttt{computeRailLayout()} places everything along the bar\textquotesingle s long
+axis and maps to window rects in exactly one function; \texttt{rail\_layout\_test}
+asserts the two orientations are that rotation of each other rect by rect, so
+an edit that special-cases one of them fails the test. Bar B does the same at
+draw time --- everything in it is LAID OUT once for a \emph{wide} bar and mapped
+through \texttt{authored()} in \texttt{drawFrame()}. \textbf{What the turn no longer does is
+rotate glyphs:} it is a coordinate system for placement, and every string in
+bar B is emitted upright (see rule 4).
+
+Five things here are load-bearing:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Orientation is derived, never requested.} It comes from the window\textquotesingle s own
+  width and height. Nothing asks the OS for a size, which is why it works
+  identically on Wayland, Windows and Android --- and why the old \texttt{Alt+L}
+  sluggishness on KDE is gone: that path used to request a fullscreen and wait
+  for an asynchronous \texttt{configure}.
+\item
+  \textbf{The old sidebar was \texttt{space(277)}, 2.1× the bar.} Nothing that lived in it
+  survives at 130 with text, which is why bar A is a rail of \emph{initials}
+  (A E S C L R P) rather than a narrower list of words. \texttt{MATRIX\ PLAYER} has no
+  home in it and is gone.
+\item
+  \textbf{One face on the music page: Computer Modern Regular.} Settings \texttt{S},
+  Find \texttt{F}, and the seven filters \texttt{A\ E\ S\ C\ L\ R\ P} are the same face and
+  weight so the rail does not fight the album grid. They are told apart by
+  \textbf{position} and \texttt{theme.hh}\textquotesingle s colour ladder: Settings DIM 128 (near end),
+  Find SECONDARY 170, filters PRIMARY 242 (far end). Settings vs Singles
+  (both \texttt{S}) is near-end DIM beside the filter-group PRIMARY. Terminus stays
+  inside Settings panels, not on the rail.
+  Find also MOVED, and that is the point of the pass: it sits beside Settings
+  at the near end, two cells and a gap from Albums. It used to be the cell
+  immediately beside Albums, the same size as a filter letter, so a
+  slightly-off tap on the most-used cell opened search --- and opening search
+  collapses every letter.
+\item
+  \textbf{Text is turned only when its LENGTH runs along the bar} --- today that is
+  the AutoEQ profile name in bar A, and nothing else. Bar A\textquotesingle s initials never
+  rotated (a single capital reads the same either way), and since the bar B
+  pass \textbf{nothing in bar B does either}: the now-playing title, which was the
+  one long string there, is gone, and what replaced it is a track ORDINAL ---
+  the same case as an initial. The state tag and the clock are short enough
+  to stand upright too, stacked in three lines.
+  That stack is a MEASUREMENT, not a preference: upright text in the
+  horizontal layout has the bar\textquotesingle s thickness to live in, \texttt{130\ −\ 2×SP\_MD} =
+  \textbf{92 units}, which \texttt{2:34\ /\ 3:14} overruns and \texttt{2:34} does not. For the
+  same reason the DSP tag carries a short form (\texttt{EXACT} / \texttt{EXACT*} /
+  \texttt{ALTERED}) chosen by measuring against that budget --- never by orientation,
+  so a narrower screen serves itself and the vertical layout still shows the
+  full words.
+  \texttt{Canvas} honours \texttt{setRotation()} for text but \textbf{not} for \texttt{image()}, so
+  nothing in either bar may depend on a rotated bitmap; the transport artwork
+  is square and needs none. The three transport buttons are drawn unrotated
+  on purpose: a Prev triangle turned on its side points up, which is a
+  different instruction.
+\item
+  \textbf{Bar B is a BALANCE, and the play button is its fulcrum.} The three
+  buttons are centred on the whole bar, so everything else is placed in
+  mirrored pairs about them: a MASS and a LABEL on each side, the labels
+  facing the centre --- \texttt{{[}pad{]}{[}artwork{]}{[}gap{]}{[}TYPE{]}\ ◀\ ▮\ ▶\ {[}MODE{]}{[}gap{]}{[}clock{]}{[}pad{]}}.
+  The artwork (a square) and the clock (two rows) are the masses; the release
+  type and the DSP tag are the labels, one line each. Both ends use the same
+  pad and the same mass-to-label gap, so the symmetry does not depend on how
+  long a word runs. Everything sits on the bar\textquotesingle s centre line in the cross
+  axis: \texttt{rcTransportInfo\_} used to open with \texttt{space(26)} against a \texttt{space(19)}
+  bottom, which put every label centred inside it 3.5 units low --- a leftover
+  from when a title and an artist lived there, not a decision. It is still
+  ONE composition, authored for a wide bar and mapped; in the narrow bar the
+  two halves simply run along its length.
+  A label\textquotesingle s CELL must be able to hold its text: the cells once stopped
+  \texttt{space(76)} short of the buttons, leaving 28 units for a word 60 wide, and
+  the DSP tag was drawn a few pixels outside its own hit rect --- the word was
+  visible and not clickable.
+\item
+  \textbf{Overlays inside a bar must HIDE what they cover, not float over it.} The
+  renderer emits every rect before every glyph, so a panel drawn last still
+  comes out under text drawn earlier. The open search field is handled in the
+  geometry (\texttt{RailInput::searchOpen} returns empty rects for what it covers),
+  which also stops the covered cells hit-testing underneath. Same trap
+  \texttt{rcChips\_} documents. The AutoEQ list was the second case; it is a full-page
+  scene now (EqSwitcher, below) and the ordering problem cannot arise.
+\end{enumerate}
+
+The \textbf{simple variant} of each orientation (thumbnail + play button) is
+designed but deliberately not built --- see
+\texttt{docs/superpowers/specs/2026-08-12-orientation-modes-design.md}.
+
+\subsubsection{\texorpdfstring{Full-page scenes (\texttt{ContentOverlay} in \texttt{player\_view.hh})}{Full-page scenes (ContentOverlay in player\_view.hh)}}\label{full-page-scenes-contentoverlay-in-player_viewhh}
+
+The content area has \textbf{four} occupants, and the difference between them is
+load-bearing rather than stylistic:
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}llll@{}}
+\toprule\noalign{}
+& Intercepts input & Reached by & Example \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{Panel} (\texttt{activePanel\_}) & \textbf{Yes --- everything} & dispatchers at the top of every handler & Audio Settings \\
+\textbf{Section} (\texttt{navSection\_}) & No & late \texttt{ptInRect} branches & Playlists \\
+\textbf{View} (\texttt{trackPanelOpen\_}) & No & late branches; Escape / \texttt{goBack()} & the album view \\
+\textbf{Scene} (\texttt{overlay\_}) & No & late branches; Escape / \texttt{goBack()} & fullscreen art, signal chain, the EQ switcher \\
+\end{longtable}
+}
+
+The rule \texttt{settings\_panels.hh} records is \emph{panel for configuring, everything
+else for music}. All three scenes are for music --- and the signal-chain page
+exists to be read \textbf{while something is playing}, which a panel would make
+impossible by swallowing the space bar. The EQ switcher is there for the same
+reason: choosing which pair of drivers is being corrected is done WITH the
+music on, comparing. One enum serves all three, because they differ only in
+what they draw.
+
+\textbf{Bar A navigation closes any open scene} (\texttt{closeOverlay()} at the top of the
+Playlists, Settings and filter branches of \texttt{handleClick}). Without it a filter
+tap changed the grid \emph{underneath} a scene that stayed drawn over it.
+
+Four things here will bite whoever adds the third scene:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{A scene REPLACES the content; it never floats over it.} The renderer
+  records background images → the vector layer → foreground images → \textbf{glyphs
+  last} (\texttt{renderer.cc}). So a backdrop rect laid over the grid still comes out
+  \emph{under} any \texttt{imageFg} art, and \emph{under} text drawn earlier. Drawing the scene
+  instead of the grid removes the ordering problem entirely --- the same "hide
+  it, don\textquotesingle t float over it" rule bar A\textquotesingle s search and AutoEQ list follow. An
+  earlier attempt at the artist photo as a floating overlay failed on exactly
+  this and is why \texttt{ArtWindow} was built.
+\item
+  \textbf{A texture handle is not enough --- the SIZE is state too.} \texttt{drawArtOverlay()}
+  guards on \texttt{overlayArtTex\_\ !=\ kInvalidTexture\ \&\&\ overlayArtTexW\_\ \textgreater{}\ 0\ \&\&\ overlayArtTexH\_\ \textgreater{}\ 0} and then divides the box by those two. \texttt{onArtDecoded()}
+  zeroes them before uploading and must set them from the result
+  (\texttt{r.w}/\texttt{r.h}, which for \texttt{ImageFit::kContain} are already the contain-fit
+  DRAWN size, not the file\textquotesingle s native size). It did not, so the guard could
+  never pass: the scene showed \textbf{"No artwork" on every platform} with a
+  perfectly good picture already on the GPU. The decode was never the
+  suspect and never at fault --- \texttt{{[}Art{]}\ …/cover.jpg\ -\textgreater{}\ 720x720} was in the log
+  the whole time, which is the line to check first if this screen ever looks
+  empty again. \texttt{ui\_capture} has no state for this scene (the synthetic
+  fixtures carry no cover art), so nothing caught it; it is the one screen
+  with no headless capture behind it.
+\item
+  \textbf{The art scene owns its own texture.} \texttt{transportArtTex\_} is baked to the
+  thumbnail\textquotesingle s pixels and is unusable full size. The scene reuses
+  \texttt{ArtWindow::loadArtTexture()}\textquotesingle s recipe --- \texttt{ImageFit::kContain} + \texttt{mips=false}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    a \texttt{floor()}ed 1:1 blit --- so the CPU resamples once and no GPU filter ever
+    scales it. \texttt{releaseOverlayArtTexture()} clears the cache KEY with the handle;
+    \texttt{onSurfaceLost()} calls it and deliberately keeps \texttt{overlayArtPath\_}, because
+    GPU state dies and CPU state survives.
+  \end{itemize}
+\item
+  \textbf{\texttt{ArtWindow} still exists and is still right.} It is a second top-level
+  window for a second MONITOR, which is why the Android branch declines it and
+  why the thumbnail\textquotesingle s touch used to vanish on a phone. It is now offered as
+  \emph{Second screen} from inside the scene, gated on \texttt{ArtWindow::isSupported()} ---
+  asked of that class rather than tested with an \texttt{\#ifdef}, since the platform
+  answer belongs to the file that already has the branches.
+\end{enumerate}
+
+\subsubsection{\texorpdfstring{The signal chain (\texttt{SignalChain} in \texttt{player\_view.hh}, \texttt{drawSignalChain})}{The signal chain (SignalChain in player\_view.hh, drawSignalChain)}}\label{the-signal-chain-signalchain-in-player_viewhh-drawsignalchain}
+
+Touching the DSP tag in bar B opens a per-stage readout: SOURCE, DSP, OUTPUT.
+It replaced a hover expansion that could only ever hold one sentence.
+
+\texttt{chain\_} is filled \textbf{once, in \texttt{onPlay()}}, where every fact is still in scope,
+and cleared in \texttt{onStop()} and at the top of \texttt{onPlay()} so it can never describe
+a track that stopped. Nothing is derived at draw time. Four rules:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Zero and empty mean "this backend does not know", and the page DROPS the
+  row.} \texttt{AudioOutput::getConfiguredBits()/wireFormat()/deviceName()} are
+  virtuals with neutral defaults for exactly this. A chain that overclaims is
+  the one failure this readout exists to prevent.
+\item
+  \textbf{Every stage says what is NOT happening too.} "No resampling", "no
+  filters", "no dither" are answers, not omissions.
+\item
+  \textbf{\texttt{Quant::Truncated} is not a fourth kind of dither --- it is the absence of
+  one where bits are still dropped.} On the Reference-EQ fast path (rates
+  already match) the EQ snaps once to int32 and the OUTPUT ADAPTER narrows it
+  with a plain shift: AAudio\textquotesingle s \texttt{\textgreater{}\textgreater{}\ 16}, ALSA\textquotesingle s \texttt{S16\_LE} branch, a USB endpoint
+  below 32. The page reports this in the warning colour. \textbf{The truncation
+  itself is untouched} --- changing the audio path is a \texttt{dsp\_null\_test}-gated
+  decision, and this is a readout.
+\item
+  \textbf{Declared vs actual is compared here for the first time.} The scan reads a
+  header, the decoder opens the stream, and nothing had ever checked they
+  agree --- when they don\textquotesingle t, every number the app shows about that track came
+  from the wrong one.
+\end{enumerate}
+
+\subsubsection{\texorpdfstring{Settings panels (\texttt{gui/src/panels/settings\_panels.hh/.cc})}{Settings panels (gui/src/panels/settings\_panels.hh/.cc)}}\label{settings-panels-guisrcpanelssettings_panelshhcc}
+
+The Settings panels replaced the app\textquotesingle s last native OS chrome ---
+Manage Folders, Audio Settings, EQ Settings, a from-scratch subfolder
+browser (replacing \texttt{SHBrowseForFolderW} on \textbf{both} platforms, not just
+stubbing it on Linux), Interface, and Themes. They\textquotesingle re full-page overlays over the content area
+(the same pattern the album view already used), not modal popups --- Wayland
+has no child/owned-window primitive to build a real modal on. Shared
+row-list/button/header widgets live in \texttt{settings\_panels.cc}; per-panel
+draw/click/hover logic lives in \texttt{player\_view.cc} (\texttt{drawManageFolders},
+\texttt{drawAudioSettings}, \texttt{drawEqSettings}, \texttt{drawFolderPicker}, and the
+\texttt{onPanel*} dispatchers).
+
+The main Settings page fills the safe area in both orientations: bar A and
+bar B are not drawn and do not hit-test. Its header button says Exit.
+Opening that page stops playback once; a sub-menu does not stop it again,
+and leaving does not resume. While that session is open, \texttt{onPlay()} returns
+immediately. The AutoEQ switcher\textquotesingle s catalogue is the exception
+(\texttt{panelFromSidebar\_}): the rails stay and the music keeps playing. Every
+Settings sub-menu header says Return. Exit and Return use the body Terminus
+strike, the same one the other Settings buttons use --- a fraction of the
+header role stayed on the 16 px strike after the body had stepped to 32.
+Select Music Folder has no Cancel, and Music Folders has no Done: Return is
+the way out, and leaving Music Folders rescans when a folder was removed.
+Themes lists each palette as its own colors, one square per color, in
+four parts: Morning, Afternoon, Evening, Night, by background luminance
+(above 0.93, above 0.45, above 0.03, and the rest; a value on a bound
+belongs to the darker part). The overview shows one sample row per part
+and a \texttt{+} that opens the whole part, A to Z, with the name beside the
+squares. Built-ins are placed by luminance. An import keeps a \texttt{group}
+line of one of those four words. Matrix is the default and the original
+eight ids are unchanged. Static, the default, saves \texttt{ui\_theme}. Dynamic
+(\texttt{ui\_theme\_mode}) rests on Matrix. While audio is underway it builds a
+palette from the playing cover (\texttt{paletteFromCover}): the page is the
+color that covers the most of the sleeve, shifted along its own hue only
+as far as the text ladder needs; the ink is the sleeve\textquotesingle s own light or
+dark pigment, hue kept; the accent is the mark the eye separates from
+the field --- a red dot on black qualifies, a night blue on that black
+does not. Further marks stay recognizable as the album title, the mosaic,
+the hairline, and the washes. The accent is the transport\textquotesingle s center
+control in both poses; previous and next stay the ink. A red in the picture becomes
+the error and an amber the warning. A result that fails
+\texttt{paletteAcceptable}, or whose album-title color misses the page, is
+discarded and that listen uses the nearest loaded palette.
+A kept palette is one \texttt{cover\_themes} row, keyed by folder name and artist,
+missed when the cover file\textquotesingle s size or mtime changes or
+\texttt{kCoverThemeGenerator} changes, and read back on the next play. Dynamic
+does not write \texttt{ui\_theme}, and playback ending returns to Matrix. The
+ground still picks the day or night side at \texttt{themeLuma} 0.45 for the
+nearest-palette fallback. A second mass of at least 8\% pulls that
+fallback\textquotesingle s accent when it is a color or an ink; a gray cover charges a
+chromatic accent, so a white sleeve keeps a black accent. Import themes copies a folder of \texttt{.theme} / \texttt{.toml}
+files into the themes directory beside the database. \texttt{tools/theme\_pack}
+does that placement offline and can export the folder again. Bundled
+files ship in \texttt{themes-bundled} next to the executable and load after the
+listener\textquotesingle s folder. A file that fails contrast, or reuses a built-in id,
+is refused.
+Secondary button fills step the page toward the
+primary text; a primary button\textquotesingle s hover steps the accent back toward the
+page. Structural hairlines go through \texttt{themeRule()}.
+
+\textbf{Two atmospheres, and they do not mix.} The music surface --- bars, grid,
+filters, playlists, album view, signal chain, and the AutoEQ switcher
+opened from the home bar --- is New Computer Modern. Settings, and only
+Settings, is Terminus. The same profile names wear the serif in the
+switcher and the bitmap inside the EQ panel; that exception is the
+boundary, written up in \texttt{docs/UI\_DESIGN\_SYSTEM.md} principle 2.
+
+\textbf{Settings is a Terminus surface.} Everything inside the Settings
+panels --- titles, buttons, radio labels, descriptions, file-manager rows,
+EQ profile names, search, toggles --- draws in Terminus (1-bit bitmap,
+integer scale, ALL CAPS), never Computer Modern. \texttt{pickStrike} draws one
+step above the strike the type role would have picked, so at the 1080
+reference body text is 32 px rather than 16. Still the 16 px strike;
+a fractional scale is grey. Advance is optical (ink box + 1 px), not the
+monospace cell. Unrepresentable codepoints fold (em dash / en dash → \texttt{-},
+middle dot / bullet → \texttt{/}) or become \texttt{?}. List inset is the panel pad, not
+\texttt{canvas.pad()}. Terminus is one SDF-shape quad per pixel-run, and the
+shape VBO in \texttt{vk\_canvas} \textbf{grows} (\texttt{ensureShapeVboCapacity}) --- a fixed
+2048-quad ceiling used to drop later letters, list rows, and the
+transport fill drawn after the panel. OverlayRasterizer\textquotesingle s curve cap
+(32768 / 256 per tile) is the other ceiling, for the compute path this
+app does not use while \texttt{useShapes()} is on. Audio Output and EQ dock
+action buttons below a scrollable body; the EQ catalogue scrolls inside
+its list, not by stretching the list to every row. \texttt{terminusChrome\ =\ false} by default so EqSwitcher and the signal chain stay serif. Bar A
+is Computer Modern Regular, not Terminus.
+
+The album view pages discs instead of stacking them. A serif down-arrow
+(U+2193, the Computer Modern text arrow) centered on the track list means
+another disc; the same arrow, lower and centered on the content area
+between the bars, means the artist page. Both arrows are boundary cues:
+the down-arrow appears once the track list has rested at its end, and the
+up-arrow on the artist page appears once a scroll has rested at the top.
+Neither is drawn while there is still room to move, and entering the
+artist page does not show the up-arrow. The portrait is centred in the
+padded content canvas, on both axes. Its centre is that canvas centre or
+higher, and it is never lower --- admiration for the artist, the regard
+kept for the person who made the music. The name, the biography, the
+album text and the credits sit below the portrait and are reached by
+scrolling. A wheel turns the page on the second of two detents close
+together, after the roll that arrived there has gone quiet
+(\texttt{kAlbumPageGestureMs}); the second detent does not start another wait.
+The same stop applies scrolling up off the artist page: a continuous roll
+settles on the portrait, and the next gesture is what leaves. A touch
+turns only on the drag after the one that arrived.
+No hairline between the
+cover and the list. The sleeve is the anchor --- the only thing on the page
+that came with the record. In the wide layout the track-list frame is
+centred on the sleeve square (the picture, not the lines under it), a
+short disc centres its rows inside that frame, and the sleeve, the lines,
+the list and the optional ruler are one group centred between the bars
+(\texttt{album\_stage.hh}). The ruler is one column of vertical strokes to the
+right of the durations, centred on the sleeve. Each stroke is one
+track-row tall. Strokes of one disc sit closer together than the gap
+before the next disc. A disc that fits is one stroke; a disc that
+scrolls has one stroke per screen of that disc, and the screen on
+screen is the primary-coloured stroke. Every stroke is the thin width;
+lighting one does not widen it. A single disc that fits has no
+column. The column is one width on every disc, so the sleeve does not
+jump. It is not the arrow. In the tall
+layout the sleeve, the lines, the list and the optional ruler are one
+group centred between the side margins. The lines sit beside the sleeve
+at a fixed \texttt{space(SP\_MD)} gap, vertically centred on it, and each line is
+centred in that column. The sleeve and the list share the reading
+measure, so the block stays narrower than a wide panel and centres in
+it. The list starts under the sleeve. The ruler is the right edge of
+that group, centred on the list\textquotesingle s full height. A tall single
+is a different picture: the sleeve centred at the top, the lines under
+it, and the one track centred in the area that remains, with no ruler.
+A single draws its one track
+without a number. Number, title, quality mark and duration share the
+cap-height centre of the row. Detail is \texttt{docs/UI\_DESIGN\_SYSTEM.md} §8.4.
+
+\subsubsection{Visual language}\label{visual-language}
+
+\texttt{docs/UI\_DESIGN\_SYSTEM.md} is the written map of colors, type, and layout
+rules (dark/serif/single-accent, square corners everywhere except the radio
+dot, green reserved for state --- never for mere hover). It cites \texttt{file:line}
+into \texttt{theme.hh}/\texttt{player\_view.cc} and is meant to be updated alongside the code
+whenever the look changes, not left to drift.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{Optional capabilities (the rule that keeps three platforms one app)}\label{optional-capabilities-the-rule-that-keeps-three-platforms-one-app}
+
+Some things one platform can do and another cannot: a second top-level window,
+a physical keyboard, a cursor, a resizable window. The danger is not the gap ---
+it is designing against the RICHEST platform and discovering the gap later, at
+which point the poorest platform needs an interface of its own and there are
+two apps again. That is exactly how the fullscreen artwork went wrong once:
+\texttt{ArtWindow} (the ceiling) was built first, the in-window scene (the floor)
+arrived afterwards and came out second-class.
+
+Four rules, in the order they bind:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Design the FLOOR, not the ceiling.} What the app \emph{is} must work on the
+  poorest device; everything above that is an enhancement that changes
+  nothing. Fullscreen art in the app\textquotesingle s own window IS the feature. If second
+  monitors vanished from every platform tomorrow, nothing would be missing.
+\item
+  \textbf{An optional capability may not occupy layout.} It is offered through a
+  GESTURE, or an entry in a menu that already exists --- never through a control
+  that reserves surface. A button that exists here and not there is two
+  layouts to keep, plus a hole on the platform that lacks it. A swipe costs no
+  pixels: where the capability exists it does something, where it does not the
+  screen is IDENTICAL. This is the rule that turns "it\textquotesingle s different on Android"
+  into "a gesture that doesn\textquotesingle t answer", and it is the one that was broken ---
+  \texttt{drawArtOverlay()} used to draw a \texttt{Second\ screen} button.
+\item
+  \textbf{The capability is ASKED, never inferred from the platform.} The question
+  goes to the class that already owns the platform branches
+  (\texttt{ArtWindow::isSupported()}), so \texttt{player\_view.cc} keeps not knowing Android
+  exists. This alone is NOT enough --- it was already true when the design split
+  in two --- which is why it is rule 3 and not rule 1.
+\item
+  \textbf{Every \texttt{Host} states what it can do, out loud, at startup.} One
+  \texttt{{[}Caps{]}} line in the log (\texttt{logCapabilities()}, \texttt{player\_view.cc}). Costs
+  nothing and turns "it surprised me on the phone" into something read before
+  the code is written.
+\end{enumerate}
+
+The consequence worth naming: \textbf{Android stops being a case.} There is no
+"whatever Android can manage". There is one app, plus a gesture that on some
+devices also ejects the artwork into a window of its own. The day a foldable
+supports it, \texttt{ArtWindow::isSupported()} returns true there and the gesture
+starts answering --- with no change to the interface.
+
+\textbf{Where the rule does NOT reach}, stated so nobody assumes it does: a
+capability that genuinely changes what there is to CONFIGURE. The Audio
+Settings device list has no phone equivalent, because on Android the system
+owns the route; that page really is different. The boundary is the one
+\texttt{settings\_panels.hh} already draws for another reason --- \textbf{configuring belongs
+to the device, looking at music belongs to the app.}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{Design decisions (don\textquotesingle t change without reason)}\label{design-decisions-dont-change-without-reason}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lll@{}}
+\toprule\noalign{}
+Decision & Choice & Why \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+App shell & \texttt{framework/app\_shell} --- the Host/AppView seam and all three of its implementations & Not about music, so not in this repository\textquotesingle s \texttt{gui/}. vk\_canvas makes the DRAWING portable; this makes the PROGRAM portable, which is what lets a second app get desktop + Android by linking rather than copying \\
+GUI & vk\_canvas (Vulkan) & Custom-rendered, no OS control chrome anywhere --- "squeeze the most of every platform," not generic dialogs bolted onto custom UI \\
+Platforms & Windows, Linux and Android run the SAME \texttt{PlayerWindow} & One UI, three \texttt{Host} implementations. No platform is "the" project, and none has its own copy of the app. Android\textquotesingle s remaining gaps are the keyboard and touch ergonomics, not the interface --- see its section above \\
+Decoding & \texttt{audio\_engine}\textquotesingle s own backends: libFLAC, libmpg123, DFF/DSF & First-party and already written for Android --- one implementation decodes identically on every platform. Chosen by magic bytes, never by extension. Not FFmpeg \\
+WAV & vendored dr\_wav (single-header) & The one format the engine has no decoder for \\
+DB & SQLite (embedded) & Single file; the same \texttt{Db} on all three platforms, from the same \texttt{core/} \\
+USB driver & libusb/libusbK & Best isochronous support cross-platform; libusbK (Zadig) only needed on Windows \\
+Audio stack & Bypassed entirely for the primary path & No WASAPI/PulseAudio mixer --- raw USB isochronous to DAC \\
+Linux secondary outputs & ALSA + JACK2 (never pipewire-jack) & Mirrors WASAPI\textquotesingle s role: a fallback when no DAC is plugged in, or for testing without hardware \\
+Album art (fullscreen) & An in-app SCENE on every platform; \texttt{ArtWindow} is the opt-in \emph{Second screen} & A phone has no second top-level window, so a second window cannot be the primary answer. Dual-monitor is still served --- art on one screen, controls on the other --- it is just no longer the only way \\
+Submodules & \texttt{app\_shell}, \texttt{archive\_engine}, \texttt{audio\_engine}, \texttt{vk\_canvas}, \texttt{soxr}, \texttt{libjpeg-turbo} & dr\_flac + sqlite3 vendored directly (single-header / amalgamation, no submodule needed) \\
+Storage & \texttt{archive\_engine}\textquotesingle s \texttt{arc\_fs} on all three platforms & One vocabulary for paths, enumeration and the platform\textquotesingle s media catalogue. The database goes in machine-private storage (real ext4 on Android, not the FUSE-backed shared volume); the listener\textquotesingle s files go under a visible \texttt{home/}. Not about music, so not in \texttt{core/} --- the same reasoning that moved the Host seam into \texttt{app\_shell} \\
+Build & CMake + Ninja & Clang (MSYS2 UCRT64, targeting \texttt{x86\_64-w64-windows-gnu}) on Windows, GCC/Clang on Linux --- no MSVC, no Visual Studio, no \texttt{.sln}/Makefiles \\
+\texttt{core/} & Zero OS headers (one PIMPL\textquotesingle d exception: FolderWatcher) & Portable app logic reusable without dragging in either platform\textquotesingle s headers \\
+\end{longtable}
+}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{\texorpdfstring{Android (\texttt{android/}) --- the same app, a third \texttt{Host}}{Android (android/) --- the same app, a third Host}}\label{android-android--the-same-app-a-third-host}
+
+There is a real Android target \textbf{in this repository} (Gradle + NDK,
+\texttt{android/CMakeLists.txt} reaching up into \texttt{core/}, \texttt{gui/} and \texttt{framework/};
+build it with \texttt{android/gradlew}).
+
+\textbf{It runs the REAL app.} \texttt{android/src/main.cc} constructs \texttt{PlayerWindow},
+hands it an \texttt{AndroidHost}, and calls \texttt{run()} --- the same two lines
+\texttt{gui/src/gui\_main.cc} runs on the desktop. Bar A, bar B, the album grid, the
+album view, guided search and the four settings panels are drawn on the phone
+by \texttt{gui/src/player\_view.cc} itself. There is no Android build of the UI and no
+second implementation of anything on screen.
+
+\subsubsection{Why this is possible, and why the old design was wrong}\label{why-this-is-possible-and-why-the-old-design-was-wrong}
+
+Until 2026-08-14 this section said Android was a \emph{vertical slice}, that
+\texttt{AndroidHost} must \textbf{not} implement \texttt{Host}, and that "a touch, phone-sized UI
+is genuinely different from a sidebar-and-grid desktop one". That produced
+\texttt{AndroidPlayerView} --- a flat track list that had to be rebuilt feature by
+feature to catch up with an app that already existed.
+
+The premise did not survive being checked:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{\texttt{player\_view.cc} includes no OS header at all.} Its entire platform
+  coupling is \texttt{Host} (a pure virtual interface), \texttt{AudioOutput} (another), and
+  \texttt{art\_view.hh}.
+\item
+  \textbf{\texttt{PlayerWindow::run()} is a loop over \texttt{host\_-\textgreater{}pump()}.} Nothing more.
+\item
+  Android already linked \texttt{matrix\_core}, so \texttt{Db}, sqlite, the scanner and the
+  guided search were all present and unused.
+\end{itemize}
+
+So \texttt{PlayerWindow} was already portable in fact. What was missing was the third
+implementation of the seam --- about 350 lines --- not four thousand lines of
+extracted drawing. \texttt{AndroidPlayerView} was deleted.
+
+\subsubsection{The four things this rests on}\label{the-four-things-this-rests-on}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{\texttt{AndroidHost\ :\ public\ Host}} --- now
+  \texttt{framework/app\_shell/os/android\_host.hh/.cc}, together with the JNI
+  plumbing it needs (\texttt{launch\_intent}, \texttt{safe\_area}, \texttt{storage\_permission},
+  \texttt{app\_paths\_android}), because none of that is about music. \textbf{All that is
+  left in \texttt{android/src/} is \texttt{main.cc}.} The twenty methods are modelled
+  directly on the Wayland host: bionic has \texttt{timerfd} and \texttt{eventfd}, so the
+  seek timer and \texttt{postAppEvent()} are the same calls, just registered with
+  \texttt{ALooper\_addFd()} instead of a hand-rolled \texttt{poll()}. What a phone genuinely
+  lacks is answered honestly and not faked --- \texttt{snapToEdge},
+  \texttt{adaptToCurrentMonitor}, \texttt{setCursor}, \texttt{showWindow} are declared no-ops,
+  exactly as several already are on Wayland.
+\item
+  \textbf{The surface can die and come back, and \texttt{PlayerWindow} knows it.}
+  \texttt{onSurfaceLost()} / \texttt{onSurfaceRecreated()} (\texttt{player\_view.cc}, right after
+  \texttt{shutdown()}) are the GPU-only halves of \texttt{shutdown()} and \texttt{create()}.
+  \texttt{APP\_CMD\_TERM\_WINDOW} fires every time the listener leaves the app; the
+  Renderer, the swapchain, every art texture and the glyph atlas go with it,
+  while the database, the library and playback carry on untouched. \textbf{Neither
+  desktop host ever calls either method} --- they are dead code on Windows and
+  Linux by construction. The split they enforce is CPU-side state survives,
+  GPU-side state does not; getting it wrong is invisible until the second
+  visit, when every string on screen is gone.
+\item
+  \textbf{\texttt{Host::dataReader()}.} Fonts are files next to the executable on the
+  desktop and entries inside the APK on Android. Routing the face opens
+  through the host is what lets \texttt{create()} load the typeface with no \texttt{\#ifdef}:
+  \texttt{exeDir()} is \texttt{""} on Android, so \texttt{exeDir()\ +\ "fonts/…"} IS the asset name.
+  Deliberately separate from \texttt{assetReader()} (rooted at \texttt{\textless{}exe\textgreater{}/assets/} for
+  shaders), and \textbf{not} for the music library --- album art and audio files are
+  ordinary absolute paths everywhere and still go through \texttt{FileByteReader}.
+\item
+  \textbf{Touch is translated, not pretended.} \texttt{AndroidHost}\textquotesingle s slop is \textbf{24 px}:
+  under it the gesture is a tap and the press is delivered at contact (a
+  stroke that turns into a scroll is retracted by \texttt{onDragEnd}); past it the
+  gesture becomes wheel deltas 1:1 with the finger and the click is cancelled
+  for good. There is no fling: a lift is a stop. Every surface then snaps
+  that travel by its own pitch (\texttt{scrollDiscrete}). Hover follows the finger
+  while the stroke is still a tap --- a slide that has already left the control
+  unlights it before the lift --- and drops when the finger lifts, the gesture
+  is cancelled, or the stroke becomes a scroll. A scroll does not light the
+  rows it passes. Sampling the pointer only at contact left the control grey
+  after the finger had gone, on every hoverable control, until the next touch.
+\end{enumerate}
+
+\texttt{ArtWindow} gets a third branch in \texttt{art\_view.hh} that declines: it is a second
+top-level window for a second monitor, and a phone has neither. It declines
+rather than being \texttt{\#ifdef}\textquotesingle d out because \texttt{ensureArtWindow()} already treats a
+refused \texttt{create()} as permanent --- which keeps nine call sites in
+\texttt{player\_view.cc} free of any knowledge that Android exists.
+
+\texttt{AAudioOutput} (\texttt{gui/src/os/aaudio\_output.hh/.cc}) is the phone\textquotesingle s secondary
+backend, in ALSA\textquotesingle s and WASAPI\textquotesingle s role, over \texttt{ae::AAudioSink}. Two things differ
+from the ALSA adapter and both are AAudio\textquotesingle s doing: there is \textbf{no device list}
+(the system owns the route and moves it when headphones are plugged in), and
+the stream is \textbf{always 16-bit}, so \texttt{deviceMaxBits} is stated as 16.
+
+\textbf{\texttt{AAudioOutput} refuses \texttt{strictBitperfect} OUTRIGHT} --- not just a deeper
+source, not just a granted rate that differs: every request, always. Two
+independent reasons, either one fatal: \texttt{AAudioSink} opens
+\texttt{AAUDIO\_SHARING\_MODE\_SHARED}, so every sample crosses AudioFlinger\textquotesingle s mixer and
+its volume stage (measured on a moto g06: mixer thread at 48000 Hz, \texttt{PCM\_FLOAT}
+processing, so a 44.1 kHz stream is resampled downstream of anything this app
+can see); and when the route is Bluetooth --- on a phone, the common case --- what
+leaves the device is SBC/AAC/aptX/LDAC, all of them \textbf{lossy encoders}, LDAC at
+990 kbps included.
+
+It used to refuse only those two specific mismatches, so a 16/44.1 track the
+phone happened to grant at 44.1 passed every check and lit the \texttt{BITPERFECT}
+badge over a lossy LDAC link --- the exact opposite of what \texttt{BtOutput} says about
+the same headphones on Linux (\texttt{gui/src/os/bt\_output.cc:61}), because Android
+reaches A2DP through AAudio and \texttt{MATRIX\_HAVE\_BLUETOOTH} is Linux-only.
+
+\textbf{One rule now, on all three platforms: if the path is not sample-exact, say so
+and do not play it.} \texttt{onPlay()} also refuses a source deeper than the device
+rather than playing it truncated and labelling it \texttt{ALTERED} --- that case used to
+play, which made bit-perfect mean "exact, or near enough" while a rate mismatch
+three lines away aborted. On a phone, bit-perfect therefore plays through USB or
+AOAS and nowhere else. The BLUETOOTH section of the signal-chain page
+(\texttt{drawSignalChain}) is where the codec, rate, depth and bitrate are named, in
+the warning colour, with "Re-encoded by the Bluetooth stack after everything
+above." It only appears when \texttt{btDevice\_} is populated --- see the route-refresh
+note below.
+
+\subsubsection{\texorpdfstring{The AOAS relay backend (\texttt{AudioBackend::Aoas}, \texttt{gui/src/os/aoas\_output.hh/.cc})}{The AOAS relay backend (AudioBackend::Aoas, gui/src/os/aoas\_output.hh/.cc)}}\label{the-aoas-relay-backend-audiobackendaoas-guisrcosaoas_outputhhcc}
+
+Matrix Player on the phone can be a \textbf{client of AOAS} (the sibling project
+\texttt{AndroidOneAudioServer\_AOAS}): a background service that owns the USB
+permission grant and the live isochronous stream to one DAC and never closes
+either --- so switching apps never re-grants a dialog and never re-locks the
+DAC\textquotesingle s clock. This backend acquires ownership, maps the shared-memory ring
+AOAS creates, and writes wire-format PCM into it; AOAS copies those exact
+bytes to the endpoint. Zero DSP, zero resampling --- bit-perfect by
+construction. Read \texttt{docs/superpowers/specs/2026-08-28-aoas-client-backend.md}
+and AOAS\textquotesingle s own \texttt{CLAUDE.md} before changing anything here; what follows is
+only what a reader of THIS repo must not undo:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{The server refuses a second \texttt{acquire()} outright --- even from the current
+  owner.} So EVERY format change and every \texttt{flush()} goes
+  \texttt{release()} → \texttt{acquire()}. That is affordable because an identical format
+  leaves the isochronous stream untouched (the silent handover the AIDL doc
+  promises): \texttt{flush()} --- what \texttt{onSeek} and a manual Next call --- IS that
+  self-handover. A different format re-locks the clock, accepted rather than
+  hidden, the same as direct USB.
+\item
+  \textbf{The producer may not move \texttt{readPos}.} \texttt{ShmRing}\textquotesingle s indices have owners:
+  this side owns \texttt{writePos}, AOAS owns \texttt{readPos}. There is no client-side
+  discard --- that is why rule 1\textquotesingle s release-and-reacquire is the only flush.
+  \texttt{ShmRing::clear()}/\texttt{read()} are never called from here.
+\item
+  \textbf{\texttt{munmap} under a concurrent ring write is a SIGSEGV}, and \texttt{onSeek}\textquotesingle s
+  \texttt{flush()} can race the decode thread. Every entry that touches the ring
+  takes a \texttt{RingTouch} (an atomic counter); \texttt{releaseOwned()} drains it ---
+  bounded at 50 ms --- before unmapping, and would rather LEAK one mapping
+  than unmap under a memcpy. Write paths also fail fast once \texttt{owned\_} is
+  false, so the blocking writes never park the decode thread behind a dead
+  ring for the full timeout.
+\item
+  \textbf{The Java half is one file and holds no audio decisions.}
+  \texttt{android/app/src/main/java/io/nava/matrixplayer/AoasClient.java} binds the
+  service, hands the ring fd to native synchronously inside \texttt{acquire()}, and
+  forwards \texttt{onOwnershipLost}. It exists because \texttt{IAoas} is an AIDL contract
+  generated with the \textbf{Java} backend (the NDK ships only libbinder\_ndk\textquotesingle s C
+  headers --- AOAS\textquotesingle s CLAUDE.md, open question 1). It needs
+  \texttt{System.loadLibrary} in a static block even though the .so is already
+  mapped (NativeActivity \texttt{dlopen()}s it from native code, which never
+  registers it with the JVM), and native finds the class through the
+  activity\textquotesingle s \textbf{classloader}, never \texttt{FindClass()} --- a native thread\textquotesingle s
+  default loader is the system one and cannot see app classes.
+\item
+  \textbf{The contract files are verbatim copies of AOAS\textquotesingle s, and must stay so:}
+  \texttt{third\_party/aoas/shm\_ring.hh} (from AOAS \texttt{native/}) and
+  \texttt{android/app/src/main/aidl/io/nava/aoas/*.aidl} (from AOAS \texttt{aidl/}, which
+  that repo keeps at its root precisely so clients can compile against it).
+  \texttt{ShmRing::attach} verifies magic/version at runtime, but keep them in sync
+  by hand when AOAS\textquotesingle s contract changes.
+\item
+  \textbf{Binding requires the signature-level permission \texttt{io.nava.aoas.BIND\_AOAS}:
+  both APKs must be signed with the same key.} Two debug builds on one
+  machine share \texttt{\textasciitilde{}/.android/debug.keystore}, so debug+debug binds; a release
+  build signed with \texttt{bruno.jks} will not bind a debug-signed AOAS. The
+  manifest\textquotesingle s \texttt{\textless{}queries\textgreater{}} for \texttt{io.nava.aoas} is Android 11+ package
+  visibility --- without it, \texttt{bindService} fails as if the service did not
+  exist.
+\item
+  \textbf{\texttt{getActiveDeviceKey()} returns \texttt{"aoas"}} --- the DAC behind the relay is
+  not addressable by VID:PID through \texttt{IAoas} (only \texttt{deviceInfo()}, a string),
+  so AutoEQ gets one slot per output, the same model as \texttt{"alsa"}/\texttt{"jack"}.
+  If AOAS ever exposes descriptors, the key should become VID:PID: the EQ
+  profile follows the DAC\textquotesingle s drivers, not the relay.
+\end{enumerate}
+
+\texttt{AoasClient} is the FIRST client AOAS has ever had; AOAS itself needed no
+changes. Still unverified on hardware (AOAS\textquotesingle s own CLAUDE.md lists the same
+gaps): the ring relay end to end, ownership handover, and the
+silent-handover claim.
+
+\subsubsection{What is still missing on the phone, and is not hidden}\label{what-is-still-missing-on-the-phone-and-is-not-hidden}
+
+\begin{itemize}
+\tightlist
+\item
+  \st{\textbf{No keyboard.}} \textbf{Done.} The activity is
+  \texttt{MatrixPlayerActivity\ extends\ io.nava.appshell.AppShellActivity} (three
+  lines, \texttt{android/app/src/main/java/}), named in the manifest and compiled
+  from \texttt{framework/app\_shell/platform/android/java} --- added to \texttt{sourceSets} in
+  \texttt{android/app/build.gradle}. \texttt{onCharPortable()} is STILL never fed on this
+  platform and never will be: an input method is not a stream of key presses,
+  so text arrives whole through \texttt{AppView::onTextEditPortable()}, which
+  \texttt{PlayerWindow} implements for both search boxes. \texttt{syncKeyboard()} raises and
+  drops the IME from the focus flags; a back gesture that dismisses the
+  keyboard arrives as \texttt{key::Escape} and is caught in BOTH key handlers so it
+  blurs the field instead of closing the panel or the search.
+  The one part deliberately not wired: \texttt{Host::keyboardInset()}. Bar A and the
+  EQ panel\textquotesingle s field both sit at the TOP of their layout, so neither is covered;
+  the list under the field is, and scrolls.
+\item
+  \textbf{It will look identical and touch worse.} Hover exists, and the rail\textquotesingle s
+  letters are sized for a mouse. That is a design pass, not a seam problem.
+\item
+  \textbf{The A2DP route must be PUSHED at the app, not polled.} \texttt{onBtRouteChanged()}
+  is the only refresher, and \texttt{BluetoothA2dp.ACTION\_CONNECTION\_STATE\_CHANGED}
+  fires on a CHANGE --- so headphones already connected when the app launched
+  produced no event at all, and \texttt{getProfileProxy} being asynchronous meant every
+  query before its callback answered "nothing connected". The Audio Settings
+  panel read that once, on open, and had no reason to ask again: closing and
+  reopening it was the only way to see the truth, and the signal chain\textquotesingle s whole
+  BLUETOOTH section stayed hidden. \texttt{BluetoothCodecManager.onServiceConnected}
+  now enumerates \texttt{getConnectedDevices()} and fires \texttt{nativeOnA2dpReady} itself.
+  \texttt{onBtRouteChanged()} also clears \texttt{asBtEditLoaded\_} on a real MAC change, so a
+  panel already on screen re-seeds its codec/rate/depth buttons instead of
+  redrawing the heading over controls seeded from the empty route.
+  \textbf{And the panel POLLS as well} (\texttt{pollBtRoute()}, once a second while it is
+  the active panel), because the push path has four separate places to fail
+  quietly --- a system broadcast, an async Binder proxy, a delayed post, an
+  eventfd --- and it did fail: headphones switched on in front of an open panel
+  still read "no Bluetooth headphones connected" until it was closed and
+  reopened. Note the constraint that shapes this: \texttt{AndroidHost} keeps \textbf{one
+  timerfd} and \texttt{stopTimer} ignores its id, so this is NOT a second timer ---
+  \texttt{updateTimerNeed()} computes the union of "playback wants the seek tick" and
+  "the Audio Settings panel is open" and drives that single timer from both.
+\item
+  \textbf{Setting an A2DP codec drops the link, so playback waits for it.}
+  \texttt{applySavedBtCodec()} arms \texttt{btSettleUntilMs\_} (4 s) whenever a request is
+  actually SENT, and \texttt{onPlay()} refuses inside that window with the reason on
+  screen. This only ever fires on the FIRST launch after the saved codec and the
+  negotiated one diverge --- every later launch matches and returns at guard 1 ---
+  which is why it presented as "the first time I open the app nothing plays,
+  and after I close it and open it again everything works".
+\item
+  \textbf{libjpeg-turbo is not built for the NDK} (its CMake refuses
+  \texttt{add\_subdirectory}), so JPEG art decodes through \texttt{img\_decode\_kit}\textquotesingle s
+  \texttt{stb\_image} fallback. Its one known cost is aspect distortion when the decode
+  box is not square; grid artwork is square.
+\end{itemize}
+
+\subsubsection{Building it}\label{building-it}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\BuiltInTok{cd}\NormalTok{ android }\KeywordTok{\&\&} \FunctionTok{sh}\NormalTok{ gradlew assembleDebug }\AttributeTok{{-}{-}no{-}daemon}
+\CommentTok{\# SUCCESSFUL is not enough — check the APK carries its assets, and the app:}
+\FunctionTok{unzip} \AttributeTok{{-}l}\NormalTok{ app/build/outputs/apk/debug/app{-}arm64{-}v8a{-}debug.apk }\KeywordTok{|} \FunctionTok{grep} \AttributeTok{{-}c} \StringTok{"assets/fonts/"}   \CommentTok{\# 11}
+\CommentTok{\# ...and the AutoEQ catalogue, or the EQ panel lists nothing (see below):}
+\FunctionTok{unzip} \AttributeTok{{-}l}\NormalTok{ app/build/outputs/apk/debug/app{-}arm64{-}v8a{-}debug.apk }\KeywordTok{|} \FunctionTok{grep} \AttributeTok{{-}c} \StringTok{"assets/eq\_profiles.json"}  \CommentTok{\# 1}
+\FunctionTok{nm} \AttributeTok{{-}DC}\NormalTok{ app/build/intermediates/cxx/}\PreprocessorTok{*}\NormalTok{/}\PreprocessorTok{*}\NormalTok{/obj/arm64{-}v8a/libmatrix\_player\_android.so }\DataTypeTok{\textbackslash{}}
+  \KeywordTok{|} \FunctionTok{grep} \AttributeTok{{-}c} \StringTok{\textquotesingle{}PlayerWindow::\textquotesingle{}}                                                             \CommentTok{\# 143}
+\end{Highlighting}
+\end{Shaded}
+
+\texttt{gradlew} has no execute bit in the repo, hence \texttt{sh\ gradlew}.
+
+\textbf{Debugging it, and why the log is worth more than it looks.} \texttt{android\_main()}
+logs five phases, because when that function RETURNS the activity finishes ---
+so every startup failure looks identical from outside (the app opens and
+closes) and only the log tells "create() refused" from "something threw" from
+"it ran and quit". And \texttt{redirect\_stdio\_to\_logcat()} (\texttt{android\_host.cc}) dup2s
+stdout/stderr onto a pipe whose reader thread forwards whole lines to logcat
+under the tag \texttt{matrix\_player} --- without it \textbf{every \texttt{printf} in the app goes to
+/dev/null on Android}, which silences \texttt{{[}Audio{]}}, \texttt{{[}Scan{]}}, \texttt{{[}Decoder{]}} and the
+USB driver\textquotesingle s own errors, i.e. the entire diagnostic channel of a 7000-line
+program, on the one platform with no terminal.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{adb}\NormalTok{ logcat MatrixMain:V AndroidHost:V matrix\_player:V DEBUG:V libc:E }\StringTok{\textquotesingle{}*:S\textquotesingle{}}
+\end{Highlighting}
+\end{Shaded}
+
+\texttt{android/CMakeLists.txt} defines \texttt{sqlite3} itself, \texttt{add\_subdirectory}s soxr,
+and compiles the shader set from the \textbf{desktop} root list into
+\texttt{app/src/main/assets/shaders/} (vk\_canvas\textquotesingle s own Android demo list omits MSDF,
+and this app draws text). It \texttt{add\_subdirectory}s \texttt{framework/app\_shell} (which
+brings the host, \texttt{app\_paths}, \texttt{ui\_metrics} and \texttt{ui\_orientation}) and compiles
+the rest of \texttt{gui/src} except the other platforms\textquotesingle{} audio backends,
+\texttt{gui\_main.cc}, \texttt{art\_view.cc} and the tests --- the exclusion list is written out
+in place. Two variables must be set BEFORE that \texttt{add\_subdirectory}:
+\texttt{APP\_SHELL\_APP\_NAME} (or the logcat tag stops being \texttt{matrix\_player}) and
+\texttt{APP\_SHELL\_NATIVE\_APP\_GLUE\_DIR} (native\_app\_glue ships inside the NDK, so only
+this file knows where it is).
+
+\textbf{Storage, and the loop that is not there any more.} \texttt{APP\_CMD\_INIT\_WINDOW} is
+NOT "the app started" --- it fires again every time another activity covers this
+one and the listener returns. Firing \texttt{request\_all\_files\_access()} there was an
+infinite loop, and granting the permission did not break it because nothing
+checked the answer. \texttt{ensureStoragePermission()} now asks at most once per
+process AND only when \texttt{has\_all\_files\_access()} says no; both halves are needed,
+since a listener who declines would otherwise be re-asked on every resume.
+\texttt{show\_folder\_picker\_hint()} has \textbf{no caller on purpose} (its result cannot be
+read without a Java \texttt{onActivityResult} override --- see its own comment). The
+scan root comes from the launch intent\textquotesingle s \texttt{scan\_root} extra, handed once to
+\texttt{PlayerWindow::commitAddFolder()}, after which the ordinary incremental scan,
+folder watch and \texttt{.streamer} sidecar are the desktop\textquotesingle s own code.
+
+\textbf{A frame that MISSES a glyph must arm the next one, AFTER the decrement.} \texttt{RasterFont} bakes on
+demand and \texttt{layoutByKey()} returns the pen UNCHANGED for a cell it does not
+have --- so a missing glyph is not a tofu box, it is a letter that silently is
+not there, with no gap where it was. The contract
+(\texttt{raster\_font.hh}, "Misses, and why they are the mechanism") is that this costs
+\emph{one frame}. Since the 2026-12-19 framework upgrade nobody in this app bakes
+by hand: the font is handed to \texttt{vce::uploadTextAtlas(*renderer\_,\ msdfFont\_)} as a
+NON-const reference, so \texttt{Renderer::draw()} bakes what the previous layout
+missed and re-uploads the changed pages (the atlas pages are a fixed size, so
+quads already built stay valid). \texttt{Renderer::takeTextAtlasBaked()} reports that
+a bake happened; \texttt{run()} and \texttt{ArtWindow::renderIfDirty()} turn it into
+exactly one more frame. The former \texttt{bakeGlyphMisses()} host loop survives ONLY
+for the opt-in GPU glyph baker (\texttt{MATRIX\_GPU\_GLYPHS}), where \texttt{RasterFont}
+reports no pending bakes because \texttt{GlyphBaker} owns them. Do not reintroduce a
+\texttt{hasMisses()/bakeMisses()/upload} loop for the CPU path.
+
+\textbf{\texttt{markDirty()} ASSIGNS \texttt{pendingFrames\_\ =\ 1}, and \texttt{run()} decrements right after
+\texttt{drawFrame()} returns --- so anything that calls it from INSIDE a frame is
+erased.} That is why the re-arm lives in \texttt{run()} and in
+\texttt{ArtWindow::renderIfDirty()}, both immediately \emph{after} \texttt{pendingFrames\_-\/-}:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{drawFrame}\OperatorTok{();}
+\VariableTok{pendingFrames\_}\OperatorTok{{-}{-};}
+\ControlFlowTok{if} \OperatorTok{(}\VariableTok{renderer\_}\OperatorTok{{-}\textgreater{}}\NormalTok{takeTextAtlasBaked}\OperatorTok{()} \OperatorTok{||} \CommentTok{/* GPU{-}baker misses */}\OperatorTok{)}\NormalTok{ markDirty}\OperatorTok{();}   \CommentTok{// never inside drawFrame()}
+\end{Highlighting}
+\end{Shaded}
+
+Without this, text appearing for the first time renders with letters missing ---
+a DIFFERENT subset each time. The cell key includes a \textbf{sub-pixel phase}
+(\texttt{cellkey::kPhaseCount}, three of them), so the same letter at the same size is
+a different cell at a different pen position: changing a label re-rolls which of
+its glyphs exist. Observed as \texttt{LDAC} drawn \texttt{LAC}, \texttt{SBC} drawn \texttt{SC}, \texttt{Forget}
+drawn \texttt{orget}, \texttt{990\ kbps} drawn \texttt{9}, complete after reopening the panel and
+broken again on the next tap. Nothing about that panel was wrong.
+
+\texttt{takeTextAtlasBaked()} cannot spin: a bake clears the record, and a cell no face
+can serve goes to \texttt{unservable\_}, which \texttt{find()} then refuses to re-record.
+
+\textbf{Text API after the upgrade.} Text is the \texttt{vk\_canvas\_text} library: call it
+through \texttt{textOf(canvas)} (\texttt{text\_compat.hh}), link \texttt{vk\_canvas\_engine},
+\texttt{vk\_canvas\_text}, \texttt{vk\_canvas\_ui} (never the deprecated \texttt{vk\_canvas\_core}), and
+hand the font engine the host\textquotesingle s reader through \texttt{VfeAssets} (\texttt{font\_assets.hh}).
+The font engine is the submodule \texttt{framework/vulkan\_font\_engine}
+(\texttt{FONT\_ENGINE\_DIR}, set in the root and Android \texttt{CMakeLists.txt}). Text path:
+Sharp (\texttt{RasterFont}) everywhere; the side-rail/transport labels are a fixed
+quarter turn, which stays crisp. The host\textquotesingle s \texttt{takeFrameRequest()} feeds
+\texttt{pendingFrames\_}; the only periodic wake-up is the 250 ms seek timer, and only
+while playing or while Audio Settings is open.
+
+\textbf{It is a \texttt{RasterFont}, not MTSDF, on BOTH platforms.} The \texttt{msdfFont\_} member
+and the \texttt{.msdf.cache} filename keep the name from
+when it was \texttt{MsdfFont}; the class bakes per-size coverage instead
+(\texttt{raster\_font.hh:18}). Baking is on the CPU on both, too --- the desktop\textquotesingle s GPU
+baker is opt-in behind \texttt{MATRIX\_GPU\_GLYPHS} and was \emph{measured slower}
+(\texttt{player\_view.cc:362}).
+
+\subsubsection{Two build facts that bit before, and still hold}\label{two-build-facts-that-bit-before-and-still-hold}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{\texttt{ae\_aaudio} had no CMake rule anywhere} --- the sources were committed, the
+  build rule never was. Fixed in the audio\_engine submodule beside \texttt{ae\_alsa}/
+  \texttt{ae\_jack}. \textbf{Sink only}: \texttt{aaudio\_source.cpp} is capture, and
+  \texttt{backends/mediacodec/} stays unbuilt on purpose, because this engine decodes
+  FLAC and MP3 with its own vendored libraries everywhere --- some phones ship
+  no FLAC decoder, and a per-device decode path would make "bit-perfect
+  everywhere" depend on the handset.
+\item
+  \textbf{\texttt{ui\_min\_text\_size.gen.h} is COPIED from a desktop build tree}
+  (\texttt{android/CMakeLists.txt}), because it cannot be regenerated under a
+  cross-compiler. Any of the four desktop trees will do, and a desktop build
+  must have happened first.
+\end{enumerate}
+
+\textbf{Still not verified: none of this has run on a device.} It compiles, links,
+packages its assets, and carries the real \texttt{PlayerWindow}. Nothing more is
+claimed. The thing to check first on hardware is leaving the app and coming
+back: that is the path §2 above exists for, and the one with the least evidence
+behind it.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{Committing}\label{committing}
+
+Use \texttt{git\_wrapper} (\texttt{./git\_wrapper} on Linux, \texttt{git\_wrapper.exe} on Windows) ---
+\textbf{never} plain \texttt{git\ commit}/\texttt{git\ push}. It forces author/committer identity to
+\texttt{nava\ \textless{}nava@noreply.com\textgreater{}}, strips stray \texttt{Co-Authored-By:}/"Generated with"
+trailers, and pushes submodules before the parent so fresh clones don\textquotesingle t break.
+See \texttt{USAGE\_gitWrapper.md}. Three verbs: \texttt{commit} (commit only), \texttt{push}
+(push only, submodule-order-aware), \texttt{save} (both).
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{manifest.json}\label{manifestjson}
+
+Machine-readable project metadata (name/version/platforms/language/audio
+backends/database) --- see the file itself. Folder names describe
+\emph{architecture} (\texttt{core/}, \texttt{framework/}, \texttt{gui/}); this file is where project
+identity/metadata lives, never encoded into a folder name.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{Key TODOs (see TODO.md for the full list)}\label{key-todos-see-todomd-for-the-full-list}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Parse FLAC Vorbis comment tags for metadata (title/artist/album/duration)
+\item
+  Index \texttt{.dsf}/\texttt{.dff} in the library scanner --- DoP packing and decoder
+  dispatch already exist (see "DoP (DSD-over-PCM)" above), the scanner just
+  never finds these files today
+\item
+  Parallel folder scan (\texttt{std::thread} pool, one per CPU core)
+\item
+  The SIMPLE variant of each orientation (thumbnail + play button) --- designed
+  but deliberately not built yet, see the orientation spec
+\end{enumerate}
+
+\end{document}

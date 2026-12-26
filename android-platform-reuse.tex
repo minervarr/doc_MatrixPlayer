@@ -1,0 +1,514 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\newenvironment{Shaded}{}{}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.49,0.56,0.16}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.53,0.00,0.00}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.56,0.13,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.73,0.13,0.13}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.02,0.16,0.49}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{\textbf{#1}}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.40,0.40,0.40}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.74,0.48,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.73,0.40,0.53}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.10,0.09,0.49}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\usepackage{longtable,booktabs,array}
+\usepackage{caption}
+\captionsetup[table]{skip=6pt}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\section{Reutilizar la capa Android entre Matrix\_Player y streamer}\label{reutilizar-la-capa-android-entre-matrix_player-y-streamer}
+
+\begin{quote}
+Escrito desde la sesión de \texttt{streamer} el 2026-08-13, para que la sesión de
+Matrix\_Player pueda ejecutarlo sin volver a investigar nada.
+\end{quote}
+
+\subsection{Qué pasó y por qué existe este documento}\label{quuxe9-pasuxf3-y-por-quuxe9-existe-este-documento}
+
+\texttt{streamer} (el descargador de Qobuz, \texttt{\textasciitilde{}/Files/code/active/streamer}) se acaba de portar
+a Android sobre este mismo framework. Al terminar, comparé las dos capas Android y
+encontré que \textbf{cuatro problemas ya estaban resueltos dos veces}, con nombres distintos,
+por la misma persona.
+
+Este documento dice qué mover al framework, qué \textbf{no} mover, y en qué orden.
+
+\subsubsection{Estado real de streamer, sin adornos}\label{estado-real-de-streamer-sin-adornos}
+
+Compila y empaqueta para \texttt{arm64-v8a} y \texttt{x86\_64} (APK de \textasciitilde39 MB). \textbf{Nunca se ha
+ejecutado}: no había dispositivo ni emulador conectado. Todo lo que sigue está validado
+por el compilador y por lectura del código, no por una app corriendo.
+
+Esto importa para el orden de trabajo: \textbf{no consolides nada en el framework hasta que
+alguna de las dos apps se haya visto correr en un dispositivo.} Ya hay un precedente de
+lo contrario en este repo --- \texttt{framework/vk\_canvas/platform/android/input\_handler.hh} está
+marcado \emph{"WIP, not yet wired"} y no lo usa nadie, porque se subió una abstracción atada a
+\texttt{TextBuffer}/\texttt{UndoRedo} que no le sirve a ninguna app real.
+
+\subsection{Fase 0 --- ✅ YA EJECUTADA (2026-08-13)}\label{fase-0--white_check_mark-ya-ejecutada-2026-08-13}
+
+El merge local está hecho. Los dos checkouts del framework están en \textbf{\texttt{e926966}}
+("Text input seam: whole-buffer IME edits (TextEditEvent)"), fast-forward sobre \texttt{99183f6},
+sin tocar GitHub.
+
+Verificado después del merge, no inferido:
+
+\begin{verbatim}
+matrix_player          compila limpio (79/79)     <- la prueba que importa
+streamer_gui           compila limpio
+streamer_gui --selftest    ok (117 assertions)
+core/input.hh          idéntico byte a byte en los dos checkouts
+\end{verbatim}
+
+\textbf{Ese paso ya está hecho} (2026-08-13, sesión de Matrix\_Player): el puntero del submódulo
+y este archivo están commiteados en \texttt{a0266c1}, después de verificar contra \texttt{e926966} que
+los ocho tests de escritorio pasan. El remoto local \texttt{streamer-local} quedó configurado; se
+quita con \texttt{git\ remote\ remove\ streamer-local} cuando estorbe.
+
+\textbf{Y una corrección al inventario de abajo, encontrada al construir:} el APK de
+Matrix\_Player \textbf{tampoco se había construido nunca}. \texttt{android/CMakeLists.txt} enlazaba
+\texttt{ae\_aaudio} y \texttt{ae\_mediacodec}, y ningún CMake del repo definía ninguno de los dos. Ahora
+\texttt{ae\_aaudio} existe en \texttt{framework/audio\_engine/CMakeLists.txt} (sólo el sink; mediacodec
+queda fuera a propósito), y el APK compila y empaqueta sus assets para arm64-v8a y x86\_64.
+Sigue sin ejecutarse en un dispositivo, igual que el de streamer.
+
+Lo que sigue en esta sección es el procedimiento, por si hay que repetirlo o revertirlo.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{Fase 0 --- el procedimiento, para repetir o revertir}\label{fase-0--el-procedimiento-para-repetir-o-revertir}
+
+Los dos repos usan \textbf{el mismo submódulo}, \texttt{github.com/minervarr/Vk\_Canvas\_Lb\_LAW}, los dos
+en la rama \texttt{main}, y hoy apuntan al mismo commit:
+
+\begin{verbatim}
+Matrix_Player/framework/vk_canvas        99183f6
+streamer/framework/Vk_Canvas_Lb_LAW      99183f6
+\end{verbatim}
+
+En el checkout de streamer hay cambios sin commitear de los que depende todo lo demás ---
+5 archivos, 147 líneas de diff:
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+Archivo & Cambio \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{core/input.hh} & \texttt{struct\ TextEditEvent} + \texttt{InputSink::onTextEdit()} \\
+\texttt{core/frame\_input.hh/.cc} & \texttt{textEdited} / \texttt{editedText} / \texttt{editedCursorByte} \\
+\texttt{core/widgets.hh/.cc} & \texttt{textFieldHandleInput} aplica el reemplazo del IME \\
+\end{longtable}
+}
+
+\textbf{No hay cuenta vinculada al repositorio, así que \texttt{git\ push} no es una opción.} No hace
+falta: git acepta un directorio local como remoto, y los dos checkouts comparten historia.
+Todo esto es local.
+
+\subsubsection{Comprobado el 2026-08-13}\label{comprobado-el-2026-08-13}
+
+Antes de escribir estos pasos verifiqué las dos mitades del mecanismo:
+
+\begin{verbatim}
+git -C Matrix_Player/framework/vk_canvas apply --check <parche>   -> aplica limpio, 5/5
+git -C Matrix_Player/framework/vk_canvas fetch <ruta de streamer> main
+                                                                  -> branch main -> FETCH_HEAD
+\end{verbatim}
+
+\subsubsection{Camino A --- con historia (preferible)}\label{camino-a--con-historia-preferible}
+
+Commitear primero en el checkout de streamer. \texttt{git\_wrapper\ commit} \textbf{no necesita remoto};
+sólo \texttt{git\_wrapper\ push} lo necesitaría, y ese paso se omite.
+
+Corrección a lo que quizá te dijeron antes: en esta máquina \texttt{streamer/git\_wrapper} es un
+\textbf{ELF de Linux}, no un \texttt{.exe}. Se ejecuta aquí perfectamente.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\BuiltInTok{cd}\NormalTok{ \textasciitilde{}/Files/code/active/streamer/framework/Vk\_Canvas\_Lb\_LAW}
+
+\CommentTok{\# git\_wrapper hace "stage all", así que limpia primero lo que no quieres dentro.}
+\CommentTok{\# Estos .spv son artefactos de haber compilado el APK del demo del framework,}
+\CommentTok{\# no cambios de diseño (ver la sección de artefactos más abajo).}
+\FunctionTok{git}\NormalTok{ checkout }\AttributeTok{{-}{-}}\NormalTok{ platform/android/app/src/main/assets/shaders/}
+\FunctionTok{rm} \AttributeTok{{-}f}\NormalTok{ platform/android/app/src/main/assets/shaders/}\DataTypeTok{\{image}\OperatorTok{,}\DataTypeTok{shape\}}\NormalTok{\_}\DataTypeTok{\{vert}\OperatorTok{,}\DataTypeTok{frag\}}\NormalTok{.spv}
+
+\FunctionTok{git}\NormalTok{ status }\AttributeTok{{-}{-}short}          \CommentTok{\# debe listar SOLO los 5 archivos de core/}
+
+\ExtensionTok{../../git\_wrapper}\NormalTok{ commit }\StringTok{"Text input seam: whole{-}buffer IME edits (TextEditEvent)"}
+\end{Highlighting}
+\end{Shaded}
+
+Y ahora, desde Matrix\_Player:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\BuiltInTok{cd}\NormalTok{ \textasciitilde{}/Files/code/active/Matrix\_Player/framework/vk\_canvas}
+\FunctionTok{git}\NormalTok{ remote add streamer{-}local \textasciitilde{}/Files/code/active/streamer/framework/Vk\_Canvas\_Lb\_LAW}
+\FunctionTok{git}\NormalTok{ fetch streamer{-}local main}
+\FunctionTok{git}\NormalTok{ merge streamer{-}local/main        }\CommentTok{\# fast{-}forward: mismo ancestro, sin divergencia}
+\end{Highlighting}
+\end{Shaded}
+
+Es fast-forward mientras el checkout de Matrix siga limpio en \texttt{99183f6}. Si tuviera
+commits propios, \texttt{git\ rebase\ streamer-local/main} o un \texttt{cherry-pick} del commit concreto.
+
+El remoto local puede quedarse; es un \texttt{git\ remote\ remove\ streamer-local} cuando estorbe.
+
+\subsubsection{Camino B --- parche plano (si prefieres no commitear todavía)}\label{camino-b--parche-plano-si-prefieres-no-commitear-todavuxeda}
+
+Pierde la historia, pero es reversible con \texttt{git\ checkout\ -\/-} y no toca el índice de
+streamer:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{git} \AttributeTok{{-}C}\NormalTok{ \textasciitilde{}/Files/code/active/streamer/framework/Vk\_Canvas\_Lb\_LAW diff }\AttributeTok{{-}{-}}\NormalTok{ core/ }\OperatorTok{\textgreater{}}\NormalTok{ /tmp/core{-}ime.patch}
+\BuiltInTok{cd}\NormalTok{ \textasciitilde{}/Files/code/active/Matrix\_Player/framework/vk\_canvas}
+\FunctionTok{git}\NormalTok{ apply }\AttributeTok{{-}{-}check}\NormalTok{ /tmp/core{-}ime.patch     }\CommentTok{\# verifica antes de tocar nada}
+\FunctionTok{git}\NormalTok{ apply         /tmp/core{-}ime.patch}
+\end{Highlighting}
+\end{Shaded}
+
+Aviso: con el Camino B los dos checkouts quedan sucios con el mismo cambio y \textbf{sin ningún
+commit que los relacione}. Es fácil que uno se edite y el otro se quede atrás sin que
+nada lo señale. Úsalo sólo como paso temporal.
+
+\subsubsection{Cuando aparezca la cuenta}\label{cuando-aparezca-la-cuenta}
+
+Ambos caminos dejan el trabajo íntegro y listo para subir. \texttt{git\_wrapper\ push} desde
+cualquiera de los dos checkouts sincroniza \texttt{origin} y el otro se pone al día con un
+\texttt{git\ pull} normal.
+
+\subsubsection{Por qué esto no rompe el escritorio}\label{por-quuxe9-esto-no-rompe-el-escritorio}
+
+Los backends de Wayland y Win32 no emiten el evento nuevo --- \texttt{onTextEdit} tiene
+implementación vacía por defecto en \texttt{InputSink}, así que nada que ya compilara deja de
+hacerlo. \texttt{streamer\_gui\ -\/-selftest} sigue en 117 asserts (eran 108 antes de las 9
+aserciones nuevas sobre composición de IME).
+
+\subsection{\texorpdfstring{Los \texttt{.spv}: artefactos, no cambios}{Los .spv: artefactos, no cambios}}\label{los-spv-artefactos-no-cambios}
+
+Además de los 5 archivos de \texttt{core/}, el checkout del framework en streamer tiene 10 \texttt{.spv}
+tocados:
+
+\begin{verbatim}
+platform/android/app/src/main/assets/shaders/    6 modificados + 4 sin seguimiento
+\end{verbatim}
+
+Salieron de compilar el APK del demo del propio framework para validar el toolchain: su
+CMake escribe los shaders compilados \textbf{dentro de su árbol de fuentes}, que es donde AGP
+los busca para empaquetarlos. No son cambios de diseño y \textbf{no deben viajar a Matrix}.
+
+Los 4 sin seguimiento (\texttt{image\_*}, \texttt{shape\_*}) son shaders que el demo compila pero que nunca
+se habían commiteado. Volverán a aparecer cada vez que alguien compile el demo. Si molesta
+de forma recurrente, la solución real es un \texttt{.gitignore} en esa carpeta y no commitear
+binarios generados --- pero eso es una decisión aparte de este trabajo, y afecta a cómo el
+demo se distribuye.
+
+Nada de esto afecta a streamer ni a Matrix: cada app compila sus shaders en su propio
+árbol (\texttt{streamer/android/app/src/main/assets/shaders}), no en el del framework.
+
+\subsection{El inventario: qué está duplicado}\label{el-inventario-quuxe9-estuxe1-duplicado}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lll@{}}
+\toprule\noalign{}
+Problema & Matrix\_Player & streamer \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Rutas de escritura/config & \texttt{android/src/app\_paths\_android.\{hh,cc\}} & \texttt{config::set\_platform\_dirs()} en \texttt{src/config.cpp} \\
+Permiso de todos los archivos & \texttt{android/src/storage\_permission.\{hh,cc\}} & \texttt{requestStoragePermission()} en Java \\
+Insets (notch, barras, IME) & \texttt{android/src/safe\_area.\{hh,cc\}} & \texttt{nativeOnInsets} → \texttt{AppHost::safe\_area()} \\
+Abrir URL / leer Intent & \texttt{android/src/launch\_intent.\{hh,cc\}} & \texttt{openUrl()} en Java \\
+\end{longtable}
+}
+
+Y estas piezas \textbf{solo existen en streamer}, en \texttt{gui/src/os/android\_host.cc}:
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lll@{}}
+\toprule\noalign{}
+Pieza & Líneas & Nota \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{utf16\_to\_utf8} / \texttt{to\_jstring} & 86-118, 170-195 & Evita el \emph{modified UTF-8} de JNI, que parte los emoji y todo lo fuera del BMP en dos caracteres rotos \\
+Helpers \texttt{call\_void} / \texttt{call\_string} / \texttt{call\_with\_string} & 127-206 & Sobre \texttt{jni\_util.hh}, con \texttt{check\_exc} en cada llamada \\
+\textbf{Gesto táctil → puntero + rueda} & 208-232, 410-466 & Slop de 24 px; por debajo es un toque, por encima es scroll y el toque se cancela \\
+Ciclo de vida de la superficie & 356-375 & \texttt{create\_surface}/\texttt{destroy\_surface} en \texttt{APP\_CMD\_INIT/TERM\_WINDOW} \\
+Mapa de teclas Android → \texttt{key::*} & 468-505 & \\
+Puente del IME (C++ + Java) & 56-84, 377-408, 531-583 & + \texttt{android/app/src/main/java/io/nava/streamer/StreamerActivity.java} \\
+\end{longtable}
+}
+
+Contraprueba de que el framework es el destino correcto: \texttt{fullscreen.hh} y \texttt{orientation.hh}
+\textbf{ya están} en \texttt{platform/android/}. Estos cuatro simplemente nunca migraron.
+
+\subsection{\texorpdfstring{La decisión de diseño: NO subas \texttt{Host}}{La decisión de diseño: NO subas Host}}\label{la-decisiuxf3n-de-diseuxf1o-no-subas-host}
+
+Comparé las dos interfaces:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{streamer} \texttt{gui/src/host.hh}: 11 métodos. Ventana, \texttt{pump}, portapapeles, \texttt{beep}.
+\item
+  \textbf{Matrix\_Player} \texttt{gui/src/host.hh}: 20. Monitores, \texttt{snapToEdge}, \texttt{setKeepAwake},
+  \texttt{setCursor}, timers, \texttt{HWND}, \texttt{showErrorMessage}.
+\end{itemize}
+
+\textbf{No convergieron, y no van a converger.} El seam describe lo que \emph{esa aplicación}
+necesita del sistema operativo, y un reproductor y un descargador necesitan cosas
+distintas. Subirlo daría la unión de ambas, que le queda mal a las dos, y cada app nueva
+la ensancharía más.
+
+\textbf{Sube mecanismos, no arquitectura.} Funciones libres y clases pequeñas sin opinión sobre
+cómo es tu app. Cada app conserva su \texttt{Host} propio y delgado, que las compone.
+
+\subsubsection{La tensión que hay que resolver primero: ¿Java sí o no?}\label{la-tensiuxf3n-que-hay-que-resolver-primero-java-suxed-o-no}
+
+Es la diferencia estructural entre las dos apps y hay que decidirla antes de escribir
+código:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Matrix\_Player usa \texttt{android.app.NativeActivity} directamente. Cero Java.} Sus helpers
+  son nativos puros: \texttt{query\_safe\_area\_insets(android\_app*)}, \texttt{request\_all\_files\_access(android\_app*)}.
+\item
+  \textbf{streamer subclasea con \texttt{StreamerActivity\ extends\ NativeActivity}}, porque el IME lo
+  obliga: un \texttt{EditText} real fuera de pantalla es dueño del buffer, y una vista que no
+  está en el layout no es un destino válido para el teclado.
+\end{itemize}
+
+\textbf{Recomendación:} el camino nativo puro de Matrix es el mejor y debe ser el
+predeterminado. La actividad Java es \emph{opt-in} y solo hace falta para entrada de texto. El
+framework debería ofrecer las dos, no forzar la segunda.
+
+Consecuencia concreta en la forma de la API: los insets de Matrix son \textbf{pull}
+(\texttt{query\_safe\_area\_insets()}), los míos son \textbf{push} (\texttt{nativeOnInsets} desde un listener).
+Pull es más simple y no necesita Java. Push es más correcto cuando hay IME, porque los
+insets cambian al abrirse y cerrarse el teclado. \textbf{Ofrece \texttt{query\_safe\_area\_insets()} como
+API principal y deja el push como refinamiento opcional de la ruta Java.}
+
+\subsection{Plan de extracción, en orden}\label{plan-de-extracciuxf3n-en-orden}
+
+Todo va a \texttt{framework/vk\_canvas/platform/android/}.
+
+\textbf{Fase 0 --- desbloquear.} Traer los 5 archivos de \texttt{core/} desde el checkout de streamer
+(ver \emph{Fase 0} arriba: merge local, sin GitHub). Sin esto no arranca nada.
+
+\textbf{Fase 1 --- lo que ya está duplicado y no necesita Java.} El riesgo más bajo y el valor
+más alto, porque hay dos implementaciones que comparar y quedarse con la mejor.
+
+\begin{verbatim}
+platform/android/app_paths.{hh,cc}          <- app_paths_android.* de Matrix
+platform/android/storage_permission.{hh,cc} <- tal cual de Matrix
+platform/android/safe_area.{hh,cc}          <- tal cual de Matrix (forma pull)
+platform/android/launch_intent.{hh,cc}      <- tal cual de Matrix, + open_url()
+\end{verbatim}
+
+Matrix se queda casi igual: cambian los \texttt{\#include} y se borran cuatro pares de archivos.
+En streamer, \texttt{android\_host.cc} empieza a llamarlos en vez de hacer JNI a mano.
+
+\textbf{Fase 2 --- el sustrato JNI.} Ampliar \texttt{jni\_util.hh}, que ya existe y ya tiene \texttt{env\_for} y
+\texttt{check\_exc}:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\KeywordTok{namespace}\NormalTok{ vce}\OperatorTok{::}\NormalTok{platform}\OperatorTok{::}\NormalTok{jni }\OperatorTok{\{}
+  \BuiltInTok{std::}\NormalTok{string utf16\_to\_utf8}\OperatorTok{(}\AttributeTok{const}\NormalTok{ jchar}\OperatorTok{*,}\NormalTok{ jsize}\OperatorTok{,}\NormalTok{ jsize cursorUnits}\OperatorTok{,} \DataTypeTok{size\_t}\OperatorTok{*}\NormalTok{ cursorByte}\OperatorTok{);}
+\NormalTok{  jstring     to\_jstring}\OperatorTok{(}\NormalTok{JNIEnv}\OperatorTok{*,} \AttributeTok{const} \BuiltInTok{std::}\NormalTok{string}\OperatorTok{\&}\NormalTok{ utf8}\OperatorTok{);}
+  \DataTypeTok{bool}\NormalTok{        call\_void  }\OperatorTok{(}\NormalTok{android\_app}\OperatorTok{*,} \AttributeTok{const} \DataTypeTok{char}\OperatorTok{*}\NormalTok{ method}\OperatorTok{,} \AttributeTok{const} \DataTypeTok{char}\OperatorTok{*}\NormalTok{ sig}\OperatorTok{,}\NormalTok{ jvalue}\OperatorTok{*);}
+  \BuiltInTok{std::}\NormalTok{string call\_string}\OperatorTok{(}\NormalTok{android\_app}\OperatorTok{*,} \AttributeTok{const} \DataTypeTok{char}\OperatorTok{*}\NormalTok{ method}\OperatorTok{);}
+\OperatorTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+Ojo con lo obvio-pero-no: \texttt{GetStringUTFChars} y \texttt{NewStringUTF} hablan \emph{modified UTF-8}, no
+UTF-8. Un título con emoji sale roto. Por eso estas funciones existen en vez de usar las
+de JNI directamente.
+
+\textbf{Fase 3 --- el gesto táctil.} Es la pieza más valiosa y la que más se va a reutilizar,
+porque no depende de nada:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{// platform/android/touch\_input.hh}
+\KeywordTok{class}\NormalTok{ TouchTranslator }\OperatorTok{\{}
+ \KeywordTok{public}\OperatorTok{:}
+  \CommentTok{// Sintetiza el flujo de puntero/rueda que espera InputSink a partir de un}
+  \CommentTok{// AInputEvent. Un dedo no es un ratón: arrastrar debe hacer scroll, no}
+  \CommentTok{// pulsar lo que hubiera debajo al empezar.}
+  \DataTypeTok{bool}\NormalTok{ handle}\OperatorTok{(}\NormalTok{AInputEvent}\OperatorTok{*,}\NormalTok{ InputSink}\OperatorTok{\&);}
+  \DataTypeTok{float}\NormalTok{ tapSlopPx }\OperatorTok{=} \FloatTok{24.0}\BuiltInTok{f}\OperatorTok{;}
+\OperatorTok{\};}
+\end{Highlighting}
+\end{Shaded}
+
+Regla implementada: nada se emite al tocar; si el dedo supera el slop pasa a modo scroll y
+emite \texttt{WheelEvent}; si se levanta sin superarlo, emite \texttt{Down} y \texttt{Up} en el mismo frame.
+Mapa de teclas al lado, en el mismo archivo.
+
+\textbf{Fase 4 --- el IME. Solo cuando haga falta.} Matrix\_Player \textbf{no tiene ni un campo de
+texto} hoy (\texttt{TextFieldState} no aparece en su \texttt{gui/src/}), así que esto no le aporta nada
+todavía. Súbelo el día que gane un buscador. Cuando llegue: el Java es reutilizable casi
+entero, solo cambian el paquete y el nombre de la clase; y la mitad C++ es
+\texttt{PendingText} + \texttt{drain\_pending\_text} + las cuatro funciones JNI.
+
+\subsection{Trampas encontradas en el port, para no repetirlas}\label{trampas-encontradas-en-el-port-para-no-repetirlas}
+
+Ninguna de estas se anuncia con un error claro:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{AGP fusiona los assets \emph{antes} de compilar lo nativo.} Fuentes y shaders generados no
+  entran en el primer APK y aparecen en el siguiente --- con la build reportando éxito y los
+  archivos visibles en disco. Un APK sin fuentes arranca en negro. Arreglo en
+  \texttt{android/app/build.gradle}: hacer que \texttt{merge*Assets} dependa de \texttt{buildCMake*}.
+\item
+  \textbf{\texttt{CMAKE\_SOURCE\_DIR} apunta a \texttt{android/}}, no a la raíz del repo, si el \texttt{CMakeLists.txt}
+  de arriba es el de Gradle. Todo path de assets construido con él resuelve a un archivo
+  inexistente, en silencio. Usa una variable anclada al directorio del propio \texttt{CMakeLists}.
+\item
+  \textbf{\texttt{-u\ ANativeActivity\_onCreate} es obligatorio.} Nada en tu código lo referencia, el
+  linker lo recolecta, y la app muere al arrancar en negro sin pista alguna en tiempo de
+  compilación.
+\item
+  \textbf{\texttt{optional::value\_or(\{\})} no compila con libc++} (la libstdc++ de GCC lo acepta como
+  extensión). No hay tipo del que deducir \texttt{U\&\&}. Igual: \texttt{decltype(x)::value\_type} necesita
+  \texttt{typename}. El NDK destapa código no portable que Linux escondía.
+\item
+  \textbf{\texttt{VceShaders.cmake} cae a una ruta fija de Windows} si \texttt{\$VULKAN\_SDK} no existe.
+  \texttt{cmake/MatrixSlangc.cmake} (compartido por el build de escritorio y el de Android)
+  resuelve \texttt{slangc} desde \texttt{PATH}, \texttt{\$VULKAN\_SDK} o los prefijos de Arch antes de incluir
+  ese archivo. Ya no hace falta pasar \texttt{-DVCE\_SLANGC=} desde Gradle.
+\item
+  \textbf{LTO se desactiva sola bajo el NDK} (\texttt{ld.gold} no encuentra \texttt{LLVMgold.so}). Sale un
+  error rojo por consola y la build continúa correctamente; no lo persigas.
+\end{itemize}
+
+\subsection{Cómo verificar que la extracción no rompió nada}\label{cuxf3mo-verificar-que-la-extracciuxf3n-no-rompiuxf3-nada}
+
+En cada fase, las dos apps:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# streamer, escritorio — la línea base a no mover}
+\ExtensionTok{scripts/linux/build.sh} \AttributeTok{{-}{-}debug} \AttributeTok{{-}DSTREAMER\_GUI}\OperatorTok{=}\NormalTok{ON }\AttributeTok{{-}DVCE\_SLANGC}\OperatorTok{=}\NormalTok{/opt/shader{-}slang/bin/slangc}
+\ExtensionTok{build/linux\_debug/gui/streamer\_gui} \AttributeTok{{-}{-}selftest}      \CommentTok{\# debe decir: ok (117 assertions)}
+
+\CommentTok{\# streamer, Android}
+\BuiltInTok{cd}\NormalTok{ android }\KeywordTok{\&\&} \FunctionTok{sh}\NormalTok{ gradlew assembleDebug }\AttributeTok{{-}{-}no{-}daemon}
+\CommentTok{\# y comprobar que el APK lleva los assets, no solo que la build diga SUCCESSFUL:}
+\FunctionTok{unzip} \AttributeTok{{-}l}\NormalTok{ app/build/outputs/apk/debug/app{-}arm64{-}v8a{-}debug.apk }\KeywordTok{|} \FunctionTok{grep} \AttributeTok{{-}cE} \StringTok{"assets/fonts/"}   \CommentTok{\# 9}
+\end{Highlighting}
+\end{Shaded}
+
+\texttt{gradlew} no tiene bit de ejecución en el repo; se invoca con \texttt{sh\ gradlew}.
+
+Y lo más importante: \textbf{instalar en un dispositivo real y mirar \texttt{logcat}.} Nada de esto
+está probado en ejecución todavía.
+
+\subsection{Lo que queda fuera}\label{lo-que-queda-fuera}
+
+macOS e iOS. No hay backend Metal/MoltenVK, y ahí el seam sí se ensancha de verdad --- no
+es el mismo tipo de trabajo que Android, donde Vulkan y el motor de fuentes cruzaron sin
+tocarse.
+
+\end{document}

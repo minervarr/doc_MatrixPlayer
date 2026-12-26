@@ -1,0 +1,319 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{longtable,booktabs,array}
+\usepackage{caption}
+\captionsetup[table]{skip=6pt}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\section{Orientation modes: Horizontal and Vertical}\label{orientation-modes-horizontal-and-vertical}
+
+\emph{2026-08-12}
+
+\subsection{What changes, in one sentence}\label{what-changes-in-one-sentence}
+
+\texttt{UiMode\{Essential,\ Complete\}} --- a \emph{window size asked of the OS} --- is replaced by
+\texttt{Orientation\{Horizontal,\ Vertical\}} --- a \emph{layout the view chooses from the shape it
+already has} --- and the sidebar plus transport bar become \textbf{two symmetric bars of
+equal thickness} facing each other across a centred grid.
+
+Both orientations exist on \textbf{all three platforms}. A vertical monitor on the desktop
+is as much a first-class case as a phone held upright; a phone in landscape gets the
+horizontal layout. Vertical is not "the mobile one".
+
+\subsection{Why the current design has to go}\label{why-the-current-design-has-to-go}
+
+\texttt{UiMode} is not an interface. Both hosts use it only to pick a window rectangle
+(\texttt{gui/src/os/linux\_host.cc:63}, \texttt{gui/src/os/windows\_host.cc:109}), and the drawing code
+consults it in about six places to \emph{hide} things. There is no UI designed for a mode;
+there is one UI, trimmed.
+
+That framing is also what makes the Alt-key window commands dead on Linux:
+\texttt{LinuxHost::snapToEdge()} and \texttt{adaptToCurrentMonitor()} are empty bodies
+(\texttt{gui/src/os/linux\_host.cc:104}, \texttt{:110}), because a Wayland client cannot position
+itself or ask which monitor it is on. The observed "Alt+G/H/L are slow and don\textquotesingle t resize"
+on KDE Plasma is not slowness --- nothing was ever requested. The mode toggle \emph{is} slow,
+for a different reason: \texttt{applyUiMode()} asks the compositor to go fullscreen, the
+\texttt{configure} comes back asynchronously, and \texttt{onHostResized()}
+(\texttt{gui/src/player\_view.cc:739}) then recreates the swapchain before laying out.
+
+Orientation derived from the window\textquotesingle s own dimensions needs none of this. There is no
+size to ask for, no monitor to query, and no compositor round-trip. The same rule works
+unchanged on Wayland, Windows and Android, where a device rotation arrives as an
+ordinary resize.
+
+\subsection{The frame}\label{the-frame}
+
+Two bars of the same thickness --- \texttt{space(130)}, the current transport bar\textquotesingle s height
+(\texttt{gui/src/player\_view.cc:2247}) --- with the album grid centred between them.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lll@{}}
+\toprule\noalign{}
+& Bar A --- \emph{where I am} & Bar B --- \emph{what is playing} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Vertical & top & bottom \\
+Horizontal & left & right \\
+\end{longtable}
+}
+
+Bar A carries navigation, search, settings, and the AutoEQ quick-switcher. Bar B is
+today\textquotesingle s transport bar.
+
+Today\textquotesingle s sidebar is \texttt{space(277)} wide (\texttt{:2253}), 2.1× the transport bar. Collapsing it to
+130 is not a tweak: nothing in it survives with text. 130 is, however, almost exactly the
+transport bar\textquotesingle s artwork square (\texttt{artSide\ =\ transportH\ -\ 2*tPad}, \texttt{:2373}) --- the thickness
+is an icon-rail width by construction.
+
+\subsubsection{Horizontal is Vertical rotated 90° counter-clockwise}\label{horizontal-is-vertical-rotated-90-counter-clockwise}
+
+Every position specified below was checked against this single transform, and it holds:
+the left end of the top bar maps to the bottom of the left bar, the right end maps to the
+top, and text rotated the same way reads bottom-to-top. \textbf{There are not two layouts. There
+is one layout and a rotation.}
+
+\texttt{Canvas::setRotation(radians,\ pivotX,\ pivotY)} already exists
+(\texttt{framework/vk\_canvas/core/canvas.hh:195}) and text honours it (\texttt{:175}). \texttt{image()} does
+\textbf{not} (\texttt{:124}), so nothing in either bar may depend on a rotated bitmap. The transport
+artwork is square and does not need one.
+
+\subsection{Bar A, end to end}\label{bar-a-end-to-end}
+
+In \textbf{Reference EQ}, from the outer end inward:
+
+\begin{verbatim}
+[ filter letters ][ S search ][ S settings ] · · · · · [ AutoEQ box ]
+\end{verbatim}
+
+In \textbf{bit-perfect} there is no AutoEQ box, and the whole group \textbf{centres} in the bar,
+recomputed from the live window size --- not from a stored constant.
+
+The navigation group therefore jumps between centred and pegged when the EQ mode changes.
+This is a direct consequence of the rule and is \textbf{instant, not animated}.
+
+\subsubsection{The letters}\label{the-letters}
+
+Filters are their initials as plain text --- A, E, S, C, L, R for the six release types,
+P for Playlists --- with purpose-drawn icons a later possibility. Settings and Search are
+also letters, and collide with Singles on \texttt{S}.
+
+Collisions are resolved by \textbf{lightness}, using the ordered ladder that already exists in
+\texttt{gui/src/theme.hh:12-25}:
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}llll@{}}
+\toprule\noalign{}
+role & token & value & contrast \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+filters & \texttt{CLR\_TEXT\_PRIMARY} & 242 & 17.7:1 \\
+search & \texttt{CLR\_TEXT\_SECONDARY} & 170 & 8.5:1 \\
+settings & \texttt{CLR\_TEXT\_DIM} & 128 & \textbf{4.58:1 --- the floor} \\
+\end{longtable}
+}
+
+The precedence rule, for any future collision: \textbf{content filters are lightest; then
+search; then settings.} Search outranks settings because search is about the music and
+settings is not.
+
+\textbf{The budget is three steps, and it is now full.} In CIE L* those values are ≈95 / 70 / 54.
+Two text labels need roughly ΔL* ≥ 10-12 to be told apart at a glance; the current steps
+are 25 and 16, comfortably above it. But the bottom of the range is fixed by legibility,
+not taste --- 128 is already at WCAG AA with almost no margin, and \texttt{theme.hh} says so in
+place. Between 242 and that floor, five steps fit at ΔL* = 12 and three fit at the current
+comfortable spacing. A fourth \texttt{S} would have nowhere to go.
+
+Three identical letters separated only by brightness are hard to learn on day one. What
+teaches them is \textbf{fixed position}, not colour: settings is always at the same end, search
+is always beside the filter group. Colour confirms what position already established. A
+hover label removes the remaining cost without adding width.
+
+\subsubsection{Opening search}\label{opening-search}
+
+Pressing the search letter:
+
+\begin{itemize}
+\tightlist
+\item
+  the \textbf{filter letters collapse};
+\item
+  the \textbf{AutoEQ box hides} as well;
+\item
+  \textbf{Settings stays}, anchored to its own side --- \textbf{bottom} in horizontal, \textbf{left} in
+  vertical --- because interrupting a filter to change a setting must not cost what was typed;
+\item
+  an \textbf{\texttt{X} takes the far end} --- top in horizontal, right in vertical --- in the place the
+  search letter occupied;
+\item
+  the \textbf{search field spans the middle}, between the two anchors.
+\end{itemize}
+
+Because the AutoEQ box hides, the open-search bar is \textbf{identical in bit-perfect and in
+Reference EQ}. It is drawn once.
+
+The \texttt{X} restores everything.
+
+\subsubsection{Search is the guided search that already exists --- unchanged}\label{search-is-the-guided-search-that-already-exists--unchanged}
+
+The field is not a sentence parser. \texttt{core/src/facets.cpp} stands as it is: the listener
+types, suggestions are computed against the real library, an accepted suggestion becomes a
+chip, chips of the same group OR and different groups AND, and \texttt{explainEmpty()} still names
+the chip that killed a result. Nothing about the two-kinds-of-nothing rule, the O(n)
+\texttt{suggest()} work, or \texttt{facets\_test.cc} changes. The rail only gives it a different shape to
+live in.
+
+\subsubsection{The AutoEQ box}\label{the-autoeq-box}
+
+A bounded rectangle at Bar A\textquotesingle s settings-side end, visually separated so it reads as its
+own region. It holds two things: a discreet \textbf{\texttt{X}} meaning \emph{no profile} --- unlabelled,
+legible from context --- and the \textbf{active profile\textquotesingle s name}. In horizontal orientation the
+name is rotated to read bottom-to-top.
+
+Touching the name \textbf{unfurls the list from the anchor to the far end of the bar}. It is not
+clipped to a few rows: with a typical inventory of about seven profiles, showing them all
+and letting the eye travel beats scrolling.
+
+This supersedes today\textquotesingle s sidebar block, which clamps to the space available ---
+\texttt{kEqHpMaxRows} (\texttt{gui/src/player\_view.hh:1071}) and \texttt{drawHeadphoneBlock()}\textquotesingle s "drop rows from
+the LIST rather than hide the block" rule exist only because the sidebar had three rows
+below Settings. An unfurling list has no such ceiling, so \textbf{the clamp goes away and the
+saved list is shown whole}. The pin/most-used/most-recent ordering, the 60-second credit
+gate, \texttt{eqCreditBaselineMs\_}, and \texttt{clearEqProfile()}\textquotesingle s deletion of the \texttt{"global"} row are
+untouched --- those are about \emph{which} profiles exist, not about how many fit.
+
+\subsubsection{One unfurling list, not two}\label{one-unfurling-list-not-two}
+
+The AutoEQ list and the search-suggestion list are the same mechanic: anchor at a point in
+the bar, unfurl to the far end, scroll only if it overflows. They are one widget, written
+once and used twice.
+
+\subsection{What this requires in the code}\label{what-this-requires-in-the-code}
+
+\subsubsection{Orientation replaces UiMode}\label{orientation-replaces-uimode}
+
+\texttt{UiMode} is deleted. \texttt{Host::init(PlayerWindow*,\ UiMode)}, \texttt{applyUiMode()},
+\texttt{adaptToCurrentMonitor()} and \texttt{snapToEdge()} lose their mode argument or go entirely; the
+two Linux no-ops disappear with them rather than remaining as dead documentation.
+
+\texttt{Orientation} is \textbf{derived from the window\textquotesingle s own width and height}, defaulting to
+automatic. A hotkey (desktop) or a button (mobile) overrides it manually, and a setting
+disables the automatic behaviour. No monitor API, no sensor, no compositor request --- a
+rotated phone and a dragged window edge are the same event.
+
+\subsubsection{The presentation layer comes out of player\_view.cc}\label{the-presentation-layer-comes-out-of-player_viewcc}
+
+\texttt{gui/src/player\_view.cc} is 7198 lines carrying layout, drawing, hit-testing, playback
+orchestration and the gapless coordinator together. The two bars are extracted into a
+presentation module that talks only to \texttt{Canvas} and to a \textbf{view model of already-resolved
+data} (what is playing, the track list, the chips, the artwork), and returns \textbf{intents}
+("play track N", "select profile P") rather than acting.
+
+That module is the file Android consumes \textbf{literally unchanged}. A symlink or a copy of
+\texttt{player\_view.hh} cannot work --- it drags in \texttt{Host}, \texttt{Db}, \texttt{AudioOutput} and \texttt{FolderWatcher}.
+The shared file has to be the one that drags in nothing, which is the same discipline that
+already keeps \texttt{core/}, \texttt{variants.cpp} and \texttt{facets.cpp} portable. This is what turns the
+Android target from a vertical slice into the same app in a different shape.
+
+\subsection{Out of scope}\label{out-of-scope}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{The simple variant} of each orientation (thumbnail plus play button, and its
+  interaction) --- deliberately deferred to its own design.
+\item
+  \textbf{The four settings panels.} They keep their full-page overlay unchanged; only the way
+  they are reached moves into the rail.
+\item
+  Purpose-drawn icons replacing the initials. The letters are the minimum that works.
+\end{itemize}
+
+\subsection{Testing}\label{testing}
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{facets\_test}, \texttt{variants\_test}, \texttt{stats\_test}, \texttt{ui\_metrics\_test}, \texttt{ui\_icons\_test} and
+  \texttt{ui\_text\_test} must all still pass, untouched --- this change adds no reason for any of
+  them to move.
+\item
+  Orientation selection is pure arithmetic on window dimensions and gets its own
+  assert-based test, in the same convention: it must not need a window to answer.
+\item
+  Bar A\textquotesingle s layout --- where each anchor lands, in each orientation, in each EQ mode, with
+  search open and closed --- is likewise arithmetic over a rectangle and is tested directly,
+  without a Canvas. This is the part most likely to break silently.
+\item
+  \texttt{tools/ui\_capture} reaches states by synthesising clicks on the rects \texttt{recalcLayout()}
+  computed, so it follows the new layout as long as the rects stay the source of truth.
+  Captures in both orientations are the visual check.
+\end{itemize}
+
+\end{document}

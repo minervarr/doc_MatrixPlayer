@@ -1,0 +1,305 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{longtable,booktabs,array}
+\usepackage{caption}
+\captionsetup[table]{skip=6pt}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\section{Theme chips, folder import, and a cover match --- design}\label{theme-chips-folder-import-and-a-cover-match--design}
+
+\textbf{Goal:} The Themes page shows a chip per palette instead of a name and a
+sentence, so a few hundred themes stay browsable. A folder of Alacritty
+\texttt{.toml} files (or \texttt{.theme} files) can be copied in at once. A Dynamic mode,
+off unless chosen, rests on Matrix and, while music is playing, switches to
+the loaded palette whose page and accent are closest to the cover.
+
+\textbf{Why now:} Twenty-four built-ins already fill \texttt{drawThemes} with a blurb
+each. \texttt{REFERENCEonly/alacritty-theme/themes/} holds 177 files. The loader
+already accepts every \texttt{.toml} and \texttt{.theme} in the themes directory beside
+the database; the page is what does not scale. The cover match is only
+worth having once that catalogue is large.
+
+Static is the default. The chip a listener taps is saved as \texttt{ui\_theme} and
+stays through playback. Dynamic is the other mode.
+
+\subsection{Two modes}\label{two-modes}
+
+One saved flag, \texttt{ui\_theme\_mode}, values \texttt{static} and \texttt{dynamic}. Absent or
+anything else is static. Dynamic never writes \texttt{ui\_theme}. The chip a
+listener picked remains the static theme while Dynamic is showing something
+else, and it is what comes back when Dynamic is turned off.
+
+\texttt{chooseTheme} is a pure function. The UI thread calls it; nothing in the
+audio or decode threads does.
+
+\begin{verbatim}
+chooseTheme(mode, playing, coverReady, matchId, savedId, heldId) -> id
+\end{verbatim}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+& id applied \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+static & \texttt{savedId}, or \texttt{matrix} when that id is empty or no longer listed \\
+dynamic, not playing & \texttt{matrix} \\
+dynamic, playing, cover ready & \texttt{matchId} when it is listed, otherwise \texttt{matrix} \\
+dynamic, playing, cover not ready, \texttt{heldId} listed & \texttt{heldId} \\
+dynamic, playing, cover not ready, no \texttt{heldId} & \texttt{matrix} \\
+\end{longtable}
+}
+
+\texttt{heldId} is the palette Dynamic last applied for a cover during this
+playback. It is cleared when playback ends. It is not saved.
+
+\texttt{playing} is true from the moment \texttt{onPlay} has started audio until one
+of the two ends. \texttt{onStop} is one end. The other is the natural end: the
+drain has held for \texttt{kDrainIdleTicksToEnd}, the block in \texttt{onTimer} that
+already calls \texttt{media\_session::end()}. That block leaves \texttt{isPlaying\_}
+true so the transport keeps showing the last track, so Dynamic cannot
+watch \texttt{isPlaying\_} for this. Both ends clear \texttt{heldId} and apply Matrix.
+
+A new album while audio is still going does not pass through Matrix. The
+current palette stays until that album\textquotesingle s cover has colors, then it
+switches once. The next track of the same \texttt{artPath} does not switch.
+Seek, Next, and Prev inside one cover do not switch.
+
+Tapping a chip sets the mode to static, saves \texttt{ui\_theme}, and applies
+that palette. The mode row toggles the flag, saves \texttt{ui\_theme\_mode}, and
+applies whatever \texttt{chooseTheme} says now. Turning Dynamic on while a
+record is already playing applies the match when that cover\textquotesingle s colors
+are already cached. When they are not, \texttt{heldId} is empty, so the page
+stays on Matrix until the decode stores them.
+Turning Dynamic off applies the saved static theme immediately.
+
+Startup already loads \texttt{ui\_theme} just after \texttt{reloadImportedThemes} in
+\texttt{create()}. It also reads \texttt{ui\_theme\_mode}. Nothing is playing yet, so a
+saved \texttt{dynamic} applies Matrix and leaves \texttt{ui\_theme} stored for later.
+A saved \texttt{static} applies \texttt{ui\_theme} as it does today.
+
+The Themes page uses the palette that is actually applied, including a
+match that lands while the page is open. The stroke on a chip marks the
+saved static id, not the live one, so the grid does not jump to follow
+the cover.
+
+\subsection{The page}\label{the-page}
+
+\texttt{PlayerWindow::drawThemes} keeps the header (Themes, Return). Under it,
+pinned, not scrolled, is the mode row, the same shape as the EQ mode row
+on the settings home: one Terminus line, \texttt{STATIC\ MODE\ -\ CLICK\ TO\ SWITCH}
+or \texttt{DYNAMIC\ MODE\ -\ CLICK\ TO\ SWITCH}, with \texttt{TAP} where
+\texttt{Host::inputIsTouch()} is true. In Dynamic a second dim line names the
+live palette (\texttt{themeAt} for \texttt{activeThemeId()}). The hit rect covers both
+lines. The line fits the width the EQ row already fits (\texttt{space(718)} at
+the body strike); the static/dynamic sentences are shorter than
+\texttt{REFERENCE\ EQ\ MODE\ -\ CLICK\ TO\ SWITCH}.
+
+The scroll body is two groups and a grid. The group heading stays what
+it is: one Terminus strike above the names, primary ink, rule under it
+in \texttt{CLR\_TEXT\_SECONDARY}. The headings are Night, then Day. Which side a
+palette is on is \texttt{themeLuma(bgMain)\ \textgreater{}\ 0.45}, the same split
+\texttt{fillFromAnsi} uses. \texttt{Palette::group} is not read by this page. The
+built-in group strings (Monochrome, Night, Day, Terminal) stay in the
+literals so \texttt{checkBuiltinThemes} and a saved \texttt{ui\_theme} are untouched.
+
+Inside a side, palettes whose accent has OKLab chroma below \texttt{0.04} come
+first, ordered by id. The rest follow accent hue, then id. Hue is
+Ottosson OKLab \texttt{atan2(b,\ a)}, with negative angles shifted by \texttt{2π}, so
+the run starts at red and goes yellow, green, cyan, blue, pink. Ink\textquotesingle s
+accent is white, so it leads Night. Paper\textquotesingle s accent is black, so it
+leads Day. Matrix\textquotesingle s accent is the green mark, so it sorts with the
+greens on the Night side rather than with the grays.
+
+A chip is a square of \texttt{space(64)} filled with \texttt{bgMain}. Inset, a bar in
+\texttt{textPrimary} and a square in \texttt{accent}. When the accent is within
+\texttt{themeChannelDist} 48 of the page, the square has a hairline in the type
+color so it still reads. Under the chip, the name in
+\texttt{metrics\_.text.secondary}, dim, one line, \texttt{terminusEllipsize}d to the
+chip width. The chosen static chip has a \texttt{stroke(2)} rule in
+\texttt{CLR\_TEXT\_PRIMARY}. Hover is the existing \texttt{CLR\_HOVER} fill behind the
+chip. No blurb.
+
+Columns are however many chips fit in the content width after the panel
+pad, with \texttt{space(SP\_SM)} between them. Rows run left to right. A narrow
+window is one column. \texttt{thRowRc\_{[}i{]}} is the chip rect of \texttt{themeAt(i)},
+catalogue index, not visual position, so the capture states
+\texttt{3d-theme-paper} and \texttt{3e-theme-hyper} still find the row, scroll it into
+\texttt{thBody\_}, and click it. \texttt{thBody\_} is the chip viewport under the pinned
+mode row, not the mode row itself. Those two PNGs change and are
+regenerated with the page. The wheel keeps \texttt{scrollDiscrete}; the pitch
+is one chip row (square, name line, gap), not \texttt{panelRowH()}.
+
+At the bottom of the scroll, one secondary button, \texttt{IMPORT\ THEMES}. Under
+it, one dim line when the last reload or the last copy left files out:
+the counts in words Terminus can draw, \texttt{N\ LEFT\ OUT} and \texttt{N\ ALREADY\ THERE},
+either or both. No per-file list.
+
+\subsection{Import}\label{import}
+
+The button opens the existing \texttt{SettingsPanel::FolderPicker}. A flag on
+that visit says the commit is themes, not a music root. Select copies;
+it does not call \texttt{commitAddFolder}. Return and Escape set
+\texttt{activePanel\_} back to Themes. They do not call \texttt{closeActivePanel()},
+which would leave the listener on the settings home.
+
+Copy is one directory, not recursive. A regular file whose extension is
+\texttt{.theme} or \texttt{.toml}, compared case-insensitively, is copied into
+\texttt{app\_paths::stateDir()\ +\ "themes"}. An existing destination is left in
+place and counted as already there. Then \texttt{reloadImportedThemes} runs, as
+it already does when the page opens. A file that fails
+\texttt{paletteAcceptable}, or whose id is a built-in, is still refused there
+and counted as left out. The flag is cleared as the picker leaves, so
+the next music-folder visit still calls \texttt{commitAddFolder}. The
+twenty-four literals in \texttt{kBuiltins} are not rewritten and not generated.
+
+\subsection{Cover colors}\label{cover-colors}
+
+Every successful album-art decode already has straight RGBA in
+\texttt{ArtDecodeResult} before the texture upload (\texttt{artDecodeWorker} →
+\texttt{onArtDecoded}). Artist jobs (\texttt{kArtistArtKey}) are not covers. For every
+other result with pixels, the UI thread stores a \texttt{CoverColors} under the
+file path and drops the buffer as it does now. A later decode of the
+same path replaces the entry. If that path is the playing album\textquotesingle s
+\texttt{Album::artPath} and Dynamic is on, \texttt{chooseTheme} runs again.
+
+Sampling reads at most a 32 by 32 grid: step \texttt{max(1,\ w/32)} and
+\texttt{max(1,\ h/32)}. A sample with alpha below 128 is skipped. Fewer than 16
+kept samples means the cover has no colors (\texttt{coverReady} false).
+
+Kept samples are counted into an 8×8×8 histogram in OKLab. L is split
+across \texttt{{[}0,\ 1{]}}, a and b across \texttt{{[}-0.4,\ 0.4{]}}, values outside clamped
+into the end bins. Each bin keeps a count and the sum of the sample
+sRGB bytes.
+
+A bin\textquotesingle s index is \texttt{L\ *\ 64\ +\ a\ *\ 8\ +\ b} with each axis in \texttt{0..7}. The
+ground bin is the highest count, ties to the lower index. Its color is
+the mean of those bytes, rounded. The signal bin is the highest OKLab
+chroma among other bins that hold at least 8\% of the kept samples and
+whose mean chroma is at least \texttt{0.03}. Ties go to the higher count, then
+the lower index. No such bin means there is no signal.
+
+The match scores only the side the ground is on, again
+\texttt{themeLuma(ground)\ \textgreater{}\ 0.45} for Day. Score is OKLab distance from the
+theme\textquotesingle s \texttt{bgMain} to the ground, plus \texttt{0.35} times the distance from
+\texttt{accent} to the signal when a signal exists. Lowest score wins. Equal
+scores go to the lesser id, bytewise, so catalogue order cannot change
+the winner. The function takes the palettes as an argument; the test
+does not need a directory of files.
+
+\texttt{theme\_test} asserts the display order of the built-ins as rules, not
+as a hand-copied list of names: Night precedes Day, every quiet accent
+precedes every chromatic accent on that side, and hue is non-decreasing
+inside each chromatic run.
+
+OKLab is Ottosson\textquotesingle s published transform, no library. Linearize sRGB the
+way \texttt{themeChannel} already does, then the two published matrices and a
+cube root per LMS channel. Distance is Euclidean in Lab. Chroma is
+\texttt{hypot(a,\ b)}.
+
+An image that is mostly \texttt{\#1E1E2E}, with \texttt{\#CBA6F7} covering at least 8\%
+of the samples, picks \texttt{catppuccin} out of the built-ins. The same shape
+in \texttt{\#2E3440} and \texttt{\#88C0D0} picks \texttt{nord}. A flat white image, which has
+no signal, picks \texttt{paper}. A dark ground never picks a Day id, and a
+light ground never picks a Night id. Those four are asserted in
+\texttt{theme\_test}.
+
+The playing cover is \texttt{albums\_{[}currentAlbum\_{]}.artPath} from \texttt{onPlay}, and
+\texttt{albums\_{[}album{]}.artPath} from \texttt{applyTrackMetadata}. The grid, the
+overlay scene, and the transport thumb all feed the same path cache
+whenever they decode that file. No second decoder, and no read of a GPU
+texture.
+
+\subsection{Where the code lives}\label{where-the-code-lives}
+
+The order, the histogram, the match, and \texttt{chooseTheme} live next to the
+catalogue (\texttt{theme\_catalog.cc}, declared in \texttt{theme.hh}), so \texttt{theme\_test}
+links them without \texttt{player\_view.cc}. \texttt{PlayerWindow} calls them. It does
+not grow a second palette path: applying a result is \texttt{applyTheme}, which
+already swaps every token, quality marks included.
+
+\texttt{docs/UI\_DESIGN\_SYSTEM.md} replaces the Themes paragraph that lists four
+hand groups and a blurb per name. \texttt{CLAUDE.md}\textquotesingle s Themes sentences gain
+the two modes and the chip page. The contrast rules, the frozen
+literals, and the original eight ids are unchanged.
+
+\subsection{Order}\label{order}
+
+The pure functions land first, with \texttt{theme\_test} covering order, match,
+and \texttt{chooseTheme}, including both ends of playback and a cover that is
+not ready yet. The page comes next, then the \texttt{onPlay},
+\texttt{applyTrackMetadata}, \texttt{onStop}, and drain-idle call sites, then the
+folder copy, then the two docs and the two captures.
+
+\subsection{Out of scope}\label{out-of-scope}
+
+A palette invented from the cover. Per-track artwork. The artist
+portrait. Recursive import. Editing \texttt{kBuiltins} by hand or by generator.
+A third mode. Changing \texttt{paletteAcceptable}.
+
+\end{document}

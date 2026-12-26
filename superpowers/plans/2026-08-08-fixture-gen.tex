@@ -1,0 +1,499 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\newenvironment{Shaded}{}{}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.49,0.56,0.16}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.53,0.00,0.00}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.56,0.13,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.73,0.13,0.13}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.02,0.16,0.49}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{\textbf{#1}}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.40,0.40,0.40}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.74,0.48,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.73,0.40,0.53}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.10,0.09,0.49}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\section{matrix\_fixture\_gen Implementation Plan}\label{matrix_fixture_gen-implementation-plan}
+
+\begin{quote}
+\textbf{For agentic workers:} REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (\texttt{-\ {[}\ {]}}) syntax for tracking.
+\end{quote}
+
+\textbf{Goal:} Build \texttt{matrix\_fixture\_gen}, a Debug-only standalone tool that writes
+a small, fixed synthetic music library (real sine-tone WAVs, real folder
+layout) to disk, so \texttt{matrix\_player}\textquotesingle s Album/EP/Single/Compilation/Live/Remix
+views and album-variant grouping can be exercised without a real collection.
+
+\textbf{Architecture:} One new translation unit, \texttt{tools/fixture\_gen.cpp}, wired
+into \texttt{core/CMakeLists.txt}\textquotesingle s existing Debug-only block (next to
+\texttt{variants\_test}/\texttt{stats\_test}), linking \texttt{core/src/variants.cpp} directly (not
+\texttt{matrix\_core}) for \texttt{classifyReleaseType()} self-verification, and
+\texttt{third\_party/dr\_wav.h} (own \texttt{DR\_WAV\_IMPLEMENTATION}, no ODR conflict since
+this target never links \texttt{decoder.cpp}).
+
+\textbf{Tech Stack:} C++17, \texttt{\textless{}filesystem\textgreater{}}, \texttt{dr\_wav.h} (vendored, writer API),
+\texttt{core/include/core/\{library,variants\}.h}.
+
+\subsection{Global Constraints}\label{global-constraints}
+
+\begin{itemize}
+\tightlist
+\item
+  Spec: \texttt{docs/superpowers/specs/2026-08-08-fixture-gen-design.md} --- every
+  requirement below is copied verbatim from it; the spec is authoritative if
+  anything here is ambiguous.
+\item
+  WAV only, 44.1 kHz / 16-bit / stereo, \textasciitilde2 s/track, sine tone per track at
+  \texttt{220\ *\ 2\^{}(n/12)} Hz (\texttt{n} = track index within its album), 30\% full-scale
+  amplitude (\texttt{0.3\ *\ 32767}), \textasciitilde220-sample (\textasciitilde5 ms) linear fade-in/out.
+\item
+  Filenames: zero-padded \texttt{NN\ Title.wav} (e.g. \texttt{01\ Opening.wav}) --- this is
+  also the track\textquotesingle s title as the real scanner would read it (WAV has no tag
+  support in this codebase; title = filename stem).
+\item
+  Output root: \texttt{./fixture\_library/} (cwd-relative), overridable via one
+  optional positional CLI arg. Existing target directory is deleted and
+  recreated every run.
+\item
+  Self-verification: after writing each album, call the real
+  \texttt{classifyReleaseType(albumName,\ tracks)} and exit non-zero with a clear
+  message on any mismatch against the expected type table in the spec.
+\item
+  No CLI flags beyond the optional output-path argument. No FLAC. No
+  self-verification of variant \emph{grouping} (only \texttt{classifyReleaseType}).
+\item
+  Debug-only (\texttt{CMAKE\_BUILD\_TYPE\ STREQUAL\ "Debug"}), both platforms, no
+  \texttt{WIN32}/\texttt{NOT\ WIN32} restriction, no opt-in \texttt{option()} flag.
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsubsection{\texorpdfstring{Task 1: \texttt{matrix\_fixture\_gen} tool + CMake wiring}{Task 1: matrix\_fixture\_gen tool + CMake wiring}}\label{task-1-matrix_fixture_gen-tool--cmake-wiring}
+
+\textbf{Files:}
+
+\begin{itemize}
+\tightlist
+\item
+  Create: \texttt{tools/fixture\_gen.cpp}
+\item
+  Modify: \texttt{core/CMakeLists.txt:96} (end of the existing
+  \texttt{if(CMAKE\_BUILD\_TYPE\ STREQUAL\ "Debug")} block, after \texttt{stats\_test})
+\end{itemize}
+
+\textbf{Interfaces:}
+
+\begin{itemize}
+\tightlist
+\item
+  Consumes: \texttt{Track}, \texttt{Album::ReleaseType} (\texttt{core/include/core/library.h});
+  \texttt{classifyReleaseType(const\ std::string\&\ albumName,\ const\ std::vector\textless{}Track\textgreater{}\&\ tracks)}
+  (\texttt{core/include/core/variants.h}); \texttt{dr\_wav.h}\textquotesingle s writer API
+  (\texttt{drwav\_data\_format}, \texttt{drwav\_init\_file\_write\_sequential\_pcm\_frames},
+  \texttt{drwav\_write\_pcm\_frames}, \texttt{drwav\_uninit}).
+\item
+  Produces: the \texttt{matrix\_fixture\_gen} executable and, at runtime, a
+  \texttt{fixture\_library/} directory tree consumed manually via
+  \texttt{matrix\_player}\textquotesingle s own "Add Music Folder" (no other task depends on this
+  programmatically).
+\end{itemize}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 1: Write \texttt{tools/fixture\_gen.cpp}}
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{// tools/fixture\_gen.cpp}
+\CommentTok{//}
+\CommentTok{// Debug{-}only dev tool: writes a small, fixed synthetic music library to disk}
+\CommentTok{// (real sine{-}tone WAV audio, real folder layout) so the GUI\textquotesingle{}s Album/EP/}
+\CommentTok{// Single/Compilation/Live/Remix views and the album{-}variant grouping can be}
+\CommentTok{// exercised without a real music collection. See}
+\CommentTok{// docs/superpowers/specs/2026{-}08{-}08{-}fixture{-}gen{-}design.md.}
+\CommentTok{//}
+\CommentTok{// Self{-}verifies every generated album against the real classifyReleaseType()}
+\CommentTok{// (core/src/variants.cpp, linked directly here {-} the same "link it alone"}
+\CommentTok{// trick core/tests/variants\_test.cc already uses) so this fixture can never}
+\CommentTok{// silently drift out of sync with the classifier it exists to exercise.}
+
+\PreprocessorTok{\#define DR\_WAV\_IMPLEMENTATION}
+\PreprocessorTok{\#include }\ImportTok{"dr\_wav.h"}
+
+\PreprocessorTok{\#include }\ImportTok{"core/library.h"}
+\PreprocessorTok{\#include }\ImportTok{"core/variants.h"}
+
+\PreprocessorTok{\#include }\ImportTok{\textless{}cmath\textgreater{}}
+\PreprocessorTok{\#include }\ImportTok{\textless{}cstdint\textgreater{}}
+\PreprocessorTok{\#include }\ImportTok{\textless{}cstdio\textgreater{}}
+\PreprocessorTok{\#include }\ImportTok{\textless{}cstdlib\textgreater{}}
+\PreprocessorTok{\#include }\ImportTok{\textless{}filesystem\textgreater{}}
+\PreprocessorTok{\#include }\ImportTok{\textless{}string\textgreater{}}
+\PreprocessorTok{\#include }\ImportTok{\textless{}vector\textgreater{}}
+
+\KeywordTok{namespace}\NormalTok{ fs }\OperatorTok{=} \BuiltInTok{std::}\NormalTok{filesystem}\OperatorTok{;}
+
+\KeywordTok{namespace} \OperatorTok{\{}
+
+\KeywordTok{constexpr} \DataTypeTok{int}\NormalTok{ kSampleRate }\OperatorTok{=} \DecValTok{44100}\OperatorTok{;}
+\KeywordTok{constexpr} \DataTypeTok{int}\NormalTok{ kChannels }\OperatorTok{=} \DecValTok{2}\OperatorTok{;}
+\KeywordTok{constexpr} \DataTypeTok{int}\NormalTok{ kBitsPerSample }\OperatorTok{=} \DecValTok{16}\OperatorTok{;}
+\KeywordTok{constexpr} \DataTypeTok{double}\NormalTok{ kTrackSeconds }\OperatorTok{=} \FloatTok{2.0}\OperatorTok{;}
+\KeywordTok{constexpr} \DataTypeTok{double}\NormalTok{ kBaseFreqHz }\OperatorTok{=} \FloatTok{220.0}\OperatorTok{;}
+\KeywordTok{constexpr} \DataTypeTok{double}\NormalTok{ kAmplitude }\OperatorTok{=} \FloatTok{0.3} \OperatorTok{*} \FloatTok{32767.0}\OperatorTok{;}
+\KeywordTok{constexpr} \DataTypeTok{int}\NormalTok{ kFadeSamples }\OperatorTok{=} \DecValTok{220}\OperatorTok{;} \CommentTok{// \textasciitilde{}5 ms at 44.1 kHz}
+\KeywordTok{constexpr} \DataTypeTok{double}\NormalTok{ kPi }\OperatorTok{=} \FloatTok{3.14159265358979323846}\OperatorTok{;} \CommentTok{// \textless{}cmath\textgreater{}\textquotesingle{}s M\_PI needs}
+                                                \CommentTok{// \_USE\_MATH\_DEFINES on MSVC;}
+                                                \CommentTok{// not worth depending on it}
+
+\KeywordTok{struct}\NormalTok{ FixtureTrack }\OperatorTok{\{}
+    \BuiltInTok{std::}\NormalTok{string title}\OperatorTok{;}
+\OperatorTok{\};}
+
+\KeywordTok{struct}\NormalTok{ FixtureAlbum }\OperatorTok{\{}
+    \BuiltInTok{std::}\NormalTok{string folderName}\OperatorTok{;}
+    \BuiltInTok{std::}\NormalTok{vector}\OperatorTok{\textless{}}\NormalTok{FixtureTrack}\OperatorTok{\textgreater{}}\NormalTok{ tracks}\OperatorTok{;}
+\NormalTok{    Album}\OperatorTok{::}\NormalTok{ReleaseType expected}\OperatorTok{;}
+\OperatorTok{\};}
+
+\CommentTok{// Writes one sine{-}tone WAV. trackIndex selects an ascending chromatic pitch}
+\CommentTok{// so tracks in the same album are audibly distinct when played back through}
+\CommentTok{// the real app (see spec\textquotesingle{}s Testing section) {-} not decoration.}
+\DataTypeTok{void}\NormalTok{ writeToneWav}\OperatorTok{(}\AttributeTok{const}\NormalTok{ fs}\OperatorTok{::}\NormalTok{path}\OperatorTok{\&}\NormalTok{ path}\OperatorTok{,} \DataTypeTok{int}\NormalTok{ trackIndex}\OperatorTok{)} \OperatorTok{\{}
+    \AttributeTok{const} \DataTypeTok{double}\NormalTok{ freq }\OperatorTok{=}\NormalTok{ kBaseFreqHz }\OperatorTok{*} \BuiltInTok{std::}\NormalTok{pow}\OperatorTok{(}\FloatTok{2.0}\OperatorTok{,}\NormalTok{ trackIndex }\OperatorTok{/} \FloatTok{12.0}\OperatorTok{);}
+    \AttributeTok{const}\NormalTok{ drwav\_uint64 totalFrames }\OperatorTok{=}
+        \KeywordTok{static\_cast}\OperatorTok{\textless{}}\NormalTok{drwav\_uint64}\OperatorTok{\textgreater{}(}\NormalTok{kTrackSeconds }\OperatorTok{*}\NormalTok{ kSampleRate}\OperatorTok{);}
+
+\NormalTok{    drwav\_data\_format format}\OperatorTok{\{\};}
+\NormalTok{    format}\OperatorTok{.}\NormalTok{container }\OperatorTok{=}\NormalTok{ drwav\_container\_riff}\OperatorTok{;}
+\NormalTok{    format}\OperatorTok{.}\NormalTok{format }\OperatorTok{=}\NormalTok{ DR\_WAVE\_FORMAT\_PCM}\OperatorTok{;}
+\NormalTok{    format}\OperatorTok{.}\NormalTok{channels }\OperatorTok{=}\NormalTok{ kChannels}\OperatorTok{;}
+\NormalTok{    format}\OperatorTok{.}\NormalTok{sampleRate }\OperatorTok{=}\NormalTok{ kSampleRate}\OperatorTok{;}
+\NormalTok{    format}\OperatorTok{.}\NormalTok{bitsPerSample }\OperatorTok{=}\NormalTok{ kBitsPerSample}\OperatorTok{;}
+
+\NormalTok{    drwav wav}\OperatorTok{;}
+    \BuiltInTok{std::}\NormalTok{string pathStr }\OperatorTok{=}\NormalTok{ path}\OperatorTok{.}\NormalTok{string}\OperatorTok{();}
+    \ControlFlowTok{if} \OperatorTok{(!}\NormalTok{drwav\_init\_file\_write\_sequential\_pcm\_frames}\OperatorTok{(}
+            \OperatorTok{\&}\NormalTok{wav}\OperatorTok{,}\NormalTok{ pathStr}\OperatorTok{.}\NormalTok{c\_str}\OperatorTok{(),} \OperatorTok{\&}\NormalTok{format}\OperatorTok{,}\NormalTok{ totalFrames}\OperatorTok{,} \KeywordTok{nullptr}\OperatorTok{))} \OperatorTok{\{}
+        \BuiltInTok{std::}\NormalTok{fprintf}\OperatorTok{(}\NormalTok{stderr}\OperatorTok{,} \StringTok{"fixture\_gen: failed to open \textquotesingle{}}\SpecialCharTok{\%s}\StringTok{\textquotesingle{} for writing}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\OperatorTok{,}
+\NormalTok{                     pathStr}\OperatorTok{.}\NormalTok{c\_str}\OperatorTok{());}
+        \BuiltInTok{std::}\NormalTok{exit}\OperatorTok{(}\DecValTok{1}\OperatorTok{);}
+    \OperatorTok{\}}
+
+    \BuiltInTok{std::}\NormalTok{vector}\OperatorTok{\textless{}}\DataTypeTok{int16\_t}\OperatorTok{\textgreater{}}\NormalTok{ frame}\OperatorTok{(}\NormalTok{kChannels}\OperatorTok{);}
+    \ControlFlowTok{for} \OperatorTok{(}\NormalTok{drwav\_uint64 i }\OperatorTok{=} \DecValTok{0}\OperatorTok{;}\NormalTok{ i }\OperatorTok{\textless{}}\NormalTok{ totalFrames}\OperatorTok{;}\NormalTok{ i}\OperatorTok{++)} \OperatorTok{\{}
+        \DataTypeTok{double}\NormalTok{ t }\OperatorTok{=} \KeywordTok{static\_cast}\OperatorTok{\textless{}}\DataTypeTok{double}\OperatorTok{\textgreater{}(}\NormalTok{i}\OperatorTok{)} \OperatorTok{/}\NormalTok{ kSampleRate}\OperatorTok{;}
+        \DataTypeTok{double}\NormalTok{ envelope }\OperatorTok{=} \FloatTok{1.0}\OperatorTok{;}
+        \ControlFlowTok{if} \OperatorTok{(}\NormalTok{i }\OperatorTok{\textless{}} \KeywordTok{static\_cast}\OperatorTok{\textless{}}\NormalTok{drwav\_uint64}\OperatorTok{\textgreater{}(}\NormalTok{kFadeSamples}\OperatorTok{))}
+\NormalTok{            envelope }\OperatorTok{=} \KeywordTok{static\_cast}\OperatorTok{\textless{}}\DataTypeTok{double}\OperatorTok{\textgreater{}(}\NormalTok{i}\OperatorTok{)} \OperatorTok{/}\NormalTok{ kFadeSamples}\OperatorTok{;}
+        \ControlFlowTok{else} \ControlFlowTok{if} \OperatorTok{(}\NormalTok{i }\OperatorTok{\textgreater{}=}\NormalTok{ totalFrames }\OperatorTok{{-}} \KeywordTok{static\_cast}\OperatorTok{\textless{}}\NormalTok{drwav\_uint64}\OperatorTok{\textgreater{}(}\NormalTok{kFadeSamples}\OperatorTok{))}
+\NormalTok{            envelope }\OperatorTok{=} \KeywordTok{static\_cast}\OperatorTok{\textless{}}\DataTypeTok{double}\OperatorTok{\textgreater{}(}\NormalTok{totalFrames }\OperatorTok{{-}}\NormalTok{ i}\OperatorTok{)} \OperatorTok{/}\NormalTok{ kFadeSamples}\OperatorTok{;}
+        \DataTypeTok{int16\_t}\NormalTok{ sample }\OperatorTok{=} \KeywordTok{static\_cast}\OperatorTok{\textless{}}\DataTypeTok{int16\_t}\OperatorTok{\textgreater{}(}
+\NormalTok{            kAmplitude }\OperatorTok{*}\NormalTok{ envelope }\OperatorTok{*} \BuiltInTok{std::}\NormalTok{sin}\OperatorTok{(}\FloatTok{2.0} \OperatorTok{*}\NormalTok{ kPi }\OperatorTok{*}\NormalTok{ freq }\OperatorTok{*}\NormalTok{ t}\OperatorTok{));}
+        \ControlFlowTok{for} \OperatorTok{(}\DataTypeTok{int}\NormalTok{ c }\OperatorTok{=} \DecValTok{0}\OperatorTok{;}\NormalTok{ c }\OperatorTok{\textless{}}\NormalTok{ kChannels}\OperatorTok{;}\NormalTok{ c}\OperatorTok{++)}\NormalTok{ frame}\OperatorTok{[}\NormalTok{c}\OperatorTok{]} \OperatorTok{=}\NormalTok{ sample}\OperatorTok{;}
+        \ControlFlowTok{if} \OperatorTok{(}\NormalTok{drwav\_write\_pcm\_frames}\OperatorTok{(\&}\NormalTok{wav}\OperatorTok{,} \DecValTok{1}\OperatorTok{,}\NormalTok{ frame}\OperatorTok{.}\NormalTok{data}\OperatorTok{())} \OperatorTok{!=} \DecValTok{1}\OperatorTok{)} \OperatorTok{\{}
+            \BuiltInTok{std::}\NormalTok{fprintf}\OperatorTok{(}\NormalTok{stderr}\OperatorTok{,} \StringTok{"fixture\_gen: short write to \textquotesingle{}}\SpecialCharTok{\%s}\StringTok{\textquotesingle{}}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\OperatorTok{,}
+\NormalTok{                         pathStr}\OperatorTok{.}\NormalTok{c\_str}\OperatorTok{());}
+\NormalTok{            drwav\_uninit}\OperatorTok{(\&}\NormalTok{wav}\OperatorTok{);}
+            \BuiltInTok{std::}\NormalTok{exit}\OperatorTok{(}\DecValTok{1}\OperatorTok{);}
+        \OperatorTok{\}}
+    \OperatorTok{\}}
+\NormalTok{    drwav\_uninit}\OperatorTok{(\&}\NormalTok{wav}\OperatorTok{);}
+\OperatorTok{\}}
+
+\CommentTok{// Writes one fixture album\textquotesingle{}s folder + tracks, then asks the REAL classifier}
+\CommentTok{// what it thinks this album is and aborts loudly if it disagrees with what}
+\CommentTok{// this fixture was built to demonstrate.}
+\DataTypeTok{void}\NormalTok{ writeAlbum}\OperatorTok{(}\AttributeTok{const}\NormalTok{ fs}\OperatorTok{::}\NormalTok{path}\OperatorTok{\&}\NormalTok{ artistDir}\OperatorTok{,} \AttributeTok{const}\NormalTok{ FixtureAlbum}\OperatorTok{\&}\NormalTok{ album}\OperatorTok{)} \OperatorTok{\{}
+\NormalTok{    fs}\OperatorTok{::}\NormalTok{path albumDir }\OperatorTok{=}\NormalTok{ artistDir }\OperatorTok{/}\NormalTok{ album}\OperatorTok{.}\NormalTok{folderName}\OperatorTok{;}
+\NormalTok{    fs}\OperatorTok{::}\NormalTok{create\_directories}\OperatorTok{(}\NormalTok{albumDir}\OperatorTok{);}
+
+    \BuiltInTok{std::}\NormalTok{vector}\OperatorTok{\textless{}}\NormalTok{Track}\OperatorTok{\textgreater{}}\NormalTok{ tracks}\OperatorTok{;}
+\NormalTok{    tracks}\OperatorTok{.}\NormalTok{reserve}\OperatorTok{(}\NormalTok{album}\OperatorTok{.}\NormalTok{tracks}\OperatorTok{.}\NormalTok{size}\OperatorTok{());}
+    \ControlFlowTok{for} \OperatorTok{(}\DataTypeTok{size\_t}\NormalTok{ i }\OperatorTok{=} \DecValTok{0}\OperatorTok{;}\NormalTok{ i }\OperatorTok{\textless{}}\NormalTok{ album}\OperatorTok{.}\NormalTok{tracks}\OperatorTok{.}\NormalTok{size}\OperatorTok{();}\NormalTok{ i}\OperatorTok{++)} \OperatorTok{\{}
+        \DataTypeTok{char}\NormalTok{ stem}\OperatorTok{[}\DecValTok{16}\OperatorTok{];}
+        \BuiltInTok{std::}\NormalTok{snprintf}\OperatorTok{(}\NormalTok{stem}\OperatorTok{,} \KeywordTok{sizeof}\OperatorTok{(}\NormalTok{stem}\OperatorTok{),} \StringTok{"}\SpecialCharTok{\%02zu}\StringTok{ "}\OperatorTok{,}\NormalTok{ i }\OperatorTok{+} \DecValTok{1}\OperatorTok{);}
+        \BuiltInTok{std::}\NormalTok{string title }\OperatorTok{=} \BuiltInTok{std::}\NormalTok{string}\OperatorTok{(}\NormalTok{stem}\OperatorTok{)} \OperatorTok{+}\NormalTok{ album}\OperatorTok{.}\NormalTok{tracks}\OperatorTok{[}\NormalTok{i}\OperatorTok{].}\NormalTok{title}\OperatorTok{;}
+\NormalTok{        writeToneWav}\OperatorTok{(}\NormalTok{albumDir }\OperatorTok{/} \OperatorTok{(}\NormalTok{title }\OperatorTok{+} \StringTok{".wav"}\OperatorTok{),} \KeywordTok{static\_cast}\OperatorTok{\textless{}}\DataTypeTok{int}\OperatorTok{\textgreater{}(}\NormalTok{i}\OperatorTok{));}
+
+\NormalTok{        Track t}\OperatorTok{;}
+\NormalTok{        t}\OperatorTok{.}\NormalTok{title }\OperatorTok{=}\NormalTok{ title}\OperatorTok{;} \CommentTok{// matches quickParseWAV\textquotesingle{}s filename{-}stem rule}
+\NormalTok{        tracks}\OperatorTok{.}\NormalTok{push\_back}\OperatorTok{(}\BuiltInTok{std::}\NormalTok{move}\OperatorTok{(}\NormalTok{t}\OperatorTok{));}
+    \OperatorTok{\}}
+
+\NormalTok{    Album}\OperatorTok{::}\NormalTok{ReleaseType actual }\OperatorTok{=}\NormalTok{ classifyReleaseType}\OperatorTok{(}\NormalTok{album}\OperatorTok{.}\NormalTok{folderName}\OperatorTok{,}\NormalTok{ tracks}\OperatorTok{);}
+    \ControlFlowTok{if} \OperatorTok{(}\NormalTok{actual }\OperatorTok{!=}\NormalTok{ album}\OperatorTok{.}\NormalTok{expected}\OperatorTok{)} \OperatorTok{\{}
+        \BuiltInTok{std::}\NormalTok{fprintf}\OperatorTok{(}\NormalTok{stderr}\OperatorTok{,}
+            \StringTok{"fixture\_gen: \textquotesingle{}}\SpecialCharTok{\%s}\StringTok{\textquotesingle{} classified as }\SpecialCharTok{\%d}\StringTok{, expected }\SpecialCharTok{\%d}\StringTok{ {-} "}
+            \StringTok{"classifyReleaseType() no longer agrees with this fixture. "}
+            \StringTok{"Update docs/superpowers/specs/2026{-}08{-}08{-}fixture{-}gen{-}design.md "}
+            \StringTok{"and tools/fixture\_gen.cpp together.}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\OperatorTok{,}
+\NormalTok{            album}\OperatorTok{.}\NormalTok{folderName}\OperatorTok{.}\NormalTok{c\_str}\OperatorTok{(),} \KeywordTok{static\_cast}\OperatorTok{\textless{}}\DataTypeTok{int}\OperatorTok{\textgreater{}(}\NormalTok{actual}\OperatorTok{),}
+            \KeywordTok{static\_cast}\OperatorTok{\textless{}}\DataTypeTok{int}\OperatorTok{\textgreater{}(}\NormalTok{album}\OperatorTok{.}\NormalTok{expected}\OperatorTok{));}
+        \BuiltInTok{std::}\NormalTok{exit}\OperatorTok{(}\DecValTok{1}\OperatorTok{);}
+    \OperatorTok{\}}
+\OperatorTok{\}}
+
+\OperatorTok{\}} \CommentTok{// namespace}
+
+\DataTypeTok{int}\NormalTok{ main}\OperatorTok{(}\DataTypeTok{int}\NormalTok{ argc}\OperatorTok{,} \DataTypeTok{char}\OperatorTok{**}\NormalTok{ argv}\OperatorTok{)} \OperatorTok{\{}
+\NormalTok{    fs}\OperatorTok{::}\NormalTok{path root }\OperatorTok{=} \OperatorTok{(}\NormalTok{argc }\OperatorTok{\textgreater{}} \DecValTok{1}\OperatorTok{)} \OperatorTok{?}\NormalTok{ fs}\OperatorTok{::}\NormalTok{path}\OperatorTok{(}\NormalTok{argv}\OperatorTok{[}\DecValTok{1}\OperatorTok{])} \OperatorTok{:}\NormalTok{ fs}\OperatorTok{::}\NormalTok{path}\OperatorTok{(}\StringTok{"fixture\_library"}\OperatorTok{);}
+
+    \BuiltInTok{std::}\NormalTok{error\_code ec}\OperatorTok{;}
+\NormalTok{    fs}\OperatorTok{::}\NormalTok{remove\_all}\OperatorTok{(}\NormalTok{root}\OperatorTok{,}\NormalTok{ ec}\OperatorTok{);} \CommentTok{// disposable, regenerated fresh every run}
+\NormalTok{    fs}\OperatorTok{::}\NormalTok{path artistDir }\OperatorTok{=}\NormalTok{ root }\OperatorTok{/} \StringTok{"Fixture Artist"}\OperatorTok{;}
+\NormalTok{    fs}\OperatorTok{::}\NormalTok{create\_directories}\OperatorTok{(}\NormalTok{artistDir}\OperatorTok{);}
+
+    \KeywordTok{using}\NormalTok{ RT }\OperatorTok{=}\NormalTok{ Album}\OperatorTok{::}\NormalTok{ReleaseType}\OperatorTok{;}
+
+    \AttributeTok{const} \BuiltInTok{std::}\NormalTok{vector}\OperatorTok{\textless{}}\NormalTok{FixtureAlbum}\OperatorTok{\textgreater{}}\NormalTok{ albums }\OperatorTok{=} \OperatorTok{\{}
+        \OperatorTok{\{}\StringTok{"Full Length Album"}\OperatorTok{,}
+         \OperatorTok{\{\{}\StringTok{"Opening"}\OperatorTok{\},} \OperatorTok{\{}\StringTok{"Second Wind"}\OperatorTok{\},} \OperatorTok{\{}\StringTok{"Middle Ground"}\OperatorTok{\},} \OperatorTok{\{}\StringTok{"Turning Point"}\OperatorTok{\},} \OperatorTok{\{}\StringTok{"Finale"}\OperatorTok{\}\},}
+\NormalTok{         RT}\OperatorTok{::}\NormalTok{Album}\OperatorTok{\},}
+        \OperatorTok{\{}\StringTok{"Short Stories EP"}\OperatorTok{,}
+         \OperatorTok{\{\{}\StringTok{"Intro"}\OperatorTok{\},} \OperatorTok{\{}\StringTok{"Core Idea"}\OperatorTok{\},} \OperatorTok{\{}\StringTok{"Outro"}\OperatorTok{\}\},}
+\NormalTok{         RT}\OperatorTok{::}\NormalTok{Ep}\OperatorTok{\},}
+        \OperatorTok{\{}\StringTok{"One More Time"}\OperatorTok{,}
+         \OperatorTok{\{\{}\StringTok{"One More Time"}\OperatorTok{\}\},}
+\NormalTok{         RT}\OperatorTok{::}\NormalTok{Single}\OperatorTok{\},}
+        \OperatorTok{\{}\StringTok{"Live at the Fixture Hall"}\OperatorTok{,}
+         \OperatorTok{\{\{}\StringTok{"Opening"}\OperatorTok{\},} \OperatorTok{\{}\StringTok{"Fan Favorite"}\OperatorTok{\},} \OperatorTok{\{}\StringTok{"Closing"}\OperatorTok{\}\},}
+\NormalTok{         RT}\OperatorTok{::}\NormalTok{Live}\OperatorTok{\},}
+        \OperatorTok{\{}\StringTok{"Remix Collection"}\OperatorTok{,}
+         \OperatorTok{\{\{}\StringTok{"Track One"}\OperatorTok{\},} \OperatorTok{\{}\StringTok{"Track Two"}\OperatorTok{\},} \OperatorTok{\{}\StringTok{"Track Three"}\OperatorTok{\}\},}
+\NormalTok{         RT}\OperatorTok{::}\NormalTok{Remix}\OperatorTok{\},}
+        \OperatorTok{\{}\StringTok{"Greatest Hits"}\OperatorTok{,}
+         \OperatorTok{\{\{}\StringTok{"Hit One"}\OperatorTok{\},} \OperatorTok{\{}\StringTok{"Hit Two"}\OperatorTok{\},} \OperatorTok{\{}\StringTok{"Hit Three"}\OperatorTok{\},} \OperatorTok{\{}\StringTok{"Hit Four"}\OperatorTok{\},} \OperatorTok{\{}\StringTok{"Hit Five"}\OperatorTok{\},} \OperatorTok{\{}\StringTok{"Hit Six"}\OperatorTok{\}\},}
+\NormalTok{         RT}\OperatorTok{::}\NormalTok{Compilation}\OperatorTok{\},}
+        \OperatorTok{\{}\StringTok{"Second Album"}\OperatorTok{,}
+         \OperatorTok{\{\{}\StringTok{"Opening"}\OperatorTok{\},} \OperatorTok{\{}\StringTok{"Second Wind"}\OperatorTok{\},} \OperatorTok{\{}\StringTok{"Middle Ground"}\OperatorTok{\},} \OperatorTok{\{}\StringTok{"Turning Point"}\OperatorTok{\},} \OperatorTok{\{}\StringTok{"Finale"}\OperatorTok{\}\},}
+\NormalTok{         RT}\OperatorTok{::}\NormalTok{Album}\OperatorTok{\},}
+        \OperatorTok{\{}\StringTok{"Second Album (Deluxe Edition)"}\OperatorTok{,}
+         \OperatorTok{\{\{}\StringTok{"Opening"}\OperatorTok{\},} \OperatorTok{\{}\StringTok{"Second Wind"}\OperatorTok{\},} \OperatorTok{\{}\StringTok{"Middle Ground"}\OperatorTok{\},} \OperatorTok{\{}\StringTok{"Turning Point"}\OperatorTok{\},} \OperatorTok{\{}\StringTok{"Finale"}\OperatorTok{\},}
+          \OperatorTok{\{}\StringTok{"Bonus Track One"}\OperatorTok{\},} \OperatorTok{\{}\StringTok{"Bonus Track Two"}\OperatorTok{\}\},}
+\NormalTok{         RT}\OperatorTok{::}\NormalTok{Album}\OperatorTok{\},}
+        \OperatorTok{\{}\StringTok{"Second Album (feat. Someone Else)"}\OperatorTok{,}
+         \OperatorTok{\{\{}\StringTok{"Opening"}\OperatorTok{\},} \OperatorTok{\{}\StringTok{"Second Wind"}\OperatorTok{\},} \OperatorTok{\{}\StringTok{"Middle Ground"}\OperatorTok{\},} \OperatorTok{\{}\StringTok{"Turning Point"}\OperatorTok{\},} \OperatorTok{\{}\StringTok{"Finale"}\OperatorTok{\}\},}
+\NormalTok{         RT}\OperatorTok{::}\NormalTok{Album}\OperatorTok{\},}
+    \OperatorTok{\};}
+
+    \ControlFlowTok{for} \OperatorTok{(}\AttributeTok{const} \KeywordTok{auto}\OperatorTok{\&}\NormalTok{ album }\OperatorTok{:}\NormalTok{ albums}\OperatorTok{)}\NormalTok{ writeAlbum}\OperatorTok{(}\NormalTok{artistDir}\OperatorTok{,}\NormalTok{ album}\OperatorTok{);}
+
+    \BuiltInTok{std::}\NormalTok{printf}\OperatorTok{(}\StringTok{"fixture\_gen: wrote }\SpecialCharTok{\%zu}\StringTok{ albums to \textquotesingle{}}\SpecialCharTok{\%s}\StringTok{\textquotesingle{}}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\OperatorTok{,}\NormalTok{ albums}\OperatorTok{.}\NormalTok{size}\OperatorTok{(),}
+\NormalTok{                root}\OperatorTok{.}\NormalTok{string}\OperatorTok{().}\NormalTok{c\_str}\OperatorTok{());}
+    \ControlFlowTok{return} \DecValTok{0}\OperatorTok{;}
+\OperatorTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 2: Wire it into \texttt{core/CMakeLists.txt}}
+\end{itemize}
+
+Insert after the closing brace of \texttt{stats\_test} (currently the last thing
+before the final \texttt{endif()} at line 96), still inside the
+\texttt{if(CMAKE\_BUILD\_TYPE\ STREQUAL\ "Debug")} block:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+    \CommentTok{\# ── matrix\_fixture\_gen ────────────────────────────────────────────────}
+    \CommentTok{\# Writes a small, fixed synthetic music library (real sine{-}tone WAVs, a}
+    \CommentTok{\# real folder layout) to disk so the GUI\textquotesingle{}s Album/EP/Single/Compilation/}
+    \CommentTok{\# Live/Remix views and the variant{-}grouping rules can be exercised}
+    \CommentTok{\# without a real music collection — see}
+    \CommentTok{\# docs/superpowers/specs/2026{-}08{-}08{-}fixture{-}gen{-}design.md. Links}
+    \CommentTok{\# variants.cpp alone (same trick as variants\_test above) to self{-}verify}
+    \CommentTok{\# every album it writes against the REAL classifyReleaseType(), so it}
+    \CommentTok{\# can never silently drift out of sync with the classifier it exists to}
+    \CommentTok{\# exercise. Both platforms — no OS{-}specific code at all, unlike}
+    \CommentTok{\# icon\_preview/matrix\_ui\_capture\textquotesingle{}s Wayland dependency.}
+    \KeywordTok{add\_executable}\NormalTok{(}\BaseNTok{matrix\_fixture\_gen} \DecValTok{$\{CMAKE\_SOURCE\_DIR\}}\NormalTok{/tools/fixture\_gen.cpp src/variants.cpp)}
+    \KeywordTok{target\_include\_directories}\NormalTok{(}\BaseNTok{matrix\_fixture\_gen} \OtherTok{PRIVATE}\NormalTok{ include }\DecValTok{$\{CMAKE\_SOURCE\_DIR\}}\NormalTok{/third\_party)}
+    \ControlFlowTok{if}\NormalTok{(}\DecValTok{MSVC}\NormalTok{)}
+        \KeywordTok{target\_compile\_options}\NormalTok{(}\BaseNTok{matrix\_fixture\_gen} \OtherTok{PRIVATE}\NormalTok{ /W3 /utf{-}8)}
+    \ControlFlowTok{else}\NormalTok{()}
+        \KeywordTok{target\_compile\_options}\NormalTok{(}\BaseNTok{matrix\_fixture\_gen} \OtherTok{PRIVATE}\NormalTok{ {-}Wall)}
+    \ControlFlowTok{endif}\NormalTok{()}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 3: Reconfigure and build}
+\end{itemize}
+
+From a Windows shell with the MSYS2 UCRT64 toolchain on PATH (see this
+session\textquotesingle s earlier port work --- \texttt{scripts\textbackslash{}windows\textbackslash{}build.ps1\ -Debug}, or
+directly: \texttt{cmake\ -\/-build\ build\_debug\ -\/-target\ matrix\_fixture\_gen}).
+
+Expected: builds cleanly, no warnings beyond the project\textquotesingle s existing baseline
+(\texttt{-Wall}, same as \texttt{variants\_test}/\texttt{stats\_test}).
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 4: Run it and check the happy path}
+\end{itemize}
+
+\begin{verbatim}
+build_debug\core\matrix_fixture_gen.exe
+\end{verbatim}
+
+Expected: exits 0, prints \texttt{fixture\_gen:\ wrote\ 9\ albums\ to\ \textquotesingle{}fixture\_library\textquotesingle{}},
+and \texttt{fixture\_library\textbackslash{}Fixture\ Artist\textbackslash{}} contains 9 subfolders matching the
+table in the spec, each with the right track count and \texttt{NN\ Title.wav} files
+of a few hundred KB each (2 s of 16-bit/44.1 kHz stereo ≈ 176 KB).
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 5: Prove the self-verification actually catches a mismatch}
+\end{itemize}
+
+Temporarily edit one album\textquotesingle s \texttt{expected} field in \texttt{tools/fixture\_gen.cpp} to
+a wrong value (e.g. change \texttt{"Live\ at\ the\ Fixture\ Hall"}\textquotesingle s \texttt{RT::Live} to
+\texttt{RT::Album}), rebuild, and run again.
+
+Expected: exits non-zero, stderr prints
+\texttt{fixture\_gen:\ \textquotesingle{}Live\ at\ the\ Fixture\ Hall\textquotesingle{}\ classified\ as\ 5,\ expected\ 0\ -\ ...}
+(exact numbers depend on the \texttt{ReleaseType} enum values --- \texttt{Live\ =\ 5},
+\texttt{Album\ =\ 0} per \texttt{core/include/core/library.h}).
+
+Revert the temporary edit, rebuild, and re-run Step 4 to confirm it\textquotesingle s back
+to exit 0 / 9 albums.
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 6: Manually verify against the real app}
+\end{itemize}
+
+Launch \texttt{build\_debug\textbackslash{}gui\textbackslash{}matrix\_player.exe}, Settings → Add Music Folder →
+select the \texttt{fixture\_library} directory produced above (or its \texttt{Fixture\ Artist} subfolder --- either works, the scanner recurses). Confirm:
+
+\begin{itemize}
+\tightlist
+\item
+  Albums tab shows \texttt{Full\ Length\ Album} and (as one merged tile --- the one
+  with more tracks, \texttt{Second\ Album\ (Deluxe\ Edition)}\textquotesingle s cover) the
+  \texttt{Second\ Album} / \texttt{Second\ Album\ (Deluxe\ Edition)} pair, \textbf{plus} a
+  \emph{separate} tile for \texttt{Second\ Album\ (feat.\ Someone\ Else)}.
+\item
+  EPs tab shows \texttt{Short\ Stories\ EP}.
+\item
+  Singles tab shows \texttt{One\ More\ Time}.
+\item
+  Live tab shows \texttt{Live\ at\ the\ Fixture\ Hall}.
+\item
+  Remixes tab shows \texttt{Remix\ Collection}.
+\item
+  Compilations tab shows \texttt{Greatest\ Hits}.
+\item
+  Double-click a track in any album and confirm audible playback (a clean
+  tone, no clicks at the start/end).
+\end{itemize}
+
+This step has no pass/fail automation --- it\textquotesingle s a human look, same as the
+spec\textquotesingle s Testing section describes. Note the result in the task\textquotesingle s completion
+message; if anything doesn\textquotesingle t match, stop and report before continuing (a
+mismatch here means either the fixture\textquotesingle s design or the real scanner/grouping
+code has a bug worth understanding, not something to paper over).
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 7: Report, do not commit}
+\end{itemize}
+
+Summarize what was built and the Step 6 observations. Do \textbf{not} run
+\texttt{git\_wrapper}/\texttt{git\ add}/\texttt{git\ commit} --- this session\textquotesingle s user has explicitly
+asked for no commits or pushes; leave \texttt{tools/fixture\_gen.cpp} and the
+\texttt{core/CMakeLists.txt} change as uncommitted working-tree changes, same as
+the rest of this session\textquotesingle s work.
+
+\end{document}

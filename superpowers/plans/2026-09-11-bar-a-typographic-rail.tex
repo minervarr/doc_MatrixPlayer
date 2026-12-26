@@ -1,0 +1,1918 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\newenvironment{Shaded}{}{}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.49,0.56,0.16}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.53,0.00,0.00}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.56,0.13,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.73,0.13,0.13}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.02,0.16,0.49}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{\textbf{#1}}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.40,0.40,0.40}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.74,0.48,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.73,0.40,0.53}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.10,0.09,0.49}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\usepackage{longtable,booktabs,array}
+\usepackage{caption}
+\captionsetup[table]{skip=6pt}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\section{Bar A Typographic Rail + EQ Switcher Implementation Plan}\label{bar-a-typographic-rail--eq-switcher-implementation-plan}
+
+\begin{quote}
+\textbf{For agentic workers:} REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (\texttt{-\ {[}\ {]}}) syntax for tracking.
+On leaving plan mode, copy this file to \texttt{docs/superpowers/plans/2026-09-11-bar-a-typographic-rail.md} and commit it with the first task.
+\end{quote}
+
+\textbf{Goal:} Separate bar A\textquotesingle s cells by typeface and weight (Settings in Terminus, Find as a regular Computer Modern \texttt{F}, filters in bold), move Find beside Settings, auto-close an empty search, and replace the along-the-bar AutoEQ list with a full-page \texttt{EqSwitcher} scene.
+
+\textbf{Architecture:} \texttt{rail\_layout} (pure geometry) gets the new order; \texttt{bar\_a} (pure drawing from a model) gets the new faces and loses the unfurled list; a new pure \texttt{terminus\_glyph} module draws one baked 1-bit glyph as run-length rects; \texttt{player\_view} gains the \texttt{EqSwitcher} scene and the search auto-close. Terminus is baked by a committed Python tool into a committed header, so the C++ build never needs Python.
+
+\textbf{Tech Stack:} C++17, vk\_canvas \texttt{Canvas}, CMake/Ninja, Python 3 + Pillow 12 (bake tool only), plain-\texttt{assert} Debug tests.
+
+\textbf{Spec:} \texttt{docs/superpowers/specs/2026-09-11-bar-a-typographic-rail-design.md} (commits \texttt{49275f2}, \texttt{9c84dae}).
+
+\subsection{Global Constraints}\label{global-constraints}
+
+\begin{itemize}
+\tightlist
+\item
+  Commit ONLY with \texttt{./git\_wrapper\ commit\ "\textless{}msg\textgreater{}"}; bare message, no \texttt{Co-Authored-By}/\texttt{Claude-Session} trailers (workspace CLAUDE.md overrides).
+\item
+  No change to any submodule (\texttt{framework/*}). Everything lands in \texttt{gui/}, \texttt{tools/}, \texttt{docs/}, \texttt{CLAUDE.md}.
+\item
+  Scripted edits that insert non-ASCII into C++: use real characters or raw strings --- never \texttt{\textbackslash{}xE2\textbackslash{}x80\textbackslash{}x94} inside a normal Python string (memory: heredoc-utf8-double-encoding). Grep for \texttt{\textbackslash{}xc3\textbackslash{}xa2\textbackslash{}xc2\textbackslash{}x80\textbackslash{}xc2\textbackslash{}x94} before every commit.
+\item
+  Terminus: integer scale only, nearest sampling; strikes \texttt{ter-u16b.otb}, \texttt{ter-u32b.otb}; LICENSE (SIL OFL 1.1) copied alongside.
+\item
+  Colour ladder unchanged: filters PRIMARY 242, Find SECONDARY 170, Settings DIM 128.
+\item
+  Test convention: Debug-only executables in \texttt{gui/CMakeLists.txt}, \texttt{\#undef\ NDEBUG}, plain \texttt{assert}, no engine linked.
+\item
+  Verification loop per task: \texttt{scripts/linux/build.sh\ -\/-debug} → all test binaries → captures as stated in the task.
+\item
+  Device verification is the user\textquotesingle s; never claim on-device behaviour.
+\end{itemize}
+
+\subsection{File map}\label{file-map}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lll@{}}
+\toprule\noalign{}
+File & Responsibility & Task \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{tools/terminus/bake\_glyphs.py} (new) & Bake chosen Terminus glyphs from \texttt{.otb} to 1-bit rows & 1 \\
+\texttt{tools/terminus/\{ter-u16b.otb,ter-u32b.otb,LICENSE,README.md\}} (new) & Bake inputs + licence + how to regenerate & 1 \\
+\texttt{gui/src/terminus\_glyphs.gen.h} (new, generated, committed) & Baked bits & 1 \\
+\texttt{gui/src/terminus\_glyph.\{hh,cc\}} (new) & Pure: strike/scale choice + bit rows → run-length rects; thin Canvas draw & 1 \\
+\texttt{gui/src/terminus\_glyph\_test.cc} (new) & Pure test of the above & 1 \\
+\texttt{gui/src/rail\_layout.\{hh,cc\}} & New order; remove eqNone/eqList/eqListOpen/railListRow & 2 \\
+\texttt{gui/src/rail\_layout\_test.cc} & Anchors for the new order; rotation invariant kept & 2 \\
+\texttt{gui/src/bar\_a.\{hh,cc\}} & New faces per cell; no × half; no unfurled list & 3 \\
+\texttt{gui/src/player\_view.\{hh,cc\}} & \texttt{EqSwitcher} scene; search auto-close; bar A wiring & 3, 4 \\
+\texttt{tools/ui\_capture/main.cc} & retire \texttt{43-autoeq-unfurled}, add \texttt{45-eq-switcher} & 4 \\
+\texttt{gui/CMakeLists.txt}, \texttt{android/CMakeLists.txt} & new sources + test & 1 \\
+\texttt{docs/UI\_DESIGN\_SYSTEM.md}, \texttt{CLAUDE.md} & rail section, three-S note, rule 6 & 5 \\
+\end{longtable}
+}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsubsection{Task 1: Terminus glyph --- bake, pure run-length geometry, Canvas draw}\label{task-1-terminus-glyph--bake-pure-run-length-geometry-canvas-draw}
+
+Ported from Economycs (\texttt{tools/bake\_terminus.py}, \texttt{gui/src/term.cc:72-100}), with its five known defects fixed: inputs read from this repo not \texttt{/usr/share/fonts}; paths built from \texttt{HERE}; \texttt{getbbox} called once; a missing glyph is a hard error not a blank cell; pixels verified to be exactly 0/255.
+
+\textbf{Files:}
+
+\begin{itemize}
+\tightlist
+\item
+  Create: \texttt{tools/terminus/bake\_glyphs.py}, \texttt{tools/terminus/README.md}
+\item
+  Copy in: \texttt{tools/terminus/ter-u16b.otb}, \texttt{tools/terminus/ter-u32b.otb}, \texttt{tools/terminus/LICENSE} (from \texttt{\textasciitilde{}/Files/code/active/Economycs/assets/fonts/terminus/})
+\item
+  Generate + commit: \texttt{gui/src/terminus\_glyphs.gen.h}
+\item
+  Create: \texttt{gui/src/terminus\_glyph.hh}, \texttt{gui/src/terminus\_glyph.cc} (pure), \texttt{gui/src/terminus\_glyph\_draw.cc} (Canvas), \texttt{gui/src/terminus\_glyph\_test.cc}
+\item
+  Modify: \texttt{gui/CMakeLists.txt} (\texttt{MATRIX\_PLAYER\_PORTABLE\_SOURCES} 38-55, \texttt{matrix\_ui\_capture} 385-402, new test after \texttt{grid\_layout\_test} \textasciitilde331), \texttt{android/CMakeLists.txt} (259-280)
+\end{itemize}
+
+\textbf{Interfaces:}
+
+\begin{itemize}
+\tightlist
+\item
+  Produces:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \texttt{struct\ terminus::Glyph\ \{\ char32\_t\ cp;\ int\ cellW;\ int\ cellH;\ const\ std::uint32\_t*\ rows;\ \};} (gen header; bit 0 = leftmost pixel)
+  \item
+    \texttt{struct\ terminus::Pick\ \{\ const\ terminus::Glyph*\ glyph\ =\ nullptr;\ int\ scale\ =\ 1;\ \};}
+  \item
+    \texttt{terminus::Pick\ terminus::pickStrike(char32\_t\ cp,\ float\ targetPx);} --- \texttt{targetPx\ \textless{}\ 24} → 16 px strike ×1; else 32 px strike × \texttt{max(1,\ lround(targetPx/32))}; unknown cp → \texttt{glyph\ ==\ nullptr}.
+  \item
+    \texttt{struct\ terminus::Run\ \{\ int\ x,\ y,\ w,\ h;\ \};} and \texttt{void\ terminus::runs(const\ Glyph\&\ g,\ int\ scale,\ std::vector\textless{}Run\textgreater{}\&\ out);} --- device-pixel rects relative to the glyph\textquotesingle s top-left.
+  \item
+    \texttt{bool\ drawTerminusGlyph(Canvas\&\ c,\ const\ LayoutRect\&\ rc,\ char32\_t\ cp,\ float\ targetPx,\ const\ Color\&\ col);} --- centred in \texttt{rc}, origin FLOORED so every edge is a whole pixel; returns false if no glyph.
+  \end{itemize}
+\end{itemize}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 1: Copy the font inputs}
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{mkdir} \AttributeTok{{-}p}\NormalTok{ tools/terminus}
+\FunctionTok{cp}\NormalTok{ \textasciitilde{}/Files/code/active/Economycs/assets/fonts/terminus/}\DataTypeTok{\{ter{-}u16b.otb}\OperatorTok{,}\DataTypeTok{ter{-}u32b.otb}\OperatorTok{,}\DataTypeTok{LICENSE\}}\NormalTok{ tools/terminus/}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 2: Write the bake tool} --- \texttt{tools/terminus/bake\_glyphs.py}
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\#!/usr/bin/env python3}
+\CommentTok{"""Bake the Terminus glyphs bar A draws into gui/src/terminus\_glyphs.gen.h.}
+
+\CommentTok{Terminus is a BITMAP font, so it cannot go through the app\textquotesingle{}s text engine}
+\CommentTok{(RasterFont bakes from outlines, and FontStyle\textquotesingle{}s four slots are all in use).}
+\CommentTok{Instead the few glyphs the UI needs are baked here, one bit per pixel, and drawn}
+\CommentTok{as run{-}length rectangles {-}{-} the method Economycs uses for its whole interface.}
+
+\CommentTok{Usage:  python3 tools/terminus/bake\_glyphs.py      (needs Pillow)}
+\CommentTok{The output is committed, so a normal C++ build never needs Python.}
+\CommentTok{"""}
+\ImportTok{import}\NormalTok{ os}
+\ImportTok{import}\NormalTok{ sys}
+
+\ControlFlowTok{try}\NormalTok{:}
+    \ImportTok{from}\NormalTok{ PIL }\ImportTok{import}\NormalTok{ Image, ImageFont}
+\ControlFlowTok{except} \PreprocessorTok{ImportError} \ImportTok{as}\NormalTok{ e:}
+\NormalTok{    sys.exit(}\SpecialStringTok{f"missing dependency: }\SpecialCharTok{\{}\NormalTok{e}\SpecialCharTok{\}}\CharTok{\textbackslash{}n}\SpecialStringTok{  pip install pillow"}\NormalTok{)}
+
+\NormalTok{HERE }\OperatorTok{=}\NormalTok{ os.path.dirname(os.path.abspath(}\VariableTok{\_\_file\_\_}\NormalTok{))}
+\NormalTok{HDR\_OUT }\OperatorTok{=}\NormalTok{ os.path.join(HERE, }\StringTok{".."}\NormalTok{, }\StringTok{".."}\NormalTok{, }\StringTok{"gui"}\NormalTok{, }\StringTok{"src"}\NormalTok{, }\StringTok{"terminus\_glyphs.gen.h"}\NormalTok{)}
+\NormalTok{STRIKES }\OperatorTok{=}\NormalTok{ [}\DecValTok{16}\NormalTok{, }\DecValTok{32}\NormalTok{]      }\CommentTok{\# the only strikes that are integer multiples of 8x16}
+\NormalTok{GLYPHS }\OperatorTok{=} \StringTok{"S"}            \CommentTok{\# Settings. Add characters here, rerun, commit both.}
+
+
+\KeywordTok{def}\NormalTok{ bake(size, ch):}
+\NormalTok{    path }\OperatorTok{=}\NormalTok{ os.path.join(HERE, }\SpecialStringTok{f"ter{-}u}\SpecialCharTok{\{}\NormalTok{size}\SpecialCharTok{\}}\SpecialStringTok{b.otb"}\NormalTok{)}
+    \CommentTok{\# BASIC layout: Raqm (the default) fails on some slots of a bitmap strike.}
+\NormalTok{    font }\OperatorTok{=}\NormalTok{ ImageFont.truetype(path, size, layout\_engine}\OperatorTok{=}\NormalTok{ImageFont.Layout.BASIC)}
+\NormalTok{    cw }\OperatorTok{=} \BuiltInTok{int}\NormalTok{(}\BuiltInTok{round}\NormalTok{(font.getlength(}\StringTok{"M"}\NormalTok{)))}
+    \ControlFlowTok{if}\NormalTok{ cw }\OperatorTok{\textless{}=} \DecValTok{0} \KeywordTok{or}\NormalTok{ cw }\OperatorTok{\textgreater{}} \DecValTok{32}\NormalTok{:}
+\NormalTok{        sys.exit(}\SpecialStringTok{f"}\SpecialCharTok{\{}\NormalTok{path}\SpecialCharTok{\}}\SpecialStringTok{: cell width }\SpecialCharTok{\{}\NormalTok{cw}\SpecialCharTok{\}}\SpecialStringTok{ {-}{-} not a monospace strike \textless{}= 32 px?"}\NormalTok{)}
+\NormalTok{    mask }\OperatorTok{=}\NormalTok{ font.getmask(ch, mode}\OperatorTok{=}\StringTok{"1"}\NormalTok{)}
+\NormalTok{    mw, mh }\OperatorTok{=}\NormalTok{ mask.size}
+    \ControlFlowTok{if} \KeywordTok{not}\NormalTok{ (mw }\KeywordTok{and}\NormalTok{ mh):}
+\NormalTok{        sys.exit(}\SpecialStringTok{f"}\SpecialCharTok{\{}\NormalTok{path}\SpecialCharTok{\}}\SpecialStringTok{: no glyph for }\SpecialCharTok{\{}\NormalTok{ch}\SpecialCharTok{!r\}}\SpecialStringTok{"}\NormalTok{)}
+\NormalTok{    glyph }\OperatorTok{=}\NormalTok{ Image.frombytes(}\StringTok{"L"}\NormalTok{, (mw, mh), }\BuiltInTok{bytes}\NormalTok{(mask))}
+\NormalTok{    img }\OperatorTok{=}\NormalTok{ Image.new(}\StringTok{"L"}\NormalTok{, (cw, size), }\DecValTok{0}\NormalTok{)}
+\NormalTok{    img.paste(glyph, (}\DecValTok{0}\NormalTok{, font.getbbox(ch)[}\DecValTok{1}\NormalTok{]))   }\CommentTok{\# getmask already includes x bearing}
+\NormalTok{    rows }\OperatorTok{=}\NormalTok{ []}
+    \ControlFlowTok{for}\NormalTok{ y }\KeywordTok{in} \BuiltInTok{range}\NormalTok{(size):}
+\NormalTok{        bits }\OperatorTok{=} \DecValTok{0}
+        \ControlFlowTok{for}\NormalTok{ x }\KeywordTok{in} \BuiltInTok{range}\NormalTok{(cw):}
+\NormalTok{            v }\OperatorTok{=}\NormalTok{ img.getpixel((x, y))}
+            \ControlFlowTok{if}\NormalTok{ v }\KeywordTok{not} \KeywordTok{in}\NormalTok{ (}\DecValTok{0}\NormalTok{, }\DecValTok{255}\NormalTok{):}
+\NormalTok{                sys.exit(}\SpecialStringTok{f"}\SpecialCharTok{\{}\NormalTok{path}\SpecialCharTok{\}}\SpecialStringTok{: }\SpecialCharTok{\{}\NormalTok{ch}\SpecialCharTok{!r\}}\SpecialStringTok{ has a grey pixel (}\SpecialCharTok{\{}\NormalTok{v}\SpecialCharTok{\}}\SpecialStringTok{) {-}{-} not a bitmap strike"}\NormalTok{)}
+            \ControlFlowTok{if}\NormalTok{ v:}
+\NormalTok{                bits }\OperatorTok{|=} \DecValTok{1} \OperatorTok{\textless{}\textless{}}\NormalTok{ x            }\CommentTok{\# bit 0 is the LEFTMOST pixel}
+\NormalTok{        rows.append(bits)}
+    \ControlFlowTok{if} \KeywordTok{not} \BuiltInTok{any}\NormalTok{(rows):}
+\NormalTok{        sys.exit(}\SpecialStringTok{f"}\SpecialCharTok{\{}\NormalTok{path}\SpecialCharTok{\}}\SpecialStringTok{: }\SpecialCharTok{\{}\NormalTok{ch}\SpecialCharTok{!r\}}\SpecialStringTok{ baked empty"}\NormalTok{)}
+    \ControlFlowTok{return}\NormalTok{ cw, size, rows}
+
+
+\KeywordTok{def}\NormalTok{ main():}
+\NormalTok{    out }\OperatorTok{=}\NormalTok{ [}
+        \StringTok{"// GENERATED by tools/terminus/bake\_glyphs.py {-}{-} do not edit."}\NormalTok{,}
+        \StringTok{"//"}\NormalTok{,}
+        \StringTok{"// Terminus (https://terminus{-}font.sourceforge.net/), SIL Open Font"}\NormalTok{,}
+        \StringTok{"// License 1.1 {-}{-} see tools/terminus/LICENSE. Bold strikes only."}\NormalTok{,}
+        \StringTok{"//"}\NormalTok{,}
+        \StringTok{"// One uint32\_t per pixel row, bit 0 = leftmost pixel. Drawn by"}\NormalTok{,}
+        \StringTok{"// gui/src/terminus\_glyph*.cc as run{-}length rectangles at an INTEGER"}\NormalTok{,}
+        \StringTok{"// scale; see that header for why nothing here is ever resampled."}\NormalTok{,}
+        \StringTok{"\#pragma once"}\NormalTok{,}
+        \StringTok{""}\NormalTok{,}
+        \StringTok{"\#include \textless{}cstdint\textgreater{}"}\NormalTok{,}
+        \StringTok{""}\NormalTok{,}
+        \StringTok{"namespace terminus \{"}\NormalTok{,}
+        \StringTok{""}\NormalTok{,}
+        \StringTok{"struct Glyph \{"}\NormalTok{,}
+        \StringTok{"    char32\_t cp;"}\NormalTok{,}
+        \StringTok{"    int cellW;"}\NormalTok{,}
+        \StringTok{"    int cellH;"}\NormalTok{,}
+        \StringTok{"    const std::uint32\_t* rows;   // cellH entries"}\NormalTok{,}
+        \StringTok{"\};"}\NormalTok{,}
+        \StringTok{""}\NormalTok{,}
+\NormalTok{    ]}
+    \ControlFlowTok{for}\NormalTok{ size }\KeywordTok{in}\NormalTok{ STRIKES:}
+\NormalTok{        entries }\OperatorTok{=}\NormalTok{ []}
+        \ControlFlowTok{for}\NormalTok{ ch }\KeywordTok{in}\NormalTok{ GLYPHS:}
+\NormalTok{            cw, chh, rows }\OperatorTok{=}\NormalTok{ bake(size, ch)}
+\NormalTok{            name }\OperatorTok{=} \SpecialStringTok{f"kBold}\SpecialCharTok{\{}\NormalTok{size}\SpecialCharTok{\}}\SpecialStringTok{\_U}\SpecialCharTok{\{}\BuiltInTok{ord}\NormalTok{(ch)}\SpecialCharTok{:04X\}}\SpecialStringTok{"}
+\NormalTok{            out.append(}\SpecialStringTok{f"// }\SpecialCharTok{\{}\NormalTok{ch}\SpecialCharTok{!r\}}\SpecialStringTok{: Terminus Bold }\SpecialCharTok{\{}\NormalTok{size}\SpecialCharTok{\}}\SpecialStringTok{px, }\SpecialCharTok{\{}\NormalTok{cw}\SpecialCharTok{\}}\SpecialStringTok{x}\SpecialCharTok{\{}\NormalTok{chh}\SpecialCharTok{\}}\SpecialStringTok{"}\NormalTok{)}
+\NormalTok{            out.append(}\SpecialStringTok{f"inline constexpr std::uint32\_t }\SpecialCharTok{\{}\NormalTok{name}\SpecialCharTok{\}}\SpecialStringTok{[] = }\CharTok{\{\{}\SpecialStringTok{"}\NormalTok{)}
+            \ControlFlowTok{for}\NormalTok{ i }\KeywordTok{in} \BuiltInTok{range}\NormalTok{(}\DecValTok{0}\NormalTok{, }\BuiltInTok{len}\NormalTok{(rows), }\DecValTok{8}\NormalTok{):}
+\NormalTok{                out.append(}\StringTok{"    "} \OperatorTok{+} \StringTok{", "}\NormalTok{.join(}\SpecialStringTok{f"0x}\SpecialCharTok{\{}\NormalTok{v}\SpecialCharTok{:08X\}}\SpecialStringTok{"} \ControlFlowTok{for}\NormalTok{ v }\KeywordTok{in}\NormalTok{ rows[i:i }\OperatorTok{+} \DecValTok{8}\NormalTok{]) }\OperatorTok{+} \StringTok{","}\NormalTok{)}
+\NormalTok{            out.append(}\StringTok{"\};"}\NormalTok{)}
+\NormalTok{            out.append(}\StringTok{""}\NormalTok{)}
+\NormalTok{            entries.append(}\SpecialStringTok{f"    }\CharTok{\{\{}\SpecialStringTok{U\textquotesingle{}}\CharTok{\textbackslash{}\textbackslash{}}\SpecialStringTok{u}\SpecialCharTok{\{}\BuiltInTok{ord}\NormalTok{(ch)}\SpecialCharTok{:04X\}}\SpecialStringTok{\textquotesingle{}, }\SpecialCharTok{\{}\NormalTok{cw}\SpecialCharTok{\}}\SpecialStringTok{, }\SpecialCharTok{\{}\NormalTok{chh}\SpecialCharTok{\}}\SpecialStringTok{, }\SpecialCharTok{\{}\NormalTok{name}\SpecialCharTok{\}}\CharTok{\}\}}\SpecialStringTok{,"}\NormalTok{)}
+\NormalTok{        out.append(}\SpecialStringTok{f"inline constexpr Glyph kBold}\SpecialCharTok{\{}\NormalTok{size}\SpecialCharTok{\}}\SpecialStringTok{[] = }\CharTok{\{\{}\SpecialStringTok{"}\NormalTok{)}
+\NormalTok{        out.extend(entries)}
+\NormalTok{        out.append(}\StringTok{"\};"}\NormalTok{)}
+\NormalTok{        out.append(}\StringTok{""}\NormalTok{)}
+\NormalTok{    out.append(}\StringTok{"\}  // namespace terminus"}\NormalTok{)}
+    \ControlFlowTok{with} \BuiltInTok{open}\NormalTok{(HDR\_OUT, }\StringTok{"w"}\NormalTok{, encoding}\OperatorTok{=}\StringTok{"utf{-}8"}\NormalTok{) }\ImportTok{as}\NormalTok{ f:}
+\NormalTok{        f.write(}\StringTok{"}\CharTok{\textbackslash{}n}\StringTok{"}\NormalTok{.join(out) }\OperatorTok{+} \StringTok{"}\CharTok{\textbackslash{}n}\StringTok{"}\NormalTok{)}
+    \BuiltInTok{print}\NormalTok{(}\SpecialStringTok{f"wrote }\SpecialCharTok{\{}\NormalTok{os}\SpecialCharTok{.}\NormalTok{path}\SpecialCharTok{.}\NormalTok{relpath(HDR\_OUT, HERE)}\SpecialCharTok{\}}\SpecialStringTok{  (}\SpecialCharTok{\{}\BuiltInTok{len}\NormalTok{(GLYPHS)}\SpecialCharTok{\}}\SpecialStringTok{ glyph(s) x }\SpecialCharTok{\{}\BuiltInTok{len}\NormalTok{(STRIKES)}\SpecialCharTok{\}}\SpecialStringTok{ strikes)"}\NormalTok{)}
+
+
+\ControlFlowTok{if} \VariableTok{\_\_name\_\_} \OperatorTok{==} \StringTok{"\_\_main\_\_"}\NormalTok{:}
+\NormalTok{    main()}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 3: Run the bake}
+\end{itemize}
+
+Run: \texttt{python3\ tools/terminus/bake\_glyphs.py}
+Expected: \texttt{wrote\ ../../gui/src/terminus\_glyphs.gen.h\ \ (1\ glyph(s)\ x\ 2\ strikes)}; the header holds \texttt{kBold16\_U0053{[}16{]}}, \texttt{kBold32\_U0053{[}32{]}}, \texttt{kBold16{[}{]}}, \texttt{kBold32{[}{]}}.
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 4: Write the failing test} --- \texttt{gui/src/terminus\_glyph\_test.cc}
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{// terminus\_glyph\_test {-}{-} the baked Terminus glyph and its run{-}length rects.}
+\CommentTok{// Links src/terminus\_glyph.cc and nothing else. Convention matches}
+\CommentTok{// framework/vk\_canvas/core/tests/*.cc: plain assert(), NDEBUG undefined.}
+\PreprocessorTok{\#undef NDEBUG}
+\PreprocessorTok{\#include }\ImportTok{\textless{}cassert\textgreater{}}
+\PreprocessorTok{\#include }\ImportTok{\textless{}cstdio\textgreater{}}
+\PreprocessorTok{\#include }\ImportTok{\textless{}vector\textgreater{}}
+
+\PreprocessorTok{\#include }\ImportTok{"terminus\_glyph.hh"}
+
+\CommentTok{// Paint runs into a boolean grid and compare with the glyph\textquotesingle{}s bits expanded by}
+\CommentTok{// \textasciigrave{}scale\textasciigrave{}: every set bit covered, no unset bit covered, no pixel twice.}
+\AttributeTok{static} \DataTypeTok{void}\NormalTok{ checkExact}\OperatorTok{(}\AttributeTok{const}\NormalTok{ terminus}\OperatorTok{::}\NormalTok{Glyph}\OperatorTok{\&}\NormalTok{ g}\OperatorTok{,} \DataTypeTok{int}\NormalTok{ scale}\OperatorTok{)} \OperatorTok{\{}
+    \BuiltInTok{std::}\NormalTok{vector}\OperatorTok{\textless{}}\NormalTok{terminus}\OperatorTok{::}\NormalTok{Run}\OperatorTok{\textgreater{}}\NormalTok{ rs}\OperatorTok{;}
+\NormalTok{    terminus}\OperatorTok{::}\NormalTok{runs}\OperatorTok{(}\NormalTok{g}\OperatorTok{,}\NormalTok{ scale}\OperatorTok{,}\NormalTok{ rs}\OperatorTok{);}
+    \AttributeTok{const} \DataTypeTok{int}\NormalTok{ W }\OperatorTok{=}\NormalTok{ g}\OperatorTok{.}\NormalTok{cellW }\OperatorTok{*}\NormalTok{ scale}\OperatorTok{,}\NormalTok{ H }\OperatorTok{=}\NormalTok{ g}\OperatorTok{.}\NormalTok{cellH }\OperatorTok{*}\NormalTok{ scale}\OperatorTok{;}
+    \BuiltInTok{std::}\NormalTok{vector}\OperatorTok{\textless{}}\DataTypeTok{int}\OperatorTok{\textgreater{}}\NormalTok{ hit}\OperatorTok{((}\DataTypeTok{size\_t}\OperatorTok{)}\NormalTok{W }\OperatorTok{*}\NormalTok{ H}\OperatorTok{,} \DecValTok{0}\OperatorTok{);}
+    \ControlFlowTok{for} \OperatorTok{(}\AttributeTok{const}\NormalTok{ terminus}\OperatorTok{::}\NormalTok{Run}\OperatorTok{\&}\NormalTok{ r }\OperatorTok{:}\NormalTok{ rs}\OperatorTok{)} \OperatorTok{\{}
+        \OtherTok{assert}\OperatorTok{(}\NormalTok{r}\OperatorTok{.}\NormalTok{w }\OperatorTok{\textgreater{}} \DecValTok{0} \OperatorTok{\&\&}\NormalTok{ r}\OperatorTok{.}\NormalTok{h }\OperatorTok{\textgreater{}} \DecValTok{0}\OperatorTok{);}
+        \OtherTok{assert}\OperatorTok{(}\NormalTok{r}\OperatorTok{.}\NormalTok{x }\OperatorTok{\textgreater{}=} \DecValTok{0} \OperatorTok{\&\&}\NormalTok{ r}\OperatorTok{.}\NormalTok{y }\OperatorTok{\textgreater{}=} \DecValTok{0} \OperatorTok{\&\&}\NormalTok{ r}\OperatorTok{.}\NormalTok{x }\OperatorTok{+}\NormalTok{ r}\OperatorTok{.}\NormalTok{w }\OperatorTok{\textless{}=}\NormalTok{ W }\OperatorTok{\&\&}\NormalTok{ r}\OperatorTok{.}\NormalTok{y }\OperatorTok{+}\NormalTok{ r}\OperatorTok{.}\NormalTok{h }\OperatorTok{\textless{}=}\NormalTok{ H}\OperatorTok{);}
+        \ControlFlowTok{for} \OperatorTok{(}\DataTypeTok{int}\NormalTok{ y }\OperatorTok{=}\NormalTok{ r}\OperatorTok{.}\NormalTok{y}\OperatorTok{;}\NormalTok{ y }\OperatorTok{\textless{}}\NormalTok{ r}\OperatorTok{.}\NormalTok{y }\OperatorTok{+}\NormalTok{ r}\OperatorTok{.}\NormalTok{h}\OperatorTok{;} \OperatorTok{++}\NormalTok{y}\OperatorTok{)}
+            \ControlFlowTok{for} \OperatorTok{(}\DataTypeTok{int}\NormalTok{ x }\OperatorTok{=}\NormalTok{ r}\OperatorTok{.}\NormalTok{x}\OperatorTok{;}\NormalTok{ x }\OperatorTok{\textless{}}\NormalTok{ r}\OperatorTok{.}\NormalTok{x }\OperatorTok{+}\NormalTok{ r}\OperatorTok{.}\NormalTok{w}\OperatorTok{;} \OperatorTok{++}\NormalTok{x}\OperatorTok{)}\NormalTok{ hit}\OperatorTok{[(}\DataTypeTok{size\_t}\OperatorTok{)}\NormalTok{y }\OperatorTok{*}\NormalTok{ W }\OperatorTok{+}\NormalTok{ x}\OperatorTok{]++;}
+    \OperatorTok{\}}
+    \ControlFlowTok{for} \OperatorTok{(}\DataTypeTok{int}\NormalTok{ y }\OperatorTok{=} \DecValTok{0}\OperatorTok{;}\NormalTok{ y }\OperatorTok{\textless{}}\NormalTok{ H}\OperatorTok{;} \OperatorTok{++}\NormalTok{y}\OperatorTok{)}
+        \ControlFlowTok{for} \OperatorTok{(}\DataTypeTok{int}\NormalTok{ x }\OperatorTok{=} \DecValTok{0}\OperatorTok{;}\NormalTok{ x }\OperatorTok{\textless{}}\NormalTok{ W}\OperatorTok{;} \OperatorTok{++}\NormalTok{x}\OperatorTok{)} \OperatorTok{\{}
+            \AttributeTok{const} \DataTypeTok{bool}\NormalTok{ on }\OperatorTok{=} \OperatorTok{(}\NormalTok{g}\OperatorTok{.}\NormalTok{rows}\OperatorTok{[}\NormalTok{y }\OperatorTok{/}\NormalTok{ scale}\OperatorTok{]} \OperatorTok{\textgreater{}\textgreater{}} \OperatorTok{(}\NormalTok{x }\OperatorTok{/}\NormalTok{ scale}\OperatorTok{))} \OperatorTok{\&} \DecValTok{1}\BuiltInTok{u}\OperatorTok{;}
+            \OtherTok{assert}\OperatorTok{(}\NormalTok{hit}\OperatorTok{[(}\DataTypeTok{size\_t}\OperatorTok{)}\NormalTok{y }\OperatorTok{*}\NormalTok{ W }\OperatorTok{+}\NormalTok{ x}\OperatorTok{]} \OperatorTok{==} \OperatorTok{(}\NormalTok{on }\OperatorTok{?} \DecValTok{1} \OperatorTok{:} \DecValTok{0}\OperatorTok{));}
+        \OperatorTok{\}}
+\OperatorTok{\}}
+
+\DataTypeTok{int}\NormalTok{ main}\OperatorTok{()} \OperatorTok{\{}
+    \CommentTok{// The one glyph bar A draws exists in both strikes and is not blank.}
+    \AttributeTok{const}\NormalTok{ terminus}\OperatorTok{::}\NormalTok{Pick small }\OperatorTok{=}\NormalTok{ terminus}\OperatorTok{::}\NormalTok{pickStrike}\OperatorTok{(}\CharTok{U\textquotesingle{}S\textquotesingle{}}\OperatorTok{,} \FloatTok{20.0}\BuiltInTok{f}\OperatorTok{);}
+    \AttributeTok{const}\NormalTok{ terminus}\OperatorTok{::}\NormalTok{Pick big   }\OperatorTok{=}\NormalTok{ terminus}\OperatorTok{::}\NormalTok{pickStrike}\OperatorTok{(}\CharTok{U\textquotesingle{}S\textquotesingle{}}\OperatorTok{,} \FloatTok{30.0}\BuiltInTok{f}\OperatorTok{);}
+    \OtherTok{assert}\OperatorTok{(}\NormalTok{small}\OperatorTok{.}\NormalTok{glyph }\OperatorTok{\&\&}\NormalTok{ small}\OperatorTok{.}\NormalTok{glyph}\OperatorTok{{-}\textgreater{}}\NormalTok{cellW }\OperatorTok{==} \DecValTok{8}  \OperatorTok{\&\&}\NormalTok{ small}\OperatorTok{.}\NormalTok{glyph}\OperatorTok{{-}\textgreater{}}\NormalTok{cellH }\OperatorTok{==} \DecValTok{16}\OperatorTok{);}
+    \OtherTok{assert}\OperatorTok{(}\NormalTok{big}\OperatorTok{.}\NormalTok{glyph   }\OperatorTok{\&\&}\NormalTok{ big}\OperatorTok{.}\NormalTok{glyph}\OperatorTok{{-}\textgreater{}}\NormalTok{cellW   }\OperatorTok{==} \DecValTok{16} \OperatorTok{\&\&}\NormalTok{ big}\OperatorTok{.}\NormalTok{glyph}\OperatorTok{{-}\textgreater{}}\NormalTok{cellH   }\OperatorTok{==} \DecValTok{32}\OperatorTok{);}
+
+    \CommentTok{// Integer scale only, chosen from the target height.}
+    \OtherTok{assert}\OperatorTok{(}\NormalTok{small}\OperatorTok{.}\NormalTok{scale }\OperatorTok{==} \DecValTok{1}\OperatorTok{);}                                   \CommentTok{// \textless{} 24 {-}\textgreater{} 16 px x1}
+    \OtherTok{assert}\OperatorTok{(}\NormalTok{big}\OperatorTok{.}\NormalTok{scale }\OperatorTok{==} \DecValTok{1}\OperatorTok{);}                                     \CommentTok{// 30 {-}\textgreater{} 32 px x1}
+    \OtherTok{assert}\OperatorTok{(}\NormalTok{terminus}\OperatorTok{::}\NormalTok{pickStrike}\OperatorTok{(}\CharTok{U\textquotesingle{}S\textquotesingle{}}\OperatorTok{,} \FloatTok{48.0}\BuiltInTok{f}\OperatorTok{).}\NormalTok{scale }\OperatorTok{==} \DecValTok{2}\OperatorTok{);}       \CommentTok{// round(1.5)}
+    \OtherTok{assert}\OperatorTok{(}\NormalTok{terminus}\OperatorTok{::}\NormalTok{pickStrike}\OperatorTok{(}\CharTok{U\textquotesingle{}S\textquotesingle{}}\OperatorTok{,} \FloatTok{100.0}\BuiltInTok{f}\OperatorTok{).}\NormalTok{scale }\OperatorTok{==} \DecValTok{3}\OperatorTok{);}      \CommentTok{// round(3.125)}
+    \OtherTok{assert}\OperatorTok{(}\NormalTok{terminus}\OperatorTok{::}\NormalTok{pickStrike}\OperatorTok{(}\CharTok{U\textquotesingle{}S\textquotesingle{}}\OperatorTok{,} \FloatTok{1.0}\BuiltInTok{f}\OperatorTok{).}\NormalTok{scale }\OperatorTok{\textgreater{}=} \DecValTok{1}\OperatorTok{);}        \CommentTok{// never 0}
+
+    \CommentTok{// A glyph that was not baked is reported, not drawn as garbage.}
+    \OtherTok{assert}\OperatorTok{(}\NormalTok{terminus}\OperatorTok{::}\NormalTok{pickStrike}\OperatorTok{(}\CharTok{U\textquotesingle{}Q\textquotesingle{}}\OperatorTok{,} \FloatTok{30.0}\BuiltInTok{f}\OperatorTok{).}\NormalTok{glyph }\OperatorTok{==} \KeywordTok{nullptr}\OperatorTok{);}
+
+    \CommentTok{// The runs reproduce the bitmap exactly, at every scale we might use.}
+    \ControlFlowTok{for} \OperatorTok{(}\DataTypeTok{int}\NormalTok{ s }\OperatorTok{=} \DecValTok{1}\OperatorTok{;}\NormalTok{ s }\OperatorTok{\textless{}=} \DecValTok{3}\OperatorTok{;} \OperatorTok{++}\NormalTok{s}\OperatorTok{)} \OperatorTok{\{}\NormalTok{ checkExact}\OperatorTok{(*}\NormalTok{small}\OperatorTok{.}\NormalTok{glyph}\OperatorTok{,}\NormalTok{ s}\OperatorTok{);}\NormalTok{ checkExact}\OperatorTok{(*}\NormalTok{big}\OperatorTok{.}\NormalTok{glyph}\OperatorTok{,}\NormalTok{ s}\OperatorTok{);} \OperatorTok{\}}
+
+\NormalTok{    printf}\OperatorTok{(}\StringTok{"terminus\_glyph\_test: all assertions passed}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\OperatorTok{);}
+    \ControlFlowTok{return} \DecValTok{0}\OperatorTok{;}
+\OperatorTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 5: Register the test and sources, run it to see it fail}
+\end{itemize}
+
+In \texttt{gui/CMakeLists.txt}, add \texttt{src/terminus\_glyph.cc} and \texttt{src/terminus\_glyph\_draw.cc} after \texttt{src/grid\_layout.cc} in BOTH \texttt{MATRIX\_PLAYER\_PORTABLE\_SOURCES} and the \texttt{matrix\_ui\_capture} list (one line each --- edit by hand, do NOT string-replace the indented \texttt{rail\_layout.cc} line: the 12-space entry contains the 4-space one). After the \texttt{grid\_layout\_test} block add:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+    \CommentTok{\# terminus\_glyph\_test {-}{-} the baked Terminus glyph and its run{-}length rects.}
+    \CommentTok{\# Links the REAL src/terminus\_glyph.cc; the Canvas half is a separate TU}
+    \CommentTok{\# (terminus\_glyph\_draw.cc), same split as ui\_icons.cc / ui\_icons\_draw.cc.}
+    \KeywordTok{add\_executable}\NormalTok{(}\BaseNTok{terminus\_glyph\_test}\NormalTok{ src/terminus\_glyph\_test.cc src/terminus\_glyph.cc)}
+    \KeywordTok{target\_include\_directories}\NormalTok{(}\BaseNTok{terminus\_glyph\_test} \OtherTok{PRIVATE}\NormalTok{ src }\DecValTok{$\{CMAKE\_SOURCE\_DIR\}}\NormalTok{/framework/app\_shell)}
+    \ControlFlowTok{if}\NormalTok{(}\OtherTok{NOT} \DecValTok{MSVC}\NormalTok{)}
+        \KeywordTok{target\_compile\_options}\NormalTok{(}\BaseNTok{terminus\_glyph\_test} \OtherTok{PRIVATE}\NormalTok{ {-}Wall)}
+    \ControlFlowTok{endif}\NormalTok{()}
+\end{Highlighting}
+\end{Shaded}
+
+In \texttt{android/CMakeLists.txt} add \texttt{\$\{MATRIX\_GUI\_SRC\}/terminus\_glyph.cc} and \texttt{\$\{MATRIX\_GUI\_SRC\}/terminus\_glyph\_draw.cc} after \texttt{grid\_layout.cc}.
+
+Run: \texttt{scripts/linux/build.sh\ -\/-debug}
+Expected: FAIL --- \texttt{terminus\_glyph.hh:\ No\ such\ file}.
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 6: Implement} --- \texttt{gui/src/terminus\_glyph.hh}
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\PreprocessorTok{\#pragma once}
+
+\CommentTok{// ── One Terminus glyph, drawn as pixels ─────────────────────────────────────}
+\CommentTok{//}
+\CommentTok{// Terminus is a BITMAP font: strikes at fixed sizes, every pixel exactly on or}
+\CommentTok{// off. It cannot enter vk\_canvas\textquotesingle{}s text engine, which bakes from outlines and}
+\CommentTok{// whose four FontStyle slots are all taken, so the glyphs the UI needs are}
+\CommentTok{// baked by tools/terminus/bake\_glyphs.py into terminus\_glyphs.gen.h and drawn}
+\CommentTok{// here as run{-}length rectangles {-}{-} one rect per horizontal run of set pixels.}
+\CommentTok{//}
+\CommentTok{// INTEGER SCALE ONLY, nearest sampling. A fractional scale resamples pixels}
+\CommentTok{// into grey, and a 1{-}bit face with grey in it is a blurred face. Economycs\textquotesingle{}s}
+\CommentTok{// docs/type{-}hierarchy.md states the rule; this follows it.}
+\CommentTok{//}
+\CommentTok{// The geometry half is pure (terminus\_glyph.cc, tested by terminus\_glyph\_test);}
+\CommentTok{// the Canvas half is terminus\_glyph\_draw.cc {-}{-} the ui\_icons.cc split.}
+\PreprocessorTok{\#include }\ImportTok{\textless{}cstdint\textgreater{}}
+\PreprocessorTok{\#include }\ImportTok{\textless{}vector\textgreater{}}
+
+\PreprocessorTok{\#include }\ImportTok{"layout\_rect.hh"}\PreprocessorTok{          }\CommentTok{// framework/app\_shell, same as ui\_icons.hh}
+\PreprocessorTok{\#include }\ImportTok{"terminus\_glyphs.gen.h"}
+
+\CommentTok{// Forward{-}declared exactly as ui\_icons.hh does, so the pure half and its test}
+\CommentTok{// never include canvas.hh.}
+\KeywordTok{class}\NormalTok{ Canvas}\OperatorTok{;}
+\KeywordTok{struct}\NormalTok{ Color}\OperatorTok{;}
+
+\KeywordTok{namespace}\NormalTok{ terminus }\OperatorTok{\{}
+
+\KeywordTok{struct}\NormalTok{ Pick }\OperatorTok{\{}
+    \AttributeTok{const}\NormalTok{ Glyph}\OperatorTok{*}\NormalTok{ glyph }\OperatorTok{=} \KeywordTok{nullptr}\OperatorTok{;}   \CommentTok{// null: this character was not baked}
+    \DataTypeTok{int}\NormalTok{          scale }\OperatorTok{=} \DecValTok{1}\OperatorTok{;}
+\OperatorTok{\};}
+
+\CommentTok{// The strike and integer scale for \textasciigrave{}cp\textasciigrave{} drawn about \textasciigrave{}targetPx\textasciigrave{} tall: the 16 px}
+\CommentTok{// strike at x1 below 24 px, otherwise the 32 px strike at round(target / 32).}
+\NormalTok{Pick pickStrike}\OperatorTok{(}\DataTypeTok{char32\_t}\NormalTok{ cp}\OperatorTok{,} \DataTypeTok{float}\NormalTok{ targetPx}\OperatorTok{);}
+
+\CommentTok{// Device{-}pixel rectangles relative to the glyph\textquotesingle{}s top{-}left, one per run of set}
+\CommentTok{// pixels in a row, each \textasciigrave{}scale\textasciigrave{} tall.}
+\KeywordTok{struct}\NormalTok{ Run }\OperatorTok{\{} \DataTypeTok{int}\NormalTok{ x}\OperatorTok{,}\NormalTok{ y}\OperatorTok{,}\NormalTok{ w}\OperatorTok{,}\NormalTok{ h}\OperatorTok{;} \OperatorTok{\};}
+\DataTypeTok{void}\NormalTok{ runs}\OperatorTok{(}\AttributeTok{const}\NormalTok{ Glyph}\OperatorTok{\&}\NormalTok{ g}\OperatorTok{,} \DataTypeTok{int}\NormalTok{ scale}\OperatorTok{,} \BuiltInTok{std::}\NormalTok{vector}\OperatorTok{\textless{}}\NormalTok{Run}\OperatorTok{\textgreater{}\&}\NormalTok{ out}\OperatorTok{);}
+
+\OperatorTok{\}} \CommentTok{// namespace terminus}
+
+\CommentTok{// Draw \textasciigrave{}cp\textasciigrave{} centred in \textasciigrave{}rc\textasciigrave{}. The origin is FLOORED so every edge lands on a}
+\CommentTok{// whole pixel {-}{-} the shape path antialiases a fractional edge, and a grey}
+\CommentTok{// pixel is precisely what a bitmap face must not have. False if not baked.}
+\DataTypeTok{bool}\NormalTok{ drawTerminusGlyph}\OperatorTok{(}\NormalTok{Canvas}\OperatorTok{\&}\NormalTok{ c}\OperatorTok{,} \AttributeTok{const}\NormalTok{ LayoutRect}\OperatorTok{\&}\NormalTok{ rc}\OperatorTok{,} \DataTypeTok{char32\_t}\NormalTok{ cp}\OperatorTok{,} \DataTypeTok{float}\NormalTok{ targetPx}\OperatorTok{,}
+                       \AttributeTok{const}\NormalTok{ Color}\OperatorTok{\&}\NormalTok{ col}\OperatorTok{);}
+\end{Highlighting}
+\end{Shaded}
+
+\texttt{gui/src/terminus\_glyph.cc}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\PreprocessorTok{\#include }\ImportTok{"terminus\_glyph.hh"}
+
+\PreprocessorTok{\#include }\ImportTok{\textless{}algorithm\textgreater{}}
+\PreprocessorTok{\#include }\ImportTok{\textless{}cmath\textgreater{}}
+
+\KeywordTok{namespace}\NormalTok{ terminus }\OperatorTok{\{}
+
+\KeywordTok{namespace} \OperatorTok{\{}
+\AttributeTok{const}\NormalTok{ Glyph}\OperatorTok{*}\NormalTok{ find}\OperatorTok{(}\AttributeTok{const}\NormalTok{ Glyph}\OperatorTok{*}\NormalTok{ table}\OperatorTok{,} \DataTypeTok{int}\NormalTok{ n}\OperatorTok{,} \DataTypeTok{char32\_t}\NormalTok{ cp}\OperatorTok{)} \OperatorTok{\{}
+    \ControlFlowTok{for} \OperatorTok{(}\DataTypeTok{int}\NormalTok{ i }\OperatorTok{=} \DecValTok{0}\OperatorTok{;}\NormalTok{ i }\OperatorTok{\textless{}}\NormalTok{ n}\OperatorTok{;} \OperatorTok{++}\NormalTok{i}\OperatorTok{)} \ControlFlowTok{if} \OperatorTok{(}\NormalTok{table}\OperatorTok{[}\NormalTok{i}\OperatorTok{].}\NormalTok{cp }\OperatorTok{==}\NormalTok{ cp}\OperatorTok{)} \ControlFlowTok{return} \OperatorTok{\&}\NormalTok{table}\OperatorTok{[}\NormalTok{i}\OperatorTok{];}
+    \ControlFlowTok{return} \KeywordTok{nullptr}\OperatorTok{;}
+\OperatorTok{\}}
+\KeywordTok{template} \OperatorTok{\textless{}}\DataTypeTok{int}\NormalTok{ N}\OperatorTok{\textgreater{}} \AttributeTok{const}\NormalTok{ Glyph}\OperatorTok{*}\NormalTok{ find}\OperatorTok{(}\AttributeTok{const}\NormalTok{ Glyph }\OperatorTok{(\&}\NormalTok{table}\OperatorTok{)[}\NormalTok{N}\OperatorTok{],} \DataTypeTok{char32\_t}\NormalTok{ cp}\OperatorTok{)} \OperatorTok{\{}
+    \ControlFlowTok{return}\NormalTok{ find}\OperatorTok{(}\NormalTok{table}\OperatorTok{,}\NormalTok{ N}\OperatorTok{,}\NormalTok{ cp}\OperatorTok{);}
+\OperatorTok{\}}
+\OperatorTok{\}} \CommentTok{// namespace}
+
+\NormalTok{Pick pickStrike}\OperatorTok{(}\DataTypeTok{char32\_t}\NormalTok{ cp}\OperatorTok{,} \DataTypeTok{float}\NormalTok{ targetPx}\OperatorTok{)} \OperatorTok{\{}
+\NormalTok{    Pick p}\OperatorTok{;}
+    \ControlFlowTok{if} \OperatorTok{(}\NormalTok{targetPx }\OperatorTok{\textless{}} \FloatTok{24.0}\BuiltInTok{f}\OperatorTok{)} \OperatorTok{\{}
+\NormalTok{        p}\OperatorTok{.}\NormalTok{glyph }\OperatorTok{=}\NormalTok{ find}\OperatorTok{(}\NormalTok{kBold16}\OperatorTok{,}\NormalTok{ cp}\OperatorTok{);}
+\NormalTok{        p}\OperatorTok{.}\NormalTok{scale }\OperatorTok{=} \DecValTok{1}\OperatorTok{;}
+    \OperatorTok{\}} \ControlFlowTok{else} \OperatorTok{\{}
+\NormalTok{        p}\OperatorTok{.}\NormalTok{glyph }\OperatorTok{=}\NormalTok{ find}\OperatorTok{(}\NormalTok{kBold32}\OperatorTok{,}\NormalTok{ cp}\OperatorTok{);}
+\NormalTok{        p}\OperatorTok{.}\NormalTok{scale }\OperatorTok{=} \BuiltInTok{std::}\NormalTok{max}\OperatorTok{(}\DecValTok{1}\OperatorTok{,} \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)}\BuiltInTok{std::}\NormalTok{lround}\OperatorTok{(}\NormalTok{targetPx }\OperatorTok{/} \FloatTok{32.0}\BuiltInTok{f}\OperatorTok{));}
+    \OperatorTok{\}}
+    \ControlFlowTok{return}\NormalTok{ p}\OperatorTok{;}
+\OperatorTok{\}}
+
+\DataTypeTok{void}\NormalTok{ runs}\OperatorTok{(}\AttributeTok{const}\NormalTok{ Glyph}\OperatorTok{\&}\NormalTok{ g}\OperatorTok{,} \DataTypeTok{int}\NormalTok{ scale}\OperatorTok{,} \BuiltInTok{std::}\NormalTok{vector}\OperatorTok{\textless{}}\NormalTok{Run}\OperatorTok{\textgreater{}\&}\NormalTok{ out}\OperatorTok{)} \OperatorTok{\{}
+\NormalTok{    out}\OperatorTok{.}\NormalTok{clear}\OperatorTok{();}
+    \AttributeTok{const} \DataTypeTok{int}\NormalTok{ s }\OperatorTok{=} \BuiltInTok{std::}\NormalTok{max}\OperatorTok{(}\DecValTok{1}\OperatorTok{,}\NormalTok{ scale}\OperatorTok{);}
+    \ControlFlowTok{for} \OperatorTok{(}\DataTypeTok{int}\NormalTok{ row }\OperatorTok{=} \DecValTok{0}\OperatorTok{;}\NormalTok{ row }\OperatorTok{\textless{}}\NormalTok{ g}\OperatorTok{.}\NormalTok{cellH}\OperatorTok{;} \OperatorTok{++}\NormalTok{row}\OperatorTok{)} \OperatorTok{\{}
+        \AttributeTok{const} \BuiltInTok{std::}\NormalTok{uint32\_t bits }\OperatorTok{=}\NormalTok{ g}\OperatorTok{.}\NormalTok{rows}\OperatorTok{[}\NormalTok{row}\OperatorTok{];}
+        \ControlFlowTok{if} \OperatorTok{(}\NormalTok{bits }\OperatorTok{==} \DecValTok{0}\OperatorTok{)} \ControlFlowTok{continue}\OperatorTok{;}
+        \DataTypeTok{int}\NormalTok{ x0 }\OperatorTok{=} \OperatorTok{{-}}\DecValTok{1}\OperatorTok{;}
+        \CommentTok{// \textasciigrave{}bit == cellW\textasciigrave{} is a sentinel that is always off: it flushes a run}
+        \CommentTok{// that reaches the right edge.}
+        \ControlFlowTok{for} \OperatorTok{(}\DataTypeTok{int}\NormalTok{ bit }\OperatorTok{=} \DecValTok{0}\OperatorTok{;}\NormalTok{ bit }\OperatorTok{\textless{}=}\NormalTok{ g}\OperatorTok{.}\NormalTok{cellW}\OperatorTok{;} \OperatorTok{++}\NormalTok{bit}\OperatorTok{)} \OperatorTok{\{}
+            \AttributeTok{const} \DataTypeTok{bool}\NormalTok{ on }\OperatorTok{=}\NormalTok{ bit }\OperatorTok{\textless{}}\NormalTok{ g}\OperatorTok{.}\NormalTok{cellW }\OperatorTok{\&\&} \OperatorTok{((}\NormalTok{bits }\OperatorTok{\textgreater{}\textgreater{}}\NormalTok{ bit}\OperatorTok{)} \OperatorTok{\&} \DecValTok{1}\BuiltInTok{u}\OperatorTok{);}
+            \ControlFlowTok{if} \OperatorTok{(}\NormalTok{on }\OperatorTok{\&\&}\NormalTok{ x0 }\OperatorTok{\textless{}} \DecValTok{0}\OperatorTok{)} \OperatorTok{\{}
+\NormalTok{                x0 }\OperatorTok{=}\NormalTok{ bit}\OperatorTok{;}
+            \OperatorTok{\}} \ControlFlowTok{else} \ControlFlowTok{if} \OperatorTok{(!}\NormalTok{on }\OperatorTok{\&\&}\NormalTok{ x0 }\OperatorTok{\textgreater{}=} \DecValTok{0}\OperatorTok{)} \OperatorTok{\{}
+\NormalTok{                out}\OperatorTok{.}\NormalTok{push\_back}\OperatorTok{(\{}\NormalTok{x0 }\OperatorTok{*}\NormalTok{ s}\OperatorTok{,}\NormalTok{ row }\OperatorTok{*}\NormalTok{ s}\OperatorTok{,} \OperatorTok{(}\NormalTok{bit }\OperatorTok{{-}}\NormalTok{ x0}\OperatorTok{)} \OperatorTok{*}\NormalTok{ s}\OperatorTok{,}\NormalTok{ s}\OperatorTok{\});}
+\NormalTok{                x0 }\OperatorTok{=} \OperatorTok{{-}}\DecValTok{1}\OperatorTok{;}
+            \OperatorTok{\}}
+        \OperatorTok{\}}
+    \OperatorTok{\}}
+\OperatorTok{\}}
+
+\OperatorTok{\}} \CommentTok{// namespace terminus}
+\end{Highlighting}
+\end{Shaded}
+
+\texttt{gui/src/terminus\_glyph\_draw.cc}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\PreprocessorTok{\#include }\ImportTok{"terminus\_glyph.hh"}
+
+\PreprocessorTok{\#include }\ImportTok{\textless{}cmath\textgreater{}}
+
+\PreprocessorTok{\#include }\ImportTok{"canvas.hh"}
+\PreprocessorTok{\#include }\ImportTok{"layout\_rect.hh"}
+
+\DataTypeTok{bool}\NormalTok{ drawTerminusGlyph}\OperatorTok{(}\NormalTok{Canvas}\OperatorTok{\&}\NormalTok{ c}\OperatorTok{,} \AttributeTok{const}\NormalTok{ LayoutRect}\OperatorTok{\&}\NormalTok{ rc}\OperatorTok{,} \DataTypeTok{char32\_t}\NormalTok{ cp}\OperatorTok{,} \DataTypeTok{float}\NormalTok{ targetPx}\OperatorTok{,}
+                       \AttributeTok{const}\NormalTok{ Color}\OperatorTok{\&}\NormalTok{ col}\OperatorTok{)} \OperatorTok{\{}
+    \AttributeTok{const}\NormalTok{ terminus}\OperatorTok{::}\NormalTok{Pick p }\OperatorTok{=}\NormalTok{ terminus}\OperatorTok{::}\NormalTok{pickStrike}\OperatorTok{(}\NormalTok{cp}\OperatorTok{,}\NormalTok{ targetPx}\OperatorTok{);}
+    \ControlFlowTok{if} \OperatorTok{(!}\NormalTok{p}\OperatorTok{.}\NormalTok{glyph}\OperatorTok{)} \ControlFlowTok{return} \KeywordTok{false}\OperatorTok{;}
+    \AttributeTok{const} \DataTypeTok{float}\NormalTok{ w }\OperatorTok{=} \OperatorTok{(}\DataTypeTok{float}\OperatorTok{)(}\NormalTok{p}\OperatorTok{.}\NormalTok{glyph}\OperatorTok{{-}\textgreater{}}\NormalTok{cellW }\OperatorTok{*}\NormalTok{ p}\OperatorTok{.}\NormalTok{scale}\OperatorTok{);}
+    \AttributeTok{const} \DataTypeTok{float}\NormalTok{ h }\OperatorTok{=} \OperatorTok{(}\DataTypeTok{float}\OperatorTok{)(}\NormalTok{p}\OperatorTok{.}\NormalTok{glyph}\OperatorTok{{-}\textgreater{}}\NormalTok{cellH }\OperatorTok{*}\NormalTok{ p}\OperatorTok{.}\NormalTok{scale}\OperatorTok{);}
+    \AttributeTok{const} \DataTypeTok{float}\NormalTok{ ox }\OperatorTok{=} \BuiltInTok{std::}\NormalTok{floor}\OperatorTok{(}\NormalTok{rc}\OperatorTok{.}\NormalTok{left }\OperatorTok{+} \OperatorTok{((}\NormalTok{rc}\OperatorTok{.}\NormalTok{right }\OperatorTok{{-}}\NormalTok{ rc}\OperatorTok{.}\NormalTok{left}\OperatorTok{)} \OperatorTok{{-}}\NormalTok{ w}\OperatorTok{)} \OperatorTok{*} \FloatTok{0.5}\BuiltInTok{f}\OperatorTok{);}
+    \AttributeTok{const} \DataTypeTok{float}\NormalTok{ oy }\OperatorTok{=} \BuiltInTok{std::}\NormalTok{floor}\OperatorTok{(}\NormalTok{rc}\OperatorTok{.}\NormalTok{top  }\OperatorTok{+} \OperatorTok{((}\NormalTok{rc}\OperatorTok{.}\NormalTok{bottom }\OperatorTok{{-}}\NormalTok{ rc}\OperatorTok{.}\NormalTok{top}\OperatorTok{)} \OperatorTok{{-}}\NormalTok{ h}\OperatorTok{)} \OperatorTok{*} \FloatTok{0.5}\BuiltInTok{f}\OperatorTok{);}
+    \BuiltInTok{std::}\NormalTok{vector}\OperatorTok{\textless{}}\NormalTok{terminus}\OperatorTok{::}\NormalTok{Run}\OperatorTok{\textgreater{}}\NormalTok{ rs}\OperatorTok{;}
+\NormalTok{    terminus}\OperatorTok{::}\NormalTok{runs}\OperatorTok{(*}\NormalTok{p}\OperatorTok{.}\NormalTok{glyph}\OperatorTok{,}\NormalTok{ p}\OperatorTok{.}\NormalTok{scale}\OperatorTok{,}\NormalTok{ rs}\OperatorTok{);}
+    \ControlFlowTok{for} \OperatorTok{(}\AttributeTok{const}\NormalTok{ terminus}\OperatorTok{::}\NormalTok{Run}\OperatorTok{\&}\NormalTok{ r }\OperatorTok{:}\NormalTok{ rs}\OperatorTok{)}
+\NormalTok{        c}\OperatorTok{.}\NormalTok{rect}\OperatorTok{(}\NormalTok{ox }\OperatorTok{+}\NormalTok{ r}\OperatorTok{.}\NormalTok{x}\OperatorTok{,}\NormalTok{ oy }\OperatorTok{+}\NormalTok{ r}\OperatorTok{.}\NormalTok{y}\OperatorTok{,} \OperatorTok{(}\DataTypeTok{float}\OperatorTok{)}\NormalTok{r}\OperatorTok{.}\NormalTok{w}\OperatorTok{,} \OperatorTok{(}\DataTypeTok{float}\OperatorTok{)}\NormalTok{r}\OperatorTok{.}\NormalTok{h}\OperatorTok{,}\NormalTok{ col}\OperatorTok{);}
+    \ControlFlowTok{return} \KeywordTok{true}\OperatorTok{;}
+\OperatorTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+(\texttt{layout\_rect.hh} lives in \texttt{framework/app\_shell}; \texttt{LayoutRect} is a \texttt{struct}, \texttt{Canvas} a \texttt{class}, \texttt{Color} a \texttt{struct} --- the tags \texttt{ui\_icons.hh} already uses.)
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 7: Build and run all tests}
+\end{itemize}
+
+Run: \texttt{scripts/linux/build.sh\ -\/-debug\ \&\&\ ./build/linux\_debug/gui/terminus\_glyph\_test} then the full test list (CLAUDE.md, now 13 binaries with this one).
+Expected: \texttt{terminus\_glyph\_test:\ all\ assertions\ passed}; every other test passes; ui\_capture PNGs byte-identical to HEAD (nothing draws the glyph yet).
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 8: Docs + commit}
+\end{itemize}
+
+\texttt{tools/terminus/README.md}: what the folder is, the OFL licence, \texttt{python3\ tools/terminus/bake\_glyphs.py} to regenerate, "add a character to \texttt{GLYPHS}, rerun, commit the header". Add \texttt{./build/linux\_debug/gui/terminus\_glyph\_test} to CLAUDE.md\textquotesingle s test list ("twelve" → "thirteen").
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{grep} \AttributeTok{{-}rlP} \StringTok{\textquotesingle{}\textbackslash{}xc3\textbackslash{}xa2\textbackslash{}xc2\textbackslash{}x80\textbackslash{}xc2\textbackslash{}x94\textquotesingle{}}\NormalTok{ gui/src tools/terminus }\KeywordTok{||} \BuiltInTok{echo}\NormalTok{ clean}
+\ExtensionTok{./git\_wrapper}\NormalTok{ commit }\StringTok{"Terminus glyphs for the UI: baked 1{-}bit, drawn as pixel runs at an integer scale"}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsubsection{Task 2: New rail order and typography; the unfurled list and the × are gone}\label{task-2-new-rail-order-and-typography-the-unfurled-list-and-the--are-gone}
+
+Lands as ONE commit with the \texttt{player\_view} rewiring, because \texttt{player\_view.cc} reads \texttt{rail\_.eqNone}, \texttt{rail\_.eqList} and \texttt{railListRow} (\texttt{:2624}, \texttt{:2644}, \texttt{:2654-2666}) and would not compile against the new rail alone. Until Task 3, touching the EQ box opens the existing EQ Settings panel, so every intermediate commit is a working app.
+
+\textbf{Files:}
+
+\begin{itemize}
+\tightlist
+\item
+  Modify (full rewrite): \texttt{gui/src/rail\_layout.hh}, \texttt{gui/src/rail\_layout.cc}, \texttt{gui/src/rail\_layout\_test.cc}, \texttt{gui/src/bar\_a.hh}, \texttt{gui/src/bar\_a.cc}
+\item
+  Modify: \texttt{gui/src/player\_view.hh}, \texttt{gui/src/player\_view.cc} (bar A wiring --- Step 6), \texttt{tools/ui\_capture/main.cc} (retire \texttt{43-autoeq-unfurled})
+\end{itemize}
+
+\textbf{Interfaces:}
+
+\begin{itemize}
+\tightlist
+\item
+  Consumes (Task 1): \texttt{bool\ drawTerminusGlyph(Canvas\&,\ const\ LayoutRect\&,\ char32\_t,\ float\ targetPx,\ const\ Color\&)}.
+\item
+  Produces:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \texttt{struct\ RailInput\ \{\ LayoutRect\ bar;\ UiOrientation\ orient;\ bool\ bitPerfect;\ bool\ searchOpen;\ int\ cell;\ int\ eqBoxExtent;\ int\ pad;\ int\ gap;\ \};} --- \texttt{eqListOpen} removed.
+  \item
+    \texttt{struct\ RailLayout\ \{\ LayoutRect\ letters{[}kRailLetterCount{]};\ LayoutRect\ search;\ LayoutRect\ settings;\ LayoutRect\ close;\ LayoutRect\ eqBox;\ \};} --- \texttt{eqNone}, \texttt{eqName}, \texttt{eqList} removed; \texttt{search} is the Find cell (or the open field).
+  \item
+    \texttt{railListCapacity} / \texttt{railListRow} removed.
+  \item
+    \texttt{enum\ class\ BarAItem\ \{\ None,\ Filter,\ Playlists,\ Search,\ SearchClose,\ Settings,\ EqBox\ \};} --- \texttt{EqNone}, \texttt{EqName}, \texttt{EqRow}, \texttt{EqMore} removed; \texttt{EqBox} = the whole box.
+  \item
+    \texttt{BarAModel} loses \texttt{eqListOpen}, \texttt{eqRows}, \texttt{eqMore}; \texttt{BarAEqRow} removed.
+  \end{itemize}
+\end{itemize}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 1: Rewrite the test first} --- \texttt{gui/src/rail\_layout\_test.cc} (whole file)
+\end{itemize}
+
+Two defects in the current file are fixed rather than carried over: its rotation check ran FIVE states while the comment claims eight (orientation is the pair inside each call, so four bit-perfect × search-open states cover it), and its centring assertion \texttt{slackA\ ==\ slackB\ \textbar{}\textbar{}\ slackA\ ==\ slackB\ +\ 1} has an impossible second branch --- with \texttt{floor} centring the far slack is the one that can be larger.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{// Asserts must stay live even though the app builds Release (NDEBUG).}
+\PreprocessorTok{\#undef NDEBUG}
+\PreprocessorTok{\#include }\ImportTok{\textless{}cassert\textgreater{}}
+\PreprocessorTok{\#include }\ImportTok{\textless{}cstdio\textgreater{}}
+
+\PreprocessorTok{\#include }\ImportTok{"rail\_layout.hh"}
+
+\KeywordTok{namespace} \OperatorTok{\{}
+
+\CommentTok{// A 1920x1080 screen at the reference scale: space(130) is 130 px, and a cell}
+\CommentTok{// is square at that thickness. These are the app\textquotesingle{}s real numbers, not round}
+\CommentTok{// ones {-}{-} a layout test on invented sizes proves nothing about the layout the}
+\CommentTok{// app actually draws.}
+\KeywordTok{constexpr} \DataTypeTok{int}\NormalTok{ kW    }\OperatorTok{=} \DecValTok{1920}\OperatorTok{;}   \CommentTok{// the bar\textquotesingle{}s long extent}
+\KeywordTok{constexpr} \DataTypeTok{int}\NormalTok{ kT    }\OperatorTok{=} \DecValTok{130}\OperatorTok{;}    \CommentTok{// its thickness  (space(130), scale 1.0)}
+\KeywordTok{constexpr} \DataTypeTok{int}\NormalTok{ kCell }\OperatorTok{=} \DecValTok{130}\OperatorTok{;}    \CommentTok{// one cell: square at this thickness}
+\KeywordTok{constexpr} \DataTypeTok{int}\NormalTok{ kEq   }\OperatorTok{=} \DecValTok{300}\OperatorTok{;}
+\KeywordTok{constexpr} \DataTypeTok{int}\NormalTok{ kPad  }\OperatorTok{=} \DecValTok{16}\OperatorTok{;}
+\KeywordTok{constexpr} \DataTypeTok{int}\NormalTok{ kGap  }\OperatorTok{=} \DecValTok{24}\OperatorTok{;}
+
+\DataTypeTok{bool}\NormalTok{ empty}\OperatorTok{(}\AttributeTok{const}\NormalTok{ LayoutRect}\OperatorTok{\&}\NormalTok{ r}\OperatorTok{)} \OperatorTok{\{}
+    \ControlFlowTok{return}\NormalTok{ r}\OperatorTok{.}\NormalTok{left }\OperatorTok{==} \DecValTok{0} \OperatorTok{\&\&}\NormalTok{ r}\OperatorTok{.}\NormalTok{top }\OperatorTok{==} \DecValTok{0} \OperatorTok{\&\&}\NormalTok{ r}\OperatorTok{.}\NormalTok{right }\OperatorTok{==} \DecValTok{0} \OperatorTok{\&\&}\NormalTok{ r}\OperatorTok{.}\NormalTok{bottom }\OperatorTok{==} \DecValTok{0}\OperatorTok{;}
+\OperatorTok{\}}
+\DataTypeTok{int}\NormalTok{  wide}\OperatorTok{(}\AttributeTok{const}\NormalTok{ LayoutRect}\OperatorTok{\&}\NormalTok{ r}\OperatorTok{)} \OperatorTok{\{} \ControlFlowTok{return}\NormalTok{ r}\OperatorTok{.}\NormalTok{right }\OperatorTok{{-}}\NormalTok{ r}\OperatorTok{.}\NormalTok{left}\OperatorTok{;} \OperatorTok{\}}
+\DataTypeTok{int}\NormalTok{  tall}\OperatorTok{(}\AttributeTok{const}\NormalTok{ LayoutRect}\OperatorTok{\&}\NormalTok{ r}\OperatorTok{)} \OperatorTok{\{} \ControlFlowTok{return}\NormalTok{ r}\OperatorTok{.}\NormalTok{bottom }\OperatorTok{{-}}\NormalTok{ r}\OperatorTok{.}\NormalTok{top}\OperatorTok{;} \OperatorTok{\}}
+\DataTypeTok{bool}\NormalTok{ same}\OperatorTok{(}\AttributeTok{const}\NormalTok{ LayoutRect}\OperatorTok{\&}\NormalTok{ a}\OperatorTok{,} \AttributeTok{const}\NormalTok{ LayoutRect}\OperatorTok{\&}\NormalTok{ b}\OperatorTok{)} \OperatorTok{\{}
+    \ControlFlowTok{return}\NormalTok{ a}\OperatorTok{.}\NormalTok{left }\OperatorTok{==}\NormalTok{ b}\OperatorTok{.}\NormalTok{left }\OperatorTok{\&\&}\NormalTok{ a}\OperatorTok{.}\NormalTok{top }\OperatorTok{==}\NormalTok{ b}\OperatorTok{.}\NormalTok{top }\OperatorTok{\&\&}
+\NormalTok{           a}\OperatorTok{.}\NormalTok{right }\OperatorTok{==}\NormalTok{ b}\OperatorTok{.}\NormalTok{right }\OperatorTok{\&\&}\NormalTok{ a}\OperatorTok{.}\NormalTok{bottom }\OperatorTok{==}\NormalTok{ b}\OperatorTok{.}\NormalTok{bottom}\OperatorTok{;}
+\OperatorTok{\}}
+
+\NormalTok{RailInput vertical}\OperatorTok{(}\DataTypeTok{bool}\NormalTok{ bitPerfect}\OperatorTok{,} \DataTypeTok{bool}\NormalTok{ searchOpen}\OperatorTok{)} \OperatorTok{\{}
+\NormalTok{    RailInput in}\OperatorTok{;}
+\NormalTok{    in}\OperatorTok{.}\NormalTok{bar }\OperatorTok{=} \OperatorTok{\{} \DecValTok{0}\OperatorTok{,} \DecValTok{0}\OperatorTok{,}\NormalTok{ kW}\OperatorTok{,}\NormalTok{ kT }\OperatorTok{\};}          \CommentTok{// top bar: full width, thickness tall}
+\NormalTok{    in}\OperatorTok{.}\NormalTok{orient }\OperatorTok{=}\NormalTok{ UiOrientation}\OperatorTok{::}\NormalTok{Vertical}\OperatorTok{;}
+\NormalTok{    in}\OperatorTok{.}\NormalTok{bitPerfect }\OperatorTok{=}\NormalTok{ bitPerfect}\OperatorTok{;}
+\NormalTok{    in}\OperatorTok{.}\NormalTok{searchOpen }\OperatorTok{=}\NormalTok{ searchOpen}\OperatorTok{;}
+\NormalTok{    in}\OperatorTok{.}\NormalTok{cell }\OperatorTok{=}\NormalTok{ kCell}\OperatorTok{;}\NormalTok{ in}\OperatorTok{.}\NormalTok{eqBoxExtent }\OperatorTok{=}\NormalTok{ kEq}\OperatorTok{;}\NormalTok{ in}\OperatorTok{.}\NormalTok{pad }\OperatorTok{=}\NormalTok{ kPad}\OperatorTok{;}\NormalTok{ in}\OperatorTok{.}\NormalTok{gap }\OperatorTok{=}\NormalTok{ kGap}\OperatorTok{;}
+    \ControlFlowTok{return}\NormalTok{ in}\OperatorTok{;}
+\OperatorTok{\}}
+
+\NormalTok{RailInput horizontal}\OperatorTok{(}\DataTypeTok{bool}\NormalTok{ bitPerfect}\OperatorTok{,} \DataTypeTok{bool}\NormalTok{ searchOpen}\OperatorTok{)} \OperatorTok{\{}
+\NormalTok{    RailInput in }\OperatorTok{=}\NormalTok{ vertical}\OperatorTok{(}\NormalTok{bitPerfect}\OperatorTok{,}\NormalTok{ searchOpen}\OperatorTok{);}
+\NormalTok{    in}\OperatorTok{.}\NormalTok{bar }\OperatorTok{=} \OperatorTok{\{} \DecValTok{0}\OperatorTok{,} \DecValTok{0}\OperatorTok{,}\NormalTok{ kT}\OperatorTok{,}\NormalTok{ kW }\OperatorTok{\};}          \CommentTok{// left bar: thickness wide, full height}
+\NormalTok{    in}\OperatorTok{.}\NormalTok{orient }\OperatorTok{=}\NormalTok{ UiOrientation}\OperatorTok{::}\NormalTok{Horizontal}\OperatorTok{;}
+    \ControlFlowTok{return}\NormalTok{ in}\OperatorTok{;}
+\OperatorTok{\}}
+
+\CommentTok{// The 90{-}degree COUNTER{-}CLOCKWISE rotation, stated geometrically and NOT}
+\CommentTok{// copied from rail\_layout.cc\textquotesingle{}s place(). In screen coordinates (y down),}
+\CommentTok{// rotating a W{-}by{-}T bar counter{-}clockwise sends (x, y) to (y, W {-} x).}
+\NormalTok{LayoutRect rotateCcw}\OperatorTok{(}\AttributeTok{const}\NormalTok{ LayoutRect}\OperatorTok{\&}\NormalTok{ r}\OperatorTok{)} \OperatorTok{\{}
+    \ControlFlowTok{return} \OperatorTok{\{}\NormalTok{ r}\OperatorTok{.}\NormalTok{top}\OperatorTok{,}\NormalTok{ kW }\OperatorTok{{-}}\NormalTok{ r}\OperatorTok{.}\NormalTok{right}\OperatorTok{,}\NormalTok{ r}\OperatorTok{.}\NormalTok{bottom}\OperatorTok{,}\NormalTok{ kW }\OperatorTok{{-}}\NormalTok{ r}\OperatorTok{.}\NormalTok{left }\OperatorTok{\};}
+\OperatorTok{\}}
+
+\KeywordTok{constexpr} \DataTypeTok{int}\NormalTok{ kRects }\OperatorTok{=}\NormalTok{ kRailLetterCount }\OperatorTok{+} \DecValTok{4}\OperatorTok{;}   \CommentTok{// letters + search, settings, close, eqBox}
+\DataTypeTok{void}\NormalTok{ collect}\OperatorTok{(}\AttributeTok{const}\NormalTok{ RailLayout}\OperatorTok{\&}\NormalTok{ l}\OperatorTok{,} \AttributeTok{const}\NormalTok{ LayoutRect}\OperatorTok{*} \OperatorTok{(\&}\NormalTok{out}\OperatorTok{)[}\NormalTok{kRects}\OperatorTok{])} \OperatorTok{\{}
+    \DataTypeTok{int}\NormalTok{ n }\OperatorTok{=} \DecValTok{0}\OperatorTok{;}
+    \ControlFlowTok{for} \OperatorTok{(}\DataTypeTok{int}\NormalTok{ i }\OperatorTok{=} \DecValTok{0}\OperatorTok{;}\NormalTok{ i }\OperatorTok{\textless{}}\NormalTok{ kRailLetterCount}\OperatorTok{;}\NormalTok{ i}\OperatorTok{++)}\NormalTok{ out}\OperatorTok{[}\NormalTok{n}\OperatorTok{++]} \OperatorTok{=} \OperatorTok{\&}\NormalTok{l}\OperatorTok{.}\NormalTok{letters}\OperatorTok{[}\NormalTok{i}\OperatorTok{];}
+\NormalTok{    out}\OperatorTok{[}\NormalTok{n}\OperatorTok{++]} \OperatorTok{=} \OperatorTok{\&}\NormalTok{l}\OperatorTok{.}\NormalTok{search}\OperatorTok{;}
+\NormalTok{    out}\OperatorTok{[}\NormalTok{n}\OperatorTok{++]} \OperatorTok{=} \OperatorTok{\&}\NormalTok{l}\OperatorTok{.}\NormalTok{settings}\OperatorTok{;}
+\NormalTok{    out}\OperatorTok{[}\NormalTok{n}\OperatorTok{++]} \OperatorTok{=} \OperatorTok{\&}\NormalTok{l}\OperatorTok{.}\NormalTok{close}\OperatorTok{;}
+\NormalTok{    out}\OperatorTok{[}\NormalTok{n}\OperatorTok{++]} \OperatorTok{=} \OperatorTok{\&}\NormalTok{l}\OperatorTok{.}\NormalTok{eqBox}\OperatorTok{;}
+\OperatorTok{\}}
+
+\CommentTok{// ── The two orientations are ONE layout and a rotation ─────────────────────}
+\DataTypeTok{void}\NormalTok{ assertRotationHolds}\OperatorTok{(}\DataTypeTok{bool}\NormalTok{ bitPerfect}\OperatorTok{,} \DataTypeTok{bool}\NormalTok{ searchOpen}\OperatorTok{)} \OperatorTok{\{}
+    \AttributeTok{const}\NormalTok{ RailLayout v }\OperatorTok{=}\NormalTok{ computeRailLayout}\OperatorTok{(}\NormalTok{vertical}\OperatorTok{(}\NormalTok{bitPerfect}\OperatorTok{,}\NormalTok{ searchOpen}\OperatorTok{));}
+    \AttributeTok{const}\NormalTok{ RailLayout h }\OperatorTok{=}\NormalTok{ computeRailLayout}\OperatorTok{(}\NormalTok{horizontal}\OperatorTok{(}\NormalTok{bitPerfect}\OperatorTok{,}\NormalTok{ searchOpen}\OperatorTok{));}
+    \AttributeTok{const}\NormalTok{ LayoutRect}\OperatorTok{*}\NormalTok{ vr}\OperatorTok{[}\NormalTok{kRects}\OperatorTok{];}
+    \AttributeTok{const}\NormalTok{ LayoutRect}\OperatorTok{*}\NormalTok{ hr}\OperatorTok{[}\NormalTok{kRects}\OperatorTok{];}
+\NormalTok{    collect}\OperatorTok{(}\NormalTok{v}\OperatorTok{,}\NormalTok{ vr}\OperatorTok{);}
+\NormalTok{    collect}\OperatorTok{(}\NormalTok{h}\OperatorTok{,}\NormalTok{ hr}\OperatorTok{);}
+    \ControlFlowTok{for} \OperatorTok{(}\DataTypeTok{int}\NormalTok{ i }\OperatorTok{=} \DecValTok{0}\OperatorTok{;}\NormalTok{ i }\OperatorTok{\textless{}}\NormalTok{ kRects}\OperatorTok{;}\NormalTok{ i}\OperatorTok{++)} \OperatorTok{\{}
+        \OtherTok{assert}\OperatorTok{(}\NormalTok{empty}\OperatorTok{(*}\NormalTok{vr}\OperatorTok{[}\NormalTok{i}\OperatorTok{])} \OperatorTok{==}\NormalTok{ empty}\OperatorTok{(*}\NormalTok{hr}\OperatorTok{[}\NormalTok{i}\OperatorTok{]));}
+        \ControlFlowTok{if} \OperatorTok{(}\NormalTok{empty}\OperatorTok{(*}\NormalTok{vr}\OperatorTok{[}\NormalTok{i}\OperatorTok{]))} \ControlFlowTok{continue}\OperatorTok{;}
+        \OtherTok{assert}\OperatorTok{(}\NormalTok{same}\OperatorTok{(}\NormalTok{rotateCcw}\OperatorTok{(*}\NormalTok{vr}\OperatorTok{[}\NormalTok{i}\OperatorTok{]),} \OperatorTok{*}\NormalTok{hr}\OperatorTok{[}\NormalTok{i}\OperatorTok{]));}
+    \OperatorTok{\}}
+\OperatorTok{\}}
+
+\OperatorTok{\}}  \CommentTok{// namespace}
+
+\DataTypeTok{int}\NormalTok{ main}\OperatorTok{()} \OperatorTok{\{}
+    \CommentTok{// ── The rare cells sit together at the near end: Settings, then Find ───}
+    \OperatorTok{\{}
+        \AttributeTok{const}\NormalTok{ RailLayout v }\OperatorTok{=}\NormalTok{ computeRailLayout}\OperatorTok{(}\NormalTok{vertical}\OperatorTok{(}\KeywordTok{false}\OperatorTok{,} \KeywordTok{false}\OperatorTok{));}
+        \OtherTok{assert}\OperatorTok{(}\NormalTok{v}\OperatorTok{.}\NormalTok{settings}\OperatorTok{.}\NormalTok{left }\OperatorTok{==}\NormalTok{ kPad}\OperatorTok{);}
+        \OtherTok{assert}\OperatorTok{(}\NormalTok{v}\OperatorTok{.}\NormalTok{search}\OperatorTok{.}\NormalTok{left }\OperatorTok{==}\NormalTok{ v}\OperatorTok{.}\NormalTok{settings}\OperatorTok{.}\NormalTok{right}\OperatorTok{);}          \CommentTok{// Find beside Settings}
+        \OtherTok{assert}\OperatorTok{(}\NormalTok{wide}\OperatorTok{(}\NormalTok{v}\OperatorTok{.}\NormalTok{search}\OperatorTok{)} \OperatorTok{==}\NormalTok{ kCell }\OperatorTok{\&\&}\NormalTok{ tall}\OperatorTok{(}\NormalTok{v}\OperatorTok{.}\NormalTok{search}\OperatorTok{)} \OperatorTok{==}\NormalTok{ kT}\OperatorTok{);}
+        \OtherTok{assert}\OperatorTok{(}\NormalTok{v}\OperatorTok{.}\NormalTok{eqBox}\OperatorTok{.}\NormalTok{left }\OperatorTok{==}\NormalTok{ v}\OperatorTok{.}\NormalTok{search}\OperatorTok{.}\NormalTok{right}\OperatorTok{);}             \CommentTok{// then the EQ box}
+        \OtherTok{assert}\OperatorTok{(}\NormalTok{wide}\OperatorTok{(}\NormalTok{v}\OperatorTok{.}\NormalTok{eqBox}\OperatorTok{)} \OperatorTok{==}\NormalTok{ kEq}\OperatorTok{);}                        \CommentTok{// the box IS the name now}
+        \ControlFlowTok{for} \OperatorTok{(}\DataTypeTok{int}\NormalTok{ i }\OperatorTok{=} \DecValTok{1}\OperatorTok{;}\NormalTok{ i }\OperatorTok{\textless{}}\NormalTok{ kRailLetterCount}\OperatorTok{;}\NormalTok{ i}\OperatorTok{++)}
+            \OtherTok{assert}\OperatorTok{(}\NormalTok{v}\OperatorTok{.}\NormalTok{letters}\OperatorTok{[}\NormalTok{i}\OperatorTok{].}\NormalTok{left }\OperatorTok{\textgreater{}}\NormalTok{ v}\OperatorTok{.}\NormalTok{letters}\OperatorTok{[}\NormalTok{i }\OperatorTok{{-}} \DecValTok{1}\OperatorTok{].}\NormalTok{left}\OperatorTok{);}
+        \OtherTok{assert}\OperatorTok{(}\NormalTok{tall}\OperatorTok{(}\NormalTok{v}\OperatorTok{.}\NormalTok{settings}\OperatorTok{)} \OperatorTok{==}\NormalTok{ kT }\OperatorTok{\&\&}\NormalTok{ tall}\OperatorTok{(}\NormalTok{v}\OperatorTok{.}\NormalTok{letters}\OperatorTok{[}\NormalTok{kRailAlbums}\OperatorTok{])} \OperatorTok{==}\NormalTok{ kT}\OperatorTok{);}
+        \OtherTok{assert}\OperatorTok{(}\NormalTok{wide}\OperatorTok{(}\NormalTok{v}\OperatorTok{.}\NormalTok{letters}\OperatorTok{[}\NormalTok{kRailAlbums}\OperatorTok{])} \OperatorTok{==}\NormalTok{ kCell}\OperatorTok{);}
+    \OperatorTok{\}}
+
+    \CommentTok{// ── The whole point: Find is never next to a filter letter ─────────────}
+    \CommentTok{// A slightly{-}off tap on Albums used to open search, because search was the}
+    \CommentTok{// cell immediately beside it. Now the gap always stands between them.}
+    \ControlFlowTok{for} \OperatorTok{(}\DataTypeTok{bool}\NormalTok{ bp }\OperatorTok{:} \OperatorTok{\{} \KeywordTok{false}\OperatorTok{,} \KeywordTok{true} \OperatorTok{\})} \OperatorTok{\{}
+        \AttributeTok{const}\NormalTok{ RailLayout v }\OperatorTok{=}\NormalTok{ computeRailLayout}\OperatorTok{(}\NormalTok{vertical}\OperatorTok{(}\NormalTok{bp}\OperatorTok{,} \KeywordTok{false}\OperatorTok{));}
+        \OtherTok{assert}\OperatorTok{(}\NormalTok{v}\OperatorTok{.}\NormalTok{letters}\OperatorTok{[}\NormalTok{kRailAlbums}\OperatorTok{].}\NormalTok{left }\OperatorTok{{-}}\NormalTok{ v}\OperatorTok{.}\NormalTok{search}\OperatorTok{.}\NormalTok{right }\OperatorTok{\textgreater{}=}\NormalTok{ kGap}\OperatorTok{);}
+        \ControlFlowTok{if} \OperatorTok{(!}\NormalTok{bp}\OperatorTok{)} \OtherTok{assert}\OperatorTok{(}\NormalTok{v}\OperatorTok{.}\NormalTok{letters}\OperatorTok{[}\NormalTok{kRailAlbums}\OperatorTok{].}\NormalTok{left }\OperatorTok{{-}}\NormalTok{ v}\OperatorTok{.}\NormalTok{eqBox}\OperatorTok{.}\NormalTok{right }\OperatorTok{\textgreater{}=}\NormalTok{ kGap}\OperatorTok{);}
+    \OperatorTok{\}}
+
+    \CommentTok{// ── Bit{-}perfect CENTRES the letter group, Reference EQ PEGS it ─────────}
+    \OperatorTok{\{}
+        \AttributeTok{const}\NormalTok{ RailLayout ref }\OperatorTok{=}\NormalTok{ computeRailLayout}\OperatorTok{(}\NormalTok{vertical}\OperatorTok{(}\KeywordTok{false}\OperatorTok{,} \KeywordTok{false}\OperatorTok{));}
+        \AttributeTok{const}\NormalTok{ RailLayout bp  }\OperatorTok{=}\NormalTok{ computeRailLayout}\OperatorTok{(}\NormalTok{vertical}\OperatorTok{(}\KeywordTok{true}\OperatorTok{,}  \KeywordTok{false}\OperatorTok{));}
+        \OtherTok{assert}\OperatorTok{(}\NormalTok{ref}\OperatorTok{.}\NormalTok{letters}\OperatorTok{[}\NormalTok{kRailPlaylists}\OperatorTok{].}\NormalTok{right }\OperatorTok{==}\NormalTok{ kW }\OperatorTok{{-}}\NormalTok{ kPad}\OperatorTok{);}
+        \OtherTok{assert}\OperatorTok{(}\NormalTok{bp}\OperatorTok{.}\NormalTok{letters}\OperatorTok{[}\NormalTok{kRailPlaylists}\OperatorTok{].}\NormalTok{right }\OperatorTok{\textless{}}\NormalTok{ kW }\OperatorTok{{-}}\NormalTok{ kPad}\OperatorTok{);}
+        \OtherTok{assert}\OperatorTok{(}\NormalTok{empty}\OperatorTok{(}\NormalTok{bp}\OperatorTok{.}\NormalTok{eqBox}\OperatorTok{));}
+
+        \CommentTok{// Centred in the space after the near cluster (Settings, Find, gap).}
+        \AttributeTok{const} \DataTypeTok{int}\NormalTok{ freeA  }\OperatorTok{=}\NormalTok{ kPad }\OperatorTok{+} \DecValTok{2} \OperatorTok{*}\NormalTok{ kCell }\OperatorTok{+}\NormalTok{ kGap}\OperatorTok{;}
+        \AttributeTok{const} \DataTypeTok{int}\NormalTok{ freeB  }\OperatorTok{=}\NormalTok{ kW }\OperatorTok{{-}}\NormalTok{ kPad}\OperatorTok{;}
+        \AttributeTok{const} \DataTypeTok{int}\NormalTok{ slackA }\OperatorTok{=}\NormalTok{ bp}\OperatorTok{.}\NormalTok{letters}\OperatorTok{[}\NormalTok{kRailAlbums}\OperatorTok{].}\NormalTok{left }\OperatorTok{{-}}\NormalTok{ freeA}\OperatorTok{;}
+        \AttributeTok{const} \DataTypeTok{int}\NormalTok{ slackB }\OperatorTok{=}\NormalTok{ freeB }\OperatorTok{{-}}\NormalTok{ bp}\OperatorTok{.}\NormalTok{letters}\OperatorTok{[}\NormalTok{kRailPlaylists}\OperatorTok{].}\NormalTok{right}\OperatorTok{;}
+        \OtherTok{assert}\OperatorTok{(}\NormalTok{slackB }\OperatorTok{{-}}\NormalTok{ slackA }\OperatorTok{==} \DecValTok{0} \OperatorTok{||}\NormalTok{ slackB }\OperatorTok{{-}}\NormalTok{ slackA }\OperatorTok{==} \DecValTok{1}\OperatorTok{);}   \CommentTok{// floor puts any odd px far}
+
+        \CommentTok{// Centring moves the group, never resizes it.}
+        \OtherTok{assert}\OperatorTok{(}\NormalTok{ref}\OperatorTok{.}\NormalTok{letters}\OperatorTok{[}\NormalTok{kRailPlaylists}\OperatorTok{].}\NormalTok{right }\OperatorTok{{-}}\NormalTok{ ref}\OperatorTok{.}\NormalTok{letters}\OperatorTok{[}\NormalTok{kRailAlbums}\OperatorTok{].}\NormalTok{left }\OperatorTok{==}
+\NormalTok{               bp}\OperatorTok{.}\NormalTok{letters}\OperatorTok{[}\NormalTok{kRailPlaylists}\OperatorTok{].}\NormalTok{right  }\OperatorTok{{-}}\NormalTok{ bp}\OperatorTok{.}\NormalTok{letters}\OperatorTok{[}\NormalTok{kRailAlbums}\OperatorTok{].}\NormalTok{left}\OperatorTok{);}
+    \OperatorTok{\}}
+
+    \CommentTok{// ── Horizontal, asserted directly: near end is the BOTTOM ──────────────}
+    \OperatorTok{\{}
+        \AttributeTok{const}\NormalTok{ RailLayout h }\OperatorTok{=}\NormalTok{ computeRailLayout}\OperatorTok{(}\NormalTok{horizontal}\OperatorTok{(}\KeywordTok{false}\OperatorTok{,} \KeywordTok{false}\OperatorTok{));}
+        \OtherTok{assert}\OperatorTok{(}\NormalTok{h}\OperatorTok{.}\NormalTok{settings}\OperatorTok{.}\NormalTok{bottom }\OperatorTok{==}\NormalTok{ kW }\OperatorTok{{-}}\NormalTok{ kPad}\OperatorTok{);}
+        \OtherTok{assert}\OperatorTok{(}\NormalTok{h}\OperatorTok{.}\NormalTok{search}\OperatorTok{.}\NormalTok{bottom }\OperatorTok{==}\NormalTok{ h}\OperatorTok{.}\NormalTok{settings}\OperatorTok{.}\NormalTok{top}\OperatorTok{);}
+        \OtherTok{assert}\OperatorTok{(}\NormalTok{h}\OperatorTok{.}\NormalTok{eqBox}\OperatorTok{.}\NormalTok{bottom }\OperatorTok{==}\NormalTok{ h}\OperatorTok{.}\NormalTok{search}\OperatorTok{.}\NormalTok{top}\OperatorTok{);}
+        \OtherTok{assert}\OperatorTok{(}\NormalTok{h}\OperatorTok{.}\NormalTok{eqBox}\OperatorTok{.}\NormalTok{top }\OperatorTok{{-}}\NormalTok{ h}\OperatorTok{.}\NormalTok{letters}\OperatorTok{[}\NormalTok{kRailAlbums}\OperatorTok{].}\NormalTok{bottom }\OperatorTok{\textgreater{}=}\NormalTok{ kGap}\OperatorTok{);}
+        \ControlFlowTok{for} \OperatorTok{(}\DataTypeTok{int}\NormalTok{ i }\OperatorTok{=} \DecValTok{1}\OperatorTok{;}\NormalTok{ i }\OperatorTok{\textless{}}\NormalTok{ kRailLetterCount}\OperatorTok{;}\NormalTok{ i}\OperatorTok{++)}
+            \OtherTok{assert}\OperatorTok{(}\NormalTok{h}\OperatorTok{.}\NormalTok{letters}\OperatorTok{[}\NormalTok{i}\OperatorTok{].}\NormalTok{top }\OperatorTok{\textless{}}\NormalTok{ h}\OperatorTok{.}\NormalTok{letters}\OperatorTok{[}\NormalTok{i }\OperatorTok{{-}} \DecValTok{1}\OperatorTok{].}\NormalTok{top}\OperatorTok{);}
+        \OtherTok{assert}\OperatorTok{(}\NormalTok{h}\OperatorTok{.}\NormalTok{letters}\OperatorTok{[}\NormalTok{kRailPlaylists}\OperatorTok{].}\NormalTok{top }\OperatorTok{==}\NormalTok{ kPad}\OperatorTok{);}
+        \OtherTok{assert}\OperatorTok{(}\NormalTok{wide}\OperatorTok{(}\NormalTok{h}\OperatorTok{.}\NormalTok{settings}\OperatorTok{)} \OperatorTok{==}\NormalTok{ kT }\OperatorTok{\&\&}\NormalTok{ tall}\OperatorTok{(}\NormalTok{h}\OperatorTok{.}\NormalTok{letters}\OperatorTok{[}\NormalTok{kRailAlbums}\OperatorTok{])} \OperatorTok{==}\NormalTok{ kCell}\OperatorTok{);}
+    \OperatorTok{\}}
+
+    \CommentTok{// ── Open search: letters and box hide, Settings stays, field in between ─}
+    \OperatorTok{\{}
+        \AttributeTok{const}\NormalTok{ RailLayout v      }\OperatorTok{=}\NormalTok{ computeRailLayout}\OperatorTok{(}\NormalTok{vertical}\OperatorTok{(}\KeywordTok{false}\OperatorTok{,} \KeywordTok{true}\OperatorTok{));}
+        \AttributeTok{const}\NormalTok{ RailLayout closed }\OperatorTok{=}\NormalTok{ computeRailLayout}\OperatorTok{(}\NormalTok{vertical}\OperatorTok{(}\KeywordTok{false}\OperatorTok{,} \KeywordTok{false}\OperatorTok{));}
+        \ControlFlowTok{for} \OperatorTok{(}\DataTypeTok{int}\NormalTok{ i }\OperatorTok{=} \DecValTok{0}\OperatorTok{;}\NormalTok{ i }\OperatorTok{\textless{}}\NormalTok{ kRailLetterCount}\OperatorTok{;}\NormalTok{ i}\OperatorTok{++)} \OtherTok{assert}\OperatorTok{(}\NormalTok{empty}\OperatorTok{(}\NormalTok{v}\OperatorTok{.}\NormalTok{letters}\OperatorTok{[}\NormalTok{i}\OperatorTok{]));}
+        \OtherTok{assert}\OperatorTok{(}\NormalTok{empty}\OperatorTok{(}\NormalTok{v}\OperatorTok{.}\NormalTok{eqBox}\OperatorTok{));}
+        \OtherTok{assert}\OperatorTok{(}\NormalTok{same}\OperatorTok{(}\NormalTok{v}\OperatorTok{.}\NormalTok{settings}\OperatorTok{,}\NormalTok{ closed}\OperatorTok{.}\NormalTok{settings}\OperatorTok{));}
+        \OtherTok{assert}\OperatorTok{(}\NormalTok{v}\OperatorTok{.}\NormalTok{close}\OperatorTok{.}\NormalTok{right }\OperatorTok{==}\NormalTok{ kW }\OperatorTok{{-}}\NormalTok{ kPad }\OperatorTok{\&\&}\NormalTok{ wide}\OperatorTok{(}\NormalTok{v}\OperatorTok{.}\NormalTok{close}\OperatorTok{)} \OperatorTok{==}\NormalTok{ kCell}\OperatorTok{);}
+        \OtherTok{assert}\OperatorTok{(}\NormalTok{v}\OperatorTok{.}\NormalTok{search}\OperatorTok{.}\NormalTok{left  }\OperatorTok{==}\NormalTok{ v}\OperatorTok{.}\NormalTok{settings}\OperatorTok{.}\NormalTok{right }\OperatorTok{+}\NormalTok{ kGap}\OperatorTok{);}
+        \OtherTok{assert}\OperatorTok{(}\NormalTok{v}\OperatorTok{.}\NormalTok{search}\OperatorTok{.}\NormalTok{right }\OperatorTok{==}\NormalTok{ v}\OperatorTok{.}\NormalTok{close}\OperatorTok{.}\NormalTok{left }\OperatorTok{{-}}\NormalTok{ kGap}\OperatorTok{);}
+        \OtherTok{assert}\OperatorTok{(}\NormalTok{wide}\OperatorTok{(}\NormalTok{v}\OperatorTok{.}\NormalTok{search}\OperatorTok{)} \OperatorTok{\textgreater{}}\NormalTok{ kCell }\OperatorTok{*} \DecValTok{4}\OperatorTok{);}                  \CommentTok{// a field, not a letter}
+
+        \AttributeTok{const}\NormalTok{ RailLayout bpOpen }\OperatorTok{=}\NormalTok{ computeRailLayout}\OperatorTok{(}\NormalTok{vertical}\OperatorTok{(}\KeywordTok{true}\OperatorTok{,} \KeywordTok{true}\OperatorTok{));}
+        \OtherTok{assert}\OperatorTok{(}\NormalTok{same}\OperatorTok{(}\NormalTok{bpOpen}\OperatorTok{.}\NormalTok{search}\OperatorTok{,}\NormalTok{ v}\OperatorTok{.}\NormalTok{search}\OperatorTok{)} \OperatorTok{\&\&}\NormalTok{ same}\OperatorTok{(}\NormalTok{bpOpen}\OperatorTok{.}\NormalTok{close}\OperatorTok{,}\NormalTok{ v}\OperatorTok{.}\NormalTok{close}\OperatorTok{));}
+    \OperatorTok{\}}
+
+    \CommentTok{// ── A narrow vertical bar shrinks every cell uniformly ─────────────────}
+    \CommentTok{// A phone held upright: nine cells plus the box do not fit at 130.}
+    \OperatorTok{\{}
+\NormalTok{        RailInput in }\OperatorTok{=}\NormalTok{ vertical}\OperatorTok{(}\KeywordTok{false}\OperatorTok{,} \KeywordTok{false}\OperatorTok{);}
+\NormalTok{        in}\OperatorTok{.}\NormalTok{bar }\OperatorTok{=} \OperatorTok{\{} \DecValTok{0}\OperatorTok{,} \DecValTok{0}\OperatorTok{,} \DecValTok{1080}\OperatorTok{,}\NormalTok{ kT }\OperatorTok{\};}
+        \AttributeTok{const}\NormalTok{ RailLayout n }\OperatorTok{=}\NormalTok{ computeRailLayout}\OperatorTok{(}\NormalTok{in}\OperatorTok{);}
+        \AttributeTok{const} \DataTypeTok{int}\NormalTok{ cell }\OperatorTok{=}\NormalTok{ wide}\OperatorTok{(}\NormalTok{n}\OperatorTok{.}\NormalTok{settings}\OperatorTok{);}
+        \OtherTok{assert}\OperatorTok{(}\NormalTok{cell }\OperatorTok{\textgreater{}} \DecValTok{0} \OperatorTok{\&\&}\NormalTok{ cell }\OperatorTok{\textless{}}\NormalTok{ kCell}\OperatorTok{);}
+        \OtherTok{assert}\OperatorTok{(}\NormalTok{wide}\OperatorTok{(}\NormalTok{n}\OperatorTok{.}\NormalTok{search}\OperatorTok{)} \OperatorTok{==}\NormalTok{ cell}\OperatorTok{);}
+        \ControlFlowTok{for} \OperatorTok{(}\DataTypeTok{int}\NormalTok{ i }\OperatorTok{=} \DecValTok{0}\OperatorTok{;}\NormalTok{ i }\OperatorTok{\textless{}}\NormalTok{ kRailLetterCount}\OperatorTok{;}\NormalTok{ i}\OperatorTok{++)} \OtherTok{assert}\OperatorTok{(}\NormalTok{wide}\OperatorTok{(}\NormalTok{n}\OperatorTok{.}\NormalTok{letters}\OperatorTok{[}\NormalTok{i}\OperatorTok{])} \OperatorTok{==}\NormalTok{ cell}\OperatorTok{);}
+        \OtherTok{assert}\OperatorTok{(}\NormalTok{n}\OperatorTok{.}\NormalTok{search}\OperatorTok{.}\NormalTok{left }\OperatorTok{==}\NormalTok{ n}\OperatorTok{.}\NormalTok{settings}\OperatorTok{.}\NormalTok{right }\OperatorTok{\&\&}\NormalTok{ n}\OperatorTok{.}\NormalTok{eqBox}\OperatorTok{.}\NormalTok{left }\OperatorTok{==}\NormalTok{ n}\OperatorTok{.}\NormalTok{search}\OperatorTok{.}\NormalTok{right}\OperatorTok{);}
+        \OtherTok{assert}\OperatorTok{(}\NormalTok{n}\OperatorTok{.}\NormalTok{letters}\OperatorTok{[}\NormalTok{kRailAlbums}\OperatorTok{].}\NormalTok{left }\OperatorTok{{-}}\NormalTok{ n}\OperatorTok{.}\NormalTok{eqBox}\OperatorTok{.}\NormalTok{right }\OperatorTok{\textgreater{}=}\NormalTok{ kGap}\OperatorTok{);}
+        \OtherTok{assert}\OperatorTok{(}\NormalTok{n}\OperatorTok{.}\NormalTok{letters}\OperatorTok{[}\NormalTok{kRailPlaylists}\OperatorTok{].}\NormalTok{right }\OperatorTok{==} \DecValTok{1080} \OperatorTok{{-}}\NormalTok{ kPad}\OperatorTok{);}
+        \ControlFlowTok{for} \OperatorTok{(}\DataTypeTok{int}\NormalTok{ i }\OperatorTok{=} \DecValTok{1}\OperatorTok{;}\NormalTok{ i }\OperatorTok{\textless{}}\NormalTok{ kRailLetterCount}\OperatorTok{;}\NormalTok{ i}\OperatorTok{++)}
+            \OtherTok{assert}\OperatorTok{(}\NormalTok{n}\OperatorTok{.}\NormalTok{letters}\OperatorTok{[}\NormalTok{i}\OperatorTok{].}\NormalTok{left }\OperatorTok{==}\NormalTok{ n}\OperatorTok{.}\NormalTok{letters}\OperatorTok{[}\NormalTok{i }\OperatorTok{{-}} \DecValTok{1}\OperatorTok{].}\NormalTok{right}\OperatorTok{);}
+    \OperatorTok{\}}
+
+    \CommentTok{// ── Every state, both orientations: one layout and a rotation ──────────}
+    \ControlFlowTok{for} \OperatorTok{(}\DataTypeTok{bool}\NormalTok{ bp }\OperatorTok{:} \OperatorTok{\{} \KeywordTok{false}\OperatorTok{,} \KeywordTok{true} \OperatorTok{\})}
+        \ControlFlowTok{for} \OperatorTok{(}\DataTypeTok{bool}\NormalTok{ open }\OperatorTok{:} \OperatorTok{\{} \KeywordTok{false}\OperatorTok{,} \KeywordTok{true} \OperatorTok{\})}
+\NormalTok{            assertRotationHolds}\OperatorTok{(}\NormalTok{bp}\OperatorTok{,}\NormalTok{ open}\OperatorTok{);}
+
+    \CommentTok{// ── Degenerate bars produce nothing, and never a negative rect ─────────}
+    \OperatorTok{\{}
+\NormalTok{        RailInput z }\OperatorTok{=}\NormalTok{ vertical}\OperatorTok{(}\KeywordTok{false}\OperatorTok{,} \KeywordTok{false}\OperatorTok{);}
+\NormalTok{        z}\OperatorTok{.}\NormalTok{bar }\OperatorTok{=} \OperatorTok{\{\};}
+        \AttributeTok{const}\NormalTok{ RailLayout l }\OperatorTok{=}\NormalTok{ computeRailLayout}\OperatorTok{(}\NormalTok{z}\OperatorTok{);}
+        \OtherTok{assert}\OperatorTok{(}\NormalTok{empty}\OperatorTok{(}\NormalTok{l}\OperatorTok{.}\NormalTok{settings}\OperatorTok{)} \OperatorTok{\&\&}\NormalTok{ empty}\OperatorTok{(}\NormalTok{l}\OperatorTok{.}\NormalTok{search}\OperatorTok{)} \OperatorTok{\&\&}\NormalTok{ empty}\OperatorTok{(}\NormalTok{l}\OperatorTok{.}\NormalTok{eqBox}\OperatorTok{));}
+
+\NormalTok{        RailInput narrow }\OperatorTok{=}\NormalTok{ vertical}\OperatorTok{(}\KeywordTok{false}\OperatorTok{,} \KeywordTok{false}\OperatorTok{);}
+\NormalTok{        narrow}\OperatorTok{.}\NormalTok{bar }\OperatorTok{=} \OperatorTok{\{} \DecValTok{0}\OperatorTok{,} \DecValTok{0}\OperatorTok{,} \DecValTok{300}\OperatorTok{,}\NormalTok{ kT }\OperatorTok{\};}
+        \AttributeTok{const}\NormalTok{ RailLayout n }\OperatorTok{=}\NormalTok{ computeRailLayout}\OperatorTok{(}\NormalTok{narrow}\OperatorTok{);}
+        \OtherTok{assert}\OperatorTok{(}\NormalTok{n}\OperatorTok{.}\NormalTok{search}\OperatorTok{.}\NormalTok{left }\OperatorTok{\textgreater{}=}\NormalTok{ n}\OperatorTok{.}\NormalTok{settings}\OperatorTok{.}\NormalTok{right}\OperatorTok{);}
+        \ControlFlowTok{for} \OperatorTok{(}\DataTypeTok{int}\NormalTok{ i }\OperatorTok{=} \DecValTok{0}\OperatorTok{;}\NormalTok{ i }\OperatorTok{\textless{}}\NormalTok{ kRailLetterCount}\OperatorTok{;}\NormalTok{ i}\OperatorTok{++)}
+            \OtherTok{assert}\OperatorTok{(}\NormalTok{n}\OperatorTok{.}\NormalTok{letters}\OperatorTok{[}\NormalTok{i}\OperatorTok{].}\NormalTok{right }\OperatorTok{\textgreater{}=}\NormalTok{ n}\OperatorTok{.}\NormalTok{letters}\OperatorTok{[}\NormalTok{i}\OperatorTok{].}\NormalTok{left}\OperatorTok{);}
+    \OperatorTok{\}}
+
+\NormalTok{    printf}\OperatorTok{(}\StringTok{"rail\_layout\_test: all assertions passed}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\OperatorTok{);}
+    \ControlFlowTok{return} \DecValTok{0}\OperatorTok{;}
+\OperatorTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 2: Build only the test, see it fail}
+\end{itemize}
+
+The new test uses only fields that exist today (\texttt{letters}, \texttt{search}, \texttt{settings}, \texttt{close}, \texttt{eqBox}), so it compiles against the OLD rail and fails at runtime. Build the one target --- the app itself is about to be broken until Step 6:
+
+Run: \texttt{cmake\ -\/-build\ build/linux\_debug\ -\/-target\ rail\_layout\_test\ \&\&\ ./build/linux\_debug/gui/rail\_layout\_test}
+Expected: abort at \texttt{v.search.left\ ==\ v.settings.right} (today search sits beside Albums).
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 3: Rewrite \texttt{gui/src/rail\_layout.hh}}
+\end{itemize}
+
+Keep lines 1-30 of the current header (the PURE note and "The one axis"). Replace everything from \texttt{//\ ──\ The\ order\ along\ it} to the end with:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{// ── The order along it ───────────────────────────────────────────────────────}
+\CommentTok{//}
+\CommentTok{//   near [ Settings ][ Find ][ AutoEQ box ] · · · gap · · · [ letters ] far}
+\CommentTok{//}
+\CommentTok{// RARE cells together at the near end, FREQUENT cells alone at the far end,}
+\CommentTok{// with the gap between them. Find used to be the cell right beside Albums, the}
+\CommentTok{// same size as a filter letter, so a slightly{-}off tap on Albums opened search}
+\CommentTok{// {-}{-} and opening search collapses every letter. It is now two cells and a gap}
+\CommentTok{// away from the nearest filter.}
+\CommentTok{//}
+\CommentTok{// Settings is pinned at the very near end and NEVER moves: opening search must}
+\CommentTok{// not cost what the listener already typed, so Settings stays reachable and in}
+\CommentTok{// place while the letters collapse around it.}
+\CommentTok{//}
+\CommentTok{// The AutoEQ box follows Find. It shows the active profile\textquotesingle{}s NAME and nothing}
+\CommentTok{// else; touching it opens the EqSwitcher scene (player\_view). In bit{-}perfect}
+\CommentTok{// there is nothing to pick a profile FOR, so the box does not exist and the}
+\CommentTok{// letter group CENTRES in the space that is left; in Reference EQ the group}
+\CommentTok{// pegs to the far end. The jump between those two is instant {-}{-} no animation.}
+\CommentTok{//}
+\CommentTok{// With search open the letters and the box hide, a close button takes the far}
+\CommentTok{// end, and the field spans the middle, starting after Settings. Open search}
+\CommentTok{// looks identical in bit{-}perfect and in Reference EQ {-}{-} one state, not two.}
+
+\CommentTok{// The seven filter letters, in the order they are laid out from the near end}
+\CommentTok{// outward. Deliberately the READING order, not Album::ReleaseType\textquotesingle{}s order,}
+\CommentTok{// which is frozen by the albums table and means nothing on screen.}
+\KeywordTok{enum}\NormalTok{ RailLetter }\OperatorTok{\{}
+\NormalTok{    kRailAlbums }\OperatorTok{=} \DecValTok{0}\OperatorTok{,}
+\NormalTok{    kRailEps}\OperatorTok{,}
+\NormalTok{    kRailSingles}\OperatorTok{,}
+\NormalTok{    kRailCompilations}\OperatorTok{,}
+\NormalTok{    kRailLive}\OperatorTok{,}
+\NormalTok{    kRailRemixes}\OperatorTok{,}
+\NormalTok{    kRailPlaylists}\OperatorTok{,}
+\NormalTok{    kRailLetterCount}
+\OperatorTok{\};}
+
+\KeywordTok{struct}\NormalTok{ RailInput }\OperatorTok{\{}
+\NormalTok{    LayoutRect    bar}\OperatorTok{\{\};}                                \CommentTok{// bar A, in window coords}
+\NormalTok{    UiOrientation orient    }\OperatorTok{=}\NormalTok{ UiOrientation}\OperatorTok{::}\NormalTok{Horizontal}\OperatorTok{;}
+    \DataTypeTok{bool}\NormalTok{          bitPerfect }\OperatorTok{=} \KeywordTok{false}\OperatorTok{;}                   \CommentTok{// no AutoEQ box}
+    \DataTypeTok{bool}\NormalTok{          searchOpen }\OperatorTok{=} \KeywordTok{false}\OperatorTok{;}
+
+    \CommentTok{// The DESIRED extent of one cell along the long axis; the cross{-}axis}
+    \CommentTok{// extent is always the bar\textquotesingle{}s full thickness. Every cell SHRINKS uniformly}
+    \CommentTok{// when nine of them plus the AutoEQ box cannot fit {-}{-} the ordinary}
+    \CommentTok{// vertical bar, whose long extent is the window\textquotesingle{}s width.}
+    \DataTypeTok{int}\NormalTok{ cell }\OperatorTok{=} \DecValTok{0}\OperatorTok{;}
+    \CommentTok{// The AutoEQ box\textquotesingle{}s extent along the long axis. Ignored when it is hidden.}
+    \DataTypeTok{int}\NormalTok{ eqBoxExtent }\OperatorTok{=} \DecValTok{0}\OperatorTok{;}
+    \CommentTok{// Outer inset at both ends, and the gap between the near cluster and the}
+    \CommentTok{// letter group.}
+    \DataTypeTok{int}\NormalTok{ pad }\OperatorTok{=} \DecValTok{0}\OperatorTok{;}
+    \DataTypeTok{int}\NormalTok{ gap }\OperatorTok{=} \DecValTok{0}\OperatorTok{;}
+\OperatorTok{\};}
+
+\CommentTok{// Every rect is in window coordinates. A hidden element is returned as \{\} {-}{-}}
+\CommentTok{// an empty rect, which every hit{-}test in this codebase already misses.}
+\KeywordTok{struct}\NormalTok{ RailLayout }\OperatorTok{\{}
+\NormalTok{    LayoutRect letters}\OperatorTok{[}\NormalTok{kRailLetterCount}\OperatorTok{]\{\};}  \CommentTok{// empty while search is open}
+\NormalTok{    LayoutRect search}\OperatorTok{\{\};}    \CommentTok{// the Find cell, or the text field while open}
+\NormalTok{    LayoutRect settings}\OperatorTok{\{\};}
+\NormalTok{    LayoutRect close}\OperatorTok{\{\};}     \CommentTok{// only while search is open}
+\NormalTok{    LayoutRect eqBox}\OperatorTok{\{\};}     \CommentTok{// the active profile\textquotesingle{}s name; empty when bit{-}perfect or searching}
+\OperatorTok{\};}
+
+\NormalTok{RailLayout computeRailLayout}\OperatorTok{(}\AttributeTok{const}\NormalTok{ RailInput}\OperatorTok{\&}\NormalTok{ in}\OperatorTok{);}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 4: Rewrite \texttt{computeRailLayout} in \texttt{gui/src/rail\_layout.cc}}
+\end{itemize}
+
+Keep lines 1-30 (\texttt{Span}, \texttt{place()}, \texttt{longExtent()} unchanged). Replace \texttt{computeRailLayout} and delete \texttt{railListCapacity} / \texttt{railListRow} (lines 147-168):
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{RailLayout computeRailLayout}\OperatorTok{(}\AttributeTok{const}\NormalTok{ RailInput}\OperatorTok{\&}\NormalTok{ in}\OperatorTok{)} \OperatorTok{\{}
+\NormalTok{    RailLayout out}\OperatorTok{;}
+
+    \AttributeTok{const} \DataTypeTok{int}\NormalTok{ L }\OperatorTok{=}\NormalTok{ longExtent}\OperatorTok{(}\NormalTok{in}\OperatorTok{);}
+    \ControlFlowTok{if} \OperatorTok{(}\NormalTok{L }\OperatorTok{\textless{}=} \DecValTok{0} \OperatorTok{||}\NormalTok{ in}\OperatorTok{.}\NormalTok{cell }\OperatorTok{\textless{}=} \DecValTok{0}\OperatorTok{)} \ControlFlowTok{return}\NormalTok{ out}\OperatorTok{;}   \CommentTok{// no bar yet, or no metrics yet}
+
+    \AttributeTok{const} \DataTypeTok{bool}\NormalTok{ showEqBox }\OperatorTok{=} \OperatorTok{!}\NormalTok{in}\OperatorTok{.}\NormalTok{bitPerfect }\OperatorTok{\&\&} \OperatorTok{!}\NormalTok{in}\OperatorTok{.}\NormalTok{searchOpen}\OperatorTok{;}
+    \AttributeTok{const} \DataTypeTok{int}\NormalTok{  eqLen     }\OperatorTok{=} \OperatorTok{(}\NormalTok{showEqBox }\OperatorTok{\&\&}\NormalTok{ in}\OperatorTok{.}\NormalTok{eqBoxExtent }\OperatorTok{\textgreater{}} \DecValTok{0}\OperatorTok{)} \OperatorTok{?}\NormalTok{ in}\OperatorTok{.}\NormalTok{eqBoxExtent }\OperatorTok{:} \DecValTok{0}\OperatorTok{;}
+
+    \CommentTok{// ── The cell shrinks to fit, and this is load{-}bearing ───────────────────}
+    \CommentTok{// Nine cells (Settings + Find + seven letters) plus the AutoEQ box plus the}
+    \CommentTok{// insets can exceed the bar\textquotesingle{}s long extent {-}{-} the ordinary VERTICAL bar,}
+    \CommentTok{// whose long extent is the window\textquotesingle{}s WIDTH. Shrinking uniformly keeps every}
+    \CommentTok{// filter reachable; dropping one would hide it, and overflowing would put}
+    \CommentTok{// letters underneath the box, where they would still hit{-}test.}
+    \DataTypeTok{int}\NormalTok{ cell }\OperatorTok{=}\NormalTok{ in}\OperatorTok{.}\NormalTok{cell}\OperatorTok{;}
+    \OperatorTok{\{}
+        \AttributeTok{const} \DataTypeTok{int}\NormalTok{ cells }\OperatorTok{=}\NormalTok{ kRailLetterCount }\OperatorTok{+} \DecValTok{2}\OperatorTok{;}         \CommentTok{// + Find + Settings}
+        \AttributeTok{const} \DataTypeTok{int}\NormalTok{ fixed }\OperatorTok{=}\NormalTok{ in}\OperatorTok{.}\NormalTok{pad }\OperatorTok{*} \DecValTok{2} \OperatorTok{+}\NormalTok{ eqLen }\OperatorTok{+}\NormalTok{ in}\OperatorTok{.}\NormalTok{gap}\OperatorTok{;}
+        \ControlFlowTok{if} \OperatorTok{((}\DataTypeTok{long} \DataTypeTok{long}\OperatorTok{)}\NormalTok{cells }\OperatorTok{*}\NormalTok{ cell }\OperatorTok{+}\NormalTok{ fixed }\OperatorTok{\textgreater{}}\NormalTok{ L}\OperatorTok{)} \OperatorTok{\{}
+\NormalTok{            cell }\OperatorTok{=} \OperatorTok{(}\NormalTok{L }\OperatorTok{{-}}\NormalTok{ fixed}\OperatorTok{)} \OperatorTok{/}\NormalTok{ cells}\OperatorTok{;}
+            \ControlFlowTok{if} \OperatorTok{(}\NormalTok{cell }\OperatorTok{\textless{}} \DecValTok{1}\OperatorTok{)} \ControlFlowTok{return}\NormalTok{ out}\OperatorTok{;}                   \CommentTok{// nothing legible fits}
+        \OperatorTok{\}}
+    \OperatorTok{\}}
+
+    \CommentTok{// Settings: pinned at the near end, in every state.}
+    \AttributeTok{const}\NormalTok{ Span settings}\OperatorTok{\{}\NormalTok{ in}\OperatorTok{.}\NormalTok{pad}\OperatorTok{,}\NormalTok{ in}\OperatorTok{.}\NormalTok{pad }\OperatorTok{+}\NormalTok{ cell }\OperatorTok{\};}
+\NormalTok{    out}\OperatorTok{.}\NormalTok{settings }\OperatorTok{=}\NormalTok{ place}\OperatorTok{(}\NormalTok{in}\OperatorTok{,}\NormalTok{ settings}\OperatorTok{);}
+
+    \ControlFlowTok{if} \OperatorTok{(}\NormalTok{in}\OperatorTok{.}\NormalTok{searchOpen}\OperatorTok{)} \OperatorTok{\{}
+        \CommentTok{// Close at the far end, the field spanning everything between it and}
+        \CommentTok{// Settings. The letters and the box are gone {-}{-} collapsing them is what}
+        \CommentTok{// makes room for a field wide enough to hold chips.}
+        \AttributeTok{const}\NormalTok{ Span close}\OperatorTok{\{}\NormalTok{ L }\OperatorTok{{-}}\NormalTok{ in}\OperatorTok{.}\NormalTok{pad }\OperatorTok{{-}}\NormalTok{ cell}\OperatorTok{,}\NormalTok{ L }\OperatorTok{{-}}\NormalTok{ in}\OperatorTok{.}\NormalTok{pad }\OperatorTok{\};}
+\NormalTok{        out}\OperatorTok{.}\NormalTok{close  }\OperatorTok{=}\NormalTok{ place}\OperatorTok{(}\NormalTok{in}\OperatorTok{,}\NormalTok{ close}\OperatorTok{);}
+\NormalTok{        out}\OperatorTok{.}\NormalTok{search }\OperatorTok{=}\NormalTok{ place}\OperatorTok{(}\NormalTok{in}\OperatorTok{,}\NormalTok{ Span}\OperatorTok{\{}\NormalTok{ settings}\OperatorTok{.}\NormalTok{b }\OperatorTok{+}\NormalTok{ in}\OperatorTok{.}\NormalTok{gap}\OperatorTok{,}\NormalTok{ close}\OperatorTok{.}\NormalTok{a }\OperatorTok{{-}}\NormalTok{ in}\OperatorTok{.}\NormalTok{gap }\OperatorTok{\});}
+        \ControlFlowTok{return}\NormalTok{ out}\OperatorTok{;}
+    \OperatorTok{\}}
+
+    \CommentTok{// Find sits beside Settings: the two RARE cells together, where a tap}
+    \CommentTok{// meant for a filter cannot reach them. See rail\_layout.hh.}
+    \AttributeTok{const}\NormalTok{ Span find}\OperatorTok{\{}\NormalTok{ settings}\OperatorTok{.}\NormalTok{b}\OperatorTok{,}\NormalTok{ settings}\OperatorTok{.}\NormalTok{b }\OperatorTok{+}\NormalTok{ cell }\OperatorTok{\};}
+\NormalTok{    out}\OperatorTok{.}\NormalTok{search }\OperatorTok{=}\NormalTok{ place}\OperatorTok{(}\NormalTok{in}\OperatorTok{,}\NormalTok{ find}\OperatorTok{);}
+    \DataTypeTok{int}\NormalTok{ nearEnd }\OperatorTok{=}\NormalTok{ find}\OperatorTok{.}\NormalTok{b}\OperatorTok{;}
+
+    \ControlFlowTok{if} \OperatorTok{(}\NormalTok{eqLen }\OperatorTok{\textgreater{}} \DecValTok{0}\OperatorTok{)} \OperatorTok{\{}
+        \AttributeTok{const}\NormalTok{ Span box}\OperatorTok{\{}\NormalTok{ nearEnd}\OperatorTok{,}\NormalTok{ nearEnd }\OperatorTok{+}\NormalTok{ eqLen }\OperatorTok{\};}
+\NormalTok{        out}\OperatorTok{.}\NormalTok{eqBox }\OperatorTok{=}\NormalTok{ place}\OperatorTok{(}\NormalTok{in}\OperatorTok{,}\NormalTok{ box}\OperatorTok{);}
+\NormalTok{        nearEnd }\OperatorTok{=}\NormalTok{ box}\OperatorTok{.}\NormalTok{b}\OperatorTok{;}
+    \OperatorTok{\}}
+
+    \AttributeTok{const} \DataTypeTok{int}\NormalTok{ groupLen }\OperatorTok{=}\NormalTok{ kRailLetterCount }\OperatorTok{*}\NormalTok{ cell}\OperatorTok{;}
+    \DataTypeTok{int}\NormalTok{ groupStart}\OperatorTok{;}
+    \ControlFlowTok{if} \OperatorTok{(}\NormalTok{showEqBox}\OperatorTok{)} \OperatorTok{\{}
+        \CommentTok{// Reference EQ: pegged to the far end.}
+\NormalTok{        groupStart }\OperatorTok{=}\NormalTok{ L }\OperatorTok{{-}}\NormalTok{ in}\OperatorTok{.}\NormalTok{pad }\OperatorTok{{-}}\NormalTok{ groupLen}\OperatorTok{;}
+    \OperatorTok{\}} \ControlFlowTok{else} \OperatorTok{\{}
+        \CommentTok{// Bit{-}perfect: centred in the space that is actually free.}
+        \AttributeTok{const} \DataTypeTok{int}\NormalTok{ freeA }\OperatorTok{=}\NormalTok{ nearEnd }\OperatorTok{+}\NormalTok{ in}\OperatorTok{.}\NormalTok{gap}\OperatorTok{;}
+        \AttributeTok{const} \DataTypeTok{int}\NormalTok{ freeB }\OperatorTok{=}\NormalTok{ L }\OperatorTok{{-}}\NormalTok{ in}\OperatorTok{.}\NormalTok{pad}\OperatorTok{;}
+\NormalTok{        groupStart }\OperatorTok{=}\NormalTok{ freeA }\OperatorTok{+} \OperatorTok{((}\NormalTok{freeB }\OperatorTok{{-}}\NormalTok{ freeA}\OperatorTok{)} \OperatorTok{{-}}\NormalTok{ groupLen}\OperatorTok{)} \OperatorTok{/} \DecValTok{2}\OperatorTok{;}
+    \OperatorTok{\}}
+    \CommentTok{// Never overlap the near cluster, however narrow the window gets.}
+    \ControlFlowTok{if} \OperatorTok{(}\NormalTok{groupStart }\OperatorTok{\textless{}}\NormalTok{ nearEnd }\OperatorTok{+}\NormalTok{ in}\OperatorTok{.}\NormalTok{gap}\OperatorTok{)}\NormalTok{ groupStart }\OperatorTok{=}\NormalTok{ nearEnd }\OperatorTok{+}\NormalTok{ in}\OperatorTok{.}\NormalTok{gap}\OperatorTok{;}
+
+    \ControlFlowTok{for} \OperatorTok{(}\DataTypeTok{int}\NormalTok{ i }\OperatorTok{=} \DecValTok{0}\OperatorTok{;}\NormalTok{ i }\OperatorTok{\textless{}}\NormalTok{ kRailLetterCount}\OperatorTok{;}\NormalTok{ i}\OperatorTok{++)} \OperatorTok{\{}
+        \AttributeTok{const} \DataTypeTok{int}\NormalTok{ a }\OperatorTok{=}\NormalTok{ groupStart }\OperatorTok{+}\NormalTok{ i }\OperatorTok{*}\NormalTok{ cell}\OperatorTok{;}
+\NormalTok{        out}\OperatorTok{.}\NormalTok{letters}\OperatorTok{[}\NormalTok{i}\OperatorTok{]} \OperatorTok{=}\NormalTok{ place}\OperatorTok{(}\NormalTok{in}\OperatorTok{,}\NormalTok{ Span}\OperatorTok{\{}\NormalTok{ a}\OperatorTok{,}\NormalTok{ a }\OperatorTok{+}\NormalTok{ cell }\OperatorTok{\});}
+    \OperatorTok{\}}
+    \ControlFlowTok{return}\NormalTok{ out}\OperatorTok{;}
+\OperatorTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 5: Rewrite \texttt{gui/src/bar\_a.hh} and \texttt{gui/src/bar\_a.cc}}
+\end{itemize}
+
+\texttt{bar\_a.hh} --- keep lines 1-37 (includes and the shared-code rule); replace from \texttt{enum\ class\ BarAItem} to the end:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{// What a point in bar A means. Deliberately NOT the desktop\textquotesingle{}s integer hit}
+\CommentTok{// vocabulary (kSidebar*Hit): the caller translates at its own edge.}
+\KeywordTok{enum} \KeywordTok{class}\NormalTok{ BarAItem }\OperatorTok{\{}
+\NormalTok{    None }\OperatorTok{=} \DecValTok{0}\OperatorTok{,}
+\NormalTok{    Filter}\OperatorTok{,}       \CommentTok{// index = a RailLetter (kRailAlbums .. kRailRemixes)}
+\NormalTok{    Playlists}\OperatorTok{,}
+\NormalTok{    Search}\OperatorTok{,}       \CommentTok{// the Find cell that OPENS search {-}{-} never the open field}
+\NormalTok{    SearchClose}\OperatorTok{,}
+\NormalTok{    Settings}\OperatorTok{,}
+\NormalTok{    EqBox}\OperatorTok{,}        \CommentTok{// the active profile\textquotesingle{}s name; touching it opens the EqSwitcher}
+\OperatorTok{\};}
+
+\KeywordTok{struct}\NormalTok{ BarAPick }\OperatorTok{\{}
+\NormalTok{    BarAItem item  }\OperatorTok{=}\NormalTok{ BarAItem}\OperatorTok{::}\NormalTok{None}\OperatorTok{;}
+    \DataTypeTok{int}\NormalTok{      index }\OperatorTok{=} \OperatorTok{{-}}\DecValTok{1}\OperatorTok{;}
+\OperatorTok{\};}
+
+\KeywordTok{inline} \DataTypeTok{bool} \KeywordTok{operator}\OperatorTok{==(}\AttributeTok{const}\NormalTok{ BarAPick}\OperatorTok{\&}\NormalTok{ a}\OperatorTok{,} \AttributeTok{const}\NormalTok{ BarAPick}\OperatorTok{\&}\NormalTok{ b}\OperatorTok{)} \OperatorTok{\{}
+    \ControlFlowTok{return}\NormalTok{ a}\OperatorTok{.}\NormalTok{item }\OperatorTok{==}\NormalTok{ b}\OperatorTok{.}\NormalTok{item }\OperatorTok{\&\&}\NormalTok{ a}\OperatorTok{.}\NormalTok{index }\OperatorTok{==}\NormalTok{ b}\OperatorTok{.}\NormalTok{index}\OperatorTok{;}
+\OperatorTok{\}}
+\KeywordTok{inline} \DataTypeTok{bool} \KeywordTok{operator}\OperatorTok{!=(}\AttributeTok{const}\NormalTok{ BarAPick}\OperatorTok{\&}\NormalTok{ a}\OperatorTok{,} \AttributeTok{const}\NormalTok{ BarAPick}\OperatorTok{\&}\NormalTok{ b}\OperatorTok{)} \OperatorTok{\{} \ControlFlowTok{return} \OperatorTok{!(}\NormalTok{a }\OperatorTok{==}\NormalTok{ b}\OperatorTok{);} \OperatorTok{\}}
+
+\CommentTok{// Everything bar A needs to draw itself, as values.}
+\KeywordTok{struct}\NormalTok{ BarAModel }\OperatorTok{\{}
+\NormalTok{    LayoutRect    bar}\OperatorTok{\{\};}
+\NormalTok{    UiOrientation orient }\OperatorTok{=}\NormalTok{ UiOrientation}\OperatorTok{::}\NormalTok{Horizontal}\OperatorTok{;}
+\NormalTok{    RailLayout    rail}\OperatorTok{\{\};}
+\NormalTok{    UiMetrics     metrics}\OperatorTok{\{\};}
+
+    \DataTypeTok{bool}\NormalTok{ searchOpen     }\OperatorTok{=} \KeywordTok{false}\OperatorTok{;}
+    \DataTypeTok{bool}\NormalTok{ searchFocused  }\OperatorTok{=} \KeywordTok{false}\OperatorTok{;}
+    \DataTypeTok{bool}\NormalTok{ settingsActive }\OperatorTok{=} \KeywordTok{false}\OperatorTok{;}
+    \DataTypeTok{bool}\NormalTok{ eqSwitcherOpen }\OperatorTok{=} \KeywordTok{false}\OperatorTok{;}   \CommentTok{// the box reads as selected while its scene is up}
+
+    \BuiltInTok{std::}\NormalTok{string searchQuery}\OperatorTok{;}
+
+    \DataTypeTok{int}\NormalTok{  activeLetter    }\OperatorTok{=} \OperatorTok{{-}}\DecValTok{1}\OperatorTok{;}     \CommentTok{// a RailLetter, or {-}1}
+    \DataTypeTok{bool}\NormalTok{ playlistsActive }\OperatorTok{=} \KeywordTok{false}\OperatorTok{;}
+
+    \CommentTok{// The AutoEQ box. Its presence is decided by the geometry (rail.eqBox is}
+    \CommentTok{// empty in bit{-}perfect and while searching), so there is no second flag.}
+    \DataTypeTok{bool}\NormalTok{        eqNone      }\OperatorTok{=} \KeywordTok{true}\OperatorTok{;}   \CommentTok{// no profile is selected}
+    \DataTypeTok{bool}\NormalTok{        eqTentative }\OperatorTok{=} \KeywordTok{false}\OperatorTok{;}  \CommentTok{// selected, not yet credited}
+    \BuiltInTok{std::}\NormalTok{string eqName}\OperatorTok{;}
+
+\NormalTok{    BarAPick hovered}\OperatorTok{;}   \CommentTok{// Android leaves this None}
+\OperatorTok{\};}
+
+\DataTypeTok{void}\NormalTok{     drawBarA}\OperatorTok{(}\NormalTok{Canvas}\OperatorTok{\&}\NormalTok{ canvas}\OperatorTok{,} \AttributeTok{const}\NormalTok{ BarAModel}\OperatorTok{\&}\NormalTok{ m}\OperatorTok{);}
+\NormalTok{BarAPick barAHitTest}\OperatorTok{(}\AttributeTok{const}\NormalTok{ BarAModel}\OperatorTok{\&}\NormalTok{ m}\OperatorTok{,} \DataTypeTok{int}\NormalTok{ x}\OperatorTok{,} \DataTypeTok{int}\NormalTok{ y}\OperatorTok{);}
+
+\CommentTok{// One text{-}input field, shared by bar A\textquotesingle{}s search and the EQ panel\textquotesingle{}s profile}
+\CommentTok{// search, so the two boxes cannot drift apart.}
+\DataTypeTok{void}\NormalTok{ drawSearchField}\OperatorTok{(}\NormalTok{Canvas}\OperatorTok{\&}\NormalTok{ canvas}\OperatorTok{,} \AttributeTok{const}\NormalTok{ LayoutRect}\OperatorTok{\&}\NormalTok{ rc}\OperatorTok{,} \AttributeTok{const} \BuiltInTok{std::}\NormalTok{string}\OperatorTok{\&}\NormalTok{ text}\OperatorTok{,}
+                     \DataTypeTok{bool}\NormalTok{ focused}\OperatorTok{,} \AttributeTok{const} \DataTypeTok{char}\OperatorTok{*}\NormalTok{ placeholder}\OperatorTok{,} \DataTypeTok{float}\NormalTok{ textSize}\OperatorTok{);}
+\end{Highlighting}
+\end{Shaded}
+
+\texttt{bar\_a.cc} --- keep lines 1-33 (includes, \texttt{toRect}/\texttt{toColor}/\texttt{ptIn}, \texttt{drawSearchField}) and add \texttt{\#include\ "terminus\_glyph.hh"} after \texttt{text\_util.hh}. Replace from line 35 to the end:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{// ── Drawing ──────────────────────────────────────────────────────────────────}
+\CommentTok{//}
+\CommentTok{// THE LETTERS ARE NOT ROTATED in the horizontal layout: a single capital reads}
+\CommentTok{// the same upright at any orientation. Rotation is only for text whose LENGTH}
+\CommentTok{// runs along the bar {-}{-} the AutoEQ profile name.}
+\CommentTok{//}
+\CommentTok{// Three cells used to be told apart only by theme.hh\textquotesingle{}s grey ladder, because}
+\CommentTok{// three of them said "S". They are now told apart by TYPEFACE AND WEIGHT first,}
+\CommentTok{// and the ladder only confirms:}
+\CommentTok{//}
+\CommentTok{//   Settings  S   Terminus (a 1{-}bit pixel face)   DIM 128}
+\CommentTok{//   Find      F   Computer Modern, regular        SECONDARY 170}
+\CommentTok{//   filters   A E S C L R P   Computer Modern BOLD   PRIMARY 242}
+\CommentTok{//}
+\CommentTok{// The filters are the most used cells, so they get the heaviest weight, which}
+\CommentTok{// also holds up best in the shrunken cells of a phone held upright. Settings is}
+\CommentTok{// machine chrome, not music, so it gets the terminal face. The one remaining}
+\CommentTok{// pair of equal letters {-}{-} Settings and Singles {-}{-} is a pixel S beside a bold}
+\CommentTok{// serif S, which do not resemble each other at any size.}
+
+\KeywordTok{namespace} \OperatorTok{\{}
+
+\DataTypeTok{void}\NormalTok{ drawEqBox}\OperatorTok{(}\NormalTok{Canvas}\OperatorTok{\&}\NormalTok{ canvas}\OperatorTok{,} \AttributeTok{const}\NormalTok{ BarAModel}\OperatorTok{\&}\NormalTok{ m}\OperatorTok{)} \OperatorTok{\{}
+    \ControlFlowTok{if} \OperatorTok{(}\NormalTok{m}\OperatorTok{.}\NormalTok{rail}\OperatorTok{.}\NormalTok{eqBox}\OperatorTok{.}\NormalTok{right }\OperatorTok{\textless{}=}\NormalTok{ m}\OperatorTok{.}\NormalTok{rail}\OperatorTok{.}\NormalTok{eqBox}\OperatorTok{.}\NormalTok{left}\OperatorTok{)} \ControlFlowTok{return}\OperatorTok{;}
+
+    \AttributeTok{const} \DataTypeTok{bool}\NormalTok{ vertical }\OperatorTok{=} \OperatorTok{(}\NormalTok{m}\OperatorTok{.}\NormalTok{orient }\OperatorTok{==}\NormalTok{ UiOrientation}\OperatorTok{::}\NormalTok{Vertical}\OperatorTok{);}
+    \AttributeTok{const}\NormalTok{ Rect box }\OperatorTok{=}\NormalTok{ toRect}\OperatorTok{(}\NormalTok{m}\OperatorTok{.}\NormalTok{rail}\OperatorTok{.}\NormalTok{eqBox}\OperatorTok{);}
+
+    \CommentTok{// A frame, so the region reads as its own thing rather than as more cells.}
+    \AttributeTok{const} \DataTypeTok{float}\NormalTok{ hair }\OperatorTok{=}\NormalTok{ m}\OperatorTok{.}\NormalTok{metrics}\OperatorTok{.}\NormalTok{stroke}\OperatorTok{(}\FloatTok{1.0}\BuiltInTok{f}\OperatorTok{);}
+\NormalTok{    canvas}\OperatorTok{.}\NormalTok{rect}\OperatorTok{(}\NormalTok{box}\OperatorTok{.}\NormalTok{x}\OperatorTok{,}\NormalTok{ box}\OperatorTok{.}\NormalTok{y}\OperatorTok{,}\NormalTok{ box}\OperatorTok{.}\NormalTok{w}\OperatorTok{,}\NormalTok{ box}\OperatorTok{.}\NormalTok{h}\OperatorTok{,}\NormalTok{ toColor}\OperatorTok{(}\NormalTok{CLR\_BG\_TRANSPORT}\OperatorTok{));}
+    \ControlFlowTok{if} \OperatorTok{(}\NormalTok{vertical}\OperatorTok{)} \OperatorTok{\{}
+\NormalTok{        canvas}\OperatorTok{.}\NormalTok{rect}\OperatorTok{(}\NormalTok{box}\OperatorTok{.}\NormalTok{x}\OperatorTok{,}\NormalTok{ box}\OperatorTok{.}\NormalTok{y}\OperatorTok{,}\NormalTok{ hair}\OperatorTok{,}\NormalTok{ box}\OperatorTok{.}\NormalTok{h}\OperatorTok{,}\NormalTok{ toColor}\OperatorTok{(}\NormalTok{CLR\_SEPARATOR}\OperatorTok{));}
+\NormalTok{        canvas}\OperatorTok{.}\NormalTok{rect}\OperatorTok{(}\NormalTok{box}\OperatorTok{.}\NormalTok{x }\OperatorTok{+}\NormalTok{ box}\OperatorTok{.}\NormalTok{w }\OperatorTok{{-}}\NormalTok{ hair}\OperatorTok{,}\NormalTok{ box}\OperatorTok{.}\NormalTok{y}\OperatorTok{,}\NormalTok{ hair}\OperatorTok{,}\NormalTok{ box}\OperatorTok{.}\NormalTok{h}\OperatorTok{,}\NormalTok{ toColor}\OperatorTok{(}\NormalTok{CLR\_SEPARATOR}\OperatorTok{));}
+    \OperatorTok{\}} \ControlFlowTok{else} \OperatorTok{\{}
+\NormalTok{        canvas}\OperatorTok{.}\NormalTok{rect}\OperatorTok{(}\NormalTok{box}\OperatorTok{.}\NormalTok{x}\OperatorTok{,}\NormalTok{ box}\OperatorTok{.}\NormalTok{y}\OperatorTok{,}\NormalTok{ box}\OperatorTok{.}\NormalTok{w}\OperatorTok{,}\NormalTok{ hair}\OperatorTok{,}\NormalTok{ toColor}\OperatorTok{(}\NormalTok{CLR\_SEPARATOR}\OperatorTok{));}
+\NormalTok{        canvas}\OperatorTok{.}\NormalTok{rect}\OperatorTok{(}\NormalTok{box}\OperatorTok{.}\NormalTok{x}\OperatorTok{,}\NormalTok{ box}\OperatorTok{.}\NormalTok{y }\OperatorTok{+}\NormalTok{ box}\OperatorTok{.}\NormalTok{h }\OperatorTok{{-}}\NormalTok{ hair}\OperatorTok{,}\NormalTok{ box}\OperatorTok{.}\NormalTok{w}\OperatorTok{,}\NormalTok{ hair}\OperatorTok{,}\NormalTok{ toColor}\OperatorTok{(}\NormalTok{CLR\_SEPARATOR}\OperatorTok{));}
+    \OperatorTok{\}}
+    \ControlFlowTok{if} \OperatorTok{(}\NormalTok{m}\OperatorTok{.}\NormalTok{eqSwitcherOpen}\OperatorTok{)}
+\NormalTok{        canvas}\OperatorTok{.}\NormalTok{rect}\OperatorTok{(}\NormalTok{box}\OperatorTok{.}\NormalTok{x}\OperatorTok{,}\NormalTok{ box}\OperatorTok{.}\NormalTok{y}\OperatorTok{,}\NormalTok{ box}\OperatorTok{.}\NormalTok{w}\OperatorTok{,}\NormalTok{ box}\OperatorTok{.}\NormalTok{h}\OperatorTok{,}
+\NormalTok{                    toColor}\OperatorTok{(}\NormalTok{CLR\_ACCENT}\OperatorTok{,}\NormalTok{ UI\_SELECT\_TINT\_ALPHA}\OperatorTok{),}\NormalTok{ UI\_CORNER\_RADIUS}\OperatorTok{);}
+    \ControlFlowTok{else} \ControlFlowTok{if} \OperatorTok{(}\NormalTok{m}\OperatorTok{.}\NormalTok{hovered}\OperatorTok{.}\NormalTok{item }\OperatorTok{==}\NormalTok{ BarAItem}\OperatorTok{::}\NormalTok{EqBox}\OperatorTok{)}
+\NormalTok{        canvas}\OperatorTok{.}\NormalTok{rect}\OperatorTok{(}\NormalTok{box}\OperatorTok{.}\NormalTok{x}\OperatorTok{,}\NormalTok{ box}\OperatorTok{.}\NormalTok{y}\OperatorTok{,}\NormalTok{ box}\OperatorTok{.}\NormalTok{w}\OperatorTok{,}\NormalTok{ box}\OperatorTok{.}\NormalTok{h}\OperatorTok{,}\NormalTok{ toColor}\OperatorTok{(}\NormalTok{CLR\_HOVER}\OperatorTok{),}\NormalTok{ UI\_CORNER\_RADIUS}\OperatorTok{);}
+
+    \CommentTok{// The name is the one text in bar A whose LENGTH runs along the bar, so it}
+    \CommentTok{// is rotated in the horizontal layout. Canvas honours setRotation() for}
+    \CommentTok{// text; it does not for image().}
+    \AttributeTok{const} \BuiltInTok{std::}\NormalTok{string text }\OperatorTok{=}\NormalTok{ m}\OperatorTok{.}\NormalTok{eqNone }\OperatorTok{?} \StringTok{"No AutoEQ"} \OperatorTok{:}\NormalTok{ m}\OperatorTok{.}\NormalTok{eqName}\OperatorTok{;}
+    \AttributeTok{const} \DataTypeTok{float}\NormalTok{ sz  }\OperatorTok{=}\NormalTok{ m}\OperatorTok{.}\NormalTok{metrics}\OperatorTok{.}\NormalTok{text}\OperatorTok{.}\NormalTok{secondary}\OperatorTok{;}
+    \AttributeTok{const} \DataTypeTok{float}\NormalTok{ pad }\OperatorTok{=}\NormalTok{ m}\OperatorTok{.}\NormalTok{metrics}\OperatorTok{.}\NormalTok{space}\OperatorTok{(}\NormalTok{SP\_SM}\OperatorTok{);}
+    \AttributeTok{const}\NormalTok{ ColorRef clr }\OperatorTok{=}\NormalTok{ m}\OperatorTok{.}\NormalTok{eqNone }\OperatorTok{?}\NormalTok{ CLR\_TEXT\_DIM}
+                       \OperatorTok{:} \OperatorTok{(}\NormalTok{m}\OperatorTok{.}\NormalTok{eqTentative }\OperatorTok{?}\NormalTok{ CLR\_TEXT\_SECONDARY }\OperatorTok{:}\NormalTok{ CLR\_TEXT\_PRIMARY}\OperatorTok{);}
+    \ControlFlowTok{if} \OperatorTok{(}\NormalTok{vertical}\OperatorTok{)} \OperatorTok{\{}
+\NormalTok{        canvas}\OperatorTok{.}\NormalTok{text}\OperatorTok{(}\NormalTok{truncateToWidth}\OperatorTok{(}\NormalTok{canvas}\OperatorTok{,}\NormalTok{ text}\OperatorTok{,}\NormalTok{ box}\OperatorTok{.}\NormalTok{w }\OperatorTok{{-}}\NormalTok{ pad }\OperatorTok{*} \DecValTok{2}\OperatorTok{,}\NormalTok{ sz}\OperatorTok{,}\NormalTok{ FontStyle}\OperatorTok{::}\NormalTok{Roman}\OperatorTok{),}
+\NormalTok{                    box}\OperatorTok{.}\NormalTok{x }\OperatorTok{+}\NormalTok{ pad}\OperatorTok{,}\NormalTok{ box}\OperatorTok{.}\NormalTok{y }\OperatorTok{+}\NormalTok{ box}\OperatorTok{.}\NormalTok{h }\OperatorTok{*} \FloatTok{0.5}\BuiltInTok{f} \OperatorTok{{-}}\NormalTok{ sz }\OperatorTok{*} \FloatTok{0.5}\BuiltInTok{f}\OperatorTok{,}\NormalTok{ sz}\OperatorTok{,}\NormalTok{ toColor}\OperatorTok{(}\NormalTok{clr}\OperatorTok{));}
+        \ControlFlowTok{return}\OperatorTok{;}
+    \OperatorTok{\}}
+    \AttributeTok{const} \DataTypeTok{float}\NormalTok{ cx }\OperatorTok{=}\NormalTok{ box}\OperatorTok{.}\NormalTok{x }\OperatorTok{+}\NormalTok{ box}\OperatorTok{.}\NormalTok{w }\OperatorTok{*} \FloatTok{0.5}\BuiltInTok{f}\OperatorTok{,}\NormalTok{ cy }\OperatorTok{=}\NormalTok{ box}\OperatorTok{.}\NormalTok{y }\OperatorTok{+}\NormalTok{ box}\OperatorTok{.}\NormalTok{h }\OperatorTok{*} \FloatTok{0.5}\BuiltInTok{f}\OperatorTok{;}
+\NormalTok{    canvas}\OperatorTok{.}\NormalTok{setRotation}\OperatorTok{({-}}\FloatTok{1.57079633}\BuiltInTok{f}\OperatorTok{,}\NormalTok{ cx}\OperatorTok{,}\NormalTok{ cy}\OperatorTok{);}
+    \AttributeTok{const} \BuiltInTok{std::}\NormalTok{string shown }\OperatorTok{=}\NormalTok{ truncateToWidth}\OperatorTok{(}\NormalTok{canvas}\OperatorTok{,}\NormalTok{ text}\OperatorTok{,}\NormalTok{ box}\OperatorTok{.}\NormalTok{h }\OperatorTok{{-}}\NormalTok{ pad }\OperatorTok{*} \DecValTok{2}\OperatorTok{,}\NormalTok{ sz}\OperatorTok{,}\NormalTok{ FontStyle}\OperatorTok{::}\NormalTok{Roman}\OperatorTok{);}
+    \AttributeTok{const} \DataTypeTok{float}\NormalTok{ tw }\OperatorTok{=}\NormalTok{ canvas}\OperatorTok{.}\NormalTok{textWidth}\OperatorTok{(}\NormalTok{shown}\OperatorTok{,}\NormalTok{ sz}\OperatorTok{);}
+\NormalTok{    canvas}\OperatorTok{.}\NormalTok{text}\OperatorTok{(}\NormalTok{shown}\OperatorTok{,}\NormalTok{ cx }\OperatorTok{{-}}\NormalTok{ tw }\OperatorTok{*} \FloatTok{0.5}\BuiltInTok{f}\OperatorTok{,}\NormalTok{ cy }\OperatorTok{{-}}\NormalTok{ sz }\OperatorTok{*} \FloatTok{0.5}\BuiltInTok{f}\OperatorTok{,}\NormalTok{ sz}\OperatorTok{,}\NormalTok{ toColor}\OperatorTok{(}\NormalTok{clr}\OperatorTok{));}
+\NormalTok{    canvas}\OperatorTok{.}\NormalTok{clearRotation}\OperatorTok{();}
+\OperatorTok{\}}
+
+\OperatorTok{\}}  \CommentTok{// namespace}
+
+\DataTypeTok{void}\NormalTok{ drawBarA}\OperatorTok{(}\NormalTok{Canvas}\OperatorTok{\&}\NormalTok{ canvas}\OperatorTok{,} \AttributeTok{const}\NormalTok{ BarAModel}\OperatorTok{\&}\NormalTok{ m}\OperatorTok{)} \OperatorTok{\{}
+    \AttributeTok{const}\NormalTok{ Rect bar }\OperatorTok{=}\NormalTok{ toRect}\OperatorTok{(}\NormalTok{m}\OperatorTok{.}\NormalTok{bar}\OperatorTok{);}
+    \ControlFlowTok{if} \OperatorTok{(}\NormalTok{bar}\OperatorTok{.}\NormalTok{w }\OperatorTok{\textless{}=} \DecValTok{0} \OperatorTok{||}\NormalTok{ bar}\OperatorTok{.}\NormalTok{h }\OperatorTok{\textless{}=} \DecValTok{0}\OperatorTok{)} \ControlFlowTok{return}\OperatorTok{;}
+
+\NormalTok{    canvas}\OperatorTok{.}\NormalTok{rect}\OperatorTok{(}\NormalTok{bar}\OperatorTok{.}\NormalTok{x}\OperatorTok{,}\NormalTok{ bar}\OperatorTok{.}\NormalTok{y}\OperatorTok{,}\NormalTok{ bar}\OperatorTok{.}\NormalTok{w}\OperatorTok{,}\NormalTok{ bar}\OperatorTok{.}\NormalTok{h}\OperatorTok{,}\NormalTok{ toColor}\OperatorTok{(}\NormalTok{CLR\_BG\_SIDEBAR}\OperatorTok{));}
+
+    \CommentTok{// The hairline sits on the bar\textquotesingle{}s INNER edge {-}{-} the one facing the content.}
+    \AttributeTok{const} \DataTypeTok{float}\NormalTok{ hair }\OperatorTok{=}\NormalTok{ m}\OperatorTok{.}\NormalTok{metrics}\OperatorTok{.}\NormalTok{stroke}\OperatorTok{(}\FloatTok{1.0}\BuiltInTok{f}\OperatorTok{);}
+    \ControlFlowTok{if} \OperatorTok{(}\NormalTok{m}\OperatorTok{.}\NormalTok{orient }\OperatorTok{==}\NormalTok{ UiOrientation}\OperatorTok{::}\NormalTok{Vertical}\OperatorTok{)}
+\NormalTok{        canvas}\OperatorTok{.}\NormalTok{rect}\OperatorTok{(}\NormalTok{bar}\OperatorTok{.}\NormalTok{x}\OperatorTok{,}\NormalTok{ bar}\OperatorTok{.}\NormalTok{y }\OperatorTok{+}\NormalTok{ bar}\OperatorTok{.}\NormalTok{h }\OperatorTok{{-}}\NormalTok{ hair}\OperatorTok{,}\NormalTok{ bar}\OperatorTok{.}\NormalTok{w}\OperatorTok{,}\NormalTok{ hair}\OperatorTok{,}\NormalTok{ toColor}\OperatorTok{(}\NormalTok{CLR\_SEPARATOR}\OperatorTok{));}
+    \ControlFlowTok{else}
+\NormalTok{        canvas}\OperatorTok{.}\NormalTok{rect}\OperatorTok{(}\NormalTok{bar}\OperatorTok{.}\NormalTok{x }\OperatorTok{+}\NormalTok{ bar}\OperatorTok{.}\NormalTok{w }\OperatorTok{{-}}\NormalTok{ hair}\OperatorTok{,}\NormalTok{ bar}\OperatorTok{.}\NormalTok{y}\OperatorTok{,}\NormalTok{ hair}\OperatorTok{,}\NormalTok{ bar}\OperatorTok{.}\NormalTok{h}\OperatorTok{,}\NormalTok{ toColor}\OperatorTok{(}\NormalTok{CLR\_SEPARATOR}\OperatorTok{));}
+
+    \CommentTok{// A cell\textquotesingle{}s background: selected (accent tint + a 3px accent bar on the}
+    \CommentTok{// inner edge, pointing at the content it filters) or hovered (neutral}
+    \CommentTok{// grey). False when the cell is hidden, so the caller draws nothing.}
+    \KeywordTok{auto}\NormalTok{ cellBg }\OperatorTok{=} \OperatorTok{[\&](}\AttributeTok{const}\NormalTok{ LayoutRect}\OperatorTok{\&}\NormalTok{ lr}\OperatorTok{,} \DataTypeTok{bool}\NormalTok{ active}\OperatorTok{,} \DataTypeTok{bool}\NormalTok{ hovered}\OperatorTok{)} \OperatorTok{{-}\textgreater{}} \DataTypeTok{bool} \OperatorTok{\{}
+        \ControlFlowTok{if} \OperatorTok{(}\NormalTok{lr}\OperatorTok{.}\NormalTok{right }\OperatorTok{\textless{}=}\NormalTok{ lr}\OperatorTok{.}\NormalTok{left}\OperatorTok{)} \ControlFlowTok{return} \KeywordTok{false}\OperatorTok{;}
+        \AttributeTok{const}\NormalTok{ Rect r }\OperatorTok{=}\NormalTok{ toRect}\OperatorTok{(}\NormalTok{lr}\OperatorTok{);}
+        \ControlFlowTok{if} \OperatorTok{(}\NormalTok{active}\OperatorTok{)} \OperatorTok{\{}
+\NormalTok{            canvas}\OperatorTok{.}\NormalTok{rect}\OperatorTok{(}\NormalTok{r}\OperatorTok{.}\NormalTok{x}\OperatorTok{,}\NormalTok{ r}\OperatorTok{.}\NormalTok{y}\OperatorTok{,}\NormalTok{ r}\OperatorTok{.}\NormalTok{w}\OperatorTok{,}\NormalTok{ r}\OperatorTok{.}\NormalTok{h}\OperatorTok{,}
+\NormalTok{                        toColor}\OperatorTok{(}\NormalTok{CLR\_ACCENT}\OperatorTok{,}\NormalTok{ UI\_SELECT\_TINT\_ALPHA}\OperatorTok{),}\NormalTok{ UI\_CORNER\_RADIUS}\OperatorTok{);}
+            \AttributeTok{const} \DataTypeTok{float}\NormalTok{ t }\OperatorTok{=}\NormalTok{ m}\OperatorTok{.}\NormalTok{metrics}\OperatorTok{.}\NormalTok{stroke}\OperatorTok{(}\FloatTok{3.0}\BuiltInTok{f}\OperatorTok{);}
+            \ControlFlowTok{if} \OperatorTok{(}\NormalTok{m}\OperatorTok{.}\NormalTok{orient }\OperatorTok{==}\NormalTok{ UiOrientation}\OperatorTok{::}\NormalTok{Vertical}\OperatorTok{)}
+\NormalTok{                canvas}\OperatorTok{.}\NormalTok{rect}\OperatorTok{(}\NormalTok{r}\OperatorTok{.}\NormalTok{x}\OperatorTok{,}\NormalTok{ r}\OperatorTok{.}\NormalTok{y }\OperatorTok{+}\NormalTok{ r}\OperatorTok{.}\NormalTok{h }\OperatorTok{{-}}\NormalTok{ t}\OperatorTok{,}\NormalTok{ r}\OperatorTok{.}\NormalTok{w}\OperatorTok{,}\NormalTok{ t}\OperatorTok{,}\NormalTok{ toColor}\OperatorTok{(}\NormalTok{CLR\_ACCENT}\OperatorTok{));}
+            \ControlFlowTok{else}
+\NormalTok{                canvas}\OperatorTok{.}\NormalTok{rect}\OperatorTok{(}\NormalTok{r}\OperatorTok{.}\NormalTok{x }\OperatorTok{+}\NormalTok{ r}\OperatorTok{.}\NormalTok{w }\OperatorTok{{-}}\NormalTok{ t}\OperatorTok{,}\NormalTok{ r}\OperatorTok{.}\NormalTok{y}\OperatorTok{,}\NormalTok{ t}\OperatorTok{,}\NormalTok{ r}\OperatorTok{.}\NormalTok{h}\OperatorTok{,}\NormalTok{ toColor}\OperatorTok{(}\NormalTok{CLR\_ACCENT}\OperatorTok{));}
+        \OperatorTok{\}} \ControlFlowTok{else} \ControlFlowTok{if} \OperatorTok{(}\NormalTok{hovered}\OperatorTok{)} \OperatorTok{\{}
+\NormalTok{            canvas}\OperatorTok{.}\NormalTok{rect}\OperatorTok{(}\NormalTok{r}\OperatorTok{.}\NormalTok{x}\OperatorTok{,}\NormalTok{ r}\OperatorTok{.}\NormalTok{y}\OperatorTok{,}\NormalTok{ r}\OperatorTok{.}\NormalTok{w}\OperatorTok{,}\NormalTok{ r}\OperatorTok{.}\NormalTok{h}\OperatorTok{,}\NormalTok{ toColor}\OperatorTok{(}\NormalTok{CLR\_HOVER}\OperatorTok{),}\NormalTok{ UI\_CORNER\_RADIUS}\OperatorTok{);}
+        \OperatorTok{\}}
+        \ControlFlowTok{return} \KeywordTok{true}\OperatorTok{;}
+    \OperatorTok{\};}
+    \CommentTok{// One Computer Modern glyph, centred, in the given weight.}
+    \KeywordTok{auto}\NormalTok{ glyph }\OperatorTok{=} \OperatorTok{[\&](}\AttributeTok{const}\NormalTok{ LayoutRect}\OperatorTok{\&}\NormalTok{ lr}\OperatorTok{,} \AttributeTok{const} \DataTypeTok{char}\OperatorTok{*}\NormalTok{ g}\OperatorTok{,}\NormalTok{ FontStyle style}\OperatorTok{,}\NormalTok{ ColorRef clr}\OperatorTok{)} \OperatorTok{\{}
+        \AttributeTok{const}\NormalTok{ Rect r  }\OperatorTok{=}\NormalTok{ toRect}\OperatorTok{(}\NormalTok{lr}\OperatorTok{);}
+        \AttributeTok{const} \DataTypeTok{float}\NormalTok{ sz }\OperatorTok{=}\NormalTok{ m}\OperatorTok{.}\NormalTok{metrics}\OperatorTok{.}\NormalTok{text}\OperatorTok{.}\NormalTok{title}\OperatorTok{;}
+        \AttributeTok{const} \DataTypeTok{float}\NormalTok{ w  }\OperatorTok{=}\NormalTok{ canvas}\OperatorTok{.}\NormalTok{textWidthStyled}\OperatorTok{(}\NormalTok{g}\OperatorTok{,}\NormalTok{ sz}\OperatorTok{,}\NormalTok{ style}\OperatorTok{);}
+\NormalTok{        canvas}\OperatorTok{.}\NormalTok{textStyled}\OperatorTok{(}\NormalTok{g}\OperatorTok{,}\NormalTok{ r}\OperatorTok{.}\NormalTok{x }\OperatorTok{+} \OperatorTok{(}\NormalTok{r}\OperatorTok{.}\NormalTok{w }\OperatorTok{{-}}\NormalTok{ w}\OperatorTok{)} \OperatorTok{*} \FloatTok{0.5}\BuiltInTok{f}\OperatorTok{,}\NormalTok{ r}\OperatorTok{.}\NormalTok{y }\OperatorTok{+}\NormalTok{ r}\OperatorTok{.}\NormalTok{h }\OperatorTok{*} \FloatTok{0.5}\BuiltInTok{f} \OperatorTok{{-}}\NormalTok{ sz }\OperatorTok{*} \FloatTok{0.5}\BuiltInTok{f}\OperatorTok{,}
+\NormalTok{                          sz}\OperatorTok{,}\NormalTok{ toColor}\OperatorTok{(}\NormalTok{clr}\OperatorTok{),}\NormalTok{ style}\OperatorTok{);}
+    \OperatorTok{\};}
+
+    \ControlFlowTok{if} \OperatorTok{(!}\NormalTok{m}\OperatorTok{.}\NormalTok{searchOpen}\OperatorTok{)} \OperatorTok{\{}
+        \CommentTok{// Initials in the reading order rail\_layout.hh fixes. BOLD: these are}
+        \CommentTok{// the cells the listener uses most.}
+        \AttributeTok{static} \AttributeTok{const} \DataTypeTok{char}\OperatorTok{*}\NormalTok{ kGlyphs}\OperatorTok{[]} \OperatorTok{=} \OperatorTok{\{} \StringTok{"A"}\OperatorTok{,} \StringTok{"E"}\OperatorTok{,} \StringTok{"S"}\OperatorTok{,} \StringTok{"C"}\OperatorTok{,} \StringTok{"L"}\OperatorTok{,} \StringTok{"R"} \OperatorTok{\};}
+        \ControlFlowTok{for} \OperatorTok{(}\DataTypeTok{int}\NormalTok{ i }\OperatorTok{=}\NormalTok{ kRailAlbums}\OperatorTok{;}\NormalTok{ i }\OperatorTok{\textless{}=}\NormalTok{ kRailRemixes}\OperatorTok{;}\NormalTok{ i}\OperatorTok{++)} \OperatorTok{\{}
+            \AttributeTok{const} \DataTypeTok{bool}\NormalTok{ active }\OperatorTok{=} \OperatorTok{(}\NormalTok{m}\OperatorTok{.}\NormalTok{activeLetter }\OperatorTok{==}\NormalTok{ i}\OperatorTok{);}
+            \ControlFlowTok{if} \OperatorTok{(}\NormalTok{cellBg}\OperatorTok{(}\NormalTok{m}\OperatorTok{.}\NormalTok{rail}\OperatorTok{.}\NormalTok{letters}\OperatorTok{[}\NormalTok{i}\OperatorTok{],}\NormalTok{ active}\OperatorTok{,}
+\NormalTok{                       m}\OperatorTok{.}\NormalTok{hovered}\OperatorTok{.}\NormalTok{item }\OperatorTok{==}\NormalTok{ BarAItem}\OperatorTok{::}\NormalTok{Filter }\OperatorTok{\&\&}\NormalTok{ m}\OperatorTok{.}\NormalTok{hovered}\OperatorTok{.}\NormalTok{index }\OperatorTok{==}\NormalTok{ i }\OperatorTok{\&\&} \OperatorTok{!}\NormalTok{active}\OperatorTok{))}
+\NormalTok{                glyph}\OperatorTok{(}\NormalTok{m}\OperatorTok{.}\NormalTok{rail}\OperatorTok{.}\NormalTok{letters}\OperatorTok{[}\NormalTok{i}\OperatorTok{],}\NormalTok{ kGlyphs}\OperatorTok{[}\NormalTok{i}\OperatorTok{],}\NormalTok{ FontStyle}\OperatorTok{::}\NormalTok{Bold}\OperatorTok{,}
+\NormalTok{                      active }\OperatorTok{?}\NormalTok{ CLR\_ACCENT }\OperatorTok{:}\NormalTok{ CLR\_TEXT\_PRIMARY}\OperatorTok{);}
+        \OperatorTok{\}}
+        \ControlFlowTok{if} \OperatorTok{(}\NormalTok{cellBg}\OperatorTok{(}\NormalTok{m}\OperatorTok{.}\NormalTok{rail}\OperatorTok{.}\NormalTok{letters}\OperatorTok{[}\NormalTok{kRailPlaylists}\OperatorTok{],}\NormalTok{ m}\OperatorTok{.}\NormalTok{playlistsActive}\OperatorTok{,}
+\NormalTok{                   m}\OperatorTok{.}\NormalTok{hovered}\OperatorTok{.}\NormalTok{item }\OperatorTok{==}\NormalTok{ BarAItem}\OperatorTok{::}\NormalTok{Playlists }\OperatorTok{\&\&} \OperatorTok{!}\NormalTok{m}\OperatorTok{.}\NormalTok{playlistsActive}\OperatorTok{))}
+\NormalTok{            glyph}\OperatorTok{(}\NormalTok{m}\OperatorTok{.}\NormalTok{rail}\OperatorTok{.}\NormalTok{letters}\OperatorTok{[}\NormalTok{kRailPlaylists}\OperatorTok{],} \StringTok{"P"}\OperatorTok{,}\NormalTok{ FontStyle}\OperatorTok{::}\NormalTok{Bold}\OperatorTok{,}
+\NormalTok{                  m}\OperatorTok{.}\NormalTok{playlistsActive }\OperatorTok{?}\NormalTok{ CLR\_ACCENT }\OperatorTok{:}\NormalTok{ CLR\_TEXT\_PRIMARY}\OperatorTok{);}
+
+        \CommentTok{// Find: an F no filter uses, in the REGULAR weight, one step down the}
+        \CommentTok{// ladder {-}{-} it is about the music, but it is not a section.}
+        \ControlFlowTok{if} \OperatorTok{(}\NormalTok{cellBg}\OperatorTok{(}\NormalTok{m}\OperatorTok{.}\NormalTok{rail}\OperatorTok{.}\NormalTok{search}\OperatorTok{,} \KeywordTok{false}\OperatorTok{,}\NormalTok{ m}\OperatorTok{.}\NormalTok{hovered}\OperatorTok{.}\NormalTok{item }\OperatorTok{==}\NormalTok{ BarAItem}\OperatorTok{::}\NormalTok{Search}\OperatorTok{))}
+\NormalTok{            glyph}\OperatorTok{(}\NormalTok{m}\OperatorTok{.}\NormalTok{rail}\OperatorTok{.}\NormalTok{search}\OperatorTok{,} \StringTok{"F"}\OperatorTok{,}\NormalTok{ FontStyle}\OperatorTok{::}\NormalTok{Roman}\OperatorTok{,}\NormalTok{ CLR\_TEXT\_SECONDARY}\OperatorTok{);}
+    \OperatorTok{\}} \ControlFlowTok{else} \OperatorTok{\{}
+        \CommentTok{// Open search: the field spans the middle, a close cell at the far end.}
+\NormalTok{        drawSearchField}\OperatorTok{(}\NormalTok{canvas}\OperatorTok{,}\NormalTok{ m}\OperatorTok{.}\NormalTok{rail}\OperatorTok{.}\NormalTok{search}\OperatorTok{,}\NormalTok{ m}\OperatorTok{.}\NormalTok{searchQuery}\OperatorTok{,}\NormalTok{ m}\OperatorTok{.}\NormalTok{searchFocused}\OperatorTok{,}
+                        \StringTok{"Search your library"}\OperatorTok{,}\NormalTok{ m}\OperatorTok{.}\NormalTok{metrics}\OperatorTok{.}\NormalTok{text}\OperatorTok{.}\NormalTok{secondary}\OperatorTok{);}
+        \ControlFlowTok{if} \OperatorTok{(}\NormalTok{cellBg}\OperatorTok{(}\NormalTok{m}\OperatorTok{.}\NormalTok{rail}\OperatorTok{.}\NormalTok{close}\OperatorTok{,} \KeywordTok{false}\OperatorTok{,}\NormalTok{ m}\OperatorTok{.}\NormalTok{hovered}\OperatorTok{.}\NormalTok{item }\OperatorTok{==}\NormalTok{ BarAItem}\OperatorTok{::}\NormalTok{SearchClose}\OperatorTok{))}
+\NormalTok{            glyph}\OperatorTok{(}\NormalTok{m}\OperatorTok{.}\NormalTok{rail}\OperatorTok{.}\NormalTok{close}\OperatorTok{,} \StringTok{"×"}\OperatorTok{,}\NormalTok{ FontStyle}\OperatorTok{::}\NormalTok{Roman}\OperatorTok{,}\NormalTok{ CLR\_TEXT\_SECONDARY}\OperatorTok{);}
+    \OperatorTok{\}}
+
+    \CommentTok{// Settings: pinned at the near end in every state, in TERMINUS. Falls back}
+    \CommentTok{// to a Computer Modern S only if the baked glyph is missing, which}
+    \CommentTok{// terminus\_glyph\_test makes a build{-}time failure rather than a runtime one.}
+    \ControlFlowTok{if} \OperatorTok{(}\NormalTok{cellBg}\OperatorTok{(}\NormalTok{m}\OperatorTok{.}\NormalTok{rail}\OperatorTok{.}\NormalTok{settings}\OperatorTok{,}\NormalTok{ m}\OperatorTok{.}\NormalTok{settingsActive}\OperatorTok{,}
+\NormalTok{               m}\OperatorTok{.}\NormalTok{hovered}\OperatorTok{.}\NormalTok{item }\OperatorTok{==}\NormalTok{ BarAItem}\OperatorTok{::}\NormalTok{Settings }\OperatorTok{\&\&} \OperatorTok{!}\NormalTok{m}\OperatorTok{.}\NormalTok{settingsActive}\OperatorTok{))} \OperatorTok{\{}
+        \AttributeTok{const}\NormalTok{ ColorRef c }\OperatorTok{=}\NormalTok{ m}\OperatorTok{.}\NormalTok{settingsActive }\OperatorTok{?}\NormalTok{ CLR\_ACCENT }\OperatorTok{:}\NormalTok{ CLR\_TEXT\_DIM}\OperatorTok{;}
+        \ControlFlowTok{if} \OperatorTok{(!}\NormalTok{drawTerminusGlyph}\OperatorTok{(}\NormalTok{canvas}\OperatorTok{,}\NormalTok{ m}\OperatorTok{.}\NormalTok{rail}\OperatorTok{.}\NormalTok{settings}\OperatorTok{,} \CharTok{U\textquotesingle{}S\textquotesingle{}}\OperatorTok{,}\NormalTok{ m}\OperatorTok{.}\NormalTok{metrics}\OperatorTok{.}\NormalTok{text}\OperatorTok{.}\NormalTok{title}\OperatorTok{,}\NormalTok{ toColor}\OperatorTok{(}\NormalTok{c}\OperatorTok{)))}
+\NormalTok{            glyph}\OperatorTok{(}\NormalTok{m}\OperatorTok{.}\NormalTok{rail}\OperatorTok{.}\NormalTok{settings}\OperatorTok{,} \StringTok{"S"}\OperatorTok{,}\NormalTok{ FontStyle}\OperatorTok{::}\NormalTok{Roman}\OperatorTok{,}\NormalTok{ c}\OperatorTok{);}
+    \OperatorTok{\}}
+
+\NormalTok{    drawEqBox}\OperatorTok{(}\NormalTok{canvas}\OperatorTok{,}\NormalTok{ m}\OperatorTok{);}
+\OperatorTok{\}}
+
+\CommentTok{// ── Hit{-}testing ──────────────────────────────────────────────────────────────}
+\CommentTok{// The same rects the drawing used, so the two cannot disagree.}
+\NormalTok{BarAPick barAHitTest}\OperatorTok{(}\AttributeTok{const}\NormalTok{ BarAModel}\OperatorTok{\&}\NormalTok{ m}\OperatorTok{,} \DataTypeTok{int}\NormalTok{ x}\OperatorTok{,} \DataTypeTok{int}\NormalTok{ y}\OperatorTok{)} \OperatorTok{\{}
+    \ControlFlowTok{for} \OperatorTok{(}\DataTypeTok{int}\NormalTok{ i }\OperatorTok{=}\NormalTok{ kRailAlbums}\OperatorTok{;}\NormalTok{ i }\OperatorTok{\textless{}=}\NormalTok{ kRailRemixes}\OperatorTok{;}\NormalTok{ i}\OperatorTok{++)}
+        \ControlFlowTok{if} \OperatorTok{(}\NormalTok{ptIn}\OperatorTok{(}\NormalTok{m}\OperatorTok{.}\NormalTok{rail}\OperatorTok{.}\NormalTok{letters}\OperatorTok{[}\NormalTok{i}\OperatorTok{],}\NormalTok{ x}\OperatorTok{,}\NormalTok{ y}\OperatorTok{))} \ControlFlowTok{return} \OperatorTok{\{}\NormalTok{ BarAItem}\OperatorTok{::}\NormalTok{Filter}\OperatorTok{,}\NormalTok{ i }\OperatorTok{\};}
+    \ControlFlowTok{if} \OperatorTok{(}\NormalTok{ptIn}\OperatorTok{(}\NormalTok{m}\OperatorTok{.}\NormalTok{rail}\OperatorTok{.}\NormalTok{letters}\OperatorTok{[}\NormalTok{kRailPlaylists}\OperatorTok{],}\NormalTok{ x}\OperatorTok{,}\NormalTok{ y}\OperatorTok{))} \ControlFlowTok{return} \OperatorTok{\{}\NormalTok{ BarAItem}\OperatorTok{::}\NormalTok{Playlists}\OperatorTok{,} \OperatorTok{{-}}\DecValTok{1} \OperatorTok{\};}
+    \ControlFlowTok{if} \OperatorTok{(}\NormalTok{ptIn}\OperatorTok{(}\NormalTok{m}\OperatorTok{.}\NormalTok{rail}\OperatorTok{.}\NormalTok{settings}\OperatorTok{,}\NormalTok{ x}\OperatorTok{,}\NormalTok{ y}\OperatorTok{))}               \ControlFlowTok{return} \OperatorTok{\{}\NormalTok{ BarAItem}\OperatorTok{::}\NormalTok{Settings}\OperatorTok{,} \OperatorTok{{-}}\DecValTok{1} \OperatorTok{\};}
+    \ControlFlowTok{if} \OperatorTok{(}\NormalTok{ptIn}\OperatorTok{(}\NormalTok{m}\OperatorTok{.}\NormalTok{rail}\OperatorTok{.}\NormalTok{eqBox}\OperatorTok{,}\NormalTok{ x}\OperatorTok{,}\NormalTok{ y}\OperatorTok{))}                  \ControlFlowTok{return} \OperatorTok{\{}\NormalTok{ BarAItem}\OperatorTok{::}\NormalTok{EqBox}\OperatorTok{,} \OperatorTok{{-}}\DecValTok{1} \OperatorTok{\};}
+    \ControlFlowTok{if} \OperatorTok{(}\NormalTok{ptIn}\OperatorTok{(}\NormalTok{m}\OperatorTok{.}\NormalTok{rail}\OperatorTok{.}\NormalTok{close}\OperatorTok{,}\NormalTok{ x}\OperatorTok{,}\NormalTok{ y}\OperatorTok{))}                  \ControlFlowTok{return} \OperatorTok{\{}\NormalTok{ BarAItem}\OperatorTok{::}\NormalTok{SearchClose}\OperatorTok{,} \OperatorTok{{-}}\DecValTok{1} \OperatorTok{\};}
+    \CommentTok{// The search rect is the Find cell when closed and the field when open;}
+    \CommentTok{// only the former is a click target {-}{-} the field handles its own focus.}
+    \ControlFlowTok{if} \OperatorTok{(}\NormalTok{ptIn}\OperatorTok{(}\NormalTok{m}\OperatorTok{.}\NormalTok{rail}\OperatorTok{.}\NormalTok{search}\OperatorTok{,}\NormalTok{ x}\OperatorTok{,}\NormalTok{ y}\OperatorTok{)} \OperatorTok{\&\&} \OperatorTok{!}\NormalTok{m}\OperatorTok{.}\NormalTok{searchOpen}\OperatorTok{)} \ControlFlowTok{return} \OperatorTok{\{}\NormalTok{ BarAItem}\OperatorTok{::}\NormalTok{Search}\OperatorTok{,} \OperatorTok{{-}}\DecValTok{1} \OperatorTok{\};}
+    \ControlFlowTok{return} \OperatorTok{\{\};}
+\OperatorTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+(\texttt{"×"} is the multiplication sign as a real UTF-8 character literal, the same glyph the old code wrote as \texttt{"\textbackslash{}xC3\textbackslash{}x97"}; either compiles to the same bytes. If editing via a script, paste the character --- never a Python \texttt{\textbackslash{}x} escape.)
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 5b: Run the rail test green}
+\end{itemize}
+
+Run: \texttt{cmake\ -\/-build\ build/linux\_debug\ -\/-target\ rail\_layout\_test\ \&\&\ ./build/linux\_debug/gui/rail\_layout\_test}
+Expected: \texttt{rail\_layout\_test:\ all\ assertions\ passed}.
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 6: Rewire \texttt{player\_view} to the new rail}
+\end{itemize}
+
+Everything that fed the along-the-bar list goes. Line numbers are as of \texttt{66c9643}; match on the quoted text, not the number.
+
+\texttt{gui/src/player\_view.hh}:
+
+\begin{itemize}
+\tightlist
+\item
+  In the sentinel block (\texttt{:1114-1133}) delete \texttt{kSidebarHpMoreHit\ =\ 7}, \texttt{kSidebarHpNoneHit\ =\ 9}, the unused \texttt{kSidebarEqNoneHit\ =\ 13}, and \texttt{kSidebarHpRowBase\ =\ 100}. Change \texttt{kSidebarEqBoxHit}\textquotesingle s comment to \texttt{//\ the\ AutoEQ\ box\ (opens\ the\ EqSwitcher)}.
+\item
+  Delete \texttt{struct\ HpRow}, \texttt{hpRows\_}, \texttt{hpNoneRc\_}, \texttt{hpMoreRc\_}, \texttt{eqNameRc\_}, the unfurl comment and \texttt{bool\ eqListOpen\_} (\texttt{:1748-1762}).
+\end{itemize}
+
+\texttt{gui/src/player\_view.cc}:
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{barAModel()} (\texttt{:6995}): delete \texttt{m.eqListOpen\ =\ eqListOpen\_;} and the whole block from \texttt{//\ Which\ profile\ a\ row\ IS\ stays\ app\ data.} through \texttt{m.eqMore\ =\ hpMoreRc\_;}.
+\item
+  \texttt{sidebarHitToPick()} (\texttt{:7052}): delete \texttt{if\ (nav\ \textgreater{}=\ kSidebarHpRowBase)\ ...}, \texttt{case\ kSidebarHpNoneHit}, \texttt{case\ kSidebarHpMoreHit}; change \texttt{case\ kSidebarEqBoxHit:\ return\ \{\ BarAItem::EqName,\ -1\ \};} to \texttt{return\ \{\ BarAItem::EqBox,\ -1\ \};}.
+\item
+  \texttt{pickToSidebarHit()} (\texttt{:7073}): delete the \texttt{EqRow}, \texttt{EqNone}, \texttt{EqMore} cases; change \texttt{case\ BarAItem::EqName:} to \texttt{case\ BarAItem::EqBox:}.
+\item
+  \texttt{recalcLayout()} (\texttt{:2618}): delete \texttt{ri.eqListOpen\ \ =\ eqListOpen\_;}, and delete everything from \texttt{//\ ──\ The\ AutoEQ\ box\textquotesingle{}s\ hit\ model} through the closing \texttt{\}} of \texttt{\}\ else\ if\ (eqListOpen\_)\ \{\ ...\ \}} (\texttt{:2631-2667}).
+\item
+  \texttt{openSearch()} (\texttt{:6958}): delete \texttt{eqListOpen\_\ \ \ \ =\ false;\ \ \ \ \ \ //\ two\ unfurled\ things\ at\ once\ is\ a\ mess}.
+\item
+  \texttt{handleClick()} sidebar branch: replace from \texttt{//\ The\ headphone\ sentinels\ MUST\ be\ tested\ before\ the} through the end of the \texttt{else\ if\ (nav\ ==\ kSidebarHpMoreHit)\ \{\ ...\ \}} block with:
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+        \CommentTok{// The sentinels MUST be tested before the \textasciigrave{}nav \textgreater{}= 0\textasciigrave{} branch below,}
+        \CommentTok{// which casts whatever it gets into an AlbumTypeFilter.}
+        \ControlFlowTok{if} \OperatorTok{(}\NormalTok{nav }\OperatorTok{==}\NormalTok{ kSidebarEqBoxHit}\OperatorTok{)} \OperatorTok{\{}
+            \CommentTok{// Until the EqSwitcher scene lands (next task), the box opens the}
+            \CommentTok{// EQ Settings panel {-}{-} the route "Search more..." used to take.}
+\NormalTok{            onEqSettings}\OperatorTok{();}            \CommentTok{// clears panelFromSidebar\_, as openers do}
+            \VariableTok{settingsOpen\_}     \OperatorTok{=} \KeywordTok{true}\OperatorTok{;}
+            \VariableTok{panelFromSidebar\_} \OperatorTok{=} \KeywordTok{true}\OperatorTok{;}
+            \ControlFlowTok{return}\OperatorTok{;}
+        \OperatorTok{\}} \ControlFlowTok{else} \ControlFlowTok{if} \OperatorTok{(}\NormalTok{nav }\OperatorTok{==}\NormalTok{ kSidebarSearchHit}\OperatorTok{)} \OperatorTok{\{}
+\NormalTok{            openSearch}\OperatorTok{();}
+            \ControlFlowTok{return}\OperatorTok{;}
+        \OperatorTok{\}} \ControlFlowTok{else} \ControlFlowTok{if} \OperatorTok{(}\NormalTok{nav }\OperatorTok{==}\NormalTok{ kSidebarSearchCloseHit}\OperatorTok{)} \OperatorTok{\{}
+\NormalTok{            closeSearch}\OperatorTok{();}
+            \ControlFlowTok{return}\OperatorTok{;}
+        \OperatorTok{\}} \ControlFlowTok{else} \ControlFlowTok{if} \OperatorTok{(}\NormalTok{nav }\OperatorTok{==}\NormalTok{ kSidebarPlaylistsHit}\OperatorTok{)} \OperatorTok{\{}
+\end{Highlighting}
+\end{Shaded}
+
+(the old \texttt{kSidebarSearchHit} / \texttt{kSidebarSearchCloseHit} branches are the same two lines each --- they are now simply inside this chain; the \texttt{kSidebarPlaylistsHit} branch and everything after it are unchanged.)
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{captureGoTo()}: delete the \texttt{"43-autoeq-unfurled"} block (\texttt{:10222-10235}) and the orphaned comment above \texttt{"44-transport-ordinal"} (\texttt{:10192-10194}, "The AutoEQ switcher unfurled\ldots").
+\end{itemize}
+
+\texttt{tools/ui\_capture/main.cc}: delete \texttt{"43-autoeq-unfurled",} from \texttt{kStates{[}{]}}.
+
+Then prove nothing is left:
+
+Run: \texttt{grep\ -n\ "eqListOpen\textbackslash{}\textbar{}hpRows\_\textbackslash{}\textbar{}hpNoneRc\_\textbackslash{}\textbar{}hpMoreRc\_\textbackslash{}\textbar{}eqNameRc\_\textbackslash{}\textbar{}kSidebarHp\textbackslash{}\textbar{}railList\textbackslash{}\textbar{}EqNone\textbackslash{}\textbar{}EqRow\textbackslash{}\textbar{}EqMore\textbackslash{}\textbar{}EqName\textbackslash{}\textbar{}eqNone\{\textbackslash{}\textbar{}rail\_.eqNone\textbackslash{}\textbar{}rail\_.eqList"\ gui/src/*.cc\ gui/src/*.hh\ tools/ui\_capture/main.cc}
+Expected: only \texttt{BarAModel::eqNone} uses remain (the bool meaning "no profile" --- \texttt{m.eqNone\ =\ eqCurrent\_.name.empty();} and its reads in \texttt{bar\_a.cc}), nothing else.
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 7: Build, test, capture}
+\end{itemize}
+
+Run: \texttt{scripts/linux/build.sh\ -\/-debug}, then every test binary (13).
+Expected: all pass, \texttt{rail\_layout\_test:\ all\ assertions\ passed}.
+Then \texttt{matrix\_ui\_capture\ -\/-out\ \textless{}dir\textgreater{}} (default, empty library) and \texttt{-\/-fixture\ 60\ -\/-frame\ 720x1640} / \texttt{-\/-frame\ 1640x720} with \texttt{-\/-only\ 10-grid}. Every bar-A-bearing capture changes; LOOK at \texttt{10-grid-albums} at both phone sizes: \texttt{{[}pixel\ S{]}{[}F{]}\ \textbar{}\ No\ AutoEQ\ \textbar{}\ A\ E\ S\ C\ L\ R\ P} in bold, Find two cells and a gap from Albums.
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 8: Commit}
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{grep} \AttributeTok{{-}rlP} \StringTok{\textquotesingle{}\textbackslash{}xc3\textbackslash{}xa2\textbackslash{}xc2\textbackslash{}x80\textbackslash{}xc2\textbackslash{}x94\textquotesingle{}}\NormalTok{ gui/src }\KeywordTok{||} \BuiltInTok{echo}\NormalTok{ clean}
+\ExtensionTok{./git\_wrapper}\NormalTok{ commit }\StringTok{"Bar A: Find beside Settings, cells told apart by typeface and weight"}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsubsection{Task 3: The EqSwitcher scene}\label{task-3-the-eqswitcher-scene}
+
+A third \texttt{ContentOverlay}, built on the signal chain\textquotesingle s pattern: \texttt{panels::drawHeader} + Close, rows clipped to the content rect, a draw-published viewport for the wheel, and the scrollbar. Also fixes a pre-existing bug the scene would otherwise inherit: \textbf{bar A navigation never closes a scene} --- a filter tap while the signal chain is open changes the grid underneath while the scene stays drawn over it.
+
+\textbf{Files:}
+
+\begin{itemize}
+\tightlist
+\item
+  Modify: \texttt{gui/src/player\_view.hh}, \texttt{gui/src/player\_view.cc}, \texttt{tools/ui\_capture/main.cc}
+\end{itemize}
+
+\textbf{Interfaces:}
+
+\begin{itemize}
+\tightlist
+\item
+  Consumes: \texttt{BarAItem::EqBox} / \texttt{kSidebarEqBoxHit} (Task 2), \texttt{selectEqProfile(const\ EqAssignment\&)}, \texttt{clearEqProfile()}, \texttt{onEqSettings()}, \texttt{eqHeadphones\_} (\texttt{std::vector\textless{}EqHeadphone\textgreater{}}, fields \texttt{name}, \texttt{source}, \texttt{form}), \texttt{eqCurrent\_} (\texttt{EqAssignment}), \texttt{eqCurrentTentative\_}, \texttt{panels::drawHeader(Canvas\&,\ const\ LayoutRect\&,\ const\ std::string\&,\ float\ scale,\ float\ headerTextSize,\ LayoutRect\&\ closeRc)}, \texttt{panels::drawScrollbar}, \texttt{panels::drawButton}, \texttt{scrollTo(int,\ int,\ int,\ int)}, \texttt{clampScroll}, \texttt{SP\_XL} (65, the album view\textquotesingle s track row).
+\item
+  Produces: \texttt{ContentOverlay::EqSwitcher}; \texttt{void\ drawEqSwitcher(Canvas\&,\ const\ LayoutRect\&\ area);}; \texttt{BarAModel::eqSwitcherOpen} set true while the scene is up.
+\end{itemize}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 1: Declare the scene} --- \texttt{gui/src/player\_view.hh}
+\end{itemize}
+
+Change \texttt{enum\ class\ ContentOverlay\ \{\ None,\ AlbumArt,\ SignalChain\ \};} to \texttt{enum\ class\ ContentOverlay\ \{\ None,\ AlbumArt,\ SignalChain,\ EqSwitcher\ \};} and append to the comment above it:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+    \CommentTok{// EqSwitcher joined them for the same reason: choosing which headphone}
+    \CommentTok{// profile is on is something done WHILE the music plays, with the}
+    \CommentTok{// transport under the listener\textquotesingle{}s hands {-}{-} a panel would swallow the very}
+    \CommentTok{// Space bar that stops it.}
+\end{Highlighting}
+\end{Shaded}
+
+After \texttt{bool\ hoverScClose\_\ =\ false;} add:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+    \CommentTok{// ── The EqSwitcher scene ────────────────────────────────────────────────}
+    \CommentTok{// The saved AutoEQ profiles as full{-}width rows of FULL names. It replaced a}
+    \CommentTok{// list that unfurled along bar A, where each profile got a segment the size}
+    \CommentTok{// of a filter letter and a name drew as "S..." {-}{-} sideways, in the}
+    \CommentTok{// horizontal layout. Rows are rebuilt by the draw and read by the hit{-}test,}
+    \CommentTok{// the contract rcScClose\_ already has.}
+    \DataTypeTok{void}\NormalTok{ drawEqSwitcher}\OperatorTok{(}\NormalTok{Canvas}\OperatorTok{\&}\NormalTok{ canvas}\OperatorTok{,} \AttributeTok{const}\NormalTok{ LayoutRect}\OperatorTok{\&}\NormalTok{ area}\OperatorTok{);}
+    \KeywordTok{struct}\NormalTok{ EsEntry }\OperatorTok{\{}
+        \KeywordTok{enum}\NormalTok{ Kind }\OperatorTok{\{}\NormalTok{ NoEq}\OperatorTok{,}\NormalTok{ Trial}\OperatorTok{,}\NormalTok{ Saved}\OperatorTok{,}\NormalTok{ All }\OperatorTok{\}}\NormalTok{ kind}\OperatorTok{;}
+        \DataTypeTok{int}\NormalTok{ idx}\OperatorTok{;}                      \CommentTok{// into eqHeadphones\_ for Saved, else {-}1}
+    \OperatorTok{\};}
+    \BuiltInTok{std::}\NormalTok{vector}\OperatorTok{\textless{}}\NormalTok{EsEntry}\OperatorTok{\textgreater{}}    \VariableTok{esEntries\_}\OperatorTok{;}
+    \BuiltInTok{std::}\NormalTok{vector}\OperatorTok{\textless{}}\NormalTok{LayoutRect}\OperatorTok{\textgreater{}} \VariableTok{esRows\_}\OperatorTok{;}  \CommentTok{// parallel to esEntries\_}
+\NormalTok{    LayoutRect }\VariableTok{rcEsContent\_}\OperatorTok{\{\};}        \CommentTok{// rows hit{-}test only inside this}
+\NormalTok{    LayoutRect }\VariableTok{rcEsClose\_}\OperatorTok{\{\};}
+    \DataTypeTok{bool} \VariableTok{hoverEsClose\_} \OperatorTok{=} \KeywordTok{false}\OperatorTok{;}
+    \DataTypeTok{int}  \VariableTok{esHoverRow\_}   \OperatorTok{=} \OperatorTok{{-}}\DecValTok{1}\OperatorTok{;}
+    \DataTypeTok{int}  \VariableTok{esScrollY\_}    \OperatorTok{=} \DecValTok{0}\OperatorTok{;}
+    \DataTypeTok{int}  \VariableTok{esContentH\_}   \OperatorTok{=} \DecValTok{0}\OperatorTok{;}           \CommentTok{// measured by the draw}
+    \DataTypeTok{int}  \VariableTok{esViewH\_}      \OperatorTok{=} \DecValTok{0}\OperatorTok{;}           \CommentTok{// published by the draw, like scViewH\_}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 2: Draw it} --- \texttt{gui/src/player\_view.cc}, next to \texttt{drawSignalChain}
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{// ── The EqSwitcher scene ─────────────────────────────────────────────────────}
+\CommentTok{// No EQ first, then the profile on trial (picked, not yet credited its sixty}
+\CommentTok{// seconds {-}{-} see creditEqHeadphone), then the saved rows in their stored order}
+\CommentTok{// (pinned, most used, most recent), then the route to the whole catalogue.}
+\CommentTok{// The active row wears the accent tint: accent is state, never hover.}
+\DataTypeTok{void}\NormalTok{ PlayerWindow}\OperatorTok{::}\NormalTok{drawEqSwitcher}\OperatorTok{(}\NormalTok{Canvas}\OperatorTok{\&}\NormalTok{ canvas}\OperatorTok{,} \AttributeTok{const}\NormalTok{ LayoutRect}\OperatorTok{\&}\NormalTok{ area}\OperatorTok{)} \OperatorTok{\{}
+    \AttributeTok{const}\NormalTok{ LayoutRect content }\OperatorTok{=}\NormalTok{ panels}\OperatorTok{::}\NormalTok{drawHeader}\OperatorTok{(}\NormalTok{canvas}\OperatorTok{,}\NormalTok{ area}\OperatorTok{,} \StringTok{"AutoEQ"}\OperatorTok{,} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{scale}\OperatorTok{,}
+                                                  \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{text}\OperatorTok{.}\NormalTok{header}\OperatorTok{,} \VariableTok{rcEsClose\_}\OperatorTok{);}
+    \VariableTok{rcEsContent\_} \OperatorTok{=}\NormalTok{ content}\OperatorTok{;}
+    \AttributeTok{const}\NormalTok{ Rect c }\OperatorTok{=}\NormalTok{ toRect}\OperatorTok{(}\NormalTok{content}\OperatorTok{);}
+\NormalTok{    canvas}\OperatorTok{.}\NormalTok{setClip}\OperatorTok{(}\NormalTok{c}\OperatorTok{.}\NormalTok{x}\OperatorTok{,}\NormalTok{ c}\OperatorTok{.}\NormalTok{y}\OperatorTok{,}\NormalTok{ c}\OperatorTok{.}\NormalTok{w}\OperatorTok{,}\NormalTok{ c}\OperatorTok{.}\NormalTok{h}\OperatorTok{);}
+
+    \AttributeTok{const} \DataTypeTok{float}\NormalTok{ pad   }\OperatorTok{=} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{space}\OperatorTok{(}\NormalTok{SP\_LG}\OperatorTok{);}
+    \AttributeTok{const} \DataTypeTok{float}\NormalTok{ inset }\OperatorTok{=} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{space}\OperatorTok{(}\NormalTok{SP\_MD}\OperatorTok{);}
+    \AttributeTok{const} \DataTypeTok{int}\NormalTok{   rowH  }\OperatorTok{=} \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)}\VariableTok{metrics\_}\OperatorTok{.}\NormalTok{space}\OperatorTok{(}\NormalTok{SP\_XL}\OperatorTok{);}
+    \AttributeTok{const} \DataTypeTok{float}\NormalTok{ sz    }\OperatorTok{=} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{text}\OperatorTok{.}\NormalTok{body}\OperatorTok{;}
+
+    \VariableTok{esEntries\_}\OperatorTok{.}\NormalTok{clear}\OperatorTok{();}
+    \VariableTok{esRows\_}\OperatorTok{.}\NormalTok{clear}\OperatorTok{();}
+    \AttributeTok{const} \DataTypeTok{bool}\NormalTok{ trialLeads }\OperatorTok{=} \VariableTok{eqCurrentTentative\_} \OperatorTok{\&\&} \OperatorTok{!}\VariableTok{eqCurrent\_}\OperatorTok{.}\NormalTok{name}\OperatorTok{.}\NormalTok{empty}\OperatorTok{();}
+    \VariableTok{esEntries\_}\OperatorTok{.}\NormalTok{push\_back}\OperatorTok{(\{}\NormalTok{ EsEntry}\OperatorTok{::}\NormalTok{NoEq}\OperatorTok{,} \OperatorTok{{-}}\DecValTok{1} \OperatorTok{\});}
+    \ControlFlowTok{if} \OperatorTok{(}\NormalTok{trialLeads}\OperatorTok{)} \VariableTok{esEntries\_}\OperatorTok{.}\NormalTok{push\_back}\OperatorTok{(\{}\NormalTok{ EsEntry}\OperatorTok{::}\NormalTok{Trial}\OperatorTok{,} \OperatorTok{{-}}\DecValTok{1} \OperatorTok{\});}
+    \ControlFlowTok{for} \OperatorTok{(}\DataTypeTok{int}\NormalTok{ i }\OperatorTok{=} \DecValTok{0}\OperatorTok{;}\NormalTok{ i }\OperatorTok{\textless{}} \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)}\VariableTok{eqHeadphones\_}\OperatorTok{.}\NormalTok{size}\OperatorTok{();}\NormalTok{ i}\OperatorTok{++)}
+        \VariableTok{esEntries\_}\OperatorTok{.}\NormalTok{push\_back}\OperatorTok{(\{}\NormalTok{ EsEntry}\OperatorTok{::}\NormalTok{Saved}\OperatorTok{,}\NormalTok{ i }\OperatorTok{\});}
+    \VariableTok{esEntries\_}\OperatorTok{.}\NormalTok{push\_back}\OperatorTok{(\{}\NormalTok{ EsEntry}\OperatorTok{::}\NormalTok{All}\OperatorTok{,} \OperatorTok{{-}}\DecValTok{1} \OperatorTok{\});}
+
+    \DataTypeTok{int}\NormalTok{ y }\OperatorTok{=} \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)(}\NormalTok{c}\OperatorTok{.}\NormalTok{y }\OperatorTok{+}\NormalTok{ pad}\OperatorTok{)} \OperatorTok{{-}} \VariableTok{esScrollY\_}\OperatorTok{;}
+    \ControlFlowTok{for} \OperatorTok{(}\DataTypeTok{size\_t}\NormalTok{ i }\OperatorTok{=} \DecValTok{0}\OperatorTok{;}\NormalTok{ i }\OperatorTok{\textless{}} \VariableTok{esEntries\_}\OperatorTok{.}\NormalTok{size}\OperatorTok{();}\NormalTok{ i}\OperatorTok{++)} \OperatorTok{\{}
+        \AttributeTok{const}\NormalTok{ EsEntry}\OperatorTok{\&}\NormalTok{ e }\OperatorTok{=} \VariableTok{esEntries\_}\OperatorTok{[}\NormalTok{i}\OperatorTok{];}
+        \AttributeTok{const}\NormalTok{ LayoutRect rc }\OperatorTok{=} \OperatorTok{\{} \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)(}\NormalTok{c}\OperatorTok{.}\NormalTok{x }\OperatorTok{+}\NormalTok{ pad}\OperatorTok{),}\NormalTok{ y}\OperatorTok{,} \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)(}\NormalTok{c}\OperatorTok{.}\NormalTok{x }\OperatorTok{+}\NormalTok{ c}\OperatorTok{.}\NormalTok{w }\OperatorTok{{-}}\NormalTok{ pad}\OperatorTok{),}\NormalTok{ y }\OperatorTok{+}\NormalTok{ rowH }\OperatorTok{\};}
+        \VariableTok{esRows\_}\OperatorTok{.}\NormalTok{push\_back}\OperatorTok{(}\NormalTok{rc}\OperatorTok{);}
+\NormalTok{        y }\OperatorTok{+=}\NormalTok{ rowH}\OperatorTok{;}
+
+        \BuiltInTok{std::}\NormalTok{string label}\OperatorTok{;}
+        \DataTypeTok{bool}\NormalTok{ active }\OperatorTok{=} \KeywordTok{false}\OperatorTok{;}
+\NormalTok{        ColorRef clr }\OperatorTok{=}\NormalTok{ CLR\_TEXT\_PRIMARY}\OperatorTok{;}
+\NormalTok{        FontStyle style }\OperatorTok{=}\NormalTok{ FontStyle}\OperatorTok{::}\NormalTok{Roman}\OperatorTok{;}
+        \ControlFlowTok{switch} \OperatorTok{(}\NormalTok{e}\OperatorTok{.}\NormalTok{kind}\OperatorTok{)} \OperatorTok{\{}
+        \ControlFlowTok{case}\NormalTok{ EsEntry}\OperatorTok{::}\NormalTok{NoEq}\OperatorTok{:}
+\NormalTok{            label  }\OperatorTok{=} \StringTok{"No EQ"}\OperatorTok{;}
+\NormalTok{            active }\OperatorTok{=} \VariableTok{eqCurrent\_}\OperatorTok{.}\NormalTok{name}\OperatorTok{.}\NormalTok{empty}\OperatorTok{();}
+            \ControlFlowTok{break}\OperatorTok{;}
+        \ControlFlowTok{case}\NormalTok{ EsEntry}\OperatorTok{::}\NormalTok{Trial}\OperatorTok{:}
+\NormalTok{            label  }\OperatorTok{=} \VariableTok{eqCurrent\_}\OperatorTok{.}\NormalTok{name}\OperatorTok{;}
+\NormalTok{            active }\OperatorTok{=} \KeywordTok{true}\OperatorTok{;}
+            \ControlFlowTok{break}\OperatorTok{;}
+        \ControlFlowTok{case}\NormalTok{ EsEntry}\OperatorTok{::}\NormalTok{Saved}\OperatorTok{:} \OperatorTok{\{}
+            \AttributeTok{const}\NormalTok{ EqHeadphone}\OperatorTok{\&}\NormalTok{ h }\OperatorTok{=} \VariableTok{eqHeadphones\_}\OperatorTok{[}\NormalTok{e}\OperatorTok{.}\NormalTok{idx}\OperatorTok{];}
+\NormalTok{            label }\OperatorTok{=}\NormalTok{ h}\OperatorTok{.}\NormalTok{name}\OperatorTok{;}
+            \CommentTok{// name + source, not the full triple: the form is the one field a}
+            \CommentTok{// regenerated catalogue can change (see findByKey\textquotesingle{}s fallback).}
+\NormalTok{            active }\OperatorTok{=} \OperatorTok{!}\NormalTok{trialLeads }\OperatorTok{\&\&}\NormalTok{ h}\OperatorTok{.}\NormalTok{name }\OperatorTok{==} \VariableTok{eqCurrent\_}\OperatorTok{.}\NormalTok{name }\OperatorTok{\&\&}\NormalTok{ h}\OperatorTok{.}\NormalTok{source }\OperatorTok{==} \VariableTok{eqCurrent\_}\OperatorTok{.}\NormalTok{source}\OperatorTok{;}
+            \ControlFlowTok{break}\OperatorTok{;}
+        \OperatorTok{\}}
+        \ControlFlowTok{case}\NormalTok{ EsEntry}\OperatorTok{::}\NormalTok{All}\OperatorTok{:}
+\NormalTok{            label }\OperatorTok{=} \StringTok{"All profiles}\SpecialCharTok{\textbackslash{}xE2\textbackslash{}x80\textbackslash{}xA6}\StringTok{"}\OperatorTok{;}
+\NormalTok{            clr   }\OperatorTok{=}\NormalTok{ CLR\_TEXT\_DIM}\OperatorTok{;}
+\NormalTok{            style }\OperatorTok{=}\NormalTok{ FontStyle}\OperatorTok{::}\NormalTok{Italic}\OperatorTok{;}
+            \ControlFlowTok{break}\OperatorTok{;}
+        \OperatorTok{\}}
+
+        \AttributeTok{const}\NormalTok{ Rect r }\OperatorTok{=}\NormalTok{ toRect}\OperatorTok{(}\NormalTok{rc}\OperatorTok{);}
+        \ControlFlowTok{if} \OperatorTok{(}\NormalTok{active}\OperatorTok{)}
+\NormalTok{            canvas}\OperatorTok{.}\NormalTok{rect}\OperatorTok{(}\NormalTok{r}\OperatorTok{.}\NormalTok{x}\OperatorTok{,}\NormalTok{ r}\OperatorTok{.}\NormalTok{y}\OperatorTok{,}\NormalTok{ r}\OperatorTok{.}\NormalTok{w}\OperatorTok{,}\NormalTok{ r}\OperatorTok{.}\NormalTok{h}\OperatorTok{,}\NormalTok{ toColor}\OperatorTok{(}\NormalTok{CLR\_ACCENT}\OperatorTok{,}\NormalTok{ UI\_SELECT\_TINT\_ALPHA}\OperatorTok{),}
+\NormalTok{                        UI\_CORNER\_RADIUS}\OperatorTok{);}
+        \ControlFlowTok{else} \ControlFlowTok{if} \OperatorTok{((}\DataTypeTok{int}\OperatorTok{)}\NormalTok{i }\OperatorTok{==} \VariableTok{esHoverRow\_}\OperatorTok{)}
+\NormalTok{            canvas}\OperatorTok{.}\NormalTok{rect}\OperatorTok{(}\NormalTok{r}\OperatorTok{.}\NormalTok{x}\OperatorTok{,}\NormalTok{ r}\OperatorTok{.}\NormalTok{y}\OperatorTok{,}\NormalTok{ r}\OperatorTok{.}\NormalTok{w}\OperatorTok{,}\NormalTok{ r}\OperatorTok{.}\NormalTok{h}\OperatorTok{,}\NormalTok{ toColor}\OperatorTok{(}\NormalTok{CLR\_HOVER}\OperatorTok{),}\NormalTok{ UI\_CORNER\_RADIUS}\OperatorTok{);}
+\NormalTok{        canvas}\OperatorTok{.}\NormalTok{textStyled}\OperatorTok{(}\NormalTok{truncateToWidth}\OperatorTok{(}\NormalTok{canvas}\OperatorTok{,}\NormalTok{ label}\OperatorTok{,}\NormalTok{ r}\OperatorTok{.}\NormalTok{w }\OperatorTok{{-}}\NormalTok{ inset }\OperatorTok{*} \DecValTok{2}\OperatorTok{,}\NormalTok{ sz}\OperatorTok{,}\NormalTok{ style}\OperatorTok{),}
+\NormalTok{                          r}\OperatorTok{.}\NormalTok{x }\OperatorTok{+}\NormalTok{ inset}\OperatorTok{,}\NormalTok{ r}\OperatorTok{.}\NormalTok{y }\OperatorTok{+}\NormalTok{ r}\OperatorTok{.}\NormalTok{h }\OperatorTok{*} \FloatTok{0.5}\BuiltInTok{f} \OperatorTok{{-}}\NormalTok{ sz }\OperatorTok{*} \FloatTok{0.5}\BuiltInTok{f}\OperatorTok{,}\NormalTok{ sz}\OperatorTok{,}
+\NormalTok{                          toColor}\OperatorTok{(}\NormalTok{active }\OperatorTok{?}\NormalTok{ CLR\_ACCENT }\OperatorTok{:}\NormalTok{ clr}\OperatorTok{),}\NormalTok{ style}\OperatorTok{);}
+    \OperatorTok{\}}
+\NormalTok{    canvas}\OperatorTok{.}\NormalTok{clearClip}\OperatorTok{();}
+
+    \VariableTok{esContentH\_} \OperatorTok{=} \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)(}\NormalTok{y }\OperatorTok{+} \VariableTok{esScrollY\_} \OperatorTok{{-}}\NormalTok{ c}\OperatorTok{.}\NormalTok{y }\OperatorTok{+}\NormalTok{ pad}\OperatorTok{);}
+    \VariableTok{esViewH\_}    \OperatorTok{=}\NormalTok{ content}\OperatorTok{.}\NormalTok{bottom }\OperatorTok{{-}}\NormalTok{ content}\OperatorTok{.}\NormalTok{top}\OperatorTok{;}
+    \AttributeTok{const} \DataTypeTok{int}\NormalTok{ capped }\OperatorTok{=} \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)}\NormalTok{clampScroll}\OperatorTok{((}\DataTypeTok{float}\OperatorTok{)}\VariableTok{esScrollY\_}\OperatorTok{,} \OperatorTok{(}\DataTypeTok{float}\OperatorTok{)}\VariableTok{esContentH\_}\OperatorTok{,} \OperatorTok{(}\DataTypeTok{float}\OperatorTok{)}\VariableTok{esViewH\_}\OperatorTok{);}
+    \ControlFlowTok{if} \OperatorTok{(}\NormalTok{capped }\OperatorTok{!=} \VariableTok{esScrollY\_}\OperatorTok{)} \OperatorTok{\{} \VariableTok{esScrollY\_} \OperatorTok{=}\NormalTok{ capped}\OperatorTok{;}\NormalTok{ markDirty}\OperatorTok{();} \OperatorTok{\}}
+\NormalTok{    panels}\OperatorTok{::}\NormalTok{drawScrollbar}\OperatorTok{(}\NormalTok{canvas}\OperatorTok{,}\NormalTok{ content}\OperatorTok{,} \VariableTok{esContentH\_}\OperatorTok{,} \VariableTok{esScrollY\_}\OperatorTok{,} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{scale}\OperatorTok{);}
+\NormalTok{    panels}\OperatorTok{::}\NormalTok{drawButton}\OperatorTok{(}\NormalTok{canvas}\OperatorTok{,} \VariableTok{rcEsClose\_}\OperatorTok{,} \StringTok{"Close"}\OperatorTok{,} \VariableTok{hoverEsClose\_}\OperatorTok{,} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{text}\OperatorTok{.}\NormalTok{body}\OperatorTok{);}
+\OperatorTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+(\texttt{truncateToWidth} takes a \texttt{FontStyle} --- \texttt{truncateToWidth(Canvas\&,\ const\ std::string\&,\ float\ maxW,\ float\ size,\ FontStyle)}, \texttt{framework/vk\_canvas/core/text\_util.hh:17}.)
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 3: Wire draw, click, hover, wheel, close, and the box}
+\end{itemize}
+
+In \texttt{drawFrame()}, the scene dispatch (\texttt{if\ (overlay\_\ ==\ ContentOverlay::SignalChain)\ drawSignalChain(canvas,\ rcGrid\_);}) becomes:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+        \ControlFlowTok{if} \OperatorTok{(}\VariableTok{overlay\_} \OperatorTok{==}\NormalTok{ ContentOverlay}\OperatorTok{::}\NormalTok{SignalChain}\OperatorTok{)}
+\NormalTok{            drawSignalChain}\OperatorTok{(}\NormalTok{canvas}\OperatorTok{,} \VariableTok{rcGrid\_}\OperatorTok{);}
+        \ControlFlowTok{else} \ControlFlowTok{if} \OperatorTok{(}\VariableTok{overlay\_} \OperatorTok{==}\NormalTok{ ContentOverlay}\OperatorTok{::}\NormalTok{EqSwitcher}\OperatorTok{)}
+\NormalTok{            drawEqSwitcher}\OperatorTok{(}\NormalTok{canvas}\OperatorTok{,} \VariableTok{rcGrid\_}\OperatorTok{);}
+\end{Highlighting}
+\end{Shaded}
+
+In \texttt{handleClick()}, directly after the signal chain\textquotesingle s scene branch (\texttt{if\ (!settingsOpen\_\ \&\&\ overlay\_\ ==\ ContentOverlay::SignalChain\ \&\&\ ptInRect(rcGrid\_,\ x,\ y))\ \{\ ...\ \}}), add:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+    \ControlFlowTok{if} \OperatorTok{(!}\VariableTok{settingsOpen\_} \OperatorTok{\&\&} \VariableTok{overlay\_} \OperatorTok{==}\NormalTok{ ContentOverlay}\OperatorTok{::}\NormalTok{EqSwitcher }\OperatorTok{\&\&}\NormalTok{ ptInRect}\OperatorTok{(}\VariableTok{rcGrid\_}\OperatorTok{,}\NormalTok{ x}\OperatorTok{,}\NormalTok{ y}\OperatorTok{))} \OperatorTok{\{}
+        \ControlFlowTok{if} \OperatorTok{(}\NormalTok{ptInRect}\OperatorTok{(}\VariableTok{rcEsClose\_}\OperatorTok{,}\NormalTok{ x}\OperatorTok{,}\NormalTok{ y}\OperatorTok{))} \OperatorTok{\{}\NormalTok{ closeOverlay}\OperatorTok{();} \ControlFlowTok{return}\OperatorTok{;} \OperatorTok{\}}
+        \ControlFlowTok{if} \OperatorTok{(!}\NormalTok{ptInRect}\OperatorTok{(}\VariableTok{rcEsContent\_}\OperatorTok{,}\NormalTok{ x}\OperatorTok{,}\NormalTok{ y}\OperatorTok{))} \ControlFlowTok{return}\OperatorTok{;}      \CommentTok{// a row scrolled under the header}
+        \ControlFlowTok{for} \OperatorTok{(}\DataTypeTok{size\_t}\NormalTok{ i }\OperatorTok{=} \DecValTok{0}\OperatorTok{;}\NormalTok{ i }\OperatorTok{\textless{}} \VariableTok{esRows\_}\OperatorTok{.}\NormalTok{size}\OperatorTok{()} \OperatorTok{\&\&}\NormalTok{ i }\OperatorTok{\textless{}} \VariableTok{esEntries\_}\OperatorTok{.}\NormalTok{size}\OperatorTok{();}\NormalTok{ i}\OperatorTok{++)} \OperatorTok{\{}
+            \ControlFlowTok{if} \OperatorTok{(!}\NormalTok{ptInRect}\OperatorTok{(}\VariableTok{esRows\_}\OperatorTok{[}\NormalTok{i}\OperatorTok{],}\NormalTok{ x}\OperatorTok{,}\NormalTok{ y}\OperatorTok{))} \ControlFlowTok{continue}\OperatorTok{;}
+            \AttributeTok{const}\NormalTok{ EsEntry e }\OperatorTok{=} \VariableTok{esEntries\_}\OperatorTok{[}\NormalTok{i}\OperatorTok{];}
+\NormalTok{            closeOverlay}\OperatorTok{();}                             \CommentTok{// a pick closes it, like any menu}
+            \ControlFlowTok{switch} \OperatorTok{(}\NormalTok{e}\OperatorTok{.}\NormalTok{kind}\OperatorTok{)} \OperatorTok{\{}
+            \ControlFlowTok{case}\NormalTok{ EsEntry}\OperatorTok{::}\NormalTok{NoEq}\OperatorTok{:}\NormalTok{  clearEqProfile}\OperatorTok{();} \ControlFlowTok{break}\OperatorTok{;}
+            \ControlFlowTok{case}\NormalTok{ EsEntry}\OperatorTok{::}\NormalTok{Trial}\OperatorTok{:} \ControlFlowTok{break}\OperatorTok{;}                 \CommentTok{// already applied; re{-}assigning}
+                                                        \CommentTok{// would restart its minute}
+            \ControlFlowTok{case}\NormalTok{ EsEntry}\OperatorTok{::}\NormalTok{Saved}\OperatorTok{:}
+                \ControlFlowTok{if} \OperatorTok{(}\NormalTok{e}\OperatorTok{.}\NormalTok{idx }\OperatorTok{\textless{}} \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)}\VariableTok{eqHeadphones\_}\OperatorTok{.}\NormalTok{size}\OperatorTok{())} \OperatorTok{\{}
+                    \AttributeTok{const}\NormalTok{ EqHeadphone}\OperatorTok{\&}\NormalTok{ h }\OperatorTok{=} \VariableTok{eqHeadphones\_}\OperatorTok{[}\NormalTok{e}\OperatorTok{.}\NormalTok{idx}\OperatorTok{];}
+\NormalTok{                    selectEqProfile}\OperatorTok{(\{}\NormalTok{ h}\OperatorTok{.}\NormalTok{name}\OperatorTok{,}\NormalTok{ h}\OperatorTok{.}\NormalTok{source}\OperatorTok{,}\NormalTok{ h}\OperatorTok{.}\NormalTok{form }\OperatorTok{\});}
+                \OperatorTok{\}}
+                \ControlFlowTok{break}\OperatorTok{;}
+            \ControlFlowTok{case}\NormalTok{ EsEntry}\OperatorTok{::}\NormalTok{All}\OperatorTok{:}
+                \CommentTok{// The catalogue lives in the EQ Settings panel. It only draws}
+                \CommentTok{// under settingsOpen\_, and closeActivePanel() hands the view back}
+                \CommentTok{// because of panelFromSidebar\_ {-}{-} the old "Search more..." route.}
+\NormalTok{                onEqSettings}\OperatorTok{();}
+                \VariableTok{settingsOpen\_}     \OperatorTok{=} \KeywordTok{true}\OperatorTok{;}
+                \VariableTok{panelFromSidebar\_} \OperatorTok{=} \KeywordTok{true}\OperatorTok{;}
+                \ControlFlowTok{break}\OperatorTok{;}
+            \OperatorTok{\}}
+            \ControlFlowTok{return}\OperatorTok{;}
+        \OperatorTok{\}}
+        \ControlFlowTok{return}\OperatorTok{;}
+    \OperatorTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+In \texttt{onMouseMove()}, after the signal chain\textquotesingle s hover block, add:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+    \ControlFlowTok{if} \OperatorTok{(!}\VariableTok{settingsOpen\_} \OperatorTok{\&\&} \VariableTok{overlay\_} \OperatorTok{==}\NormalTok{ ContentOverlay}\OperatorTok{::}\NormalTok{EqSwitcher}\OperatorTok{)} \OperatorTok{\{}
+        \AttributeTok{const} \DataTypeTok{bool}\NormalTok{ hc }\OperatorTok{=}\NormalTok{ ptInRect}\OperatorTok{(}\VariableTok{rcEsClose\_}\OperatorTok{,}\NormalTok{ x}\OperatorTok{,}\NormalTok{ y}\OperatorTok{)} \OperatorTok{!=} \DecValTok{0}\OperatorTok{;}
+        \DataTypeTok{int}\NormalTok{ hr }\OperatorTok{=} \OperatorTok{{-}}\DecValTok{1}\OperatorTok{;}
+        \ControlFlowTok{if} \OperatorTok{(}\NormalTok{ptInRect}\OperatorTok{(}\VariableTok{rcEsContent\_}\OperatorTok{,}\NormalTok{ x}\OperatorTok{,}\NormalTok{ y}\OperatorTok{))}
+            \ControlFlowTok{for} \OperatorTok{(}\DataTypeTok{size\_t}\NormalTok{ i }\OperatorTok{=} \DecValTok{0}\OperatorTok{;}\NormalTok{ i }\OperatorTok{\textless{}} \VariableTok{esRows\_}\OperatorTok{.}\NormalTok{size}\OperatorTok{();}\NormalTok{ i}\OperatorTok{++)}
+                \ControlFlowTok{if} \OperatorTok{(}\NormalTok{ptInRect}\OperatorTok{(}\VariableTok{esRows\_}\OperatorTok{[}\NormalTok{i}\OperatorTok{],}\NormalTok{ x}\OperatorTok{,}\NormalTok{ y}\OperatorTok{))} \OperatorTok{\{}\NormalTok{ hr }\OperatorTok{=} \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)}\NormalTok{i}\OperatorTok{;} \ControlFlowTok{break}\OperatorTok{;} \OperatorTok{\}}
+        \ControlFlowTok{if} \OperatorTok{(}\NormalTok{hc }\OperatorTok{!=} \VariableTok{hoverEsClose\_} \OperatorTok{||}\NormalTok{ hr }\OperatorTok{!=} \VariableTok{esHoverRow\_}\OperatorTok{)} \OperatorTok{\{}
+            \VariableTok{hoverEsClose\_} \OperatorTok{=}\NormalTok{ hc}\OperatorTok{;}
+            \VariableTok{esHoverRow\_}   \OperatorTok{=}\NormalTok{ hr}\OperatorTok{;}
+\NormalTok{            invalidate}\OperatorTok{();}
+        \OperatorTok{\}}
+    \OperatorTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+In \texttt{onMouseWheel()}\textquotesingle s scene branch, after the \texttt{SignalChain} arm:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+        \ControlFlowTok{else} \ControlFlowTok{if} \OperatorTok{(}\VariableTok{overlay\_} \OperatorTok{==}\NormalTok{ ContentOverlay}\OperatorTok{::}\NormalTok{EqSwitcher}\OperatorTok{)} \OperatorTok{\{}
+            \VariableTok{esScrollY\_} \OperatorTok{=}\NormalTok{ scrollTo}\OperatorTok{(}\VariableTok{esScrollY\_}\OperatorTok{,}\NormalTok{ delta}\OperatorTok{,} \VariableTok{esContentH\_}\OperatorTok{,} \VariableTok{esViewH\_}\OperatorTok{);}
+\NormalTok{            invalidate}\OperatorTok{();}
+        \OperatorTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+(i.e. turn the existing \texttt{if\ (overlay\_\ ==\ ContentOverlay::SignalChain)\ \{\ ...\ \}} into an \texttt{if\ …\ else\ if\ …} pair inside the same block.)
+
+In \texttt{closeOverlay()}, after \texttt{hoverScClose\_\ =\ false;} add \texttt{hoverEsClose\_\ =\ false;\ esHoverRow\_\ =\ -1;}.
+
+In \texttt{barAModel()}, after \texttt{m.settingsActive\ =\ settingsOpen\_;} add \texttt{m.eqSwitcherOpen\ =\ (!settingsOpen\_\ \&\&\ overlay\_\ ==\ ContentOverlay::EqSwitcher);}.
+
+In \texttt{handleClick()}\textquotesingle s sidebar branch, replace Task 2\textquotesingle s temporary EQ box branch with the toggle:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+        \ControlFlowTok{if} \OperatorTok{(}\NormalTok{nav }\OperatorTok{==}\NormalTok{ kSidebarEqBoxHit}\OperatorTok{)} \OperatorTok{\{}
+            \CommentTok{// The box is the handle: touching it opens the switcher, touching it}
+            \CommentTok{// again puts it away without changing anything.}
+            \ControlFlowTok{if} \OperatorTok{(}\VariableTok{overlay\_} \OperatorTok{==}\NormalTok{ ContentOverlay}\OperatorTok{::}\NormalTok{EqSwitcher}\OperatorTok{)} \OperatorTok{\{}
+\NormalTok{                closeOverlay}\OperatorTok{();}
+            \OperatorTok{\}} \ControlFlowTok{else} \OperatorTok{\{}
+                \VariableTok{settingsOpen\_} \OperatorTok{=} \KeywordTok{false}\OperatorTok{;}          \CommentTok{// a scene only draws outside Settings}
+                \VariableTok{overlay\_}      \OperatorTok{=}\NormalTok{ ContentOverlay}\OperatorTok{::}\NormalTok{EqSwitcher}\OperatorTok{;}
+                \VariableTok{esScrollY\_}    \OperatorTok{=} \DecValTok{0}\OperatorTok{;}
+                \VariableTok{esHoverRow\_}   \OperatorTok{=} \OperatorTok{{-}}\DecValTok{1}\OperatorTok{;}
+\NormalTok{                applyCursor}\OperatorTok{();}
+\NormalTok{                invalidate}\OperatorTok{();}
+            \OperatorTok{\}}
+            \ControlFlowTok{return}\OperatorTok{;}
+        \OperatorTok{\}} \ControlFlowTok{else} \ControlFlowTok{if} \OperatorTok{(}\NormalTok{nav }\OperatorTok{==}\NormalTok{ kSidebarSearchHit}\OperatorTok{)} \OperatorTok{\{}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 4: Bar A navigation closes whatever scene is open}
+\end{itemize}
+
+In the same sidebar branch add \texttt{closeOverlay();} as the first statement inside each of: the \texttt{kSidebarPlaylistsHit} branch, the \texttt{kSidebarSettingsHit} branch, and the \texttt{nav\ \textgreater{}=\ 0} (filter letter) branch --- before their own logic. \texttt{closeOverlay()} is a no-op when nothing is open. Comment once, above the Playlists branch:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+        \CommentTok{// Moving anywhere on bar A leaves any open scene. Without this a filter}
+        \CommentTok{// tap under the signal chain changed the grid while the scene stayed}
+        \CommentTok{// drawn over it {-}{-} the change was real and invisible.}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 5: Capture state} --- \texttt{captureGoTo()} and \texttt{tools/ui\_capture/main.cc}
+\end{itemize}
+
+In \texttt{captureGoTo()}\textquotesingle s \texttt{reset} lambda add \texttt{overlay\_\ =\ ContentOverlay::None;}. Before the final \texttt{return\ false;} add:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+    \ControlFlowTok{if} \OperatorTok{(}\NormalTok{state }\OperatorTok{==} \StringTok{"45{-}eq{-}switcher"}\OperatorTok{)} \OperatorTok{\{}
+        \CommentTok{// Reached the way a listener reaches it: by touching the box. Search}
+        \CommentTok{// comes earlier in the state list and hides the box, so put it back.}
+\NormalTok{        closeSearch}\OperatorTok{();}
+\NormalTok{        drawFrame}\OperatorTok{();}
+        \ControlFlowTok{if} \OperatorTok{(}\VariableTok{rail\_}\OperatorTok{.}\NormalTok{eqBox}\OperatorTok{.}\NormalTok{right }\OperatorTok{\textless{}=} \VariableTok{rail\_}\OperatorTok{.}\NormalTok{eqBox}\OperatorTok{.}\NormalTok{left}\OperatorTok{)} \ControlFlowTok{return} \KeywordTok{false}\OperatorTok{;}   \CommentTok{// bit{-}perfect}
+\NormalTok{        click}\OperatorTok{(}\VariableTok{rail\_}\OperatorTok{.}\NormalTok{eqBox}\OperatorTok{);}
+        \ControlFlowTok{return} \VariableTok{overlay\_} \OperatorTok{==}\NormalTok{ ContentOverlay}\OperatorTok{::}\NormalTok{EqSwitcher}\OperatorTok{;}
+    \OperatorTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+In \texttt{kStates{[}{]}} add \texttt{"45-eq-switcher",} after \texttt{"44-transport-ordinal",}.
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 6: Build, test, capture, look}
+\end{itemize}
+
+Run: \texttt{scripts/linux/build.sh\ -\/-debug}, all 13 tests, then
+\texttt{matrix\_ui\_capture\ -\/-fixture\ 60\ -\/-frame\ 720x1640\ -\/-only\ 45-eq\ -\/-out\ \textless{}dir\textgreater{}} and the same at \texttt{1640x720}.
+Expected: \texttt{45-eq-switcher} written (not SKIPPED); the image shows the "AutoEQ" header, a full-width \texttt{No\ EQ} row in the accent tint (fresh DB has no profile), and \texttt{All\ profiles…} in dim italic, bar A\textquotesingle s box tinted as selected. Look at both images.
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 7: Commit}
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{grep} \AttributeTok{{-}rlP} \StringTok{\textquotesingle{}\textbackslash{}xc3\textbackslash{}xa2\textbackslash{}xc2\textbackslash{}x80\textbackslash{}xc2\textbackslash{}x94\textquotesingle{}}\NormalTok{ gui/src tools/ui\_capture }\KeywordTok{||} \BuiltInTok{echo}\NormalTok{ clean}
+\ExtensionTok{./git\_wrapper}\NormalTok{ commit }\StringTok{"EqSwitcher: saved AutoEQ profiles as a readable full{-}page list"}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsubsection{Task 4: An empty search closes when you tap elsewhere}\label{task-4-an-empty-search-closes-when-you-tap-elsewhere}
+
+\textbf{Trap (found in exploration):} the focus check in \texttt{handleClick()} (\texttt{:4167-4185}) runs BEFORE bar A is hit-tested (\texttt{:4266}). If \texttt{closeSearch()} runs there, \texttt{recalcLayout()} has already brought the letters back and the chip strip has gone, so the SAME tap would land on whatever now sits under the finger. The tap is therefore spent on closing --- except in the two places that do not move: the transport (bar B) and Settings (pinned at the near end in every state).
+
+\textbf{Files:}
+
+\begin{itemize}
+\tightlist
+\item
+  Modify: \texttt{gui/src/player\_view.cc}, \texttt{tools/ui\_capture/main.cc}
+\end{itemize}
+
+\textbf{Interfaces:}
+
+\begin{itemize}
+\tightlist
+\item
+  Consumes: \texttt{closeSearch()}, \texttt{searchOpen\_}, \texttt{searchFocused\_}, \texttt{searchQuery\_} (\texttt{std::string}), \texttt{searchChips\_} (\texttt{std::vector\textless{}facets::Chip\textgreater{}}), \texttt{rcSearch\_}, \texttt{rcBarB\_}, \texttt{rcNavSettings\_}.
+\end{itemize}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 1: A capture state that fails today} --- \texttt{captureGoTo()}, before the final \texttt{return\ false;}
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+    \ControlFlowTok{if} \OperatorTok{(}\NormalTok{state }\OperatorTok{==} \StringTok{"46{-}search{-}empty{-}closes"}\OperatorTok{)} \OperatorTok{\{}
+        \CommentTok{// A self{-}check through the REAL input path: open search, type nothing,}
+        \CommentTok{// tap the grid. Reported FAILED while an empty search survives the tap.}
+\NormalTok{        closeSearch}\OperatorTok{();}
+\NormalTok{        click}\OperatorTok{(}\VariableTok{rcSearch\_}\OperatorTok{);}                               \CommentTok{// opens it}
+        \ControlFlowTok{if} \OperatorTok{(!}\VariableTok{searchOpen\_}\OperatorTok{)} \ControlFlowTok{return} \KeywordTok{false}\OperatorTok{;}
+\NormalTok{        click}\OperatorTok{(}\VariableTok{rcGrid\_}\OperatorTok{);}                                 \CommentTok{// a tap anywhere else}
+        \ControlFlowTok{return} \OperatorTok{!}\VariableTok{searchOpen\_}\OperatorTok{;}
+    \OperatorTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+and \texttt{"46-search-empty-closes",} after \texttt{"45-eq-switcher",} in \texttt{kStates{[}{]}}.
+
+Run: \texttt{scripts/linux/build.sh\ -\/-debug\ \&\&\ ./build/linux\_debug/gui/matrix\_ui\_capture\ -\/-only\ 46\ -\/-out\ \textless{}dir\textgreater{}}
+Expected: \texttt{46-search-empty-closes\ SKIPPED\ (state\ unreachable…)} --- the search stayed open.
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 2: Implement} --- replace the focus block in \texttt{handleClick()}
+\end{itemize}
+
+From \texttt{//\ Search\ box\ focus:\ clicking\ it\ starts\ typing;\ clicking\ anywhere\ else} through \texttt{if\ (searchFocused\_)\ return;} and its closing \texttt{\}}:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+    \CommentTok{// Search box focus: clicking it starts typing; clicking anywhere else}
+    \CommentTok{// releases focus (the query itself stays, still filtering).}
+    \OperatorTok{\{}
+        \AttributeTok{const} \DataTypeTok{bool}\NormalTok{ wasFocused }\OperatorTok{=} \VariableTok{searchFocused\_}\OperatorTok{;}
+        \CommentTok{// Only while the field EXISTS. When search is closed that same rect is}
+        \CommentTok{// the Find cell that opens it.}
+        \VariableTok{searchFocused\_} \OperatorTok{=} \VariableTok{searchOpen\_} \OperatorTok{\&\&}\NormalTok{ ptInRect}\OperatorTok{(}\VariableTok{rcSearch\_}\OperatorTok{,}\NormalTok{ x}\OperatorTok{,}\NormalTok{ y}\OperatorTok{)} \OperatorTok{!=} \DecValTok{0}\OperatorTok{;}
+
+        \CommentTok{// An EMPTY search {-}{-} no text, no chips {-}{-} closes when the tap lands}
+        \CommentTok{// anywhere else. Opening search by mistake used to cost a trip to the}
+        \CommentTok{// close cell at the far end; now it costs nothing. A search holding}
+        \CommentTok{// anything stays open: a stray tap never discards what was typed.}
+        \ControlFlowTok{if} \OperatorTok{(}\VariableTok{searchOpen\_} \OperatorTok{\&\&} \OperatorTok{!}\VariableTok{searchFocused\_} \OperatorTok{\&\&} \VariableTok{searchQuery\_}\OperatorTok{.}\NormalTok{empty}\OperatorTok{()} \OperatorTok{\&\&} \VariableTok{searchChips\_}\OperatorTok{.}\NormalTok{empty}\OperatorTok{())} \OperatorTok{\{}
+\NormalTok{            closeSearch}\OperatorTok{();}
+            \CommentTok{// closeSearch() re{-}laid out bar A (the letters are back) and the}
+            \CommentTok{// grid (the chip strip is gone) under the finger, so this tap is}
+            \CommentTok{// spent on closing {-}{-} except where nothing moved: the transport,}
+            \CommentTok{// and Settings, pinned at the near end in every state.}
+            \ControlFlowTok{if} \OperatorTok{(!}\NormalTok{ptInRect}\OperatorTok{(}\VariableTok{rcBarB\_}\OperatorTok{,}\NormalTok{ x}\OperatorTok{,}\NormalTok{ y}\OperatorTok{)} \OperatorTok{\&\&} \OperatorTok{!}\NormalTok{ptInRect}\OperatorTok{(}\VariableTok{rcNavSettings\_}\OperatorTok{,}\NormalTok{ x}\OperatorTok{,}\NormalTok{ y}\OperatorTok{))} \ControlFlowTok{return}\OperatorTok{;}
+        \OperatorTok{\}} \ControlFlowTok{else} \ControlFlowTok{if} \OperatorTok{(}\VariableTok{searchFocused\_} \OperatorTok{!=}\NormalTok{ wasFocused}\OperatorTok{)} \OperatorTok{\{}
+\NormalTok{            syncKeyboard}\OperatorTok{();}   \CommentTok{// a phone has no keyboard until this box asks}
+            \CommentTok{// Focus decides whether the suggestion row exists at all, so the}
+            \CommentTok{// list is rebuilt on both edges; recalcLayout() follows because}
+            \CommentTok{// that row occupies real space.}
+\NormalTok{            refreshSuggestions}\OperatorTok{();}
+\NormalTok{            recalcLayout}\OperatorTok{();}
+\NormalTok{            invalidate}\OperatorTok{();}
+        \OperatorTok{\}}
+        \ControlFlowTok{if} \OperatorTok{(}\VariableTok{searchFocused\_}\OperatorTok{)} \ControlFlowTok{return}\OperatorTok{;}
+    \OperatorTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 3: Verify}
+\end{itemize}
+
+Run: \texttt{scripts/linux/build.sh\ -\/-debug\ \&\&\ ./build/linux\_debug/gui/matrix\_ui\_capture\ -\/-only\ 46\ -\/-out\ \textless{}dir\textgreater{}}
+Expected: \texttt{46-search-empty-closes} written. Then the full capture set: \texttt{40-search}, \texttt{41-search-suggest}, \texttt{42-search-chips} still written (they type before tapping elsewhere, so their searches are not empty).
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 4: Commit}
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{./git\_wrapper}\NormalTok{ commit }\StringTok{"An empty search closes when you tap anywhere else"}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsubsection{Task 5: Documentation, and the whole thing verified at phone size}\label{task-5-documentation-and-the-whole-thing-verified-at-phone-size}
+
+\textbf{Files:}
+
+\begin{itemize}
+\tightlist
+\item
+  Modify: \texttt{CLAUDE.md}, \texttt{docs/UI\_DESIGN\_SYSTEM.md}, \texttt{gui/src/player\_view.hh} (stale comments), copy this plan to \texttt{docs/superpowers/plans/2026-09-11-bar-a-typographic-rail.md}
+\end{itemize}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 1: CLAUDE.md}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    "The frame" rule 3 ("\textbf{Three cells read \texttt{S}} \ldots{} told apart by the text ladder"): rewrite --- Settings (Terminus), Find (\texttt{F}, regular), filters (bold); the ladder now confirms rather than separates; Find sits beside Settings, a gap from Albums, because search is the least-used cell and used to be one tap away from the most-used one.
+  \item
+    "The frame" rule 6 and "Driver AutoEQ profiles" rules 5-6 (the box that unfurls, the list that hides the letters): replace with the EqSwitcher scene --- full-width rows, No EQ / trial / saved / All profiles\ldots, tap applies and closes, the box toggles it, Back closes it, bar A navigation closes any scene.
+  \item
+    "Full-page scenes": the table and "Four things here will bite\ldots" gain \texttt{EqSwitcher}; note that bar A navigation now closes scenes.
+  \item
+    Test list: \texttt{terminus\_glyph\_test} (Task 1 already added it) --- confirm "thirteen".
+  \item
+    A short paragraph on Terminus: bitmap, baked by \texttt{tools/terminus/bake\_glyphs.py}, committed header, integer scale only, OFL.
+  \end{itemize}
+\item[$\square$]
+  \textbf{Step 2: \texttt{docs/UI\_DESIGN\_SYSTEM.md}} --- the bar A / rail section and §8.2\textquotesingle s neighbour: the typography table (face, weight, colour per cell), Find beside Settings, the EQ box as a name that opens a scene, the EqSwitcher as a new §8.x (header, rows at \texttt{SP\_XL}, accent tint for the active row, dim italic \texttt{All\ profiles…}, scrollbar).
+\item[$\square$]
+  \textbf{Step 3: Stale comments} --- \texttt{player\_view.hh} near the removed EQ members and the capture code that said the box\textquotesingle s rects are "computed during draw"; grep \texttt{"unfurl"} in \texttt{gui/src} and fix every hit.
+\item[$\square$]
+  \textbf{Step 4: Full verification}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \texttt{scripts/linux/build.sh\ -\/-debug} and \texttt{-\/-release}; all 13 test binaries.
+  \item
+    \texttt{matrix\_ui\_capture\ -\/-out\ \textless{}dir\textgreater{}} (default): every state written except the known pre-existing six; bar A changed in all of them, so compare BY EYE, not by bytes --- check \texttt{10-grid-albums}, \texttt{30-settings}, \texttt{40-search}, \texttt{45-eq-switcher}, \texttt{46-search-empty-closes}.
+  \item
+    \texttt{-\/-fixture\ 60} at \texttt{-\/-frame\ 720x1640} and \texttt{-\/-frame\ 1640x720} for \texttt{10-grid}, \texttt{40-search}, \texttt{45-eq}: Settings is a crisp pixel \texttt{S} (no grey edge pixels --- zoom in), \texttt{F} regular, letters bold, box shows the name, switcher rows full names.
+  \item
+    \texttt{cd\ android\ \&\&\ VULKAN\_SDK=/opt/shader-slang\ sh\ gradlew\ assembleRelease}; \texttt{nm\ -C} the arm64 \texttt{.so} for \texttt{drawTerminusGlyph} and \texttt{PlayerWindow::drawEqSwitcher}.
+  \end{itemize}
+\item[$\square$]
+  \textbf{Step 5: Commit}
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{grep} \AttributeTok{{-}rlP} \StringTok{\textquotesingle{}\textbackslash{}xc3\textbackslash{}xa2\textbackslash{}xc2\textbackslash{}x80\textbackslash{}xc2\textbackslash{}x94\textquotesingle{}}\NormalTok{ gui/src docs CLAUDE.md }\KeywordTok{||} \BuiltInTok{echo}\NormalTok{ clean}
+\ExtensionTok{./git\_wrapper}\NormalTok{ commit }\StringTok{"Docs: bar A by typeface, the EqSwitcher scene, Terminus"}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{Self-review (against the spec)}\label{self-review-against-the-spec}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+Spec requirement & Task \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Rare cells (Settings, Find) together at the near end; gap before letters & 2 (layout + test "Find is never next to a filter letter") \\
+Find is the letter \texttt{F} & 2 (\texttt{bar\_a.cc}) \\
+Cell count unchanged (2 + 7) & 2 (clamp \texttt{kRailLetterCount\ +\ 2}; narrow-bar test) \\
+Empty search closes on tap elsewhere; non-empty stays & 4 (+ capture self-check 46) \\
+EQ box shows the name only; × removed; bit-perfect hides it & 2 \\
+Settings Terminus / Find regular / filters bold; ladder unchanged & 1 + 2 \\
+Terminus baked, committed header, integer scale, OFL copied & 1 \\
+EqSwitcher: full-width full-name rows, order, active tint, trial, apply-and-close, All profiles\ldots, Back/box closes, bars keep working & 3 \\
+Removals (eqListOpen, eqList, railListRow, EqRow/EqNone, ×, eqNone) & 2 (grep step) \\
+rail\_layout\_test updated, rotation kept; terminus\_glyph\_test; capture 45; 43 retired & 1, 2, 3 \\
+Docs & 5 \\
+\end{longtable}
+}
+
+Types used across tasks: \texttt{terminus::Glyph/Pick/Run}, \texttt{drawTerminusGlyph} (1→2); \texttt{RailLayout\{letters,search,settings,close,eqBox\}}, \texttt{BarAItem::EqBox}, \texttt{kSidebarEqBoxHit} (2→3); \texttt{ContentOverlay::EqSwitcher}, \texttt{EsEntry}, \texttt{esRows\_} (3). Names are consistent between tasks.
+
+\subsection{Execution}\label{execution}
+
+Inline, in this session (the listener is present and wants the work finished), task by task with the full verification loop between tasks. Each task is one commit through \texttt{./git\_wrapper\ commit}. Not pushed --- \texttt{./git\_wrapper\ push} is the listener\textquotesingle s call.
+
+\end{document}

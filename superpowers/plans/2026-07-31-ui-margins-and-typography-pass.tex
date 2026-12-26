@@ -1,0 +1,1295 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\newenvironment{Shaded}{}{}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.49,0.56,0.16}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.53,0.00,0.00}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.56,0.13,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.73,0.13,0.13}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.02,0.16,0.49}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{\textbf{#1}}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.40,0.40,0.40}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.74,0.48,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.73,0.40,0.53}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.10,0.09,0.49}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\usepackage{longtable,booktabs,array}
+\usepackage{caption}
+\captionsetup[table]{skip=6pt}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\section{UI margins \& typography pass --- Implementation Plan}\label{ui-margins--typography-pass--implementation-plan}
+
+\begin{quote}
+\textbf{For agentic workers:} REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (\texttt{-\ {[}\ {]}}) syntax for tracking.
+\end{quote}
+
+\textbf{Goal:} Make Complete-mode look composed --- fix the grid\textquotesingle s margin drift, cap the track list, unify panel button placement, and set machine text in Mono --- without adding a single new element to the screen.
+
+\textbf{Architecture:} Six independent edits, five of them inside \texttt{gui/src/player\_view.cc}\textquotesingle s \texttt{recalcLayout()} and draw blocks. The only structural change is Task 1, which introduces three resolved-pixel layout members so that layout, drawing and hit-testing finally read one value instead of three. Nothing else gains state.
+
+\textbf{Tech Stack:} C++17, vk\_canvas \texttt{Canvas}/\texttt{FontStyle}, \texttt{UiMetrics::space()}/\texttt{stroke()}, CMake + Ninja, the headless capture tool \texttt{matrix\_ui\_capture}.
+
+\subsection{Global Constraints}\label{global-constraints}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{No type role may shrink.} \texttt{kMinReadableTextSizePx\ =\ 18.2857} (generated from font geometry, \texttt{build/*/generated/ui\_min\_text\_size.gen.h}); \texttt{ui\_metrics.hh} pins the smallest role (\texttt{caption}) to it exactly. Sizes may only grow. \textbf{Never hardcode 18.2857} --- read it through \texttt{metrics\_.text.*}.
+\item
+  \textbf{No color token changes.} \texttt{theme.hh} is not edited by this plan.
+\item
+  \textbf{No new icons}, no changes to \texttt{ui\_icons.*} or the icon font.
+\item
+  \textbf{No new elements on screen.} Nothing is drawn that was not already drawn.
+\item
+  \textbf{No bare pixel literals.} Every distance goes through \texttt{metrics\_.space()}; every stroke through \texttt{metrics\_.stroke()} (\texttt{UI\_DESIGN\_SYSTEM.md} §4).
+\item
+  \textbf{\texttt{UI\_CORNER\_RADIUS} stays 0.} Square everywhere except the radio dot.
+\item
+  \textbf{Accent green means state, never hover} (§1.4).
+\item
+  Commits use \texttt{./git\_wrapper\ commit\ "..."} --- \textbf{never} plain \texttt{git\ commit}. Note \texttt{git\_wrapper} runs \texttt{git\ add\ -A}, so the working tree must be clean of unrelated work before starting.
+\end{itemize}
+
+\subsection{How this plan is verified (and why it is mostly not by unit tests)}\label{how-this-plan-is-verified-and-why-it-is-mostly-not-by-unit-tests}
+
+This repo\textquotesingle s four test executables are pure-logic (\texttt{ui\_metrics\_test}, \texttt{ui\_icons\_test}, \texttt{ui\_text\_test}, \texttt{variants\_test}) and there is no visual test framework --- \texttt{CLAUDE.md} states GUI changes are validated by building and looking. A margin has no assertion that is not a screenshot.
+
+\textbf{One exception, Task 1.} Its top-pad derivation is real arithmetic with a
+stated property ("the two margins come out optically equal"), so it is
+extracted as a pure function and pinned in \texttt{ui\_metrics\_test} --- the same reason
+\texttt{ui\_icons.cc} is split from \texttt{ui\_icons\_draw.cc} and \texttt{variants.cpp} from
+\texttt{library.cpp}. No other task in this plan has arithmetic worth asserting; for
+those, the loop below IS the test.
+
+Each task\textquotesingle s verification is the same loop, and it is not optional:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{scripts/linux/build.sh} \AttributeTok{{-}{-}debug}
+\BuiltInTok{cd}\NormalTok{ build/linux\_debug/gui}
+\ExtensionTok{./matrix\_ui\_capture} \AttributeTok{{-}{-}out}\NormalTok{ /tmp/shots{-}1440 }\AttributeTok{{-}{-}frame}\NormalTok{ 2560x1440}
+\ExtensionTok{./matrix\_ui\_capture} \AttributeTok{{-}{-}out}\NormalTok{ /tmp/shots{-}1080 }\AttributeTok{{-}{-}frame}\NormalTok{ 1920x1080}
+\end{Highlighting}
+\end{Shaded}
+
+\textbf{Both resolutions, every time.} 1080 is where \texttt{metrics\_.scale\ ==\ 1.0} and a \texttt{space()} bug is invisible; 1440 is where it shows. Task 1\textquotesingle s defect survived this long precisely because nobody looked at 1440.
+
+\texttt{ui\_metrics\_test} must still pass after every task (it pins the scale math these edits lean on):
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{./build/linux\_debug/gui/ui\_metrics\_test} \KeywordTok{\&\&} \BuiltInTok{echo}\NormalTok{ OK}
+\end{Highlighting}
+\end{Shaded}
+
+\subsection{File Structure}\label{file-structure}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lll@{}}
+\toprule\noalign{}
+File & Change & Responsible for \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{gui/src/ui\_metrics.hh} & Modify & \texttt{gridTopPad()} --- the pure derivation (Task 1) \\
+\texttt{gui/src/ui\_metrics\_test.cc} & Modify & Asserts that derivation (Task 1) \\
+\texttt{gui/src/player\_view.hh} & Modify & Three new resolved-pad members (Task 1) \\
+\texttt{gui/src/player\_view.cc} & Modify & All six edits --- layout, draw, hit-test \\
+\texttt{docs/UI\_DESIGN\_SYSTEM.md} & Modify & §8.2/§8.4/§8.6 updated to match (Task 7) \\
+\texttt{framework/vk\_canvas/core/widgets.hh} + \texttt{.cc} & Modify, \textbf{optional} & \texttt{ScrollListStyle::rowStyle} (Task 8 only) \\
+\end{longtable}
+}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsubsection{Task 1: Unify the grid\textquotesingle s padding across layout, draw and hit-test}\label{task-1-unify-the-grids-padding-across-layout-draw-and-hit-test}
+
+\textbf{Files:}
+
+\begin{itemize}
+\tightlist
+\item
+  Modify: \texttt{gui/src/ui\_metrics.hh} (add \texttt{gridTopPad()})
+\item
+  Modify: \texttt{gui/src/ui\_metrics\_test.cc} (assert it)
+\item
+  Modify: \texttt{gui/src/player\_view.hh} (near \texttt{gridPadX\_}/\texttt{gridPadY\_}, \textasciitilde{}\texttt{:470})
+\item
+  Modify: \texttt{gui/src/player\_view.cc:1012}, \texttt{:1026-1027}, \texttt{:1897}, \texttt{:1920}, \texttt{:2488}, \texttt{:2492-2493}, \texttt{:2501-2502}
+\end{itemize}
+
+\textbf{Interfaces:}
+
+\begin{itemize}
+\tightlist
+\item
+  Consumes: \texttt{metrics\_.space()}, \texttt{gridCols\_}, \texttt{gridArtSize\_}, \texttt{gridTileSize\_}, \texttt{rcGrid\_} --- all already computed in \texttt{recalcLayout()}.
+\item
+  Produces: \texttt{inline\ int\ gridTopPad(int\ padXpx,\ int\ cellStepX,\ int\ artSize)} in \texttt{ui\_metrics.hh}; and \texttt{int\ gridPadXpx\_}, \texttt{int\ gridPadYpx\_}, \texttt{int\ gridStepX\_} --- resolved device pixels, written only by \texttt{recalcLayout()}, read by the grid draw block and \texttt{gridHitTest()}. Later tasks do not use them.
+\end{itemize}
+
+\textbf{The defect:} \texttt{gridPadX\_} (24) and \texttt{gridPadY\_} (16) are passed through \texttt{metrics\_.space()} when computing layout (\texttt{:1897}, \texttt{:1920}) but used \textbf{raw} when drawing (\texttt{:1012}, \texttt{:1026-1027}) and hit-testing (\texttt{:2488}, \texttt{:2492-2493}, \texttt{:2501-2502}). At 1440p the column width is reserved against \textasciitilde32 px while tiles are painted at 24 px, and the top margin stays at 16 unscaled pixels forever.
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 1: Add the three resolved members}
+\end{itemize}
+
+In \texttt{gui/src/player\_view.hh}, immediately after \texttt{int\ gridPadY\_\ =\ 16;}:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+    \CommentTok{// ── Resolved grid pads, in DEVICE pixels ────────────────────────────────}
+    \CommentTok{// gridPadX\_/gridPadY\_ above are AUTHORED values (at the 1080 reference).}
+    \CommentTok{// These three are what recalcLayout() resolves them to, and they are the}
+    \CommentTok{// ONLY thing the draw block and gridHitTest() are allowed to read.}
+    \CommentTok{//}
+    \CommentTok{// They exist because those two used the authored numbers raw while}
+    \CommentTok{// recalcLayout() passed the same numbers through space() — so at any}
+    \CommentTok{// height above 1080 the layout reserved one column width and the draw}
+    \CommentTok{// painted another, and the top margin never scaled at all.}
+    \DataTypeTok{int} \VariableTok{gridPadXpx\_} \OperatorTok{=} \DecValTok{24}\OperatorTok{;}
+    \DataTypeTok{int} \VariableTok{gridPadYpx\_} \OperatorTok{=} \DecValTok{16}\OperatorTok{;}
+    \DataTypeTok{int} \VariableTok{gridStepX\_}  \OperatorTok{=} \DecValTok{0}\OperatorTok{;}    \CommentTok{// cell stride incl. margins; was recomputed twice}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 2: Write the failing test for the derivation}
+\end{itemize}
+
+The top pad is derived arithmetic with a stated property, so it gets pinned.
+Append to \texttt{gui/src/ui\_metrics\_test.cc}, inside \texttt{main()}:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+    \CommentTok{// ── gridTopPad: the grid\textquotesingle{}s two margins are equal BY CONSTRUCTION ────────}
+    \CommentTok{// A tile is centered in its cell, so the visible left margin is the pad}
+    \CommentTok{// plus half the cell\textquotesingle{}s leftover slack. The top has no such slack, so the}
+    \CommentTok{// top pad must absorb it or the first row bleeds against the window edge}
+    \CommentTok{// while the sidebar beside it has air. That is the whole property.}
+    \OperatorTok{\{}
+        \CommentTok{// 32px pad, 354px cell stride, 314px art {-}\textgreater{} 20px slack per side.}
+        \OtherTok{assert}\OperatorTok{(}\NormalTok{gridTopPad}\OperatorTok{(}\DecValTok{32}\OperatorTok{,} \DecValTok{354}\OperatorTok{,} \DecValTok{314}\OperatorTok{)} \OperatorTok{==} \DecValTok{52}\OperatorTok{);}
+
+        \CommentTok{// No slack (art exactly fills the cell): the pads coincide.}
+        \OtherTok{assert}\OperatorTok{(}\NormalTok{gridTopPad}\OperatorTok{(}\DecValTok{32}\OperatorTok{,} \DecValTok{314}\OperatorTok{,} \DecValTok{314}\OperatorTok{)} \OperatorTok{==} \DecValTok{32}\OperatorTok{);}
+
+        \CommentTok{// Odd slack truncates like the integer cell math it mirrors, and}
+        \CommentTok{// never exceeds the visible left margin by rounding up.}
+        \OtherTok{assert}\OperatorTok{(}\NormalTok{gridTopPad}\OperatorTok{(}\DecValTok{32}\OperatorTok{,} \DecValTok{355}\OperatorTok{,} \DecValTok{314}\OperatorTok{)} \OperatorTok{==} \DecValTok{52}\OperatorTok{);}
+
+        \CommentTok{// Degenerate: a cell narrower than its art cannot push the row off}
+        \CommentTok{// the top of the page.}
+        \OtherTok{assert}\OperatorTok{(}\NormalTok{gridTopPad}\OperatorTok{(}\DecValTok{32}\OperatorTok{,} \DecValTok{300}\OperatorTok{,} \DecValTok{314}\OperatorTok{)} \OperatorTok{\textless{}=} \DecValTok{32}\OperatorTok{);}
+    \OperatorTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 3: Run it and watch it fail}
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{scripts/linux/build.sh} \AttributeTok{{-}{-}debug}
+\end{Highlighting}
+\end{Shaded}
+
+Expected: \textbf{compile error}, \texttt{gridTopPad} not declared. That is the failure.
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 4: Add the pure function}
+\end{itemize}
+
+In \texttt{gui/src/ui\_metrics.hh}, after the \texttt{UiMetrics} struct:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{// The album grid\textquotesingle{}s TOP pad, derived from its horizontal pad and the cell\textquotesingle{}s}
+\CommentTok{// own centering slack — never authored independently.}
+\CommentTok{//}
+\CommentTok{// It lives here, beside space()/stroke(), because it is the same kind of}
+\CommentTok{// thing: resolution{-}robust geometry derived from one place rather than}
+\CommentTok{// hand{-}tuned per screen. Pure and header{-}only so ui\_metrics\_test can assert}
+\CommentTok{// it without linking a Canvas (same reason ui\_icons.cc is split from}
+\CommentTok{// ui\_icons\_draw.cc).}
+\CommentTok{//}
+\CommentTok{// Clamped at 0 slack: a cell narrower than its art is degenerate, and a}
+\CommentTok{// negative pad would push the first row off the top of the page.}
+\KeywordTok{inline} \DataTypeTok{int}\NormalTok{ gridTopPad}\OperatorTok{(}\DataTypeTok{int}\NormalTok{ padXpx}\OperatorTok{,} \DataTypeTok{int}\NormalTok{ cellStepX}\OperatorTok{,} \DataTypeTok{int}\NormalTok{ artSize}\OperatorTok{)} \OperatorTok{\{}
+    \AttributeTok{const} \DataTypeTok{int}\NormalTok{ slack }\OperatorTok{=}\NormalTok{ cellStepX }\OperatorTok{{-}}\NormalTok{ artSize}\OperatorTok{;}
+    \ControlFlowTok{return}\NormalTok{ padXpx }\OperatorTok{+} \OperatorTok{(}\NormalTok{slack }\OperatorTok{\textgreater{}} \DecValTok{0} \OperatorTok{?}\NormalTok{ slack }\OperatorTok{/} \DecValTok{2} \OperatorTok{:} \DecValTok{0}\OperatorTok{);}
+\OperatorTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 5: Run the test and watch it pass}
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{scripts/linux/build.sh} \AttributeTok{{-}{-}debug}
+\ExtensionTok{./build/linux\_debug/gui/ui\_metrics\_test} \KeywordTok{\&\&} \BuiltInTok{echo}\NormalTok{ METRICS{-}OK}
+\end{Highlighting}
+\end{Shaded}
+
+Expected: \texttt{METRICS-OK}.
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 6: Resolve the pads in \texttt{recalcLayout()}}
+\end{itemize}
+
+In \texttt{gui/src/player\_view.cc}, replace line \texttt{:1897}:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+    \DataTypeTok{int}\NormalTok{ gridW }\OperatorTok{=} \VariableTok{rcGrid\_}\OperatorTok{.}\NormalTok{right }\OperatorTok{{-}} \VariableTok{rcGrid\_}\OperatorTok{.}\NormalTok{left }\OperatorTok{{-}} \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)}\VariableTok{metrics\_}\OperatorTok{.}\NormalTok{space}\OperatorTok{((}\DataTypeTok{float}\OperatorTok{)}\VariableTok{gridPadX\_}\OperatorTok{)} \OperatorTok{*} \DecValTok{2}\OperatorTok{;}
+\end{Highlighting}
+\end{Shaded}
+
+with:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+    \VariableTok{gridPadXpx\_} \OperatorTok{=} \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)}\VariableTok{metrics\_}\OperatorTok{.}\NormalTok{space}\OperatorTok{((}\DataTypeTok{float}\OperatorTok{)}\VariableTok{gridPadX\_}\OperatorTok{);}
+    \DataTypeTok{int}\NormalTok{ gridW }\OperatorTok{=} \VariableTok{rcGrid\_}\OperatorTok{.}\NormalTok{right }\OperatorTok{{-}} \VariableTok{rcGrid\_}\OperatorTok{.}\NormalTok{left }\OperatorTok{{-}} \VariableTok{gridPadXpx\_} \OperatorTok{*} \DecValTok{2}\OperatorTok{;}
+\end{Highlighting}
+\end{Shaded}
+
+Then, immediately after \texttt{gridTileSize\_\ =\ gridArtSize\_\ +\ artMargin;} (\texttt{:1909}), insert:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+    \CommentTok{// Cell stride, resolved once. The draw block and gridHitTest() both used}
+    \CommentTok{// to recompute this from raw pads and disagree with the line above.}
+    \VariableTok{gridStepX\_} \OperatorTok{=} \VariableTok{gridCols\_} \OperatorTok{\textgreater{}} \DecValTok{1} \OperatorTok{?}\NormalTok{ gridW }\OperatorTok{/} \VariableTok{gridCols\_} \OperatorTok{:} \VariableTok{gridTileSize\_}\OperatorTok{;}
+
+    \CommentTok{// Derived, not authored — see gridTopPad()\textquotesingle{}s comment in ui\_metrics.hh.}
+    \VariableTok{gridPadYpx\_} \OperatorTok{=}\NormalTok{ gridTopPad}\OperatorTok{(}\VariableTok{gridPadXpx\_}\OperatorTok{,} \VariableTok{gridStepX\_}\OperatorTok{,} \VariableTok{gridArtSize\_}\OperatorTok{);}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 7: Point the grid total height at the resolved pad}
+\end{itemize}
+
+Replace line \texttt{:1920}:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+    \VariableTok{gridTotalHeight\_} \OperatorTok{=}\NormalTok{ albumRows }\OperatorTok{*} \OperatorTok{(}\VariableTok{gridTileSize\_} \OperatorTok{+} \VariableTok{gridRowGap\_}\OperatorTok{)} \OperatorTok{+} \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)}\VariableTok{metrics\_}\OperatorTok{.}\NormalTok{space}\OperatorTok{((}\DataTypeTok{float}\OperatorTok{)}\VariableTok{gridPadY\_}\OperatorTok{);}
+\end{Highlighting}
+\end{Shaded}
+
+with:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+    \VariableTok{gridTotalHeight\_} \OperatorTok{=}\NormalTok{ albumRows }\OperatorTok{*} \OperatorTok{(}\VariableTok{gridTileSize\_} \OperatorTok{+} \VariableTok{gridRowGap\_}\OperatorTok{)} \OperatorTok{+} \VariableTok{gridPadYpx\_}\OperatorTok{;}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 8: Point the draw block at the resolved values}
+\end{itemize}
+
+Replace \texttt{:1012-1013}:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+            \DataTypeTok{int}\NormalTok{ tileSpaceW }\OperatorTok{=} \VariableTok{rcGrid\_}\OperatorTok{.}\NormalTok{right }\OperatorTok{{-}} \VariableTok{rcGrid\_}\OperatorTok{.}\NormalTok{left }\OperatorTok{{-}} \VariableTok{gridPadX\_} \OperatorTok{*} \DecValTok{2}\OperatorTok{;}
+            \DataTypeTok{int}\NormalTok{ tileStepX }\OperatorTok{=} \VariableTok{gridCols\_} \OperatorTok{\textgreater{}} \DecValTok{1} \OperatorTok{?}\NormalTok{ tileSpaceW }\OperatorTok{/} \VariableTok{gridCols\_} \OperatorTok{:} \VariableTok{gridTileSize\_}\OperatorTok{;}
+\end{Highlighting}
+\end{Shaded}
+
+with:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+            \DataTypeTok{int}\NormalTok{ tileStepX }\OperatorTok{=} \VariableTok{gridStepX\_}\OperatorTok{;}   \CommentTok{// resolved in recalcLayout()}
+\end{Highlighting}
+\end{Shaded}
+
+Then replace \texttt{:1026-1027}:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+                    \DataTypeTok{float}\NormalTok{ x }\OperatorTok{=} \OperatorTok{(}\DataTypeTok{float}\OperatorTok{)(}\VariableTok{rcGrid\_}\OperatorTok{.}\NormalTok{left }\OperatorTok{+} \VariableTok{gridPadX\_} \OperatorTok{+}\NormalTok{ col }\OperatorTok{*}\NormalTok{ tileStepX }\OperatorTok{+} \OperatorTok{(}\NormalTok{tileStepX }\OperatorTok{{-}} \VariableTok{gridArtSize\_}\OperatorTok{)} \OperatorTok{/} \DecValTok{2}\OperatorTok{);}
+                    \DataTypeTok{float}\NormalTok{ y }\OperatorTok{=} \OperatorTok{(}\DataTypeTok{float}\OperatorTok{)(}\VariableTok{rcGrid\_}\OperatorTok{.}\NormalTok{top }\OperatorTok{+} \VariableTok{gridPadY\_} \OperatorTok{+}\NormalTok{ row }\OperatorTok{*}\NormalTok{ tileStepY }\OperatorTok{{-}} \VariableTok{gridScrollY\_}\OperatorTok{);}
+\end{Highlighting}
+\end{Shaded}
+
+with:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+                    \DataTypeTok{float}\NormalTok{ x }\OperatorTok{=} \OperatorTok{(}\DataTypeTok{float}\OperatorTok{)(}\VariableTok{rcGrid\_}\OperatorTok{.}\NormalTok{left }\OperatorTok{+} \VariableTok{gridPadXpx\_} \OperatorTok{+}\NormalTok{ col }\OperatorTok{*}\NormalTok{ tileStepX }\OperatorTok{+} \OperatorTok{(}\NormalTok{tileStepX }\OperatorTok{{-}} \VariableTok{gridArtSize\_}\OperatorTok{)} \OperatorTok{/} \DecValTok{2}\OperatorTok{);}
+                    \DataTypeTok{float}\NormalTok{ y }\OperatorTok{=} \OperatorTok{(}\DataTypeTok{float}\OperatorTok{)(}\VariableTok{rcGrid\_}\OperatorTok{.}\NormalTok{top }\OperatorTok{+} \VariableTok{gridPadYpx\_} \OperatorTok{+}\NormalTok{ row }\OperatorTok{*}\NormalTok{ tileStepY }\OperatorTok{{-}} \VariableTok{gridScrollY\_}\OperatorTok{);}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 9: Point the hit-test at the same values}
+\end{itemize}
+
+Replace \texttt{:2487-2493}:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+    \DataTypeTok{int}\NormalTok{ gridW }\OperatorTok{=} \VariableTok{rcGrid\_}\OperatorTok{.}\NormalTok{right }\OperatorTok{{-}} \VariableTok{rcGrid\_}\OperatorTok{.}\NormalTok{left}\OperatorTok{;}
+    \DataTypeTok{int}\NormalTok{ tileSpaceW }\OperatorTok{=}\NormalTok{ gridW }\OperatorTok{{-}} \VariableTok{gridPadX\_} \OperatorTok{*} \DecValTok{2}\OperatorTok{;}
+    \DataTypeTok{int}\NormalTok{ tileStepX }\OperatorTok{=} \VariableTok{gridCols\_} \OperatorTok{\textgreater{}} \DecValTok{1} \OperatorTok{?}\NormalTok{ tileSpaceW }\OperatorTok{/} \VariableTok{gridCols\_} \OperatorTok{:} \VariableTok{gridTileSize\_}\OperatorTok{;}
+    \DataTypeTok{int}\NormalTok{ tileStepY }\OperatorTok{=} \VariableTok{gridTileSize\_} \OperatorTok{+} \VariableTok{gridRowGap\_}\OperatorTok{;}
+
+    \DataTypeTok{int}\NormalTok{ col }\OperatorTok{=} \OperatorTok{(}\NormalTok{x }\OperatorTok{{-}} \VariableTok{rcGrid\_}\OperatorTok{.}\NormalTok{left }\OperatorTok{{-}} \VariableTok{gridPadX\_}\OperatorTok{)} \OperatorTok{/}\NormalTok{ tileStepX}\OperatorTok{;}
+    \DataTypeTok{int}\NormalTok{ row }\OperatorTok{=} \OperatorTok{(}\NormalTok{y }\OperatorTok{{-}} \VariableTok{rcGrid\_}\OperatorTok{.}\NormalTok{top }\OperatorTok{{-}} \VariableTok{gridPadY\_} \OperatorTok{+} \VariableTok{gridScrollY\_}\OperatorTok{)} \OperatorTok{/}\NormalTok{ tileStepY}\OperatorTok{;}
+\end{Highlighting}
+\end{Shaded}
+
+with:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+    \DataTypeTok{int}\NormalTok{ tileStepX }\OperatorTok{=} \VariableTok{gridStepX\_}\OperatorTok{;}
+    \DataTypeTok{int}\NormalTok{ tileStepY }\OperatorTok{=} \VariableTok{gridTileSize\_} \OperatorTok{+} \VariableTok{gridRowGap\_}\OperatorTok{;}
+
+    \DataTypeTok{int}\NormalTok{ col }\OperatorTok{=} \OperatorTok{(}\NormalTok{x }\OperatorTok{{-}} \VariableTok{rcGrid\_}\OperatorTok{.}\NormalTok{left }\OperatorTok{{-}} \VariableTok{gridPadXpx\_}\OperatorTok{)} \OperatorTok{/}\NormalTok{ tileStepX}\OperatorTok{;}
+    \DataTypeTok{int}\NormalTok{ row }\OperatorTok{=} \OperatorTok{(}\NormalTok{y }\OperatorTok{{-}} \VariableTok{rcGrid\_}\OperatorTok{.}\NormalTok{top }\OperatorTok{{-}} \VariableTok{gridPadYpx\_} \OperatorTok{+} \VariableTok{gridScrollY\_}\OperatorTok{)} \OperatorTok{/}\NormalTok{ tileStepY}\OperatorTok{;}
+\end{Highlighting}
+\end{Shaded}
+
+Then replace \texttt{:2501-2502}:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+    \DataTypeTok{int}\NormalTok{ artX }\OperatorTok{=} \VariableTok{rcGrid\_}\OperatorTok{.}\NormalTok{left }\OperatorTok{+} \VariableTok{gridPadX\_} \OperatorTok{+}\NormalTok{ col }\OperatorTok{*}\NormalTok{ tileStepX }\OperatorTok{+} \OperatorTok{(}\NormalTok{tileStepX }\OperatorTok{{-}} \VariableTok{gridArtSize\_}\OperatorTok{)} \OperatorTok{/} \DecValTok{2}\OperatorTok{;}
+    \DataTypeTok{int}\NormalTok{ artY }\OperatorTok{=} \VariableTok{rcGrid\_}\OperatorTok{.}\NormalTok{top }\OperatorTok{+} \VariableTok{gridPadY\_} \OperatorTok{+}\NormalTok{ row }\OperatorTok{*}\NormalTok{ tileStepY }\OperatorTok{{-}} \VariableTok{gridScrollY\_}\OperatorTok{;}
+\end{Highlighting}
+\end{Shaded}
+
+with:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+    \DataTypeTok{int}\NormalTok{ artX }\OperatorTok{=} \VariableTok{rcGrid\_}\OperatorTok{.}\NormalTok{left }\OperatorTok{+} \VariableTok{gridPadXpx\_} \OperatorTok{+}\NormalTok{ col }\OperatorTok{*}\NormalTok{ tileStepX }\OperatorTok{+} \OperatorTok{(}\NormalTok{tileStepX }\OperatorTok{{-}} \VariableTok{gridArtSize\_}\OperatorTok{)} \OperatorTok{/} \DecValTok{2}\OperatorTok{;}
+    \DataTypeTok{int}\NormalTok{ artY }\OperatorTok{=} \VariableTok{rcGrid\_}\OperatorTok{.}\NormalTok{top }\OperatorTok{+} \VariableTok{gridPadYpx\_} \OperatorTok{+}\NormalTok{ row }\OperatorTok{*}\NormalTok{ tileStepY }\OperatorTok{{-}} \VariableTok{gridScrollY\_}\OperatorTok{;}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 10: Verify no raw use survives}
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{grep} \AttributeTok{{-}n} \StringTok{"gridPadX\_\textbackslash{}|gridPadY\_"}\NormalTok{ gui/src/player\_view.cc}
+\end{Highlighting}
+\end{Shaded}
+
+Expected: exactly two hits, both inside \texttt{recalcLayout()} (the \texttt{space()} call and the derivation). Any other hit is a site that was missed.
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 11: Build and capture both resolutions}
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{scripts/linux/build.sh} \AttributeTok{{-}{-}debug}
+\ExtensionTok{./build/linux\_debug/gui/ui\_metrics\_test} \KeywordTok{\&\&} \BuiltInTok{echo}\NormalTok{ METRICS{-}OK}
+\BuiltInTok{cd}\NormalTok{ build/linux\_debug/gui}
+\ExtensionTok{./matrix\_ui\_capture} \AttributeTok{{-}{-}out}\NormalTok{ /tmp/t1{-}1440 }\AttributeTok{{-}{-}frame}\NormalTok{ 2560x1440 }\AttributeTok{{-}{-}only}\NormalTok{ grid}
+\ExtensionTok{./matrix\_ui\_capture} \AttributeTok{{-}{-}out}\NormalTok{ /tmp/t1{-}1080 }\AttributeTok{{-}{-}frame}\NormalTok{ 1920x1080 }\AttributeTok{{-}{-}only}\NormalTok{ grid}
+\end{Highlighting}
+\end{Shaded}
+
+Look at \texttt{10-grid-albums.png} in both. Expected: the top margin above the first row now visually matches the left margin before the first column, at \textbf{both} sizes.
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 12: Verify hit-testing by hand --- this is the risk of the task}
+\end{itemize}
+
+Layout, draw and hit-test disagreed before this change; now they agree, which means every tile\textquotesingle s clickable box moved. A screenshot cannot catch a click landing one tile off.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{./build/linux\_debug/gui/matrix\_player}
+\end{Highlighting}
+\end{Shaded}
+
+Click the \textbf{first} tile of row 1, the \textbf{last} tile of row 1, and a tile in row 3. Each must open the album whose art you clicked. Then click the gap \emph{between} two tiles and the text block below a tile --- both must do nothing (only the artwork is a target).
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 13: Commit}
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{./git\_wrapper}\NormalTok{ commit }\StringTok{"Grid: one padding for layout, draw and hit{-}test; derive the top margin"}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsubsection{Task 2: Cap the track list\textquotesingle s width}\label{task-2-cap-the-track-lists-width}
+
+\textbf{Files:}
+
+\begin{itemize}
+\tightlist
+\item
+  Modify: \texttt{gui/src/player\_view.cc:1223}
+\end{itemize}
+
+\textbf{Interfaces:}
+
+\begin{itemize}
+\tightlist
+\item
+  Consumes: \texttt{metrics\_.space()}, \texttt{tp} (track panel Rect), \texttt{colX}.
+\item
+  Produces: nothing new. \texttt{colW} keeps its name and meaning; only its value is bounded.
+\end{itemize}
+
+\textbf{The defect:} \texttt{colW\ =\ tp.x\ +\ tp.w\ -\ pad\ -\ colX} takes the whole remaining window, so at 2560 px a track title sits \textasciitilde1045 px from its own duration.
+
+§8.4 already guarantees this is a one-line fix --- \emph{"One rectangle governs the row"}: \texttt{rowX}/\texttt{rowW} (\texttt{:1277-1278}) feed the hover fill, the playing bar, the disc-separator rules, the duration column and the hit-test rectangle, all derived from \texttt{colX}/\texttt{colW}.
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 1: Bound \texttt{colW}}
+\end{itemize}
+
+Replace \texttt{:1223}:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+            \DataTypeTok{float}\NormalTok{ colW }\OperatorTok{=}\NormalTok{ tp}\OperatorTok{.}\NormalTok{x }\OperatorTok{+}\NormalTok{ tp}\OperatorTok{.}\NormalTok{w }\OperatorTok{{-}}\NormalTok{ pad }\OperatorTok{{-}}\NormalTok{ colX}\OperatorTok{;}
+\end{Highlighting}
+\end{Shaded}
+
+with:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+            \CommentTok{// Capped, not "whatever is left". Unbounded, a 2560px window put a}
+            \CommentTok{// track title \textasciitilde{}1045px from its own duration and the eye had to}
+            \CommentTok{// cross the screen to pair them. The cap is a reading measure, so}
+            \CommentTok{// it scales like type rather than like the window: past it, extra}
+            \CommentTok{// width buys nothing and costs the pairing.}
+            \DataTypeTok{float}\NormalTok{ colW }\OperatorTok{=} \BuiltInTok{std::}\NormalTok{min}\OperatorTok{(}\NormalTok{tp}\OperatorTok{.}\NormalTok{x }\OperatorTok{+}\NormalTok{ tp}\OperatorTok{.}\NormalTok{w }\OperatorTok{{-}}\NormalTok{ pad }\OperatorTok{{-}}\NormalTok{ colX}\OperatorTok{,} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{space}\OperatorTok{(}\FloatTok{820.0}\BuiltInTok{f}\OperatorTok{));}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 2: Build and capture}
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{scripts/linux/build.sh} \AttributeTok{{-}{-}debug}
+\BuiltInTok{cd}\NormalTok{ build/linux\_debug/gui}
+\ExtensionTok{./matrix\_ui\_capture} \AttributeTok{{-}{-}out}\NormalTok{ /tmp/t2{-}1440 }\AttributeTok{{-}{-}frame}\NormalTok{ 2560x1440 }\AttributeTok{{-}{-}only}\NormalTok{ album{-}view}
+\ExtensionTok{./matrix\_ui\_capture} \AttributeTok{{-}{-}out}\NormalTok{ /tmp/t2{-}1080 }\AttributeTok{{-}{-}frame}\NormalTok{ 1920x1080 }\AttributeTok{{-}{-}only}\NormalTok{ album{-}view}
+\end{Highlighting}
+\end{Shaded}
+
+Look at \texttt{20-album-view.png}. Expected: title and duration read as one row.
+
+\textbf{The cap binds at both resolutions, and that is deliberate.} An earlier draft of
+this plan used \texttt{space(1180.0f)} and did nothing at all: the cap passes through
+\texttt{space()}, so it grows with the window exactly as fast as the content it was
+meant to bound, and both test resolutions are 16:9 --- in authored units their
+geometry is identical, \texttt{colW} resolving to \textasciitilde925 either way, well under 1180.
+A reading measure scaling with the type is right; the NUMBER has to sit below
+the uncapped width or the code is decoration. 820 is \textasciitilde11\% under it.
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 3: Verify the row rectangle followed}
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{./build/linux\_debug/gui/matrix\_player}
+\end{Highlighting}
+\end{Shaded}
+
+Open an album. Hover a track row: the grey pill must end where the duration column ends, not short of it or past it. Click a row near its \textbf{right} edge, just left of the duration --- it must still select. This confirms \texttt{rowX}/\texttt{rowW} and the hit-test moved together, as §8.4 promises.
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 4: Commit}
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{./git\_wrapper}\NormalTok{ commit }\StringTok{"Album view: cap the track list\textquotesingle{}s reading measure"}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsubsection{Task 3: Put the EQ panel\textquotesingle s primary button where the other three keep theirs}\label{task-3-put-the-eq-panels-primary-button-where-the-other-three-keep-theirs}
+
+\textbf{Files:}
+
+\begin{itemize}
+\tightlist
+\item
+  Modify: \texttt{gui/src/player\_view.cc:3845-3870}
+\end{itemize}
+
+\textbf{Interfaces:}
+
+\begin{itemize}
+\tightlist
+\item
+  Consumes: \texttt{content}, \texttt{pad}, \texttt{btnH}, \texttt{metrics\_.space()}.
+\item
+  Produces: nothing new. \texttt{eqBtnAssign\_}, \texttt{eqBtnPin\_}, \texttt{eqBtnRemove\_}, \texttt{eqBtnClear\_} keep their names and their existing click handlers.
+\end{itemize}
+
+\textbf{The defect:} three panels put the primary on the right (\texttt{content.right\ -\ pad\ -\ btnW}: Manage Folders \texttt{:3400}, Audio Settings \texttt{:3620}, Folder Picker \texttt{:3954}); EQ puts it at \texttt{btnAt(0)}, the far left. Mouse muscle memory is learned per-app, and a primary that changes sides between sibling pages cannot be learned.
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 1: Anchor the row from the right}
+\end{itemize}
+
+Replace the \texttt{btnAt} lambda and both branches at \texttt{:3845-3870}:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+    \DataTypeTok{float}\NormalTok{ btnW }\OperatorTok{=} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{space}\OperatorTok{(}\FloatTok{277.0}\BuiltInTok{f}\OperatorTok{);}
+    \DataTypeTok{float}\NormalTok{ gap  }\OperatorTok{=} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{space}\OperatorTok{(}\NormalTok{SP\_MD}\OperatorTok{);}
+    \DataTypeTok{int}\NormalTok{ by }\OperatorTok{=} \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)(}\NormalTok{content}\OperatorTok{.}\NormalTok{bottom }\OperatorTok{{-}} \OperatorTok{(}\NormalTok{btnH }\OperatorTok{+}\NormalTok{ pad}\OperatorTok{));}
+    \KeywordTok{auto}\NormalTok{ btnAt }\OperatorTok{=} \OperatorTok{[\&](}\DataTypeTok{int}\NormalTok{ slot}\OperatorTok{)} \OperatorTok{{-}\textgreater{}}\NormalTok{ LayoutRect }\OperatorTok{\{}
+        \DataTypeTok{float}\NormalTok{ x0 }\OperatorTok{=}\NormalTok{ content}\OperatorTok{.}\NormalTok{left }\OperatorTok{+}\NormalTok{ pad }\OperatorTok{+}\NormalTok{ slot }\OperatorTok{*} \OperatorTok{(}\NormalTok{btnW }\OperatorTok{+}\NormalTok{ gap}\OperatorTok{);}
+        \ControlFlowTok{return} \OperatorTok{\{} \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)}\NormalTok{x0}\OperatorTok{,}\NormalTok{ by}\OperatorTok{,} \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)(}\NormalTok{x0 }\OperatorTok{+}\NormalTok{ btnW}\OperatorTok{),} \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)(}\NormalTok{by }\OperatorTok{+}\NormalTok{ btnH}\OperatorTok{)} \OperatorTok{\};}
+    \OperatorTok{\};}
+\end{Highlighting}
+\end{Shaded}
+
+with:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+    \DataTypeTok{float}\NormalTok{ btnW }\OperatorTok{=} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{space}\OperatorTok{(}\FloatTok{277.0}\BuiltInTok{f}\OperatorTok{);}
+    \DataTypeTok{float}\NormalTok{ gap  }\OperatorTok{=} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{space}\OperatorTok{(}\NormalTok{SP\_MD}\OperatorTok{);}
+    \DataTypeTok{int}\NormalTok{ by }\OperatorTok{=} \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)(}\NormalTok{content}\OperatorTok{.}\NormalTok{bottom }\OperatorTok{{-}} \OperatorTok{(}\NormalTok{btnH }\OperatorTok{+}\NormalTok{ pad}\OperatorTok{));}
+    \CommentTok{// Slot 0 is the PRIMARY and sits hard right, matching Manage Folders,}
+    \CommentTok{// Audio Settings and the folder picker. Secondaries fill leftward. This}
+    \CommentTok{// panel used to lay out left{-}to{-}right, so it was the one page of four}
+    \CommentTok{// where the green button changed sides.}
+    \KeywordTok{auto}\NormalTok{ btnAt }\OperatorTok{=} \OperatorTok{[\&](}\DataTypeTok{int}\NormalTok{ slot}\OperatorTok{)} \OperatorTok{{-}\textgreater{}}\NormalTok{ LayoutRect }\OperatorTok{\{}
+        \DataTypeTok{float}\NormalTok{ x1 }\OperatorTok{=}\NormalTok{ content}\OperatorTok{.}\NormalTok{right }\OperatorTok{{-}}\NormalTok{ pad }\OperatorTok{{-}}\NormalTok{ slot }\OperatorTok{*} \OperatorTok{(}\NormalTok{btnW }\OperatorTok{+}\NormalTok{ gap}\OperatorTok{);}
+        \ControlFlowTok{return} \OperatorTok{\{} \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)(}\NormalTok{x1 }\OperatorTok{{-}}\NormalTok{ btnW}\OperatorTok{),}\NormalTok{ by}\OperatorTok{,} \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)}\NormalTok{x1}\OperatorTok{,} \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)(}\NormalTok{by }\OperatorTok{+}\NormalTok{ btnH}\OperatorTok{)} \OperatorTok{\};}
+    \OperatorTok{\};}
+\end{Highlighting}
+\end{Shaded}
+
+Both existing branches (\texttt{eqShowMine\_} true/false) keep their \texttt{btnAt(0)}/\texttt{btnAt(1)}/\texttt{btnAt(2)} calls and their \texttt{drawButton} calls \textbf{unchanged} --- slot 0 is still the primary, it simply resolves to the right edge now.
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 2: Build and capture both EQ tabs}
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{scripts/linux/build.sh} \AttributeTok{{-}{-}debug}
+\BuiltInTok{cd}\NormalTok{ build/linux\_debug/gui}
+\ExtensionTok{./matrix\_ui\_capture} \AttributeTok{{-}{-}out}\NormalTok{ /tmp/t3 }\AttributeTok{{-}{-}frame}\NormalTok{ 2560x1440 }\AttributeTok{{-}{-}only}\NormalTok{ eq}
+\end{Highlighting}
+\end{Shaded}
+
+Look at \texttt{33-eq-settings.png} (My Headphones: Select / Pin / Remove) and \texttt{34-eq-all-profiles.png} (All Profiles: Assign to Device / Clear). Expected in both: the green button is the rightmost, secondaries to its left, and the row does not run off either edge.
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 3: Verify the clicks still land}
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{./build/linux\_debug/gui/matrix\_player}
+\end{Highlighting}
+\end{Shaded}
+
+Settings → EQ / AutoEQ Profiles. Click \textbf{Pin} and confirm the row\textquotesingle s \texttt{pinned} marker toggles. Switch to All Profiles, select a row, click \textbf{Clear}. The handlers hit-test the same rects the draw wrote, so this should pass --- but a slot the draw assigns and the handler does not read is exactly the failure this step catches.
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 4: Commit}
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{./git\_wrapper}\NormalTok{ commit }\StringTok{"EQ panel: primary button on the right, matching the other three panels"}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsubsection{Task 4: Stop the panel button rows from stranding themselves}\label{task-4-stop-the-panel-button-rows-from-stranding-themselves}
+
+\textbf{Files:}
+
+\begin{itemize}
+\tightlist
+\item
+  Modify: \texttt{gui/src/player\_view.cc:3398} (Manage Folders), \texttt{:3619} (Audio Settings), \texttt{:3847} (EQ), \texttt{:3952} (Folder Picker)
+\end{itemize}
+
+\textbf{Interfaces:}
+
+\begin{itemize}
+\tightlist
+\item
+  Consumes: \texttt{content}, \texttt{pad}, \texttt{btnH}, and each panel\textquotesingle s content extent.
+\item
+  Produces: \texttt{PlayerWindow::panelButtonRowY(const\ LayoutRect\&\ content,\ float\ contentBottomPx,\ float\ btnH,\ float\ pad)\ const} --- a private helper, declared in \texttt{player\_view.hh}, used by all four panels.
+\end{itemize}
+
+\textbf{The defect:} all four anchor to \texttt{content.bottom\ -\ (btnH\ +\ pad)}. With one folder in the list that leaves \textasciitilde900 px between the content and the controls that act on it.
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 1: Declare the helper}
+\end{itemize}
+
+In \texttt{gui/src/player\_view.hh}, in the private section near the other panel helpers:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+    \CommentTok{// Where a settings panel\textquotesingle{}s button row sits. Anchored to the BOTTOM of the}
+    \CommentTok{// page once the content is tall enough to reach it, and tucked just below}
+    \CommentTok{// the content when it is not — a Done button 900px under a one{-}row list}
+    \CommentTok{// reads as belonging to the window rather than to the list. One helper so}
+    \CommentTok{// the four panels cannot drift apart again.}
+    \DataTypeTok{int}\NormalTok{ panelButtonRowY}\OperatorTok{(}\AttributeTok{const}\NormalTok{ LayoutRect}\OperatorTok{\&}\NormalTok{ content}\OperatorTok{,} \DataTypeTok{float}\NormalTok{ contentBottomPx}\OperatorTok{,}
+                        \DataTypeTok{float}\NormalTok{ btnH}\OperatorTok{,} \DataTypeTok{float}\NormalTok{ pad}\OperatorTok{)} \AttributeTok{const}\OperatorTok{;}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 2: Define it}
+\end{itemize}
+
+In \texttt{gui/src/player\_view.cc}, immediately before \texttt{drawManageFolders}:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\DataTypeTok{int}\NormalTok{ PlayerWindow}\OperatorTok{::}\NormalTok{panelButtonRowY}\OperatorTok{(}\AttributeTok{const}\NormalTok{ LayoutRect}\OperatorTok{\&}\NormalTok{ content}\OperatorTok{,} \DataTypeTok{float}\NormalTok{ contentBottomPx}\OperatorTok{,}
+                                  \DataTypeTok{float}\NormalTok{ btnH}\OperatorTok{,} \DataTypeTok{float}\NormalTok{ pad}\OperatorTok{)} \AttributeTok{const} \OperatorTok{\{}
+    \AttributeTok{const} \DataTypeTok{int}\NormalTok{ floorY  }\OperatorTok{=} \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)(}\NormalTok{content}\OperatorTok{.}\NormalTok{bottom }\OperatorTok{{-}} \OperatorTok{(}\NormalTok{btnH }\OperatorTok{+}\NormalTok{ pad}\OperatorTok{));}
+    \AttributeTok{const} \DataTypeTok{int}\NormalTok{ huggedY }\OperatorTok{=} \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)(}\NormalTok{contentBottomPx }\OperatorTok{+}\NormalTok{ pad}\OperatorTok{);}
+    \ControlFlowTok{return} \BuiltInTok{std::}\NormalTok{min}\OperatorTok{(}\NormalTok{floorY}\OperatorTok{,}\NormalTok{ huggedY}\OperatorTok{);}
+\OperatorTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 3: Use it in Manage Folders}
+\end{itemize}
+
+Replace \texttt{:3398}:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+    \DataTypeTok{int}\NormalTok{ by }\OperatorTok{=} \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)(}\NormalTok{content}\OperatorTok{.}\NormalTok{bottom }\OperatorTok{{-}} \OperatorTok{(}\NormalTok{btnH }\OperatorTok{+}\NormalTok{ pad}\OperatorTok{));}
+\end{Highlighting}
+\end{Shaded}
+
+with:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+    \DataTypeTok{int}\NormalTok{ by }\OperatorTok{=}\NormalTok{ panelButtonRowY}\OperatorTok{(}\NormalTok{content}\OperatorTok{,} \OperatorTok{(}\DataTypeTok{float}\OperatorTok{)}\NormalTok{listArea}\OperatorTok{.}\NormalTok{top }\OperatorTok{+} \OperatorTok{(}\DataTypeTok{float}\OperatorTok{)}\VariableTok{mfRoots\_}\OperatorTok{.}\NormalTok{size}\OperatorTok{()} \OperatorTok{*}\NormalTok{ kPanelRowH}\OperatorTok{,}
+\NormalTok{                             btnH}\OperatorTok{,}\NormalTok{ pad}\OperatorTok{);}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 4: Use it in the Folder Picker}
+\end{itemize}
+
+Replace \texttt{:3952}:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+    \DataTypeTok{int}\NormalTok{ by }\OperatorTok{=} \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)(}\NormalTok{content}\OperatorTok{.}\NormalTok{bottom }\OperatorTok{{-}} \OperatorTok{(}\NormalTok{btnH }\OperatorTok{+}\NormalTok{ pad}\OperatorTok{));}
+\end{Highlighting}
+\end{Shaded}
+
+with:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+    \DataTypeTok{int}\NormalTok{ by }\OperatorTok{=}\NormalTok{ panelButtonRowY}\OperatorTok{(}\NormalTok{content}\OperatorTok{,} \OperatorTok{(}\DataTypeTok{float}\OperatorTok{)}\NormalTok{listArea}\OperatorTok{.}\NormalTok{top }\OperatorTok{+} \OperatorTok{(}\DataTypeTok{float}\OperatorTok{)}\NormalTok{labels}\OperatorTok{.}\NormalTok{size}\OperatorTok{()} \OperatorTok{*}\NormalTok{ kPanelRowH}\OperatorTok{,}
+\NormalTok{                             btnH}\OperatorTok{,}\NormalTok{ pad}\OperatorTok{);}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 5: Use it in the EQ panel}
+\end{itemize}
+
+Replace \texttt{:3847}:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+    \DataTypeTok{int}\NormalTok{ by }\OperatorTok{=} \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)(}\NormalTok{content}\OperatorTok{.}\NormalTok{bottom }\OperatorTok{{-}} \OperatorTok{(}\NormalTok{btnH }\OperatorTok{+}\NormalTok{ pad}\OperatorTok{));}
+\end{Highlighting}
+\end{Shaded}
+
+with:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+    \DataTypeTok{int}\NormalTok{ by }\OperatorTok{=}\NormalTok{ panelButtonRowY}\OperatorTok{(}\NormalTok{content}\OperatorTok{,} \OperatorTok{(}\DataTypeTok{float}\OperatorTok{)}\VariableTok{eqListArea\_}\OperatorTok{.}\NormalTok{top }\OperatorTok{+} \OperatorTok{(}\DataTypeTok{float}\OperatorTok{)}\VariableTok{eqListRows\_}\OperatorTok{.}\NormalTok{size}\OperatorTok{()} \OperatorTok{*}\NormalTok{ kPanelRowH}\OperatorTok{,}
+\NormalTok{                             btnH}\OperatorTok{,}\NormalTok{ pad}\OperatorTok{);}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 6: Use it in Audio Settings}
+\end{itemize}
+
+Audio Settings has no list variable to measure --- its content is a radio group plus a device list, and \texttt{y} already tracks the running bottom as it draws. Replace \texttt{:3619}:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+    \DataTypeTok{int}\NormalTok{ by }\OperatorTok{=} \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)(}\NormalTok{content}\OperatorTok{.}\NormalTok{bottom }\OperatorTok{{-}} \OperatorTok{(}\NormalTok{btnH }\OperatorTok{+}\NormalTok{ pad}\OperatorTok{));}
+\end{Highlighting}
+\end{Shaded}
+
+with:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+    \DataTypeTok{int}\NormalTok{ by }\OperatorTok{=}\NormalTok{ panelButtonRowY}\OperatorTok{(}\NormalTok{content}\OperatorTok{,}\NormalTok{ y}\OperatorTok{,}\NormalTok{ btnH}\OperatorTok{,}\NormalTok{ pad}\OperatorTok{);}
+\end{Highlighting}
+\end{Shaded}
+
+Confirm before building that \texttt{y} is in scope at that line and holds the bottom of the last drawn block (\texttt{grep\ -n\ "y\ +=\ listH"\ gui/src/player\_view.cc}). If it is not, use \texttt{content.bottom} for this panel only and note it --- Audio Settings\textquotesingle{} content nearly fills the page anyway, so it is the panel this task helps least.
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 7: Build and capture all four panels}
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{scripts/linux/build.sh} \AttributeTok{{-}{-}debug}
+\BuiltInTok{cd}\NormalTok{ build/linux\_debug/gui}
+\ExtensionTok{./matrix\_ui\_capture} \AttributeTok{{-}{-}out}\NormalTok{ /tmp/t4 }\AttributeTok{{-}{-}frame}\NormalTok{ 2560x1440}
+\end{Highlighting}
+\end{Shaded}
+
+Look at \texttt{31-manage-folders.png}, \texttt{32-audio-settings.png}, \texttt{33-eq-settings.png}, \texttt{35-folder-picker.png}. Expected: with a short list, the buttons sit just under it. Expected in \texttt{34-eq-all-profiles.png}: the list is long (8600 profiles), so the row stays pinned to the bottom exactly as before --- \textbf{if that shot changed, the helper is wrong.}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 8: Verify the buttons still respond where they moved to}
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{./build/linux\_debug/gui/matrix\_player}
+\end{Highlighting}
+\end{Shaded}
+
+Settings → Manage Music Folders. Click \textbf{Done} at its new position; the panel must close.
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 9: Commit}
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{./git\_wrapper}\NormalTok{ commit }\StringTok{"Settings panels: button row hugs short content instead of stranding at the page bottom"}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsubsection{Task 5: Give the transport\textquotesingle s right cluster its own margin}\label{task-5-give-the-transports-right-cluster-its-own-margin}
+
+\textbf{Files:}
+
+\begin{itemize}
+\tightlist
+\item
+  Modify: \texttt{gui/src/player\_view.cc:1712}
+\end{itemize}
+
+\textbf{Interfaces:}
+
+\begin{itemize}
+\tightlist
+\item
+  Consumes: \texttt{t} (transport Rect), \texttt{metrics\_.space()}.
+\item
+  Produces: nothing new. \texttt{rightEdge} keeps its name; \texttt{rcDspBadge\_} continues to derive from it.
+\end{itemize}
+
+\textbf{The defect:} \texttt{rightEdge\ =\ t.x\ +\ t.w\ -\ metrics\_.space(16.0f)} while the gap \emph{inside} the cluster is \texttt{metrics\_.space(24.0f)} (\texttt{:1762}). The cluster is held closer to the window edge than its own two parts are held apart, so \texttt{0:00\ /\ 0:00\ \ BITPERFECT} reads as one run of text rather than as a reading and a state.
+
+Note: the clock uses \texttt{metrics\_.text.secondary} and the badge \texttt{metrics\_.text.caption}, which are \textbf{the same size on purpose} (\texttt{ui\_metrics.hh} --- they are separated by the color ladder and by style, not by size). Do not "fix" that; it is the design.
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 1: Widen the outer margin past the inner gap}
+\end{itemize}
+
+Replace \texttt{:1712}:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+            \DataTypeTok{float}\NormalTok{ rightEdge }\OperatorTok{=}\NormalTok{ t}\OperatorTok{.}\NormalTok{x }\OperatorTok{+}\NormalTok{ t}\OperatorTok{.}\NormalTok{w }\OperatorTok{{-}} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{space}\OperatorTok{(}\FloatTok{16.0}\BuiltInTok{f}\OperatorTok{);}
+\end{Highlighting}
+\end{Shaded}
+
+with:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+            \CommentTok{// The outer margin must exceed the gap INSIDE the cluster}
+            \CommentTok{// (space(24) between clock and badge, below), or the reading and}
+            \CommentTok{// the state read as one string pushed against the window edge.}
+            \DataTypeTok{float}\NormalTok{ rightEdge }\OperatorTok{=}\NormalTok{ t}\OperatorTok{.}\NormalTok{x }\OperatorTok{+}\NormalTok{ t}\OperatorTok{.}\NormalTok{w }\OperatorTok{{-}} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{space}\OperatorTok{(}\NormalTok{SP\_LG}\OperatorTok{);}
+\end{Highlighting}
+\end{Shaded}
+
+\texttt{SP\_LG} is 32, comfortably past the 24 inner gap.
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 2: Build and capture}
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{scripts/linux/build.sh} \AttributeTok{{-}{-}debug}
+\BuiltInTok{cd}\NormalTok{ build/linux\_debug/gui}
+\ExtensionTok{./matrix\_ui\_capture} \AttributeTok{{-}{-}out}\NormalTok{ /tmp/t5{-}1440 }\AttributeTok{{-}{-}frame}\NormalTok{ 2560x1440 }\AttributeTok{{-}{-}only}\NormalTok{ grid{-}albums}
+\ExtensionTok{./matrix\_ui\_capture} \AttributeTok{{-}{-}out}\NormalTok{ /tmp/t5{-}1080 }\AttributeTok{{-}{-}frame}\NormalTok{ 1920x1080 }\AttributeTok{{-}{-}only}\NormalTok{ grid{-}albums}
+\end{Highlighting}
+\end{Shaded}
+
+Look at the bottom-right of \texttt{10-grid-albums.png}. Expected: \texttt{BITPERFECT} no longer touches the window edge, and the clock reads as a separate group.
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 3: Verify the badge\textquotesingle s hover rect moved with it}
+\end{itemize}
+
+\texttt{rcDspBadge\_} (\texttt{:1717-1718}) is not decoration --- it is the hit rect for the expanded signal-path readout, and it derives from \texttt{rightEdge}, so it should have followed automatically. Confirm it did:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{./build/linux\_debug/gui/matrix\_player}
+\end{Highlighting}
+\end{Shaded}
+
+Hover the \texttt{BITPERFECT} badge. The compact tag must swap for the full \texttt{source\ »\ DSP\ »\ backend} readout, and swap back on leaving. If the readout only appears when hovering slightly left of the badge, the rect did not follow.
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 4: Commit}
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{./git\_wrapper}\NormalTok{ commit }\StringTok{"Transport: outer margin exceeds the cluster\textquotesingle{}s own gap"}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsubsection{Task 6: Machine text in Mono, human text in serif}\label{task-6-machine-text-in-mono-human-text-in-serif}
+
+\textbf{Files:}
+
+\begin{itemize}
+\tightlist
+\item
+  Modify: \texttt{gui/src/player\_view.cc:3750} (EQ device key), \texttt{:3926-3927} (folder picker\textquotesingle s current path)
+\end{itemize}
+
+\textbf{Interfaces:}
+
+\begin{itemize}
+\tightlist
+\item
+  Consumes: \texttt{FontStyle::Math} --- the Mono slot, already baked into the atlas and already used for track numbers, durations and the transport clock.
+\item
+  Produces: nothing new.
+\end{itemize}
+
+\textbf{Why this is safe:} Mono\textquotesingle s legibility floor is \textbf{9.14 px} against the Regular serif\textquotesingle s \textbf{18.29 px} (the binding constraint for \texttt{kMinReadableTextSizePx}). Text moving to Mono moves onto the face with the most headroom of the four. \textbf{No size changes} --- style only.
+
+\textbf{Scope note:} this task reaches only the two strings drawn directly. The folder \emph{rows} in Manage Folders and the Folder Picker go through \texttt{widgets::drawScrollList}, whose \texttt{ScrollListStyle} has no font-style field (\texttt{framework/vk\_canvas/core/widgets.hh:178-190}). Those are Task 8, which is optional and touches the submodule.
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 1: The EQ device identifier}
+\end{itemize}
+
+Replace \texttt{:3750}:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{    canvas}\OperatorTok{.}\NormalTok{textStyled}\OperatorTok{(}\StringTok{"Device: "} \OperatorTok{+} \VariableTok{eqDeviceKey\_}\OperatorTok{,}\NormalTok{ c}\OperatorTok{.}\NormalTok{x }\OperatorTok{+}\NormalTok{ pad}\OperatorTok{,}\NormalTok{ y}\OperatorTok{,} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{text}\OperatorTok{.}\NormalTok{secondary}\OperatorTok{,}\NormalTok{ toColor}\OperatorTok{(}\NormalTok{CLR\_TEXT\_DIM}\OperatorTok{),}\NormalTok{ FontStyle}\OperatorTok{::}\NormalTok{Roman}\OperatorTok{);}
+\end{Highlighting}
+\end{Shaded}
+
+with:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+    \CommentTok{// Mono, because "32BB:0004" is an identifier, not a name. The family}
+    \CommentTok{// already carries a face that says so, and it is the one with the most}
+    \CommentTok{// legibility headroom (9.14px floor vs the serif\textquotesingle{}s 18.29px). Headphone}
+    \CommentTok{// and album names stay serif — the rule is about what the string IS.}
+\NormalTok{    canvas}\OperatorTok{.}\NormalTok{textStyled}\OperatorTok{(}\StringTok{"Device: "} \OperatorTok{+} \VariableTok{eqDeviceKey\_}\OperatorTok{,}\NormalTok{ c}\OperatorTok{.}\NormalTok{x }\OperatorTok{+}\NormalTok{ pad}\OperatorTok{,}\NormalTok{ y}\OperatorTok{,} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{text}\OperatorTok{.}\NormalTok{secondary}\OperatorTok{,}\NormalTok{ toColor}\OperatorTok{(}\NormalTok{CLR\_TEXT\_DIM}\OperatorTok{),}\NormalTok{ FontStyle}\OperatorTok{::}\NormalTok{Math}\OperatorTok{);}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 2: The folder picker\textquotesingle s current path}
+\end{itemize}
+
+Replace \texttt{:3926-3927}:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{    canvas}\OperatorTok{.}\NormalTok{textStyled}\OperatorTok{(}\NormalTok{truncateToWidth}\OperatorTok{(}\NormalTok{canvas}\OperatorTok{,} \VariableTok{fpCurrentDir\_}\OperatorTok{,}\NormalTok{ c}\OperatorTok{.}\NormalTok{w }\OperatorTok{{-}} \FloatTok{2.0}\BuiltInTok{f} \OperatorTok{*}\NormalTok{ pad}\OperatorTok{,} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{text}\OperatorTok{.}\NormalTok{secondary}\OperatorTok{,}\NormalTok{ FontStyle}\OperatorTok{::}\NormalTok{Roman}\OperatorTok{),}
+\NormalTok{                      c}\OperatorTok{.}\NormalTok{x }\OperatorTok{+}\NormalTok{ pad}\OperatorTok{,}\NormalTok{ c}\OperatorTok{.}\NormalTok{y }\OperatorTok{+}\NormalTok{ pad}\OperatorTok{,} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{text}\OperatorTok{.}\NormalTok{secondary}\OperatorTok{,}\NormalTok{ toColor}\OperatorTok{(}\NormalTok{CLR\_TEXT\_DIM}\OperatorTok{),}\NormalTok{ FontStyle}\OperatorTok{::}\NormalTok{Roman}\OperatorTok{);}
+\end{Highlighting}
+\end{Shaded}
+
+with:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+    \CommentTok{// A filesystem path is machine text (see the EQ device line) — and the}
+    \CommentTok{// measure passed to truncateToWidth must use the SAME style it is drawn}
+    \CommentTok{// in, or the ellipsis lands at the wrong character.}
+\NormalTok{    canvas}\OperatorTok{.}\NormalTok{textStyled}\OperatorTok{(}\NormalTok{truncateToWidth}\OperatorTok{(}\NormalTok{canvas}\OperatorTok{,} \VariableTok{fpCurrentDir\_}\OperatorTok{,}\NormalTok{ c}\OperatorTok{.}\NormalTok{w }\OperatorTok{{-}} \FloatTok{2.0}\BuiltInTok{f} \OperatorTok{*}\NormalTok{ pad}\OperatorTok{,} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{text}\OperatorTok{.}\NormalTok{secondary}\OperatorTok{,}\NormalTok{ FontStyle}\OperatorTok{::}\NormalTok{Math}\OperatorTok{),}
+\NormalTok{                      c}\OperatorTok{.}\NormalTok{x }\OperatorTok{+}\NormalTok{ pad}\OperatorTok{,}\NormalTok{ c}\OperatorTok{.}\NormalTok{y }\OperatorTok{+}\NormalTok{ pad}\OperatorTok{,} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{text}\OperatorTok{.}\NormalTok{secondary}\OperatorTok{,}\NormalTok{ toColor}\OperatorTok{(}\NormalTok{CLR\_TEXT\_DIM}\OperatorTok{),}\NormalTok{ FontStyle}\OperatorTok{::}\NormalTok{Math}\OperatorTok{);}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 3: Build and capture}
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{scripts/linux/build.sh} \AttributeTok{{-}{-}debug}
+\BuiltInTok{cd}\NormalTok{ build/linux\_debug/gui}
+\ExtensionTok{./matrix\_ui\_capture} \AttributeTok{{-}{-}out}\NormalTok{ /tmp/t6 }\AttributeTok{{-}{-}frame}\NormalTok{ 2560x1440 }\AttributeTok{{-}{-}only}\NormalTok{ 3}
+\end{Highlighting}
+\end{Shaded}
+
+Look at \texttt{33-eq-settings.png} (\texttt{Device:\ 32BB:0004} now monospaced) and \texttt{35-folder-picker.png} (\texttt{/home/nava} now monospaced, its subfolder rows still serif --- that difference is expected until Task 8).
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 4: Verify against a long path}
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{./build/linux\_debug/gui/matrix\_player}
+\end{Highlighting}
+\end{Shaded}
+
+Settings → Add Music Folder, then navigate several levels deep until the path is long enough to ellipsize. The truncation must land inside the visible box, not overflow it --- this is what Step 2\textquotesingle s matched-style \texttt{truncateToWidth} guarantees, and a mismatched measure shows up only here.
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 5: Commit}
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{./git\_wrapper}\NormalTok{ commit }\StringTok{"Panels: filesystem paths and device identifiers set in Mono"}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsubsection{Task 7: Update the design system to match}\label{task-7-update-the-design-system-to-match}
+
+\textbf{Files:}
+
+\begin{itemize}
+\tightlist
+\item
+  Modify: \texttt{docs/UI\_DESIGN\_SYSTEM.md} §8.2, §8.4, §8.6
+\end{itemize}
+
+\texttt{UI\_DESIGN\_SYSTEM.md} is described in \texttt{CLAUDE.md} as the single source of truth, meant to be updated alongside the code rather than left to drift. Six changes just landed that it does not describe.
+
+\begin{itemize}
+\item[$\square$]
+  \textbf{Step 1: §8.2 (album grid)} --- add that the grid\textquotesingle s horizontal pad is authored and the vertical pad is \emph{derived} from it plus the cell\textquotesingle s centering slack, so the two margins are optically equal by construction, and that layout, drawing and hit-testing all read the resolved \texttt{gridPadXpx\_}/\texttt{gridPadYpx\_}/\texttt{gridStepX\_}.
+\item[$\square$]
+  \textbf{Step 2: §8.4 (track panel)} --- add that the track list has a capped reading measure, and that the cap propagates through \texttt{rowX}/\texttt{rowW} to the hover fill, the playing bar, the separators and the hit-test, which the section already documents as one rectangle.
+\item[$\square$]
+  \textbf{Step 3: §8.6 (settings)} --- add two rules: the primary button is right-anchored in all four panels, and the button row hugs short content instead of pinning to the page bottom. Add the typography rule: machine text (paths, device identifiers) is Mono, names stay serif.
+\item[$\square$]
+  \textbf{Step 4: Commit}
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{./git\_wrapper}\NormalTok{ commit }\StringTok{"Design system: document the margins and typography pass"}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsubsection{Task 8 (OPTIONAL --- touches the vk\_canvas submodule): row text style}\label{task-8-optional--touches-the-vk_canvas-submodule-row-text-style}
+
+\textbf{Files:}
+
+\begin{itemize}
+\tightlist
+\item
+  Modify: \texttt{framework/vk\_canvas/core/widgets.hh:178-190}, \texttt{framework/vk\_canvas/core/widgets.cc} (\texttt{drawScrollList})
+\item
+  Modify: \texttt{gui/src/player\_view.cc:136-148} (\texttt{matrixListStyle}), \texttt{:3389}, \texttt{:3943}
+\end{itemize}
+
+\textbf{Do not start this task without asking.} \texttt{framework/vk\_canvas} is an independently developed submodule with its own \texttt{CLAUDE.md}; changing it is a decision about that library\textquotesingle s API, not about this app. It is written up here so the option is concrete, not so it gets done by default.
+
+\textbf{Why it exists:} Task 6 could not reach the folder \emph{rows} in Manage Folders and the Folder Picker, because \texttt{drawScrollList} gives its caller no say over row font style. So a path header is Mono while the paths under it are serif --- visibly half-finished.
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 1: Add the field}
+\end{itemize}
+
+In \texttt{framework/vk\_canvas/core/widgets.hh}, inside \texttt{struct\ ScrollListStyle}, after \texttt{bool\ fitWidth\ =\ false;}:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{  FontStyle rowStyle }\OperatorTok{=}\NormalTok{ FontStyle}\OperatorTok{::}\NormalTok{Roman}\OperatorTok{;}  \CommentTok{// row text face; Roman keeps every existing caller identical}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{itemize}
+\item[$\square$]
+  \textbf{Step 2: Honor it in \texttt{drawScrollList}} --- pass \texttt{style.rowStyle} to the text draw and to whatever measurement \texttt{TextFit} performs. Both must use the same style or the fit will be computed against a face the row is not drawn in.
+\item[$\square$]
+  \textbf{Step 3: Opt in from the two path lists only.} \texttt{matrixListStyle()} must keep its serif default (the EQ profile list and the audio device list carry \emph{names}). Add a second, narrow style function in \texttt{player\_view.cc}:
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{// Same list styling, Mono rows — for lists whose rows are filesystem paths.}
+\AttributeTok{static}\NormalTok{ widgets}\OperatorTok{::}\NormalTok{ScrollListStyle matrixPathListStyle}\OperatorTok{()} \OperatorTok{\{}
+\NormalTok{    widgets}\OperatorTok{::}\NormalTok{ScrollListStyle s }\OperatorTok{=}\NormalTok{ matrixListStyle}\OperatorTok{();}
+\NormalTok{    s}\OperatorTok{.}\NormalTok{rowStyle }\OperatorTok{=}\NormalTok{ FontStyle}\OperatorTok{::}\NormalTok{Math}\OperatorTok{;}
+    \ControlFlowTok{return}\NormalTok{ s}\OperatorTok{;}
+\OperatorTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+and pass it at \texttt{:3389} (Manage Folders) and \texttt{:3943} (Folder Picker) in place of \texttt{matrixListStyle()}.
+
+\begin{itemize}
+\item[$\square$]
+  \textbf{Step 4: Verify no other consumer changed.} The default is \texttt{Roman}, so every existing call site keeps its current rendering. Confirm the EQ profile list and the audio device list are still serif in \texttt{/tmp/t8/33-eq-settings.png} and \texttt{32-audio-settings.png}.
+\item[$\square$]
+  \textbf{Step 5: Commit --- submodule first}
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{./git\_wrapper}\NormalTok{ commit }\StringTok{"ScrollListStyle: caller{-}selectable row font style"}
+\ExtensionTok{./git\_wrapper}\NormalTok{ push    }\CommentTok{\# pushes the submodule before the parent}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{Self-review}\label{self-review}
+
+\textbf{Spec coverage:} A1→Task 1, A2→Task 2, A3→Task 3, A4→Task 4, A5→Task 5, B1→Task 6 (+ Task 8 for the part the framework blocks). The spec\textquotesingle s verification section → the loop at the top plus per-task steps. The spec\textquotesingle s "Deferred" list is intentionally not implemented.
+
+\textbf{Corrections made against the spec while writing this plan:}
+
+\begin{itemize}
+\tightlist
+\item
+  A5 in the spec said the clock and badge share a size and implied that was the defect. They share it \textbf{deliberately} (\texttt{ui\_metrics.hh}). The actual defect is the outer margin (16) being smaller than the inner gap (24). Task 5 fixes that and explicitly says not to touch the sizes.
+\item
+  B1 in the spec assumed all path text was reachable. Two of the four sites go through a framework widget with no font-style hook. Split into Task 6 (reachable) and Task 8 (optional, submodule).
+\item
+  A1 in the spec said "raise the vertical pad until it optically matches". Task 1 derives it from the cell slack instead, so it is provably equal and stays equal across resizes.
+\end{itemize}
+
+\textbf{Placeholder scan:} no TBDs. Every code step carries the real before/after. Task 4 Step 6 carries a conditional (\texttt{y} in scope) with a stated fallback rather than an assumption. Task 2\textquotesingle s cap value is stated as a starting number with an explicit "raise it if the 1080 shot moved" check, because a reading measure is judged by eye, not derived.
+
+\textbf{Type consistency:} \texttt{gridPadXpx\_}/\texttt{gridPadYpx\_}/\texttt{gridStepX\_} are declared in Task 1 Step 1 and used under those names in Steps 2-6 and nowhere else. \texttt{panelButtonRowY} is declared in Task 4 Step 1 with the signature used in Steps 3-6. \texttt{matrixPathListStyle} (Task 8) builds on \texttt{matrixListStyle}, which exists at \texttt{:136}.
+
+\end{document}

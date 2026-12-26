@@ -1,0 +1,391 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\section{TODO --- Matrix Player}\label{todo--matrix-player}
+
+Windows and Linux are equal peers; nothing here is one-platform unless it says
+so. Items are grouped by what they touch, roughly in the order they\textquotesingle d be picked
+up. See \texttt{CLAUDE.md} for the architecture this all sits in.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{Album variants and editions}\label{album-variants-and-editions}
+
+Built. \texttt{core/include/core/variants.h} + \texttt{core/src/variants.cpp} group albums
+that are the same release; the grid draws one tile per group and the album view
+lists the rest under \texttt{OTHER\ VERSIONS} (\texttt{MORE\ REMIXES} on a remix page, where
+"version" would say nothing), below the artist bio. Pinned by
+\texttt{core/tests/variants\_test.cc}.
+
+\begin{itemize}
+\item[$\boxtimes$]
+  \textbf{Group albums that are the same release.} Same release type, same
+  artist, same base name, differing only in \textbf{quality} (the folder
+  convention\textquotesingle s \texttt{(24-96)} suffix, already stripped into
+  \texttt{Album::displayName}), in \textbf{edition} (Deluxe, Edición Especial) or in
+  \textbf{remix set}. All three real cases in the test library now collapse:
+  \emph{The End Of Genesys} + \emph{(Deluxe)}, \emph{Senderos De Traición} +
+  \emph{- Edición Especial}, and \emph{Obsessed (Remixes)} +
+  \emph{Obsessed (horsegiirL \& Luvhunter VIP Remix)}. Release type is part of
+  the key, so a group always belongs to exactly one of the grid\textquotesingle s tabs ---
+  \emph{Obsessed} the single stays in Singles, apart from its own remixes.
+\item[$\boxtimes$]
+  \textbf{Multi-disc releases are no longer mis-filed as remix sets.}
+  \texttt{classifyReleaseType()} counted remix-looking titles across the whole
+  flat track list, so an album with a bonus remix disc could tip the
+  majority and land in the Remixes tab --- Anyma\textquotesingle s \emph{Genesys II} (10
+  originals on disc 1, 11 remixes on disc 2) did exactly that. The
+  majority is now counted \textbf{per tagged disc}, and a release only counts
+  as a remix set if every disc is one. The function moved to
+  \texttt{core/src/variants.cpp} on the way, so it is finally under test.
+\item[$\boxtimes$]
+  \textbf{Remix groups draw a 2×2 cover mosaic} rather than one member\textquotesingle s art:
+  a remix set is different music, not another pressing. Empty quadrants are
+  flat; past four members the last quadrant fades into
+  \texttt{CLR\_TILE\_MORE\_GREEN} (a green deliberately distinct from the accent,
+  which stays reserved for state). See \texttt{drawVariantMosaic()} and §8.2 of
+  the design system.
+\item[$\boxtimes$]
+  \textbf{The grid shows one tile per group} --- \texttt{rebuildGridIndices()} iterates
+  \texttt{albumGroups\_} and draws each group\textquotesingle s \texttt{primary}. Search matches on ANY
+  member, so grouping never hides a result.
+\item[$\boxtimes$]
+  \textbf{List the other variants in the album view, below the artist bio.}
+  A horizontal strip of thumbnails (art / name / quality line), wrapping to
+  a second row; clicking one opens that variant in the same panel. The
+  album being viewed is never listed in its own strip.
+  - Ranking (\texttt{variantOutranks}): \textbf{DSD outranks PCM}, then sample rate,
+  then bit depth, then track count. There is no way to tell native DSD
+  from a PCM→DSD conversion, so DSD is taken at face value.
+  - Decided tie-break, implemented: quality wins over track count --- a DSD
+  standard edition takes the tile and a PCM deluxe drops into the strip.
+  - Choosing a lower-quality variant is never forced by the hardware ---
+  outside bit-perfect mode the app resamples --- so this list is for
+  \emph{wanting} to compare, not for working around a device limit.
+  - Caveat, unchanged: \texttt{hasDsd} is hardcoded \texttt{false}
+  (\texttt{core/src/library.cpp}) --- nothing decodes DSD/DSF yet, so the "DSD
+  outranks PCM" branch has no live input and sample rate + track count
+  are the keys that actually fire. The rule is written and tested; it
+  starts mattering once the DoP work below lands.
+\item[$\square$]
+  \textbf{DSD is not indexed (MP3 done).} The scanner takes \texttt{.flac} and
+  \texttt{.wav} only (\texttt{core/src/library.cpp}), though the decoder plays MP3 fine.
+  So "the same album, also in MP3" cannot exist in the library. The variant
+  strip is already written for it --- \texttt{variantFormatLabel()} prints \texttt{MP3} /
+  \texttt{DSD} and stays silent for FLAC/WAV --- but the label cannot fire until the
+  scan takes \texttt{.mp3} (header + ID3 via the already-linked libmpg123) and
+  \texttt{.dsf}/\texttt{.dff}. The test library is 518 files, all FLAC, so nothing is
+  hidden today; this is the gap between what the UI can say and what the
+  scanner can find.
+  - {[}x{]} \textbf{MP3 half --- done.} \texttt{.mp3} is in the walk, \texttt{quickParseMP3()}
+  (\texttt{core/src/library.cpp}) reads ID3v2.3/2.4 (TIT2 TPE1 TPE2 TALB TRCK
+  TPOS TYER/TDRC TCON, all four text encodings, syncsafe sizes,
+  unsynchronisation, extended header skipped) with an ID3v1 fallback, and
+  takes duration from the Xing/Info or VBRI frame count, else from the
+  first frame\textquotesingle s bitrate and the audio byte length. All reads are bounded
+  (cover art is seeked over). The scanner dispatches on an \texttt{AudioKind}
+  enum (Flac/Wav/Mp3) at every site: the walk, \texttt{indexCandidates},
+  \texttt{parseTracksParallel}, \texttt{scanLibrary}. \texttt{bitDepth} stays 0 for MP3
+  (lossy, no honest value). Test: \texttt{core/tests/mp3\_scan\_test.cc}. The
+  genre/year half of "ID3 tag reading" below now has its data for MP3.
+  - \textbf{DSD half} still needs its own design (\texttt{.dsf}/\texttt{.dff}).
+\end{itemize}
+
+\subsection{Names, languages and metadata}\label{names-languages-and-metadata}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Two translation layers.} They are different jobs and only one of them
+  follows the user\textquotesingle s language:
+  - \textbf{Borderless} --- normalizes \emph{album metadata} (deluxe / edición especial
+  / remastered / en vivo / \ldots) whatever language the library is in and
+  whatever language the user speaks. Album names are never translated for
+  the user; they are \emph{classified}. \textbf{Started}: \texttt{classifyModifier()}
+  (\texttt{core/src/variants.cpp}) reads a multilingual term table over an
+  accent-folded, case-folded form, and tells an Edition modifier from
+  anything else. That is all the variant grouping needed. It is a table,
+  so another language is rows, not logic.
+  - \textbf{Bordered} --- the UI\textquotesingle s own strings, which do follow the user. Does not
+  exist: the app is English-only.
+  \texttt{splitNameModifier()} itself is still pure punctuation matching (brackets,
+  and a capitalised dash tail) --- it moved to \texttt{core/src/variants.cpp} so the
+  grouping and the drawing split names identically.
+\item[$\square$]
+  \textbf{Classify modifier kinds} and style them differently: deluxe/reissue vs.
+  feat. credits vs. "from the series \ldots" source tags vs. classical
+  work/movement suffixes. \texttt{ModifierKind} (\texttt{core/variants.h}) makes the first
+  cut --- Edition vs. everything else --- but only the grouping reads it; the
+  drawing still styles every modifier the same. Option to collapse
+  modifiers in dense views and reveal on hover. Classical music (long
+  structured names) is the hard case.
+\item[$\square$]
+  Parse remaining useful Vorbis fields: date, genre, replaygain.
+  \texttt{DISCNUMBER} is done (\texttt{parsePositionTag()} in \texttt{core/src/library.cpp}
+  handles both "2" and "2/3"), so these three are what\textquotesingle s left.
+\end{itemize}
+
+\subsection{UI / UX}\label{ui--ux}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Configurable quality colors.} \texttt{CLR\_QUALITY\_*} (\texttt{gui/src/theme.hh}) is
+  fixed and ported verbatim from the Android sibling --- full-chroma primaries
+  chosen to match the DAC\textquotesingle s own indicator. Let the user retune the hues.
+\item[$\square$]
+  \textbf{Snap the album view\textquotesingle s ad-hoc spacings to the \texttt{SP\_*} scale.} \texttt{space(4)},
+  \texttt{space(10)}, \texttt{space(16)} bypass the step scale \texttt{gui/src/theme.hh} asks
+  callers to prefer. Only two are free (±1px); the rest shift 2--3px, which
+  is why they were left alone. Column widths (\texttt{space(49)}, \texttt{space(75)}) have
+  no sensible token and should stay as they are.
+\item[$\square$]
+  Keyboard shortcuts: Left/Right = seek 10s, F = fullscreen art.
+  (Space = play/stop and Escape already work.)
+\end{itemize}
+
+\subsection{Audio}\label{audio}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{DoP} (DSD-over-PCM): the C++ packer already exists
+  (\texttt{framework/audio\_engine}\textquotesingle s \texttt{DsdPackager::packDop}, feeding
+  \texttt{UsbAudioSink}\textquotesingle s raw-passthrough path --- no \texttt{writeDop()} needed on
+  \texttt{UsbAudioDriver}) and \texttt{core/src/decoder.cpp} already dispatches to
+  \texttt{ae::DsdDecoder} for DSD magic bytes. What\textquotesingle s actually missing is
+  upstream of both: the scanner never indexes \texttt{.dsf}/\texttt{.dff} (see "MP3 and
+  DSD are not indexed at all" above), so no DSD track is ever discovered
+  to play in the first place.
+\item[$\square$]
+  \textbf{DSD mode selector}: Native / DoP / PCM fallback (mirrors \texttt{DsdMode.java}).
+\item[$\square$]
+  USB device picker (enumerate libusb devices by VID/PID) instead of the
+  hardcoded Hiby FC4 ids.
+\item[$\square$]
+  Seekbar: there is none. Position is text-only today, deliberately, but a
+  real one needs the transport redesigned around it.
+\item[$\square$]
+  \textbf{Verify the engine decoders on Windows.} The desktop swap is done and
+  proven on Linux (FLAC decodes bit-identically at 16 and 24 bit; MP3 and
+  tag-scanning verified), but the Windows half is written blind: the
+  \texttt{\_wsopen\_s} path in \texttt{decoder.cpp}, MSVC flags in \texttt{ae\_mpg123.cmake}, and
+  above all a \textbf{desktop \texttt{config.h} for libmpg123}, which does not exist for
+  Windows yet --- \texttt{ae\_add\_mpg123} hard-errors there with instructions. Build
+  with \texttt{scripts\textbackslash{}windows\textbackslash{}build.ps1} and fix what falls out.
+\end{itemize}
+
+\subsection{Listening analytics}\label{listening-analytics}
+
+Built. \texttt{play\_events} (\texttt{core/src/db\_stats.cpp}) is the one stored truth about
+listening: a row per listen, keyed on \texttt{trackKey()}, carrying how much was
+really heard, whether it finished, why it started and why it ended. Every
+count, ranking and histogram is computed from it on demand --- no derived
+counter is stored, so nothing can drift. Pinned by \texttt{core/tests/stats\_test.cc}.
+See CLAUDE.md\textquotesingle s "Listening analytics" section for the parts that are
+load-bearing.
+
+\begin{itemize}
+\tightlist
+\item[$\boxtimes$]
+  \textbf{Stable identity.} History was keyed on \texttt{file\_path}, so renaming a
+  folder orphaned it silently and forever. \texttt{trackKey()} folds
+  albumArtist ⨯ album ⨯ title ⨯ disc ⨯ track with Edition modifiers
+  stripped, so a re-rip at higher quality and a "(Deluxe)" retag both keep
+  one history. Existing rows were backfilled from the metadata already in
+  the database --- no rescan needed.
+\item[$\boxtimes$]
+  \textbf{A log worth querying.} The old \texttt{play\_history} stored only
+  \emph{(path, when)}. \texttt{play\_events} adds ms actually heard, completion, local
+  UTC offset, and \texttt{StartCause}/\texttt{EndCause}. Sessions are derived from the
+  timestamps at query time rather than materialised.
+\item[$\boxtimes$]
+  \textbf{Honest listen time.} \texttt{flushTrackStats()} used to read \texttt{seekPosMs\_},
+  the last known position --- so skipping to the last minute of a track
+  counted that minute as heard, and replaying a stretch counted it once.
+  Now \texttt{onTimer()} sums each plausible forward step and ignores seeks.
+\item[$\boxtimes$]
+  \textbf{Schema versioning} (\texttt{PRAGMA\ user\_version}), so one-shot data work can
+  exist at all. The old blind-\texttt{ALTER} array stays for column adds.
+\item[$\boxtimes$]
+  \textbf{Genre and year} parsed from Vorbis comments, \texttt{ORIGINALDATE} preferred
+  over \texttt{DATE} so a remaster reports the music\textquotesingle s year, not the reissue\textquotesingle s.
+\item[$\boxtimes$]
+  \textbf{The aggregate API}: totals, top tracks/albums/artists/genres, local
+  hour histogram, daily buckets, recently played, per-track totals, skip
+  rate, sessions.
+\item[$\boxtimes$]
+  \textbf{A calendar day is one bucket, whatever the offset did inside it.}
+  \texttt{dailyListening()} and \texttt{Totals::activeDays} grouped on the UTC instant of
+  local midnight --- an instant that moves with the offset, so a
+  daylight-saving Sunday or a day spent flying split into two rows and
+  counted twice. They group on the local DATE now (\texttt{LOCAL\_DAY}), and
+  \texttt{DayBucket::dayLocal} is a local second rather than a UTC one. An earlier
+  version of \texttt{stats\_test} had this assertion backwards; it now pins both
+  directions.
+\item[$\boxtimes$]
+  \textbf{An album is title AND artist.} \texttt{topAlbums()} grouped on the title
+  alone, so two artists with a record called \emph{Live} merged into one row
+  under whichever name \texttt{MAX()} picked. Latent on this library --- no
+  collisions in 57 albums --- but the same class of error as the \texttt{TRACK\_REP}
+  fan-out, in the other direction.
+\item[$\boxtimes$]
+  \textbf{Rankings can be ordered by time listened}, not only by play count
+  (\texttt{TopSort}). Different questions: on the test library \emph{Genesys II} leads
+  by plays with 11 and by time with zero, because every one of those plays
+  is a migrated row that recorded no duration.
+\item[$\boxtimes$]
+  \textbf{Range presets on local midnights} --- \texttt{rangeFor()} in the new, pure
+  \texttt{core/src/stats.cpp}, alongside the civil-date arithmetic a calendar view
+  needs. Integer math, no \texttt{\textless{}ctime\textgreater{}}, so it is exactly testable.
+\item[$\boxtimes$]
+  \textbf{\texttt{recentlyPlayed()} matches the rankings}: takes a range, and resolves
+  its labels through the same LEFT JOIN, so a deleted track keeps its place
+  in the history unnamed instead of vanishing from it alone.
+\item[$\boxtimes$]
+  \textbf{\texttt{trackTotals()} reports first and last play}, out of the scan it was
+  already doing.
+\end{itemize}
+
+Next, in the order it would be picked up:
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{A statistics screen.} The data is ready and tested; nothing draws it.
+  Full-page overlay over the content area, same pattern as the settings
+  panels (\texttt{gui/src/panels/settings\_panels.hh}). \textbf{Decided}: reached from a
+  fifth row on the Settings page (\texttt{Listening\ Statistics}, beside
+  \texttt{EQ\ /\ AutoEQ\ Profiles}), not from the sidebar --- the headphone switcher
+  already occupies the sidebar\textquotesingle s bottom. Needs its own design pass against
+  \texttt{docs/UI\_DESIGN\_SYSTEM.md} --- this is the first part of the app that is
+  mostly numbers.
+  - Note for that pass: on a library upgraded from \texttt{play\_history}, most
+  events are migrated rows carrying \texttt{ms\_heard\ =\ 0} (43 of 51 on the test
+  library). Everything time-based reads near-empty at first. The screen
+  has to say so rather than disguise it.
+\item[$\square$]
+  \textbf{ID3 tag reading}, so MP3s carry genre and year. Today only Vorbis
+  comments are parsed, which leaves every MP3 out of \texttt{topGenres()} and out
+  of any year-based view. Shared work with the scanner\textquotesingle s \texttt{quickParseMP3()}
+  --- see "MP3 and DSD are not indexed at all" above: one ID3 reader serves
+  both the duration/tags the scan needs and the genre/year the analytics
+  need.
+\item[$\square$]
+  \textbf{Explicit signal} (love / rating). Everything recorded so far is
+  implicit; a playlist generator built only on play counts cannot tell
+  "on heavy rotation" from "actually a favourite".
+\item[$\square$]
+  \textbf{Playlist generation}, once the above exist. \texttt{start\_cause} is the
+  field that makes this possible --- a track the listener chose has to
+  weigh more than one that merely played next.
+\end{itemize}
+
+\subsection{Database}\label{database}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  Artwork: pick the highest-resolution candidate when an album folder has
+  several. Today \texttt{COVER\_NAMES} (\texttt{core/src/library.cpp}) picks by filename
+  priority alone and never opens two candidates to compare.
+  \emph{(The cache half of this item is done: \texttt{gridArtTexCache\_} has LRU
+  eviction at \texttt{kMaxGridArtTextures}, and is now keyed by
+  \texttt{artKey(albumIdx,\ sizeClass)} --- the mosaic quadrants needed a half-size
+  decode of the same cover.)}
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\emph{Removed from this list because they are done: USB driver wiring, gapless
+playback, the parallel scan, the SQLite scan cache (size+mtime), libjpeg-turbo
+artwork decode, the EQ processor port, FLAC Vorbis tag parsing, track-number
+sorting, the album grid, the dark theme and borderless custom chrome, and the
+sidebar\textquotesingle s settings entry --- pulled out of the type filters, below a hairline,
+now a labelled \texttt{Settings} row rather than a gear icon; the \texttt{playback\_state}
+table with resume-on-launch; per-element cursor shapes; and keep-screen-on for
+the fullscreen art window. The \texttt{play\_history} / \texttt{track\_stats} tables were
+superseded by \texttt{play\_events} --- see "Listening analytics" above; both remain on
+disk as the only checkable record of what was migrated.}
+
+\emph{Dropped rather than done: the \textbf{audio-server} daemon --- JACK already fills
+that role. \textbf{Discarded} by decision: the warning/alert HUD restyle, and
+replacing the \texttt{DISC\ n} label.}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{P4.5 --- vk\_compute (GPU) vs the CPU path}\label{p45--vk_compute-gpu-vs-the-cpu-path}
+
+\begin{itemize}
+\tightlist
+\item[$\boxtimes$]
+  \textbf{Measured; nothing adopted.} Full numbers and method in \texttt{docs/vkc\_p45.tex};
+  benchmark is \texttt{tools/vkc\_bench\_mp.cpp} (\texttt{matrix\_vkc\_bench}, built only on Linux
+  when \texttt{VKC\_DIR} / \texttt{../vk\_compute} and \texttt{glslc} exist; the player links nothing).
+  - Visualiser FFT: does not exist in the code. A hypothetical 2048-pt frame:
+  CPU 0.033 ms, GPU (RTX 3050) 0.070 ms incl. transfers. CPU wins.
+  - EQ convolution: the EQ is an IIR biquad cascade, there is no FIR/Convolver, and
+  it runs on the audio thread (GPU forbidden there). Nothing to offload.
+  - Album art (3000x3000 JPEG): real CPU path 10-16 ms (DCT-scaled decode + MKS
+  resample, off the UI thread). Resample alone at the DCT-scaled input sizes the
+  path really produces (375-750 px -\textgreater{} 240): CPU 2.0-3.0 ms, RTX 0.24-0.51 ms,
+  Intel UHD 2.2 ms (no gain). A GPU resize needs a full-resolution decode
+  (17.7 ms) first, which costs more than the whole current path. Device init
+  77 ms + pipelines 47 ms on the RTX. Not worth a second Vulkan device.
+\end{itemize}
+
+\end{document}

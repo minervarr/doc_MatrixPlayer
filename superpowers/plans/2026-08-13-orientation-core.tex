@@ -1,0 +1,1152 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\newenvironment{Shaded}{}{}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.49,0.56,0.16}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.53,0.00,0.00}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.56,0.13,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.73,0.13,0.13}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.02,0.16,0.49}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{\textbf{#1}}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.40,0.40,0.40}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.74,0.48,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.73,0.40,0.53}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.10,0.09,0.49}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\section{Orientation Core Implementation Plan (phase 1 of 5)}\label{orientation-core-implementation-plan-phase-1-of-5}
+
+\begin{quote}
+\textbf{For agentic workers:} REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (\texttt{-\ {[}\ {]}}) syntax for tracking.
+\end{quote}
+
+\textbf{Goal:} Replace \texttt{UiMode\{Essential,\ Complete\}} --- a window size asked of the OS --- with \texttt{Orientation\{Horizontal,\ Vertical\}} derived from the window\textquotesingle s own shape, and delete Essential mode entirely.
+
+\textbf{Architecture:} A new pure header/source pair (\texttt{gui/src/orientation.hh/.cc}) owns the whole decision: derive an orientation from a width and a height, and resolve it against a manual override. It links nothing --- no Canvas, no Host, no Db --- so its test runs as plain arithmetic, the same convention as \texttt{ui\_metrics\_test}. \texttt{PlayerWindow} holds one \texttt{OrientationState} and consults it in \texttt{recalcLayout()}. Nothing about the \emph{layout itself} changes in this phase: after it lands the app looks exactly as it does today, Essential mode is gone, Alt+L flips an orientation that no drawing code reads yet, and \texttt{Host} no longer knows what a UI mode is. Phase 2 gives the orientation something to do.
+
+\textbf{Tech Stack:} C++17, CMake + Ninja, assert-based Debug-only tests (\texttt{\#undef\ NDEBUG}, no framework), vk\_canvas \texttt{Canvas}, SQLite via \texttt{core/db.h}.
+
+\textbf{Spec:} \texttt{docs/superpowers/specs/2026-08-12-orientation-modes-design.md}
+
+\subsection{Global Constraints}\label{global-constraints}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Bar thickness is \texttt{space(130.0f)}} --- the current transport bar\textquotesingle s height, \texttt{gui/src/player\_view.cc:2247}. Not a new constant. (Phase 2 consumes this; phase 1 must not change it.)
+\item
+  \textbf{Horizontal is Vertical rotated 90° counter-clockwise.} Any position expressed in one orientation must be derivable from the other by that single transform.
+\item
+  \textbf{\texttt{Canvas::image()} does not honour \texttt{setRotation()}} (\texttt{framework/vk\_canvas/core/canvas.hh:124}). Text does (\texttt{:175}). No design may depend on a rotated bitmap.
+\item
+  \textbf{The window is fixed and non-resizable} (\texttt{gui/src/player\_view.cc:198}). Automatic orientation therefore follows the \emph{monitor\textquotesingle s} shape on desktop, and the real window resize on Android. The manual override is what covers a listener who wants the other layout on the monitor they have.
+\item
+  \textbf{Tests are assert-based, Debug-only, \texttt{\#undef\ NDEBUG} at the top of the test source, no framework, no engine linkage.} Convention: \texttt{gui/src/ui\_metrics\_test.cc}.
+\item
+  \textbf{Never \texttt{git\ commit}/\texttt{git\ push} directly} --- use \texttt{git\_wrapper} (\texttt{USAGE\_gitWrapper.md}). NOTE: only \texttt{git\_wrapper.exe} (Windows) is present in this checkout; on Linux, stop and ask the human rather than falling back to plain \texttt{git}.
+\item
+  \textbf{\texttt{core/} takes zero OS headers.} Nothing in this plan adds any; \texttt{orientation.*} lives in \texttt{gui/src/}, not \texttt{core/}, because it is a presentation concern. Phase 5 revisits this when the presentation layer moves.
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsubsection{Task 1: The orientation decision, as pure arithmetic}\label{task-1-the-orientation-decision-as-pure-arithmetic}
+
+\textbf{Files:}
+
+\begin{itemize}
+\tightlist
+\item
+  Create: \texttt{gui/src/orientation.hh}
+\item
+  Create: \texttt{gui/src/orientation.cc}
+\item
+  Create: \texttt{gui/src/orientation\_test.cc}
+\item
+  Modify: \texttt{gui/CMakeLists.txt:249-258} (add a test target beside \texttt{ui\_metrics\_test})
+\end{itemize}
+
+\textbf{Interfaces:}
+
+\begin{itemize}
+\tightlist
+\item
+  Consumes: nothing.
+\item
+  Produces:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \texttt{enum\ class\ Orientation\ \{\ Horizontal,\ Vertical\ \};}
+  \item
+    \texttt{Orientation\ autoOrientationFor(int\ windowW,\ int\ windowH);}
+  \item
+    \texttt{struct\ OrientationState} with fields \texttt{bool\ autoEnabled}, \texttt{Orientation\ manual}, and methods \texttt{Orientation\ resolve(int\ w,\ int\ h)\ const;} and \texttt{void\ toggleManual(int\ w,\ int\ h);}
+  \end{itemize}
+\end{itemize}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 1: Write the failing test}
+\end{itemize}
+
+Create \texttt{gui/src/orientation\_test.cc}:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{// Asserts must stay live even though the app builds Release (NDEBUG).}
+\PreprocessorTok{\#undef NDEBUG}
+\PreprocessorTok{\#include }\ImportTok{\textless{}cassert\textgreater{}}
+\PreprocessorTok{\#include }\ImportTok{\textless{}cstdio\textgreater{}}
+
+\PreprocessorTok{\#include }\ImportTok{"orientation.hh"}
+
+\DataTypeTok{int}\NormalTok{ main}\OperatorTok{()} \OperatorTok{\{}
+    \CommentTok{// ── A wider{-}than{-}tall window is Horizontal; taller{-}than{-}wide is Vertical ──}
+    \OtherTok{assert}\OperatorTok{(}\NormalTok{autoOrientationFor}\OperatorTok{(}\DecValTok{1920}\OperatorTok{,} \DecValTok{1080}\OperatorTok{)} \OperatorTok{==}\NormalTok{ Orientation}\OperatorTok{::}\NormalTok{Horizontal}\OperatorTok{);}
+    \OtherTok{assert}\OperatorTok{(}\NormalTok{autoOrientationFor}\OperatorTok{(}\DecValTok{1080}\OperatorTok{,} \DecValTok{1920}\OperatorTok{)} \OperatorTok{==}\NormalTok{ Orientation}\OperatorTok{::}\NormalTok{Vertical}\OperatorTok{);}
+    \OtherTok{assert}\OperatorTok{(}\NormalTok{autoOrientationFor}\OperatorTok{(}\DecValTok{2560}\OperatorTok{,} \DecValTok{1440}\OperatorTok{)} \OperatorTok{==}\NormalTok{ Orientation}\OperatorTok{::}\NormalTok{Horizontal}\OperatorTok{);}
+
+    \CommentTok{// A phone in portrait and the same phone in landscape are the two cases}
+    \CommentTok{// Android delivers as ordinary resizes — no sensor is consulted.}
+    \OtherTok{assert}\OperatorTok{(}\NormalTok{autoOrientationFor}\OperatorTok{(}\DecValTok{1080}\OperatorTok{,} \DecValTok{2400}\OperatorTok{)} \OperatorTok{==}\NormalTok{ Orientation}\OperatorTok{::}\NormalTok{Vertical}\OperatorTok{);}
+    \OtherTok{assert}\OperatorTok{(}\NormalTok{autoOrientationFor}\OperatorTok{(}\DecValTok{2400}\OperatorTok{,} \DecValTok{1080}\OperatorTok{)} \OperatorTok{==}\NormalTok{ Orientation}\OperatorTok{::}\NormalTok{Horizontal}\OperatorTok{);}
+
+    \CommentTok{// ── An exactly square window is Horizontal, deliberately ──}
+    \CommentTok{// Something must win, and Horizontal is the layout every existing monitor}
+    \CommentTok{// and every existing capture already assumes. Ties never flip.}
+    \OtherTok{assert}\OperatorTok{(}\NormalTok{autoOrientationFor}\OperatorTok{(}\DecValTok{1000}\OperatorTok{,} \DecValTok{1000}\OperatorTok{)} \OperatorTok{==}\NormalTok{ Orientation}\OperatorTok{::}\NormalTok{Horizontal}\OperatorTok{);}
+
+    \CommentTok{// ── Degenerate sizes never crash and never flip ──}
+    \CommentTok{// A Wayland surface can be configured 0x0 before the first real configure}
+    \CommentTok{// arrives; the answer must be defined rather than accidental.}
+    \OtherTok{assert}\OperatorTok{(}\NormalTok{autoOrientationFor}\OperatorTok{(}\DecValTok{0}\OperatorTok{,} \DecValTok{0}\OperatorTok{)} \OperatorTok{==}\NormalTok{ Orientation}\OperatorTok{::}\NormalTok{Horizontal}\OperatorTok{);}
+    \OtherTok{assert}\OperatorTok{(}\NormalTok{autoOrientationFor}\OperatorTok{(}\DecValTok{0}\OperatorTok{,} \DecValTok{500}\OperatorTok{)} \OperatorTok{==}\NormalTok{ Orientation}\OperatorTok{::}\NormalTok{Vertical}\OperatorTok{);}
+    \OtherTok{assert}\OperatorTok{(}\NormalTok{autoOrientationFor}\OperatorTok{(}\DecValTok{500}\OperatorTok{,} \DecValTok{0}\OperatorTok{)} \OperatorTok{==}\NormalTok{ Orientation}\OperatorTok{::}\NormalTok{Horizontal}\OperatorTok{);}
+
+    \CommentTok{// ── Auto state follows the window ──}
+\NormalTok{    OrientationState st}\OperatorTok{;}                       \CommentTok{// auto is the default}
+    \OtherTok{assert}\OperatorTok{(}\NormalTok{st}\OperatorTok{.}\NormalTok{autoEnabled}\OperatorTok{);}
+    \OtherTok{assert}\OperatorTok{(}\NormalTok{st}\OperatorTok{.}\NormalTok{resolve}\OperatorTok{(}\DecValTok{1920}\OperatorTok{,} \DecValTok{1080}\OperatorTok{)} \OperatorTok{==}\NormalTok{ Orientation}\OperatorTok{::}\NormalTok{Horizontal}\OperatorTok{);}
+    \OtherTok{assert}\OperatorTok{(}\NormalTok{st}\OperatorTok{.}\NormalTok{resolve}\OperatorTok{(}\DecValTok{1080}\OperatorTok{,} \DecValTok{1920}\OperatorTok{)} \OperatorTok{==}\NormalTok{ Orientation}\OperatorTok{::}\NormalTok{Vertical}\OperatorTok{);}
+
+    \CommentTok{// ── Toggling takes manual control, and STICKS ──}
+    \CommentTok{// The listener asked for the other layout; a later resize must not}
+    \CommentTok{// silently take it back, which is the whole point of the override.}
+\NormalTok{    st}\OperatorTok{.}\NormalTok{toggleManual}\OperatorTok{(}\DecValTok{1920}\OperatorTok{,} \DecValTok{1080}\OperatorTok{);}
+    \OtherTok{assert}\OperatorTok{(!}\NormalTok{st}\OperatorTok{.}\NormalTok{autoEnabled}\OperatorTok{);}
+    \OtherTok{assert}\OperatorTok{(}\NormalTok{st}\OperatorTok{.}\NormalTok{resolve}\OperatorTok{(}\DecValTok{1920}\OperatorTok{,} \DecValTok{1080}\OperatorTok{)} \OperatorTok{==}\NormalTok{ Orientation}\OperatorTok{::}\NormalTok{Vertical}\OperatorTok{);}
+    \OtherTok{assert}\OperatorTok{(}\NormalTok{st}\OperatorTok{.}\NormalTok{resolve}\OperatorTok{(}\DecValTok{1080}\OperatorTok{,} \DecValTok{1920}\OperatorTok{)} \OperatorTok{==}\NormalTok{ Orientation}\OperatorTok{::}\NormalTok{Vertical}\OperatorTok{);}
+
+    \CommentTok{// ── Toggling again flips the manual choice, still manual ──}
+\NormalTok{    st}\OperatorTok{.}\NormalTok{toggleManual}\OperatorTok{(}\DecValTok{1920}\OperatorTok{,} \DecValTok{1080}\OperatorTok{);}
+    \OtherTok{assert}\OperatorTok{(!}\NormalTok{st}\OperatorTok{.}\NormalTok{autoEnabled}\OperatorTok{);}
+    \OtherTok{assert}\OperatorTok{(}\NormalTok{st}\OperatorTok{.}\NormalTok{resolve}\OperatorTok{(}\DecValTok{1080}\OperatorTok{,} \DecValTok{1920}\OperatorTok{)} \OperatorTok{==}\NormalTok{ Orientation}\OperatorTok{::}\NormalTok{Horizontal}\OperatorTok{);}
+
+    \CommentTok{// ── The first toggle flips away from what auto WOULD have said ──}
+    \CommentTok{// Not from a stored default: pressing the key on a vertical monitor must}
+    \CommentTok{// give Horizontal, otherwise the first press appears to do nothing.}
+\NormalTok{    OrientationState st2}\OperatorTok{;}
+\NormalTok{    st2}\OperatorTok{.}\NormalTok{toggleManual}\OperatorTok{(}\DecValTok{1080}\OperatorTok{,} \DecValTok{1920}\OperatorTok{);}              \CommentTok{// auto here would say Vertical}
+    \OtherTok{assert}\OperatorTok{(}\NormalTok{st2}\OperatorTok{.}\NormalTok{resolve}\OperatorTok{(}\DecValTok{1080}\OperatorTok{,} \DecValTok{1920}\OperatorTok{)} \OperatorTok{==}\NormalTok{ Orientation}\OperatorTok{::}\NormalTok{Horizontal}\OperatorTok{);}
+
+    \CommentTok{// ── Re{-}enabling auto discards the manual choice ──}
+\NormalTok{    st2}\OperatorTok{.}\NormalTok{autoEnabled }\OperatorTok{=} \KeywordTok{true}\OperatorTok{;}
+    \OtherTok{assert}\OperatorTok{(}\NormalTok{st2}\OperatorTok{.}\NormalTok{resolve}\OperatorTok{(}\DecValTok{1080}\OperatorTok{,} \DecValTok{1920}\OperatorTok{)} \OperatorTok{==}\NormalTok{ Orientation}\OperatorTok{::}\NormalTok{Vertical}\OperatorTok{);}
+
+\NormalTok{    printf}\OperatorTok{(}\StringTok{"orientation\_test: all assertions passed}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\OperatorTok{);}
+    \ControlFlowTok{return} \DecValTok{0}\OperatorTok{;}
+\OperatorTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 2: Run the test to verify it fails}
+\end{itemize}
+
+Run:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{scripts/linux/build.sh} \AttributeTok{{-}{-}debug}
+\end{Highlighting}
+\end{Shaded}
+
+Expected: FAIL at configure or compile time --- \texttt{orientation\_test} is not yet a target, and \texttt{orientation.hh} does not exist. This is the expected failure; do not proceed to step 4 without seeing it.
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 3: Write the minimal implementation}
+\end{itemize}
+
+Create \texttt{gui/src/orientation.hh}:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\PreprocessorTok{\#pragma once}
+
+\CommentTok{// Which of the two layouts the UI draws. NOT a window size: this is derived}
+\CommentTok{// from the shape the window ALREADY has, never asked of the OS. That is the}
+\CommentTok{// whole reason it works identically on Wayland (where a client cannot}
+\CommentTok{// position or size itself), on Windows, and on Android (where a device}
+\CommentTok{// rotation arrives as an ordinary resize).}
+\CommentTok{//}
+\CommentTok{// Replaces UiMode\{Essential, Complete\}, which was a window rectangle wearing}
+\CommentTok{// a mode\textquotesingle{}s name {-}{-} see the spec, and the dead no{-}ops it left in}
+\CommentTok{// os/linux\_host.cc.}
+\CommentTok{//}
+\CommentTok{// Horizontal is Vertical rotated 90 degrees counter{-}clockwise. There are not}
+\CommentTok{// two layouts; there is one layout and a rotation.}
+\KeywordTok{enum} \KeywordTok{class}\NormalTok{ Orientation }\OperatorTok{\{}\NormalTok{ Horizontal}\OperatorTok{,}\NormalTok{ Vertical }\OperatorTok{\};}
+
+\CommentTok{// The automatic answer for a window of this size.}
+\CommentTok{//}
+\CommentTok{// A tie (w == h) resolves to Horizontal deliberately: something has to win,}
+\CommentTok{// and Horizontal is what every existing monitor, capture and screenshot}
+\CommentTok{// already assumes. Degenerate sizes (a Wayland surface configured 0x0 before}
+\CommentTok{// its first real configure) fall out of the same comparison rather than}
+\CommentTok{// needing a guard {-}{-} the answer is defined, not accidental.}
+\NormalTok{Orientation autoOrientationFor}\OperatorTok{(}\DataTypeTok{int}\NormalTok{ windowW}\OperatorTok{,} \DataTypeTok{int}\NormalTok{ windowH}\OperatorTok{);}
+
+\CommentTok{// Automatic by default, with a manual override that sticks.}
+\CommentTok{//}
+\CommentTok{// \textasciigrave{}manual\textasciigrave{} is meaningless while \textasciigrave{}autoEnabled\textasciigrave{} is true, and toggleManual()}
+\CommentTok{// seeds it from what auto WOULD have said. Without that seeding the first}
+\CommentTok{// key press on a vertical monitor would appear to do nothing.}
+\KeywordTok{struct}\NormalTok{ OrientationState }\OperatorTok{\{}
+    \DataTypeTok{bool}\NormalTok{        autoEnabled }\OperatorTok{=} \KeywordTok{true}\OperatorTok{;}
+\NormalTok{    Orientation manual      }\OperatorTok{=}\NormalTok{ Orientation}\OperatorTok{::}\NormalTok{Horizontal}\OperatorTok{;}
+
+\NormalTok{    Orientation resolve}\OperatorTok{(}\DataTypeTok{int}\NormalTok{ windowW}\OperatorTok{,} \DataTypeTok{int}\NormalTok{ windowH}\OperatorTok{)} \AttributeTok{const}\OperatorTok{;}
+
+    \CommentTok{// Leaves automatic mode (if it was on) and flips to the other layout.}
+    \DataTypeTok{void}\NormalTok{ toggleManual}\OperatorTok{(}\DataTypeTok{int}\NormalTok{ windowW}\OperatorTok{,} \DataTypeTok{int}\NormalTok{ windowH}\OperatorTok{);}
+\OperatorTok{\};}
+\end{Highlighting}
+\end{Shaded}
+
+Create \texttt{gui/src/orientation.cc}:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\PreprocessorTok{\#include }\ImportTok{"orientation.hh"}
+
+\NormalTok{Orientation autoOrientationFor}\OperatorTok{(}\DataTypeTok{int}\NormalTok{ windowW}\OperatorTok{,} \DataTypeTok{int}\NormalTok{ windowH}\OperatorTok{)} \OperatorTok{\{}
+    \ControlFlowTok{return} \OperatorTok{(}\NormalTok{windowH }\OperatorTok{\textgreater{}}\NormalTok{ windowW}\OperatorTok{)} \OperatorTok{?}\NormalTok{ Orientation}\OperatorTok{::}\NormalTok{Vertical }\OperatorTok{:}\NormalTok{ Orientation}\OperatorTok{::}\NormalTok{Horizontal}\OperatorTok{;}
+\OperatorTok{\}}
+
+\NormalTok{Orientation OrientationState}\OperatorTok{::}\NormalTok{resolve}\OperatorTok{(}\DataTypeTok{int}\NormalTok{ windowW}\OperatorTok{,} \DataTypeTok{int}\NormalTok{ windowH}\OperatorTok{)} \AttributeTok{const} \OperatorTok{\{}
+    \ControlFlowTok{return}\NormalTok{ autoEnabled }\OperatorTok{?}\NormalTok{ autoOrientationFor}\OperatorTok{(}\NormalTok{windowW}\OperatorTok{,}\NormalTok{ windowH}\OperatorTok{)} \OperatorTok{:}\NormalTok{ manual}\OperatorTok{;}
+\OperatorTok{\}}
+
+\DataTypeTok{void}\NormalTok{ OrientationState}\OperatorTok{::}\NormalTok{toggleManual}\OperatorTok{(}\DataTypeTok{int}\NormalTok{ windowW}\OperatorTok{,} \DataTypeTok{int}\NormalTok{ windowH}\OperatorTok{)} \OperatorTok{\{}
+    \AttributeTok{const}\NormalTok{ Orientation current }\OperatorTok{=}\NormalTok{ resolve}\OperatorTok{(}\NormalTok{windowW}\OperatorTok{,}\NormalTok{ windowH}\OperatorTok{);}
+\NormalTok{    manual }\OperatorTok{=} \OperatorTok{(}\NormalTok{current }\OperatorTok{==}\NormalTok{ Orientation}\OperatorTok{::}\NormalTok{Horizontal}\OperatorTok{)} \OperatorTok{?}\NormalTok{ Orientation}\OperatorTok{::}\NormalTok{Vertical}
+                                                  \OperatorTok{:}\NormalTok{ Orientation}\OperatorTok{::}\NormalTok{Horizontal}\OperatorTok{;}
+\NormalTok{    autoEnabled }\OperatorTok{=} \KeywordTok{false}\OperatorTok{;}
+\OperatorTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+Add the test target to \texttt{gui/CMakeLists.txt}, immediately after the \texttt{ui\_metrics\_test} block (which ends at line 258 with its \texttt{endif()} for \texttt{NOT\ WIN32}) and before the \texttt{ui\_icons\_test} comment at line 260:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+    \CommentTok{\# orientation\_test links the REAL src/orientation.cc rather than restating}
+    \CommentTok{\# its arithmetic. orientation.hh includes nothing at all {-}{-} no Canvas, no}
+    \CommentTok{\# Host, no theme {-}{-} which is what keeps this a pure{-}logic test and what}
+    \CommentTok{\# will let phase 5 hand the same file to Android untouched.}
+    \KeywordTok{add\_executable}\NormalTok{(}\BaseNTok{orientation\_test}\NormalTok{ src/orientation\_test.cc src/orientation.cc)}
+    \KeywordTok{target\_include\_directories}\NormalTok{(}\BaseNTok{orientation\_test} \OtherTok{PRIVATE}\NormalTok{ src)}
+    \ControlFlowTok{if}\NormalTok{(}\OtherTok{NOT} \DecValTok{WIN32}\NormalTok{)}
+        \KeywordTok{target\_compile\_options}\NormalTok{(}\BaseNTok{orientation\_test} \OtherTok{PRIVATE}\NormalTok{ {-}Wall)}
+    \ControlFlowTok{endif}\NormalTok{()}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 4: Run the test to verify it passes}
+\end{itemize}
+
+Run:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{scripts/linux/build.sh} \AttributeTok{{-}{-}debug} \KeywordTok{\&\&} \ExtensionTok{./build/linux\_debug/gui/orientation\_test}
+\end{Highlighting}
+\end{Shaded}
+
+Expected: \texttt{orientation\_test:\ all\ assertions\ passed}, exit code 0.
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 5: Verify the existing tests still pass}
+\end{itemize}
+
+Run:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{./build/linux\_debug/gui/ui\_metrics\_test} \KeywordTok{\&\&} \DataTypeTok{\textbackslash{}}
+\ExtensionTok{./build/linux\_debug/gui/ui\_icons\_test} \KeywordTok{\&\&} \DataTypeTok{\textbackslash{}}
+\ExtensionTok{./build/linux\_debug/gui/ui\_text\_test} \KeywordTok{\&\&} \DataTypeTok{\textbackslash{}}
+\ExtensionTok{./build/linux\_debug/core/variants\_test} \KeywordTok{\&\&} \DataTypeTok{\textbackslash{}}
+\ExtensionTok{./build/linux\_debug/core/stats\_test} \KeywordTok{\&\&} \DataTypeTok{\textbackslash{}}
+\ExtensionTok{./build/linux\_debug/core/facets\_test}
+\end{Highlighting}
+\end{Shaded}
+
+Expected: every one exits 0. This task adds a file and a target and touches nothing else, so any failure here is a build-environment problem, not a regression --- stop and report it rather than editing around it.
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 6: Commit}
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{./git\_wrapper}\NormalTok{ commit }\AttributeTok{{-}m} \StringTok{"Orientation: derive Horizontal/Vertical from window shape}
+
+\StringTok{A pure header/source pair plus its assert{-}based test. Nothing consumes it}
+\StringTok{yet {-}{-} UiMode is still in place and this changes no pixels."} \AttributeTok{{-}{-}} \DataTypeTok{\textbackslash{}}
+\NormalTok{  gui/src/orientation.hh gui/src/orientation.cc gui/src/orientation\_test.cc }\DataTypeTok{\textbackslash{}}
+\NormalTok{  gui/CMakeLists.txt}
+\end{Highlighting}
+\end{Shaded}
+
+If \texttt{./git\_wrapper} does not exist on this machine (only \texttt{git\_wrapper.exe} is checked in), \textbf{stop and ask the human} --- CLAUDE.md forbids plain \texttt{git\ commit}.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsubsection{Task 2: PlayerWindow holds an OrientationState, and Alt+L flips it}\label{task-2-playerwindow-holds-an-orientationstate-and-altl-flips-it}
+
+\textbf{Files:}
+
+\begin{itemize}
+\tightlist
+\item
+  Modify: \texttt{gui/src/player\_view.hh:338-339} (replace the \texttt{UiMode\ uiMode\_} field)
+\item
+  Modify: \texttt{gui/src/player\_view.hh} (declare \texttt{toggleOrientation()}, remove \texttt{toggleUiMode()})
+\item
+  Modify: \texttt{gui/src/player\_view.cc:2448-2451} (\texttt{toggleUiMode} → \texttt{toggleOrientation})
+\item
+  Modify: \texttt{gui/src/player\_view.cc:6626-6628} (\texttt{onHotkey})
+\item
+  Modify: \texttt{gui/src/hotkey\_ids.hh:15} (rename \texttt{kHotkeyToggleMode})
+\item
+  Modify: \texttt{gui/CMakeLists.txt} (add \texttt{src/orientation.cc} to the \texttt{matrix\_player} and \texttt{matrix\_ui\_capture} source lists)
+\end{itemize}
+
+\textbf{Interfaces:}
+
+\begin{itemize}
+\tightlist
+\item
+  Consumes: \texttt{Orientation}, \texttt{OrientationState}, \texttt{autoOrientationFor} from Task 1.
+\item
+  Produces: \texttt{PlayerWindow::orientation\_} (an \texttt{OrientationState}), \texttt{PlayerWindow::curOrientation\_} (an \texttt{Orientation}, recomputed in \texttt{recalcLayout()}), and \texttt{void\ PlayerWindow::toggleOrientation();}
+\end{itemize}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 1: Add the field and include}
+\end{itemize}
+
+In \texttt{gui/src/player\_view.hh}, add near the other local includes:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\PreprocessorTok{\#include }\ImportTok{"orientation.hh"}
+\end{Highlighting}
+\end{Shaded}
+
+Replace the block at \texttt{gui/src/player\_view.hh:338-339}:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+    \CommentTok{// UI mode state}
+\NormalTok{    UiMode  }\VariableTok{uiMode\_} \OperatorTok{=}\NormalTok{ UiMode}\OperatorTok{::}\NormalTok{Complete}\OperatorTok{;}
+    \CommentTok{// (Essential/Complete toggle is keyboard{-}only: Alt+L. No on{-}screen button.)}
+\end{Highlighting}
+\end{Shaded}
+
+with:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+    \CommentTok{// Orientation state. \textasciigrave{}orientation\_\textasciigrave{} is the POLICY (auto, or a manual}
+    \CommentTok{// choice that sticks); \textasciigrave{}curOrientation\_\textasciigrave{} is the ANSWER for the window as}
+    \CommentTok{// it is right now, recomputed once per recalcLayout() so that every}
+    \CommentTok{// drawing and hit{-}testing site reads one consistent value for the whole}
+    \CommentTok{// frame. Reading resolve() ad hoc from draw code would let two halves of}
+    \CommentTok{// one frame disagree during a resize.}
+\NormalTok{    OrientationState }\VariableTok{orientation\_}    \OperatorTok{=} \OperatorTok{\{\};}
+\NormalTok{    Orientation      }\VariableTok{curOrientation\_} \OperatorTok{=}\NormalTok{ Orientation}\OperatorTok{::}\NormalTok{Horizontal}\OperatorTok{;}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 2: Recompute it in recalcLayout()}
+\end{itemize}
+
+In \texttt{gui/src/player\_view.cc}, at the top of \texttt{recalcLayout()} --- immediately before the existing \texttt{if\ (uiMode\_\ ==\ UiMode::Essential)\ return;} at line 2238 --- insert:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+    \VariableTok{curOrientation\_} \OperatorTok{=} \VariableTok{orientation\_}\OperatorTok{.}\NormalTok{resolve}\OperatorTok{(}\NormalTok{W}\OperatorTok{,}\NormalTok{ H}\OperatorTok{);}
+\end{Highlighting}
+\end{Shaded}
+
+\texttt{W} and \texttt{H} are the locals \texttt{recalcLayout()} already computes at \texttt{gui/src/player\_view.cc:2158} (\texttt{int\ W\ =\ (int)renderer\_-\textgreater{}width(),\ H\ =\ (int)renderer\_-\textgreater{}height();}), guarded three lines above by an early \texttt{if\ (!renderer\_)\ return;}. Insert \textbf{after} that guard, so the resolve never runs against a null renderer.
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 3: Replace the toggle}
+\end{itemize}
+
+In \texttt{gui/src/player\_view.hh}, replace the declaration at line 263:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+    \DataTypeTok{void}\NormalTok{ toggleUiMode}\OperatorTok{();}
+\end{Highlighting}
+\end{Shaded}
+
+with:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+    \DataTypeTok{void}\NormalTok{ toggleOrientation}\OperatorTok{();}
+\end{Highlighting}
+\end{Shaded}
+
+In \texttt{gui/src/player\_view.cc}, replace \texttt{toggleUiMode()} (lines 2448-2451) with:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{// Alt+L. Leaves automatic orientation and flips to the other layout; a later}
+\CommentTok{// window resize will NOT take the choice back (see OrientationState). There}
+\CommentTok{// is no host call here on purpose {-}{-} orientation is a layout decision, not a}
+\CommentTok{// window size, which is exactly why it works on Wayland where the old}
+\CommentTok{// applyUiMode() path could only ask and wait.}
+\DataTypeTok{void}\NormalTok{ PlayerWindow}\OperatorTok{::}\NormalTok{toggleOrientation}\OperatorTok{()} \OperatorTok{\{}
+    \CommentTok{// PlayerWindow caches no window size of its own: recalcLayout() reads it}
+    \CommentTok{// straight off the renderer each pass (player\_view.cc:2158), and so does}
+    \CommentTok{// this. The null guard matters because a hotkey can in principle arrive}
+    \CommentTok{// before create() finishes constructing the renderer.}
+    \ControlFlowTok{if} \OperatorTok{(!}\VariableTok{renderer\_}\OperatorTok{)} \ControlFlowTok{return}\OperatorTok{;}
+    \VariableTok{orientation\_}\OperatorTok{.}\NormalTok{toggleManual}\OperatorTok{((}\DataTypeTok{int}\OperatorTok{)}\VariableTok{renderer\_}\OperatorTok{{-}\textgreater{}}\NormalTok{width}\OperatorTok{(),} \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)}\VariableTok{renderer\_}\OperatorTok{{-}\textgreater{}}\NormalTok{height}\OperatorTok{());}
+\NormalTok{    recalcLayout}\OperatorTok{();}
+\NormalTok{    invalidate}\OperatorTok{();}
+\OperatorTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 4: Rewire the hotkey}
+\end{itemize}
+
+In \texttt{gui/src/hotkey\_ids.hh}, replace line 15:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{    kHotkeyToggleMode}\OperatorTok{,}   \CommentTok{// Alt+L: Essential \textless{}{-}\textgreater{} Complete}
+\end{Highlighting}
+\end{Shaded}
+
+with:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{    kHotkeyToggleOrientation}\OperatorTok{,}  \CommentTok{// Alt+L: Horizontal \textless{}{-}\textgreater{} Vertical}
+\end{Highlighting}
+\end{Shaded}
+
+In \texttt{gui/src/player\_view.cc:6627}, replace:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+    \ControlFlowTok{if} \OperatorTok{(}\NormalTok{hotkeyId }\OperatorTok{==}\NormalTok{ kHotkeyToggleMode}\OperatorTok{)}\NormalTok{ toggleUiMode}\OperatorTok{();}
+\end{Highlighting}
+\end{Shaded}
+
+with:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+    \ControlFlowTok{if} \OperatorTok{(}\NormalTok{hotkeyId }\OperatorTok{==}\NormalTok{ kHotkeyToggleOrientation}\OperatorTok{)}\NormalTok{ toggleOrientation}\OperatorTok{();}
+\end{Highlighting}
+\end{Shaded}
+
+Then fix every remaining reference to \texttt{kHotkeyToggleMode} --- find them with:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{grep} \AttributeTok{{-}rn} \StringTok{"kHotkeyToggleMode\textbackslash{}|toggleUiMode"}\NormalTok{ gui/ tools/}
+\end{Highlighting}
+\end{Shaded}
+
+Expected hits: \texttt{gui/src/os/windows\_host.cc} and \texttt{gui/src/os/linux\_host.cc}, which register/dispatch the id. Rename in place; the key (Alt+L) does not change.
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 5: Add orientation.cc to the app\textquotesingle s source lists}
+\end{itemize}
+
+In \texttt{gui/CMakeLists.txt}, add \texttt{src/orientation.cc} beside \texttt{src/ui\_metrics.cc} in \textbf{both} the \texttt{matrix\_player} target\textquotesingle s source list and the \texttt{matrix\_ui\_capture} target\textquotesingle s source list (the latter is visible at the tail of the file, listing \texttt{src/ui\_metrics.cc} among others). Missing the second one produces a link error in \texttt{matrix\_ui\_capture} only, and only in Debug.
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 6: Build and verify nothing moved}
+\end{itemize}
+
+Run:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{scripts/linux/build.sh} \AttributeTok{{-}{-}debug} \KeywordTok{\&\&} \ExtensionTok{./build/linux\_debug/gui/orientation\_test}
+\end{Highlighting}
+\end{Shaded}
+
+Expected: builds clean, test passes.
+
+Then run the app and confirm Alt+L \textbf{no longer changes the window size}:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{./build/linux\_debug/gui/matrix\_player}
+\end{Highlighting}
+\end{Shaded}
+
+Expected: the UI is byte-for-byte what it was before this task (no drawing code reads \texttt{curOrientation\_} yet), and Alt+L now does nothing visible instead of toggling Essential mode. That "nothing visible" is the correct result for this task --- the layout learns to respond in phase 2.
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 7: Commit}
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{./git\_wrapper}\NormalTok{ commit }\AttributeTok{{-}m} \StringTok{"PlayerWindow: hold an OrientationState; Alt+L flips orientation}
+
+\StringTok{Alt+L no longer resizes the window. Essential mode is now unreachable and}
+\StringTok{is deleted in the next commit."} \AttributeTok{{-}{-}} \DataTypeTok{\textbackslash{}}
+\NormalTok{  gui/src/player\_view.hh gui/src/player\_view.cc gui/src/hotkey\_ids.hh }\DataTypeTok{\textbackslash{}}
+\NormalTok{  gui/CMakeLists.txt}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsubsection{Task 3: Delete Essential mode}\label{task-3-delete-essential-mode}
+
+\textbf{Files:}
+
+\begin{itemize}
+\tightlist
+\item
+  Modify: \texttt{gui/src/player\_view.hh:255-266} (remove \texttt{essentialHitTest})
+\item
+  Modify: \texttt{gui/src/player\_view.hh:341-347} (remove the Essential layout zones)
+\item
+  Modify: \texttt{gui/src/player\_view.hh:60-70} (the \texttt{kMinWindowContentH} / \texttt{UiMode} comments)
+\item
+  Modify: \texttt{gui/src/player\_view.cc} --- the Essential branches at lines 1007, 2238, 3159, 3227, 3284, 6817, 6822, and \texttt{essentialHitTest()} at 2458-2466
+\item
+  Modify: \texttt{gui/src/player\_view.cc:195-215} (\texttt{create()}\textquotesingle s mode choice)
+\end{itemize}
+
+\textbf{Interfaces:}
+
+\begin{itemize}
+\tightlist
+\item
+  Consumes: \texttt{curOrientation\_} from Task 2 (only to confirm nothing else needs the removed state).
+\item
+  Produces: no new symbols. Removes \texttt{PlayerWindow::essentialHitTest}, \texttt{rcEssentialArt\_}, \texttt{rcEssentialTitle\_}, \texttt{rcEssentialPrev\_}, \texttt{rcEssentialPlayStop\_}, \texttt{rcEssentialNext\_}, \texttt{hoverEssentialBtn\_}.
+\end{itemize}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 1: Find every site}
+\end{itemize}
+
+Run:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{grep} \AttributeTok{{-}rn} \StringTok{"Essential\textbackslash{}|essential"}\NormalTok{ gui/ tools/ }\KeywordTok{|} \FunctionTok{grep} \AttributeTok{{-}v} \StringTok{"\^{}gui/src/orientation"}
+\end{Highlighting}
+\end{Shaded}
+
+Write the list down before editing anything. Every hit is either a branch to delete, a member to delete, or a comment to rewrite --- there should be no third category. If you find one, stop and report it.
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 2: Delete the drawing and hit-testing branches}
+\end{itemize}
+
+For each \texttt{if\ (uiMode\_\ ==\ UiMode::Essential)\ \{\ ...\ \}} block in \texttt{drawFrame()} and its helpers (\texttt{gui/src/player\_view.cc:1007}, \texttt{:3159}, \texttt{:3227}, \texttt{:3284}), delete the \textbf{whole branch and its body} --- this is the minimal now-playing widget, and it has no successor. For the bare guards \texttt{if\ (uiMode\_\ ==\ UiMode::Essential)\ return;} (\texttt{:2238}) delete the guard line alone, leaving the code after it to run unconditionally.
+
+At \texttt{:6817} and \texttt{:6822} the guards read \texttt{if\ (uiMode\_\ ==\ UiMode::Essential)\ return;\ \ \ //\ nothing\ to\ go\ back\ FROM} inside the nav-back/nav-forward handlers. Delete both guard lines --- with Essential gone there is always somewhere to go back from.
+
+Delete \texttt{essentialHitTest()} entirely (\texttt{gui/src/player\_view.cc:2458-2466}) and its declaration (\texttt{gui/src/player\_view.hh:264}), plus every call site the grep found.
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 3: Delete the state}
+\end{itemize}
+
+Remove from \texttt{gui/src/player\_view.hh} (lines 341-347):
+
+\begin{Shaded}
+\begin{Highlighting}[]
+    \CommentTok{// Essential{-}mode layout zones (see toggleUiMode())}
+\NormalTok{    LayoutRect }\VariableTok{rcEssentialArt\_}      \OperatorTok{=} \OperatorTok{\{\};}
+\NormalTok{    LayoutRect }\VariableTok{rcEssentialTitle\_}    \OperatorTok{=} \OperatorTok{\{\};}
+\NormalTok{    LayoutRect }\VariableTok{rcEssentialPrev\_}     \OperatorTok{=} \OperatorTok{\{\};}
+\NormalTok{    LayoutRect }\VariableTok{rcEssentialPlayStop\_} \OperatorTok{=} \OperatorTok{\{\};}
+\NormalTok{    LayoutRect }\VariableTok{rcEssentialNext\_}     \OperatorTok{=} \OperatorTok{\{\};}
+    \DataTypeTok{int}  \VariableTok{hoverEssentialBtn\_}   \OperatorTok{=} \OperatorTok{{-}}\DecValTok{1}\OperatorTok{;}  \CommentTok{// 0=prev,1=playStop,2=next}
+\end{Highlighting}
+\end{Shaded}
+
+Delete every assignment to those members that the grep in Step 1 found (the largest cluster is in \texttt{recalcLayout()} just above line 2238).
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 4: Fix create()\textquotesingle s startup decision}
+\end{itemize}
+
+Replace \texttt{gui/src/player\_view.cc:195-210} --- the block that queries the monitor to pick a mode --- with:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\DataTypeTok{bool}\NormalTok{ PlayerWindow}\OperatorTok{::}\NormalTok{create}\OperatorTok{(}\BuiltInTok{std::}\NormalTok{unique\_ptr}\OperatorTok{\textless{}}\NormalTok{Host}\OperatorTok{\textgreater{}}\NormalTok{ injectedHost}\OperatorTok{)} \OperatorTok{\{}
+    \VariableTok{host\_} \OperatorTok{=}\NormalTok{ injectedHost }\OperatorTok{?} \BuiltInTok{std::}\NormalTok{move}\OperatorTok{(}\NormalTok{injectedHost}\OperatorTok{)} \OperatorTok{:}\NormalTok{ make\_host}\OperatorTok{();}
+
+    \CommentTok{// Fixed, non{-}resizable window: the app sets its size once and never}
+    \CommentTok{// leaves it to interactive resize/maximize. Orientation is therefore}
+    \CommentTok{// derived from the shape that size gives us {-}{-} on desktop that is the}
+    \CommentTok{// monitor\textquotesingle{}s own shape (a vertical monitor gets the vertical layout), on}
+    \CommentTok{// Android it is whatever the device reports and follows rotation for}
+    \CommentTok{// free. Alt+L overrides it either way.}
+    \ControlFlowTok{if} \OperatorTok{(!}\VariableTok{host\_}\OperatorTok{{-}\textgreater{}}\NormalTok{init}\OperatorTok{(}\KeywordTok{this}\OperatorTok{))} \ControlFlowTok{return} \KeywordTok{false}\OperatorTok{;}
+\end{Highlighting}
+\end{Shaded}
+
+Delete the now-unused \texttt{MonitorInfo\ primaryMon} / \texttt{monitorH} locals \textbf{only if nothing later in \texttt{create()} reads them} --- grep the rest of the function before deleting, since \texttt{primaryMon} may feed window sizing further down. If it is still used, keep the query and delete only the \texttt{uiMode\_} assignment.
+
+\texttt{kMinWindowContentH} stays: it is the font scale\textquotesingle s geometric floor (\texttt{ui\_metrics.hh}), not an Essential-mode value. Rewrite its comment at \texttt{gui/src/player\_view.hh:60-65} to drop the \texttt{UiMode} reference:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{// The smallest role IS the floor, so the minimum content height at which the}
+\CommentTok{// scale is not clamped is exactly the reference height. Below it the whole}
+\CommentTok{// scale clamps uniformly rather than distorting.}
+\AttributeTok{static} \KeywordTok{constexpr} \DataTypeTok{float}\NormalTok{ kMinWindowContentH }\OperatorTok{=}\NormalTok{ kUiReferenceHeight}\OperatorTok{;}
+\end{Highlighting}
+\end{Shaded}
+
+and delete the three-line \texttt{//\ UiMode\ itself\ is\ declared\ in\ host.hh\ ...} comment at \texttt{:66-68}.
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 5: Build and run}
+\end{itemize}
+
+Run:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{scripts/linux/build.sh} \AttributeTok{{-}{-}debug} \KeywordTok{\&\&} \ExtensionTok{./build/linux\_debug/gui/orientation\_test} \KeywordTok{\&\&} \DataTypeTok{\textbackslash{}}
+\ExtensionTok{./build/linux\_debug/gui/matrix\_player}
+\end{Highlighting}
+\end{Shaded}
+
+Expected: builds with no warnings about unused members, and the app opens exactly as before. Click through the sidebar, open an album, open each of the four settings panels, and press Alt+L --- nothing should have changed except that Alt+L no longer produces a small window.
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 6: Verify no Essential references survive}
+\end{itemize}
+
+Run:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{grep} \AttributeTok{{-}rn} \StringTok{"Essential\textbackslash{}|essentialHitTest"}\NormalTok{ gui/ tools/}
+\end{Highlighting}
+\end{Shaded}
+
+Expected: \textbf{no output}. Any hit is a leftover; fix it before committing.
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 7: Commit}
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{./git\_wrapper}\NormalTok{ commit }\AttributeTok{{-}m} \StringTok{"Delete Essential mode}
+
+\StringTok{Its minimal now{-}playing widget has no successor: the simple variant of each}
+\StringTok{orientation is a separate design. Removing it first keeps the UiMode removal}
+\StringTok{in the next commit a pure interface change."} \AttributeTok{{-}{-}} \DataTypeTok{\textbackslash{}}
+\NormalTok{  gui/src/player\_view.hh gui/src/player\_view.cc}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsubsection{Task 4: Remove UiMode from the Host interface}\label{task-4-remove-uimode-from-the-host-interface}
+
+\textbf{Files:}
+
+\begin{itemize}
+\tightlist
+\item
+  Modify: \texttt{gui/src/host.hh:19-23} (delete \texttt{UiMode}), \texttt{:71-75} (\texttt{init}), \texttt{:94-102} (\texttt{applyUiMode}, \texttt{adaptToCurrentMonitor})
+\item
+  Modify: \texttt{gui/src/os/linux\_host.cc:46}, \texttt{:63}, \texttt{:94-105}
+\item
+  Modify: \texttt{gui/src/os/windows\_host.cc:92}, \texttt{:109}, \texttt{:154-190}
+\item
+  Modify: \texttt{tools/ui\_capture/main.cc:58}, \texttt{:102-103}
+\item
+  Modify: \texttt{gui/src/player\_view.cc:2453-2455} (\texttt{adaptToCurrentMonitor})
+\end{itemize}
+
+\textbf{Interfaces:}
+
+\begin{itemize}
+\tightlist
+\item
+  Consumes: nothing from earlier tasks --- this is a pure interface narrowing.
+\item
+  Produces: \texttt{Host::init(PlayerWindow*\ owner)} (one parameter), \texttt{Host::adaptToCurrentMonitor()} (no parameters). \texttt{Host::applyUiMode} ceases to exist.
+\end{itemize}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 1: Narrow the interface}
+\end{itemize}
+
+In \texttt{gui/src/host.hh}, delete the \texttt{UiMode} enum and its comment (lines 19-23). Change:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+    \KeywordTok{virtual} \DataTypeTok{bool}\NormalTok{ init}\OperatorTok{(}\NormalTok{PlayerWindow}\OperatorTok{*}\NormalTok{ owner}\OperatorTok{,}\NormalTok{ UiMode initialMode}\OperatorTok{)} \OperatorTok{=} \DecValTok{0}\OperatorTok{;}
+\end{Highlighting}
+\end{Shaded}
+
+to
+
+\begin{Shaded}
+\begin{Highlighting}[]
+    \KeywordTok{virtual} \DataTypeTok{bool}\NormalTok{ init}\OperatorTok{(}\NormalTok{PlayerWindow}\OperatorTok{*}\NormalTok{ owner}\OperatorTok{)} \OperatorTok{=} \DecValTok{0}\OperatorTok{;}
+\end{Highlighting}
+\end{Shaded}
+
+Delete \texttt{virtual\ void\ applyUiMode(UiMode\ mode)\ =\ 0;} and its comment (\texttt{:94-97}) outright. Change:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+    \KeywordTok{virtual} \DataTypeTok{void}\NormalTok{ adaptToCurrentMonitor}\OperatorTok{(}\NormalTok{UiMode mode}\OperatorTok{)} \OperatorTok{=} \DecValTok{0}\OperatorTok{;}
+\end{Highlighting}
+\end{Shaded}
+
+to
+
+\begin{Shaded}
+\begin{Highlighting}[]
+    \KeywordTok{virtual} \DataTypeTok{void}\NormalTok{ adaptToCurrentMonitor}\OperatorTok{()} \OperatorTok{=} \DecValTok{0}\OperatorTok{;}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 2: Update the Linux host}
+\end{itemize}
+
+In \texttt{gui/src/os/linux\_host.cc}:
+
+\begin{itemize}
+\tightlist
+\item
+  Line 46: \texttt{bool\ init(PlayerWindow*\ owner,\ UiMode\ initialMode)\ override\ \{} → \texttt{bool\ init(PlayerWindow*\ owner)\ override\ \{}
+\item
+  Line 63: replace \texttt{if\ (initialMode\ ==\ UiMode::Complete)\ window\_-\textgreater{}set\_fullscreen(nullptr);} with an unconditional \texttt{window\_-\textgreater{}set\_fullscreen(nullptr);} --- Complete was the only surviving mode, so this is what the app has always done for it.
+\item
+  Lines 94-102: delete \texttt{applyUiMode()} entirely, \textbf{including its comment about the asynchronous configure}. Move that comment\textquotesingle s substance to the class doc: it explains why fullscreen lands late, and phase 2 will want it.
+\item
+  Line 103: \texttt{void\ adaptToCurrentMonitor(UiMode)\ override\ \{} → \texttt{void\ adaptToCurrentMonitor()\ override\ \{}. Keep the no-op body and its comment: this one is still a genuine Wayland limitation, not dead mode plumbing.
+\end{itemize}
+
+Also update the comment at \texttt{gui/src/os/linux\_host.cc:36} (\texttt{"BEFORE\ calling\ init()\ (to\ decide\ the\ initial\ UiMode)"}), which is now describing something that no longer happens.
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 3: Update the Windows host}
+\end{itemize}
+
+In \texttt{gui/src/os/windows\_host.cc}:
+
+\begin{itemize}
+\tightlist
+\item
+  Line 92: \texttt{bool\ init(PlayerWindow*\ owner,\ UiMode\ initialMode)\ override\ \{} → \texttt{bool\ init(PlayerWindow*\ owner)\ override\ \{}
+\item
+  Line 109: \texttt{RECT\ startRect\ =\ (initialMode\ ==\ UiMode::Complete)\ ?\ A\ :\ B;} → keep the \texttt{Complete} branch\textquotesingle s expression only, dropping the conditional and the Essential rect helper it called. If that helper (\texttt{computeEssentialWindowRect} or similar) has no other caller, delete it too.
+\item
+  Lines 154-167: delete \texttt{applyUiMode()} entirely.
+\item
+  Lines 169-190: \texttt{adaptToCurrentMonitor(UiMode\ mode)} → \texttt{adaptToCurrentMonitor()}, keeping only the Complete branch of its internal \texttt{RECT\ r\ =\ (mode\ ==\ UiMode::Complete)\ ?\ A\ :\ B;}.
+\item
+  Lines 31 and 350: rewrite the two comments that describe fixed sizes "the app sets itself (see \texttt{PlayerWindow::toggleUiMode()})" --- that function no longer exists.
+\end{itemize}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 4: Update the capture tool}
+\end{itemize}
+
+In \texttt{tools/ui\_capture/main.cc}:
+
+\begin{itemize}
+\tightlist
+\item
+  Line 58: \texttt{bool\ init(PlayerWindow*,\ UiMode)\ override\ \{\ return\ true;\ \}} → \texttt{bool\ init(PlayerWindow*)\ override\ \{\ return\ true;\ \}}
+\item
+  Line 102: delete \texttt{void\ applyUiMode(UiMode)\ override\ \{\}}
+\item
+  Line 103: \texttt{void\ adaptToCurrentMonitor(UiMode)\ override\ \{\}} → \texttt{void\ adaptToCurrentMonitor()\ override\ \{\}}
+\end{itemize}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 5: Update the one caller}
+\end{itemize}
+
+In \texttt{gui/src/player\_view.cc:2453-2455}:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\DataTypeTok{void}\NormalTok{ PlayerWindow}\OperatorTok{::}\NormalTok{adaptToCurrentMonitor}\OperatorTok{()} \OperatorTok{\{}
+    \VariableTok{host\_}\OperatorTok{{-}\textgreater{}}\NormalTok{adaptToCurrentMonitor}\OperatorTok{();}
+\OperatorTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+And rewrite the section header comment at \texttt{:2440-2446}, which currently explains the Essential/Complete split, to describe what the section now holds.
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 6: Verify UiMode is gone everywhere}
+\end{itemize}
+
+Run:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{grep} \AttributeTok{{-}rn} \StringTok{"UiMode\textbackslash{}|applyUiMode"}\NormalTok{ gui/ tools/ core/ android/}
+\end{Highlighting}
+\end{Shaded}
+
+Expected: \textbf{no output}.
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 7: Build both the app and the capture tool}
+\end{itemize}
+
+Run:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{scripts/linux/build.sh} \AttributeTok{{-}{-}debug} \KeywordTok{\&\&} \DataTypeTok{\textbackslash{}}
+\ExtensionTok{./build/linux\_debug/gui/orientation\_test} \KeywordTok{\&\&} \DataTypeTok{\textbackslash{}}
+\ExtensionTok{./build/linux\_debug/gui/ui\_metrics\_test} \KeywordTok{\&\&} \DataTypeTok{\textbackslash{}}
+\ExtensionTok{./build/linux\_debug/gui/ui\_icons\_test} \KeywordTok{\&\&} \DataTypeTok{\textbackslash{}}
+\ExtensionTok{./build/linux\_debug/gui/ui\_text\_test} \KeywordTok{\&\&} \DataTypeTok{\textbackslash{}}
+\ExtensionTok{./build/linux\_debug/core/variants\_test} \KeywordTok{\&\&} \DataTypeTok{\textbackslash{}}
+\ExtensionTok{./build/linux\_debug/core/stats\_test} \KeywordTok{\&\&} \DataTypeTok{\textbackslash{}}
+\ExtensionTok{./build/linux\_debug/core/facets\_test}
+\end{Highlighting}
+\end{Shaded}
+
+Expected: clean build, all seven tests exit 0.
+
+Then run the app once more and confirm it still opens fullscreen and behaves identically:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{./build/linux\_debug/gui/matrix\_player}
+\end{Highlighting}
+\end{Shaded}
+
+\textbf{Windows is not verifiable from this machine.} \texttt{windows\_host.cc} was edited blind. Say so explicitly in the completion report rather than claiming the change is verified --- it needs a build from an MSYS2 UCRT64 shell (\texttt{scripts\textbackslash{}windows\textbackslash{}build.ps1\ -Debug}) before it can be called done.
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 8: Commit}
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{./git\_wrapper}\NormalTok{ commit }\AttributeTok{{-}m} \StringTok{"Host no longer knows what a UI mode is}
+
+\StringTok{init() and adaptToCurrentMonitor() lose their mode argument; applyUiMode is}
+\StringTok{deleted along with the Wayland fullscreen round{-}trip it forced. Windows half}
+\StringTok{is untested from this machine."} \AttributeTok{{-}{-}} \DataTypeTok{\textbackslash{}}
+\NormalTok{  gui/src/host.hh gui/src/os/linux\_host.cc gui/src/os/windows\_host.cc }\DataTypeTok{\textbackslash{}}
+\NormalTok{  gui/src/player\_view.cc tools/ui\_capture/main.cc}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsubsection{Task 5: Persist the orientation preference}\label{task-5-persist-the-orientation-preference}
+
+\textbf{Files:}
+
+\begin{itemize}
+\tightlist
+\item
+  Modify: \texttt{gui/src/player\_view.cc} --- \texttt{create()} (load) and \texttt{toggleOrientation()} (save)
+\item
+  Test: covered by \texttt{orientation\_test} from Task 1 plus the manual check below; no new test target.
+\end{itemize}
+
+\textbf{Interfaces:}
+
+\begin{itemize}
+\tightlist
+\item
+  Consumes: \texttt{OrientationState} (Task 1), \texttt{PlayerWindow::orientation\_} (Task 2), \texttt{Db::getSetting}/\texttt{Db::setSetting}.
+\item
+  Produces: two settings keys --- \texttt{"orientation\_auto"} (\texttt{"1"}/\texttt{"0"}) and \texttt{"orientation\_manual"} (\texttt{"h"}/\texttt{"v"}).
+\end{itemize}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 1: Load on startup}
+\end{itemize}
+
+The settings API is \texttt{void\ Db::saveSetting(const\ std::string\&\ key,\ const\ std::string\&\ value)} and \texttt{std::string\ Db::loadSetting(const\ std::string\&\ key)} (\texttt{core/include/core/db.h:60-61}). \textbf{\texttt{loadSetting} takes no default} --- it returns an empty string for an absent key, and both snippets below rely on that: empty means "never set", which must resolve to automatic.
+
+The member is \texttt{Db\ db\_} (\texttt{gui/src/player\_view.hh:952}).
+
+In \texttt{PlayerWindow::create()}, after the \texttt{Db} is opened and before the first \texttt{recalcLayout()} call (\texttt{gui/src/player\_view.cc:377}), add:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+    \CommentTok{// Orientation preference. An absent key means "automatic", which is the}
+    \CommentTok{// right default for a fresh install: the window\textquotesingle{}s own shape is a better}
+    \CommentTok{// first guess than any stored value. Only an explicit "0" disables it.}
+    \VariableTok{orientation\_}\OperatorTok{.}\NormalTok{autoEnabled }\OperatorTok{=} \OperatorTok{(}\VariableTok{db\_}\OperatorTok{.}\NormalTok{loadSetting}\OperatorTok{(}\StringTok{"orientation\_auto"}\OperatorTok{)} \OperatorTok{!=} \StringTok{"0"}\OperatorTok{);}
+    \VariableTok{orientation\_}\OperatorTok{.}\NormalTok{manual }\OperatorTok{=} \OperatorTok{(}\VariableTok{db\_}\OperatorTok{.}\NormalTok{loadSetting}\OperatorTok{(}\StringTok{"orientation\_manual"}\OperatorTok{)} \OperatorTok{==} \StringTok{"v"}\OperatorTok{)}
+        \OperatorTok{?}\NormalTok{ Orientation}\OperatorTok{::}\NormalTok{Vertical }\OperatorTok{:}\NormalTok{ Orientation}\OperatorTok{::}\NormalTok{Horizontal}\OperatorTok{;}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 2: Save on toggle}
+\end{itemize}
+
+Extend \texttt{toggleOrientation()} from Task 2:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\DataTypeTok{void}\NormalTok{ PlayerWindow}\OperatorTok{::}\NormalTok{toggleOrientation}\OperatorTok{()} \OperatorTok{\{}
+    \ControlFlowTok{if} \OperatorTok{(!}\VariableTok{renderer\_}\OperatorTok{)} \ControlFlowTok{return}\OperatorTok{;}
+    \VariableTok{orientation\_}\OperatorTok{.}\NormalTok{toggleManual}\OperatorTok{((}\DataTypeTok{int}\OperatorTok{)}\VariableTok{renderer\_}\OperatorTok{{-}\textgreater{}}\NormalTok{width}\OperatorTok{(),} \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)}\VariableTok{renderer\_}\OperatorTok{{-}\textgreater{}}\NormalTok{height}\OperatorTok{());}
+    \VariableTok{db\_}\OperatorTok{.}\NormalTok{saveSetting}\OperatorTok{(}\StringTok{"orientation\_auto"}\OperatorTok{,} \VariableTok{orientation\_}\OperatorTok{.}\NormalTok{autoEnabled }\OperatorTok{?} \StringTok{"1"} \OperatorTok{:} \StringTok{"0"}\OperatorTok{);}
+    \VariableTok{db\_}\OperatorTok{.}\NormalTok{saveSetting}\OperatorTok{(}\StringTok{"orientation\_manual"}\OperatorTok{,}
+                    \VariableTok{orientation\_}\OperatorTok{.}\NormalTok{manual }\OperatorTok{==}\NormalTok{ Orientation}\OperatorTok{::}\NormalTok{Vertical }\OperatorTok{?} \StringTok{"v"} \OperatorTok{:} \StringTok{"h"}\OperatorTok{);}
+\NormalTok{    recalcLayout}\OperatorTok{();}
+\NormalTok{    invalidate}\OperatorTok{();}
+\OperatorTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 3: Verify by round-trip}
+\end{itemize}
+
+Run:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{scripts/linux/build.sh} \AttributeTok{{-}{-}debug}
+\ExtensionTok{./build/linux\_debug/gui/matrix\_player}
+\end{Highlighting}
+\end{Shaded}
+
+Press Alt+L, quit, and reopen. Then check the stored values directly:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{sqlite3}\NormalTok{ build/linux\_debug/gui/matrix\_player.db }\DataTypeTok{\textbackslash{}}
+  \StringTok{"SELECT key, value FROM settings WHERE key LIKE \textquotesingle{}orientation\%\textquotesingle{};"}
+\end{Highlighting}
+\end{Shaded}
+
+Expected: \texttt{orientation\_auto\textbar{}0} and \texttt{orientation\_manual} holding \texttt{h} or \texttt{v}. (Confirm the settings table\textquotesingle s real name and column names from \texttt{core/src/db.cpp} first --- adapt the query, do not adapt the schema.)
+
+Since no drawing code reads the orientation yet, the round-trip is only observable in the database. That is the correct scope for this phase.
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 4: Commit}
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{./git\_wrapper}\NormalTok{ commit }\AttributeTok{{-}m} \StringTok{"Persist the orientation preference}
+
+\StringTok{Automatic is the default for a fresh install: the window\textquotesingle{}s own shape beats}
+\StringTok{any stored guess."} \AttributeTok{{-}{-}}\NormalTok{ gui/src/player\_view.cc}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{What phase 1 deliberately does NOT do}\label{what-phase-1-deliberately-does-not-do}
+
+After this plan lands, the app looks exactly as it does today. Nothing reads \texttt{curOrientation\_} to draw anything. That is intentional: this phase removes a wrong abstraction and installs a right one, and mixing the layout rewrite into the same change would make both unreviewable.
+
+The remaining phases, each getting its own plan:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Phase 2 --- Bar A layout arithmetic.} A pure \texttt{rail\_layout.hh/.cc}: given a bar rectangle, an orientation, whether bit-perfect is on, and whether search is open, produce the rect for every anchor. Tested without a Canvas. This is the part most likely to break silently, so it gets tests before it gets pixels.
+\item
+  \textbf{Phase 3 --- Drawing Bar A.} The letters and their lightness ladder, the AutoEQ box, the one unfurling-list widget used by both the profile list and the search suggestions, and the open-search state. \texttt{kEqHpMaxRows} is retired here.
+\item
+  \textbf{Phase 4 --- Bar B.} The transport bar rotated, with \texttt{Canvas::setRotation()} for its text and an unrotated square for the artwork.
+\item
+  \textbf{Phase 5 --- Presentation extraction.} Lift the two bars out of \texttt{player\_view.cc} behind a view model and an intent list, and have \texttt{android/CMakeLists.txt} consume the same files.
+\end{itemize}
+
+\end{document}

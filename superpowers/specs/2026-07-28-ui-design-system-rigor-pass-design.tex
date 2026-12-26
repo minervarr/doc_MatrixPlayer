@@ -1,0 +1,654 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\newenvironment{Shaded}{}{}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.49,0.56,0.16}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.53,0.00,0.00}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.56,0.13,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.73,0.13,0.13}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.02,0.16,0.49}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{\textbf{#1}}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.40,0.40,0.40}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.74,0.48,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.73,0.40,0.53}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.10,0.09,0.49}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\usepackage{longtable,booktabs,array}
+\usepackage{caption}
+\captionsetup[table]{skip=6pt}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\section{UI Design System --- Rigor Pass}\label{ui-design-system--rigor-pass}
+
+\textbf{Date:} 2026-07-28
+\textbf{Status:} Design approved, ready for implementation planning
+\textbf{Scope:} \texttt{gui/src/} --- type scale, geometry scale, text-color ladder, Essential-mode
+defects, and \texttt{docs/UI\_DESIGN\_SYSTEM.md}. No change to the visual \emph{language}
+(dark / serif / single-accent / square / static) --- this pass makes the code
+match the language it already claims.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{1. Why}\label{1-why}
+
+\texttt{docs/UI\_DESIGN\_SYSTEM.md} describes a coherent system. Four places where the
+code contradicts it:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  \textbf{The type hierarchy is compressed.} Seven roles are authored as percentages
+  of a 661px reference height, but every role is clamped by
+  \texttt{kMinReadableTextSizePx} = 18.2857. At the app\textquotesingle s real render height (H = 1080
+  --- Complete mode force-fullscreens via \texttt{linux\_host.cc:70}, and both connected
+  displays are 1920x1080) the seven roles render at 18.79 / 18.79 / 20.42 /
+  21.24 / 22.87 / 26.14 / 27.77. The bottom four span 13\%; seven names produce
+  about three visually distinct sizes. The smallest role clears the floor by
+  0.5px, so a slightly shorter window clamps it alone and distorts the scale
+  non-uniformly.
+\item
+  \textbf{Two populations of geometry.} \texttt{uiScale\_} = \texttt{textSizes\_.nav\ /\ 13.0f} =
+  \textbf{1.634} at H = 1080. Literals written \texttt{x\ uiScale\_} render at 1.634x their
+  source value; literals written bare render at 1.0x and never scale at all.
+  The bare set includes the accent selection bar, the grid focus halo, the
+  now-playing glow radii, the brand inset, and the transport info gap --- so
+  those details stay physically fixed while the art and text around them
+  scale. \texttt{SP\_*} appears 5 times in a 3854-line file.
+\item
+  \textbf{The text-color ladder is inverted.} \texttt{CLR\_TEXT\_DIM} (140) is \emph{brighter}
+  than \texttt{CLR\_TEXT\_SECONDARY} (128). Raising DIM 80 -\textgreater{} 140 for WCAG inverted the
+  ordering: badges, hints and placeholders now read louder than artist names
+  and durations, the opposite of the intent stated in \texttt{theme.hh}.
+\item
+  \textbf{Doc drift.} \texttt{CLR\_WARNING}, the bitperfect warning banner, \texttt{drawWarningIcon}
+  and \texttt{panels::drawScrollbar} are undocumented; the doc still says \texttt{CLR\_ERROR}
+  is the only reserved semantic color and "not yet drawn". Every \texttt{file:line}
+  citation is 40-150 lines stale.
+\end{enumerate}
+
+Two pre-existing Essential-mode defects were found while verifying the above
+(section 6). They are unrelated to the redesign but sit in the code being
+opened.
+
+\subsubsection{Non-goals}\label{non-goals}
+
+Quality-color tier weight, the no-motion rule, the missing seekbar, the
+album-view draw/layout coupling, and \texttt{player\_view.cc}\textquotesingle s overall size beyond
+extracting the metrics module. Those are redesign questions, not rigor.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{2. The floor is correct --- design within it}\label{2-the-floor-is-correct--design-within-it}
+
+\texttt{min\_text\_size.cc:26-34} documents that \texttt{pixelCriterion\ =\ 0.5} is already
+calibrated for \emph{this} renderer\textquotesingle s MSDF antialiasing ("a sub-pixel-wide stroke
+shows up as a fainter line rather than vanishing outright"), and
+\texttt{thinnestStrokeEm} is already the 10th percentile of stroke widths rather than
+the absolute minimum. \texttt{kMinReadableTextSizePx} = 18.2857 is a twice-calibrated
+number, not a conservative guess. It is not loosened.
+
+Per-style floors were considered and rejected: the generated header
+deliberately emits the max across the four baked styles because "whichever
+style ends up smallest on screen is the binding one", and roles do not map 1:1
+to styles anyway (\texttt{secondary} is drawn Italic, Mono \emph{and} Roman). Changing that
+would be a framework change, out of scope.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{\texorpdfstring{3. \texttt{gui/src/ui\_metrics.hh/.cc}}{3. gui/src/ui\_metrics.hh/.cc}}\label{3-guisrcui_metricshhcc}
+
+The type scale and the geometry scale collapse into one factor:
+
+\begin{verbatim}
+uiScale  = UiScale{ .referenceHeight = 1080, .floorScale = 1.0 }.factor(H)
+caption  = kMinReadableTextSizePx * uiScale
+role(n)  = caption * pow(kTypeRatio, n)          // kTypeRatio = 1.18
+\end{verbatim}
+
+\texttt{UiScale} is \texttt{framework/vk\_canvas/core/layout.hh}\textquotesingle s existing helper, whose own
+comment says it was "validated by matrix\_player\textquotesingle s \texttt{recalcLayout()} ... promoted
+into core so every consumer app stops reimplementing it". The app never adopted
+it; \texttt{uiScale\_\ =\ nav\ /\ 13.0f} is exactly that reimplementation. Adopting it
+deletes the hand-rolled factor.
+
+\textbf{Pinning the smallest role to the floor is what fixes the distortion.} Because
+every role derives from \texttt{caption}, and \texttt{caption} is the floor times the factor,
+the entire scale clamps \emph{uniformly} below H = 1080 instead of the bottom role
+clamping alone. Hierarchy is preserved at every window size; it simply stops
+growing. \texttt{floorScale\ =\ 1.0} (rather than \texttt{UiScale}\textquotesingle s 0.5 default) is what
+expresses "never smaller than the reference".
+
+\subsubsection{Roles}\label{roles}
+
+Five roles, four sizes, at H = 1080 (uiScale = 1.0):
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}llll@{}}
+\toprule\noalign{}
+role & px & n & used for \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{caption} & 18.29 & 0 & badges, hints, placeholders, section captions \\
+\texttt{secondary} & 18.29 & 0 & artist, time, duration, search text \\
+\texttt{body} & 21.58 & 1 & grid titles, track titles, nav, settings rows \\
+\texttt{title} & 25.46 & 2 & now-playing title, album-view title \\
+\texttt{header} & 30.04 & 3 & page + panel headers \\
+\end{longtable}
+}
+
+\texttt{caption} and \texttt{secondary} share a size deliberately --- they are separated by the
+color ladder (section 5) and font style, not by size. This is only coherent
+\emph{because} section 5 un-inverts the ladder; at today\textquotesingle s values they would be
+indistinguishable.
+
+\subsubsection{Role mapping and the visible delta}\label{role-mapping-and-the-visible-delta}
+
+This section intentionally changes what is on screen --- recovering hierarchy is
+its purpose. "No visual change" applies only to section 4\textquotesingle s geometry work.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}llll@{}}
+\toprule\noalign{}
+old role & new role & @1080 & delta \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{badge} & \texttt{caption} & 18.79 -\textgreater{} 18.29 & -0.50 \\
+\texttt{secondary} & \texttt{secondary} & 18.79 -\textgreater{} 18.29 & -0.50 \\
+\texttt{body} & \texttt{body} & 20.42 -\textgreater{} 21.58 & +1.16 \\
+\texttt{nav} & \texttt{body} & 21.24 -\textgreater{} 21.58 & +0.34 \\
+\texttt{transportTitle} & \texttt{title} & 22.87 -\textgreater{} 25.46 & \textbf{+2.59} \\
+\texttt{trackPanelTitle} & \texttt{title} & 26.14 -\textgreater{} 25.46 & -0.68 \\
+\texttt{header} & \texttt{header} & 27.77 -\textgreater{} 30.04 & \textbf{+2.27} \\
+\end{longtable}
+}
+
+Scale spread widens from 1.48x to 1.64x. The now-playing title growing 11\%
+inside a 131px transport bar is the item to check first on the initial run.
+
+\subsubsection{Module surface}\label{module-surface}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\KeywordTok{struct}\NormalTok{ UiTextSizes }\OperatorTok{\{} \DataTypeTok{float}\NormalTok{ caption}\OperatorTok{,}\NormalTok{ secondary}\OperatorTok{,}\NormalTok{ body}\OperatorTok{,}\NormalTok{ title}\OperatorTok{,}\NormalTok{ header}\OperatorTok{;} \OperatorTok{\};}
+
+\KeywordTok{struct}\NormalTok{ UiMetrics }\OperatorTok{\{}
+    \DataTypeTok{float}\NormalTok{       scale}\OperatorTok{;}   \CommentTok{// 1.0 at H \textless{}= 1080, H/1080 above}
+\NormalTok{    UiTextSizes text}\OperatorTok{;}
+
+    \DataTypeTok{float}\NormalTok{ space}\OperatorTok{(}\DataTypeTok{float}\NormalTok{ authored}\OperatorTok{)}  \AttributeTok{const}\OperatorTok{;}  \CommentTok{// authored * scale}
+    \DataTypeTok{float}\NormalTok{ stroke}\OperatorTok{(}\DataTypeTok{float}\NormalTok{ authored}\OperatorTok{)} \AttributeTok{const}\OperatorTok{;}  \CommentTok{// max(1, round(authored * scale))}
+\OperatorTok{\};}
+
+\NormalTok{UiMetrics computeUiMetrics}\OperatorTok{(}\DataTypeTok{float}\NormalTok{ contentHeight}\OperatorTok{);}
+\end{Highlighting}
+\end{Shaded}
+
+Pure arithmetic --- no Canvas, no Vulkan, no \texttt{player\_view.hh} include. The scale
+constants move out of \texttt{player\_view.hh}, which currently holds a 7-constant type
+scale next to \textasciitilde200 members.
+
+\subsubsection{Test}\label{test}
+
+\texttt{gui/src/ui\_metrics\_test.cc} --- assert-based, no framework, matching the
+\texttt{framework/vk\_canvas/core/tests/} convention (\texttt{\#undef\ NDEBUG} so asserts survive
+Release). Covers:
+
+\begin{itemize}
+\tightlist
+\item
+  exact role values at H = 700, 900, 1080, 1440, 2160
+\item
+  \texttt{scale\ ==\ 1.0} for every H \textless= 1080; \texttt{scale\ ==\ H/1080} above
+\item
+  \texttt{role(n+1)\ /\ role(n)\ ==\ kTypeRatio} at every height (the invariant that the
+  old system violated)
+\item
+  \texttt{caption\ \textgreater{}=\ kMinReadableTextSizePx} at every height
+\item
+  \texttt{stroke(1)\ \textgreater{}=\ 1} at every height (hairlines never vanish)
+\end{itemize}
+
+This is the first automated test in the repository.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{4. Scaling policy and the re-authoring sweep}\label{4-scaling-policy-and-the-re-authoring-sweep}
+
+\texttt{uiScale} goes from 1.634 to 1.0 at H = 1080. Two populations, two treatments:
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lll@{}}
+\toprule\noalign{}
+today & renders @1080 & treatment \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{40\ *\ uiScale\_} & 65.4 px & re-author to \texttt{space(65)} \\
+\texttt{40} (bare) & 40 px & keep 40, becomes \texttt{space(40)} \\
+\end{longtable}
+}
+
+\textbf{The re-authored value is \texttt{trunc(X\ ×\ 1.63389)}, not \texttt{round}.} The original
+code casts with \texttt{(int)}, so \texttt{(int)(80\ *\ 1.63389)} is \textbf{130}, not 131. Rounding
+instead shifts every value up by a pixel and compounds --- on the settings rows
+(\texttt{rowH} + gap, times five) it reached 8px. This was found by dumping every
+computed \texttt{LayoutRect} at 1920x1080 before and after the migration and diffing;
+that check is the only reason the "pixel-identical" claim in this section is
+verified rather than assumed. Three values consumed as accumulated floats
+(\texttt{navRowH} 65.3556, \texttt{navTop} 166.6568, \texttt{gearOffset} 13.0711) keep their
+fraction instead of truncating.
+
+Both then render identically at 1080 and, for the first time, scale correctly
+above it. \textbf{Applying x1.634 to the bare literals as well would grow every
+decorative detail by 63\% --- the distinction is the whole correctness argument of
+this section.}
+
+\subsubsection{\texorpdfstring{Re-authored (currently \texttt{x\ uiScale\_}, multiply source by 1.634)}{Re-authored (currently x uiScale\_, multiply source by 1.634)}}\label{re-authored-currently-x-uiscale_-multiply-source-by-1634}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lll@{}}
+\toprule\noalign{}
+& now & authored \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{SP\_XS} .. \texttt{SP\_XL} & 4 / 8 / 12 / 20 / 40 & \textbf{6 / 13 / 20 / 33 / 65} \\
+transport height & 80 & 131 \\
+sidebar width & 170 & 278 \\
+track row height & 40 & 65 \\
+transport button / gap / pad & 44 / 12 / 12 & 72 / 20 / 20 \\
+grid tile text offset & 10 & 16 \\
+grid row gap trailing term & 18 & 29 \\
+gear icon half / inset / rule gap & 9 / 16 / 4 & 15 / 26 / 7 \\
+album view: art gap / num col / title col & 40 / 30 / 46 & 65 / 49 / 75 \\
+album view: artist image & 120 & 196 \\
+panel list inset / row height & 14 / 34 & 23 / 56 \\
+panel buttons (Remove / Apply / Select) & 170 / 120 / 200 & 278 / 196 / 327 \\
+nav row height / top & 40 / 102 & 65 / 167 \\
+brand band / search band & 50 / 58-90 & 82 / 95-147 \\
+settings rows (top/halfW/h/gap) & 90 / 220 / 52 / 14 & 147 / 360 / 85 / 23 \\
+panel header / close w / close h & 56 / 90 / 32 & 91 / 147 / 52 \\
+panel button & 120 x 36 & 196 x 59 \\
+warning strip height & 28 & 46 \\
+\end{longtable}
+}
+
+\subsubsection{\texorpdfstring{Kept as-is (currently bare, gain \texttt{space()})}{Kept as-is (currently bare, gain space())}}\label{kept-as-is-currently-bare-gain-space}
+
+\texttt{gridPadX\_} 24, \texttt{gridPadY\_} 16, \texttt{kTargetTilePitch} 250, \texttt{kMinGridArtSize} 80,
+\texttt{kGridArtMargin} 30, \textbf{\texttt{kPanelRowH} 44}, brand inset 16, search field inset 12,
+nav label inset 20, selection pill +4/-8, grid focus halo -6/+12, now-playing
+glow insets -9/-6/-3 at radii 12/10/8, transport right margin 16, time gap 24,
+album-view sidecar spacing 36/28/16, and the \texttt{rcBtnPrev\_.left\ -\ 76} transport
+info gap.
+
+\texttt{kPanelRowH} is the trap in this list: it \emph{looks} like a scaled value and sits
+among scaled neighbours, but every use passes it bare (\texttt{(float)kPanelRowH} into
+\texttt{widgets::drawScrollList}, \texttt{rowCount\ *\ kPanelRowH} into the scrollbar). It
+renders at 44px today and must keep the number 44.
+
+\subsubsection{Strokes}\label{strokes}
+
+\texttt{stroke(n)\ =\ max(1,\ round(n\ *\ uiScale))}. All identical to today at 1080:
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lllll@{}}
+\toprule\noalign{}
+& authored & @1080 & @1440 & @2160 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+hairline separators, field underlines & 1 & 1 & 1 & 2 \\
+accent selection bar & 3 & 3 & 4 & 6 \\
+quality frame (grid) / aura (track list) & 3 & 3 & 4 & 6 \\
+quality per-row border (mixed tiers) & 2 & 2 & 3 & 4 \\
+last-played bar, settings row outline & 2 & 2 & 3 & 4 \\
+\end{longtable}
+}
+
+Rationale for a separate class: continuous scaling puts a 1px hairline at
+1.33px on a 1440p display, landing blurred across two device pixels. Rounding to
+whole device pixels keeps hairlines crisp at every height.
+
+\textbf{Which class a literal belongs to is decided per-argument, not per-call.} A
+single draw can carry both: the last-played marker
+(\texttt{canvas.rect(x,\ y\ +\ a\ +\ 2,\ a,\ 2,\ ...)}, \texttt{player\_view.cc:1005}) has a spacing
+offset (\texttt{+2}, the gap below the art) and a stroke height (\texttt{2}, the bar\textquotesingle s
+thickness). These become \texttt{space(2)} and \texttt{stroke(2)} respectively. Where a value
+is ambiguous, the test is whether it reads as a \emph{gap} or as a \emph{line}.
+
+\subsubsection{Spacing-scale adoption falls out of the re-authoring}\label{spacing-scale-adoption-falls-out-of-the-re-authoring}
+
+Several bare literals land exactly on a re-authored \texttt{SP\_*} token --- 12 -\textgreater{} 20 is
+\texttt{SP\_MD}, 8 -\textgreater{} 13 is \texttt{SP\_SM}, 4 -\textgreater{} 6 is \texttt{SP\_XS}, 20 -\textgreater{} 33 is \texttt{SP\_LG}, 40 -\textgreater{} 65 is
+\texttt{SP\_XL}. Those call sites adopt the token during the sweep. Adoption is a
+consequence of this work, not a separate chore.
+
+\subsubsection{Fixed rather than re-authored}\label{fixed-rather-than-re-authored}
+
+The grid empty-state messages center with \texttt{g.x\ +\ g.w\ *\ 0.5f\ -\ 160} and \texttt{-\ 120}
+(\texttt{player\_view.cc:928,\ 940}) --- hardcoded half-widths guessed for one string at
+one size, already slightly off and made worse by every size change in section 3.
+These become measured centering via \texttt{textCenteredStyled} from
+\texttt{framework/vk\_canvas/core/text\_util.hh}.
+
+\subsubsection{Net effect}\label{net-effect}
+
+At H = 1080, geometry is pixel-identical to today. The only movement is the six
+text roles from section 3 and the grid empty-state messages (two call sites,
+\texttt{player\_view.cc:927} and \texttt{:940}) finding their true center.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{5. Text-color ladder}\label{5-text-color-ladder}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}llll@{}}
+\toprule\noalign{}
+token & now & new & contrast on \texttt{CLR\_BG\_MAIN} (10) \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{CLR\_TEXT\_PRIMARY} & 242 & 242 & 17.7:1 \\
+\texttt{CLR\_TEXT\_SECONDARY} & 128 & \textbf{170} & 8.5:1 \\
+\texttt{CLR\_TEXT\_DIM} & 140 & \textbf{128} & 5.0:1 \\
+\end{longtable}
+}
+
+Restores the ordering, keeps all three above WCAG AA, and makes the steps
+visible rather than 12 grey levels apart. Visible effect: artist lines, times
+and durations brighten; badges, hints and placeholders dim slightly.
+
+\textbf{Tightest contrast in the app after this change:} the DSP badge draws
+\texttt{CLR\_TEXT\_DIM} on \texttt{CLR\_BG\_TRANSPORT} (22), which goes 5.38:1 -\textgreater{} \textbf{4.58:1}.
+Still above AA (4.5:1), but with little margin. This gets an explicit comment in
+\texttt{theme.hh} recording the value and the binding pair, so it is not quietly
+lowered later --- the same failure mode that produced the current inversion.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{6. Essential-mode defects}\label{6-essential-mode-defects}
+
+Both pre-existing, both independent of the redesign, both in code this pass
+opens.
+
+\subsubsection{6.1 Controls overlap the art and title}\label{61-controls-overlap-the-art-and-title}
+
+At Essential mode\textquotesingle s only Linux size (1200x700 --- \texttt{linux\_host.cc:27-28};
+Essential-mode window sizing is unimplemented on Linux per \texttt{CLAUDE.md}),
+\texttt{recalcLayout()} produces:
+
+\begin{verbatim}
+margin          = max(12, W/20)              = 60
+bottomReserve   = max(120, H/5)              = 140
+artSize         = min(1080, 500, 700)        = 500   -> art     y  60..560
+titleY          = 560 + 12                          -> title   y 572..602
+btnSize         = max(40, W/8)               = 150
+btnY            = 700 - 60 - 150             = 490   -> buttons y 490..640
+\end{verbatim}
+
+\texttt{bottomReserve} is intended to hold the title and the button row, but \texttt{btnSize}
+is derived from \textbf{W} and exceeds the reserve. The buttons overlap the bottom
+70px of the album art and sit on top of the title band.
+
+\textbf{Fix:} derive \texttt{btnSize} from \texttt{bottomReserve} rather than \texttt{W}, so the reserve
+is authoritative and the three zones cannot collide at any window shape.
+
+\subsubsection{6.2 Album art is blurry in Essential mode}\label{62-album-art-is-blurry-in-essential-mode}
+
+\texttt{loadTransportArtTexture()} (\texttt{player\_view.cc:1886-1901}) already intends to
+handle the two-context sizing, decoding at \texttt{max(transport,\ essential)} so a mode
+switch never stretches the texture. But \texttt{rcEssentialArt\_} is computed \textbf{only}
+inside \texttt{recalcLayout()}\textquotesingle s Essential branch, which returns early
+(\texttt{player\_view.cc:1499}). The Complete branch never assigns it, and it is
+zero-initialized.
+
+On the normal path --- launch (Complete, fullscreen) -\textgreater{} play -\textgreater{} Alt+L:
+
+\begin{verbatim}
+essentialW/H = 0                 (never computed)
+targetW/H    = max(~92, 0) = ~92 (transport thumb: transportH - 2*tPad)
+drawn at rcEssentialArt_ = 500   -> ~92px texture stretched ~5.4x
+\end{verbatim}
+
+Confirming signature: the art is blurry for the track that was already playing
+at the moment of the switch, and becomes sharp on the next track change ---
+because that reload runs with \texttt{rcEssentialArt\_} finally populated.
+
+\textbf{Fix:} compute both modes\textquotesingle{} rects unconditionally in \texttt{recalcLayout()} and drop
+the early return, so the existing \texttt{max()} receives real values. The Complete
+branch\textquotesingle s \texttt{clearGridArtTexCache()} call (fired when \texttt{gridArtSize\_} changes) must
+be guarded to \texttt{uiMode\_\ ==\ Complete}, so running Complete\textquotesingle s layout math while in
+Essential mode does not churn the grid art cache.
+
+\subsubsection{6.3 Text through the new roles}\label{63-text-through-the-new-roles}
+
+Essential mode\textquotesingle s title moves from \texttt{transportTitle} to \texttt{title}. Its
+proportional-to-window geometry (\texttt{W/20}, \texttt{H/5}, \texttt{W/8}) is \textbf{kept} --- deriving a
+compact mode\textquotesingle s layout from window fractions is a legitimate choice, not drift,
+and it is what makes the mode work at sizes Complete mode refuses.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{7. Documentation}\label{7-documentation}
+
+\texttt{docs/UI\_DESIGN\_SYSTEM.md}:
+
+\begin{itemize}
+\tightlist
+\item
+  §2 color tokens: new ladder values with contrast figures; add \texttt{CLR\_WARNING}
+  and its role; correct the claim that \texttt{CLR\_ERROR} is the only reserved
+  semantic color.
+\item
+  §3 typography: replace the seven-percentage table with the single
+  floor x ratio\^{}n model; state the uniform-clamp property explicitly.
+\item
+  §4 spacing: re-authored \texttt{SP\_*} values; state the space/stroke split as the
+  rule it now is.
+\item
+  §5 shape: unchanged.
+\item
+  §7 iconography: add \texttt{drawWarningIcon}.
+\item
+  §8 components: document the warning banner and \texttt{panels::drawScrollbar}.
+\item
+  §10 checklist: add "spacing through \texttt{space()}, strokes through \texttt{stroke()},
+  never a bare literal" and "the text-color ladder is ordered 242 \textgreater{} 170 \textgreater{} 128".
+\item
+  Re-anchor every \texttt{file:line} citation.
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{8. Files touched}\label{8-files-touched}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+file & change \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{gui/src/ui\_metrics.hh} / \texttt{.cc} & \textbf{new} --- scale, roles, \texttt{space()}, \texttt{stroke()} \\
+\texttt{gui/src/ui\_metrics\_test.cc} & \textbf{new} --- assert-based test \\
+\texttt{gui/src/theme.hh} & color ladder, re-authored \texttt{SP\_*}, contrast comment \\
+\texttt{gui/src/player\_view.hh} & remove 7 scale constants + \texttt{UiTextSizes}; hold a \texttt{UiMetrics} \\
+\texttt{gui/src/player\_view.cc} & \texttt{recalcLayout()} restructure, call-site sweep, both Essential fixes, empty-state centering \\
+\texttt{gui/src/panels/settings\_panels.cc} & call-site sweep \\
+\texttt{gui/src/art\_view.cc} & call-site sweep (\texttt{CLR\_TEXT\_DIM} empty state) \\
+\texttt{gui/CMakeLists.txt} & build \texttt{ui\_metrics}, add the test target \\
+\texttt{docs/UI\_DESIGN\_SYSTEM.md} & section 7 above \\
+\end{longtable}
+}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{9. Verification}\label{9-verification}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \texttt{ui\_metrics\_test} passes (section 3).
+\item
+  Build and run at 1080 against a pre-change build. Expected deltas, and
+  nothing else:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    six text roles resize per section 3\textquotesingle s table
+  \item
+    the grid empty-state messages sit at their true center
+  \item
+    artist / time / duration brighten; badges / hints dim (section 5)
+  \item
+    Essential mode: no overlap, sharp art
+  \end{itemize}
+\item
+  Geometry is pixel-identical everywhere else. Any other movement is a
+  re-authoring arithmetic error --- check that literal\textquotesingle s population in section 4.
+\end{enumerate}
+
+There is no automated GUI test in this repo. \texttt{framework/vk\_canvas/core/headless.hh}
+plus \texttt{core/capture/} could render deterministic panel states to PNG for a real
+visual regression check; that is \textbf{deferred}, not part of this pass, and noted
+here as the obvious next step if this kind of change recurs.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{10. Sequencing}\label{10-sequencing}
+
+\textbf{The two scales coexist during the sweep.} \texttt{uiScale\_} cannot flip from 1.634
+to 1.0 in the same commit that re-authors only \emph{some} call sites --- every
+not-yet-migrated \texttt{x\ uiScale\_} literal would shrink by 1.634x until the sweep
+finished. So \texttt{UiMetrics\ metrics\_} is added alongside the existing \texttt{uiScale\_},
+call sites migrate file by file (each using whichever factor matches its
+authored value, so every intermediate commit renders correctly), and the legacy
+factor is deleted only once nothing references it.
+
+Ordered so each step is independently buildable, runnable and revertible:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \texttt{ui\_metrics} module + test (nothing consumes it yet)
+\item
+  Adopt it in \texttt{recalcLayout()}; re-author the scaled literals
+\item
+  Sweep \texttt{drawFrame()}\textquotesingle s bare literals onto \texttt{space()} / \texttt{stroke()}
+\item
+  Sweep \texttt{settings\_panels.cc} and \texttt{art\_view.cc}
+\item
+  Color ladder
+\item
+  Essential-mode fixes 6.1 and 6.2
+\item
+  Empty-state centering
+\item
+  Documentation
+\end{enumerate}
+
+Steps 2-4 carry the "no visual change" claim and are the ones to verify
+individually rather than in aggregate.
+
+\end{document}

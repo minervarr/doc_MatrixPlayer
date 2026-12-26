@@ -1,0 +1,215 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\section{Windows installer}\label{windows-installer}
+
+Date: 2026-08-08
+
+\subsection{Problem}\label{problem}
+
+There is no Windows installer. Today "installing" means copying
+\texttt{build\textbackslash{}matrix\_player.exe} plus three DLLs, \texttt{assets\textbackslash{}}, \texttt{fonts\textbackslash{}}, and
+\texttt{eq\_profiles.json} out of a raw build tree by hand. Linux already has a real
+package (\texttt{packaging/arch/}, \texttt{pacman\ -U}, upgrade-in-place, clean uninstall).
+Windows needs the same experience: download one file, run it, it installs or
+upgrades cleanly, and the result carries no development artifacts.
+
+\subsection{Design}\label{design}
+
+\subsubsection{Installer tool: Inno Setup}\label{installer-tool-inno-setup}
+
+Free, script-based (\texttt{.iss}), no Visual Studio/MSVC dependency --- consistent
+with the project\textquotesingle s existing MSYS2/Clang-only Windows toolchain. Produces a
+single \texttt{matrix-player-setup-X.Y.Z.exe}. Natively supports detecting a prior
+install (via a fixed \texttt{AppId} GUID, generated once and hardcoded permanently
+into the script) and upgrading its files in place --- no separate "uninstall
+first" step, mirroring \texttt{pacman\ -U}.
+
+\subsubsection{Install location: per-user, no admin}\label{install-location-per-user-no-admin}
+
+Installs to \texttt{\{localappdata\}\textbackslash{}Matrix\ Player}, not \texttt{Program\ Files}. This needs no
+UAC elevation (install and every future upgrade) and matches how the app
+already works today: \texttt{app\_paths.hh} writes \texttt{matrix\_player.db}, the log, and
+the atlas cache next to the executable by default. A \texttt{Program\ Files} install
+would make that directory read-only to a normal user and require wiring up
+\texttt{MATRIX\_STATE\_HOME} to split writable state elsewhere --- unnecessary
+complexity this design avoids by installing somewhere already writable.
+
+\subsubsection{The shipped file set is an explicit allowlist, never a directory copy}\label{the-shipped-file-set-is-an-explicit-allowlist-never-a-directory-copy}
+
+\texttt{gui/CMakeLists.txt}\textquotesingle s POST\_BUILD steps already define the complete runtime
+set for a Release build: \texttt{matrix\_player.exe}, \texttt{libc++.dll},
+\texttt{libgcc\_s\_seh-1.dll}, \texttt{libwinpthread-1.dll}, \texttt{assets\textbackslash{}} (compiled shaders),
+\texttt{fonts\textbackslash{}}, \texttt{eq\_profiles.json}. Nothing else is ever required to run the app ---
+Debug-only test executables and \texttt{matrix\_ab\_test} aren\textquotesingle t built in Release at
+all.
+
+The packaging script stages exactly those seven paths into a scratch
+directory and points Inno Setup at the scratch directory, never at
+\texttt{build\textbackslash{}} directly. This is the guard against shipping a stray
+\texttt{matrix\_player.db} / \texttt{matrix\_player.log} / glyph atlas cache that a dev build
+tree accumulates from actually being run --- none of those are build outputs,
+so a raw copy of \texttt{build\textbackslash{}} would silently leak whoever built the installer\textquotesingle s
+own local listening history and library scan into the package.
+
+\subsubsection{Versioning}\label{versioning}
+
+Read from \texttt{manifest.json}\textquotesingle s \texttt{"version"} field (single source of truth,
+already exists) and passed into both the Inno Setup script (\texttt{AppVersion},
+output filename) and the packaging script --- no version number duplicated by
+hand anywhere.
+
+\subsubsection{\texorpdfstring{Build script: \texttt{scripts/windows/package.ps1}}{Build script: scripts/windows/package.ps1}}\label{build-script-scriptswindowspackageps1}
+
+Same pattern as the existing \texttt{scripts/windows/build.ps1}:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Run a Release build (reuses \texttt{build.ps1}\textquotesingle s logic, or calls it).
+\item
+  Stage the allowlisted files into a clean temp directory.
+\item
+  Read the version from \texttt{manifest.json}.
+\item
+  Invoke Inno Setup\textquotesingle s \texttt{ISCC.exe} against \texttt{packaging/windows/matrix-player.iss}
+  with the version passed in.
+\item
+  Output \texttt{dist/windows/matrix-player-setup-X.Y.Z.exe} --- mirrors
+  \texttt{dist/linux/}\textquotesingle s existing convention for \texttt{-\/-share} tarballs.
+\end{enumerate}
+
+\subsubsection{\texorpdfstring{Inno Setup script: \texttt{packaging/windows/matrix-player.iss}}{Inno Setup script: packaging/windows/matrix-player.iss}}\label{inno-setup-script-packagingwindowsmatrix-playeriss}
+
+\begin{itemize}
+\tightlist
+\item
+  Fixed \texttt{AppId} GUID (generated once, never changed --- this is what makes
+  upgrade detection work release over release).
+\item
+  Start Menu shortcut always created; Desktop shortcut offered as an
+  installer checkbox (checked by default, standard for a consumer app).
+\item
+  Real uninstaller entry in "Add or Remove Programs".
+\item
+  \textbf{Uninstall removes only the program files} (the exe, DLLs, assets, fonts,
+  \texttt{eq\_profiles.json}) --- it does \textbf{not} delete \texttt{matrix\_player.db}, the log, or
+  the atlas cache. Those are the listener\textquotesingle s own library index, listening
+  history, and EQ assignments; silently destroying them on every uninstall
+  (e.g. before reinstalling a newer version by hand, or troubleshooting)
+  would be real data loss for what is, on this machine, the only copy. A
+  listener who wants a fully clean wipe can delete the install folder
+  themselves after uninstalling.
+\item
+  No code signing for this iteration --- the installer will trigger Windows
+  SmartScreen\textquotesingle s "unrecognized app" warning on first run for other users, same
+  as any unsigned freeware installer (accept-and-continue, does not block
+  installation). Can be added later without reworking anything here.
+\end{itemize}
+
+\subsubsection{Update flow}\label{update-flow}
+
+No in-app update checker. Exactly the \texttt{pacman\ -U} model the user asked to
+match: a new release produces a new \texttt{matrix-player-setup-X.Y.Z.exe} (same
+\texttt{AppId}), the user downloads and runs it, Inno Setup detects the existing
+install and upgrades the program files in place. Library, settings, and
+listening history are untouched because they live in files the installer
+never lists.
+
+\subsection{Out of scope}\label{out-of-scope}
+
+\begin{itemize}
+\tightlist
+\item
+  Code signing / SmartScreen reputation.
+\item
+  An in-app "check for updates" feature or GitHub Releases API polling.
+\item
+  CI/GitHub Actions automation for building or publishing the installer ---
+  this iteration is a local script, same as \texttt{build.ps1} and the Arch
+  \texttt{PKGBUILD} both are today.
+\item
+  \texttt{Program\ Files} / per-machine (all-users) installation.
+\end{itemize}
+
+\subsection{Testing}\label{testing}
+
+Manual, per project convention:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Fresh machine (or a clean \texttt{\{localappdata\}\textbackslash{}Matrix\ Player} --- delete it
+  first): run the installer, confirm Start Menu shortcut, confirm the app
+  launches and plays audio.
+\item
+  Bump the version in \texttt{manifest.json}, rebuild the installer, run it again
+  over the existing install: confirm it upgrades without prompting to
+  uninstall first, and that the pre-existing \texttt{matrix\_player.db} (library +
+  listening history) survives untouched.
+\item
+  Uninstall via "Add or Remove Programs": confirm the program files are gone
+  and \texttt{matrix\_player.db} / the log / the atlas cache remain.
+\item
+  Inspect the staged files before compressing: confirm no \texttt{.db}, \texttt{.log}, or
+  atlas-cache file ever reaches the installer, even when built from a
+  \texttt{build\textbackslash{}} tree that has been run locally.
+\end{enumerate}
+
+\end{document}

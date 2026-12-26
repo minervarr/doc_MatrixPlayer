@@ -1,0 +1,394 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\section{Android native port}\label{android-native-port}
+
+\begin{quote}
+\textbf{SUPERSEDED IN PART, 2026-08-14.} This document\textquotesingle s central design decision ---
+that Android needs its own UI class (\texttt{AndroidPlayerView}) and that
+\texttt{AndroidHost} must NOT implement \texttt{Host} --- was reversed. \texttt{AndroidPlayerView}
+is deleted; the phone runs the desktop \texttt{PlayerWindow} through a third real
+\texttt{Host}. See \texttt{2026-08-14-android-runs-the-real-app.md} for what was actually
+measured and why the premise did not survive it.
+
+The document is kept as written, not edited to match. Everything else in it
+still holds and is still the reference: the zero-Java rule, the JNI pattern,
+the AAudio/decoder decisions, \texttt{app\_paths} for Android, the safe-area and
+immersive handling, and the build-system findings. A spec with its history
+rewritten stops being able to explain how the project got here.
+\end{quote}
+
+\subsection{Context}\label{context}
+
+Matrix Player is Windows + Linux today, both real GUI builds from one source
+tree (\texttt{core/} portable logic, \texttt{gui/} per-OS \texttt{Host} + drawing, the two
+first-party engines \texttt{framework/audio\_engine} and \texttt{framework/vk\_canvas}
+consumed as submodules). The user wants a third equal peer: a native Android
+build of the same player, offline-only (no streaming, no network), not
+intended for the Play Store (personal sideload install), and --- the hard
+requirement --- \textbf{zero Java written by this project}. Every existing OS-forced
+JNI touch point must go through the pattern already established in this repo
+(a JNI call from C++ into a system-provided Java object; never a \texttt{.java} file
+of our own).
+
+Two things make this tractable rather than a from-scratch mobile app:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{\texttt{framework/audio\_engine} already has a working Android backend.}
+  Phase 2 (per its own \texttt{CLAUDE.md}) shipped \texttt{AAudioSink}/\texttt{AAudioSource}
+  (\texttt{backends/aaudio/}), \texttt{MediaCodecDecoder} (\texttt{backends/mediacodec/}), native
+  FLAC/MP3 decode, DSD/DoP, all \texttt{ae::Engine} (\texttt{core/}) + C++ backends --- no
+  \texttt{.java} inside the engine itself.
+\item
+  \textbf{\texttt{framework/vk\_canvas} already has a working Android backend.}
+  \texttt{platform/android/} is a real \texttt{NativeActivity} app (\texttt{main.cc}, \texttt{app.cc},
+  \texttt{android\_platform.cc}, Gradle wrapper) that renders through \texttt{vk\_canvas\_core}
+  the same way the Windows/Linux backends do.
+\end{enumerate}
+
+Neither of those is directly reusable as-is (see "What is NOT reused" below),
+but both mean the hard 90\% --- bit-perfect USB/AAudio output, native decode,
+Vulkan rendering on Android --- is proven working code, not something this port
+invents.
+
+\subsubsection{\texorpdfstring{Reference project: \texttt{C:\textbackslash{}Users\textbackslash{}nava\textbackslash{}Documents\textbackslash{}Programs\textbackslash{}media\_player}}{Reference project: C:\textbackslash Users\textbackslash nava\textbackslash Documents\textbackslash Programs\textbackslash media\_player}}\label{reference-project-cusersnavadocumentsprogramsmedia_player}
+
+An older, separate Android music player by the same author, reviewed directly
+(not from memory) as part of this design. It is \textbf{entirely Java}
+(\texttt{MainActivity} + \texttt{Fragment}s, native Android \texttt{MediaPlayer}, \texttt{MediaStore}
+scanning, XML/\texttt{ConstraintLayout} UI) --- architecturally the opposite of this
+port. It is not ported from; it was inspected for exactly one thing: how it
+got broad filesystem access on modern Android (see "Storage" below). Its
+release-type classification logic is superseded by \texttt{core/variants.cpp}, which
+already does the same job with tests behind it.
+
+\subsection{Non-goals}\label{non-goals}
+
+\begin{itemize}
+\tightlist
+\item
+  Play Store distribution, in-app purchases, or any of the reference app\textquotesingle s
+  streaming integrations (\texttt{kawusapi}/Qobuz/Tidal) --- offline library playback
+  only, matching the rest of this project\textquotesingle s \texttt{MATRIX\_ISO\_TEST}-style bit-perfect
+  focus.
+\item
+  Feature-dropping relative to desktop. Every engine capability already wired
+  into \texttt{gui/} (bit-perfect USB, Reference EQ, gapless, DSD/DoP, listening
+  analytics, driver AutoEQ profiles, playlists) is in scope for Android too ---
+  nothing here is a "mobile-lite" cut-down.
+\item
+  Building or verifying the code. No Android SDK/NDK/Gradle toolchain is
+  installed in this environment (confirmed by the user). Implementation work
+  proceeds as complete, best-effort C++ following this repo\textquotesingle s existing
+  conventions exactly (mirroring the Windows/Linux backend files line-for-line
+  in structure), but is \textbf{unbuilt and unverified} until a session with the
+  toolchain available compiles it. See "Build tooling gap" below.
+\end{itemize}
+
+\subsection{What is NOT reused as-is}\label{what-is-not-reused-as-is}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{\texttt{framework/audio\_engine/platform/android/}} --- its Gradle/CMake project
+  builds one big \texttt{SHARED} library (\texttt{matrix\_audio}) that bundles \texttt{ae::Engine}
+  \emph{and} the C ABI wrapper (\texttt{api/src/audio\_engine.cpp}) together, because it
+  exists for a Java host app to call over JNI (the old reference project\textquotesingle s
+  model). This port\textquotesingle s own native code is C++, so there is no language boundary
+  between "app" and "engine" to cross --- it links \texttt{ae\_core}/\texttt{ae\_usb}/etc.
+  directly, the same way \texttt{gui/CMakeLists.txt} does on desktop, and never
+  touches \texttt{api/}. This existing project is left untouched; it remains valid
+  for anyone who \emph{does} want a Java-consumable AAR.
+\item
+  \textbf{\texttt{framework/vk\_canvas/platform/android/}\textquotesingle s \texttt{app.cc}/\texttt{main.cc}} --- these are
+  vk\_canvas\textquotesingle s own test-scene demo, not app code. This port writes its own
+  \texttt{android\_host.cc} (implementing the same \texttt{Host} interface \texttt{windows\_host.cc}
+  and \texttt{linux\_host.cc} implement) and its own touch UI, but reuses
+  \texttt{vk\_canvas\_core} (via \texttt{add\_subdirectory}, same as the demo does) and several
+  of the demo\textquotesingle s platform helper files that exist but aren\textquotesingle t yet wired into
+  its own \texttt{app.cc} (\texttt{input\_handler.cc}, \texttt{orientation.cc}, \texttt{fullscreen.hh},
+  \texttt{jni\_util.hh}) --- see "Rendering" below.
+\item
+  \textbf{\texttt{gui/src/player\_view.cc}} --- built for mouse+keyboard, a fixed sidebar,
+  and desktop-style settings-panel overlays. A real touch UI (bottom
+  navigation, gesture-driven, phone-sized layout) needs its own drawing/
+  hit-testing code. It draws through the same \texttt{Canvas}/\texttt{widgets::} primitives
+  and reuses \texttt{core/} unchanged; only the layout code is new. \texttt{theme.hh},
+  \texttt{ui\_metrics.hh}, and \texttt{ui\_icons.hh} (portable, no \texttt{Host} dependency already)
+  are reused verbatim from \texttt{gui/src/}.
+\item
+  \textbf{The reference \texttt{media\_player}\textquotesingle s storage trick} --- \texttt{requestLegacyExternalStorage}
+  pinned to \texttt{targetSdk\ 28}, plus hand-parsing a SAF tree URI back into a raw
+  path string. Works only because scoped storage isn\textquotesingle t enforced below
+  \texttt{targetSdk\ 29}; freezing the whole app\textquotesingle s target API for the life of the
+  project to keep one permission trick is not worth it here. See "Storage".
+\end{itemize}
+
+\subsection{Repo layout addition}\label{repo-layout-addition}
+
+\begin{verbatim}
+android/
+  app/                        — Gradle module (self-contained, mirrors the
+                                 structure of framework/vk_canvas/platform/android/
+                                 and framework/audio_engine/platform/android/):
+                                 build.gradle, AndroidManifest.xml, gradlew,
+                                 assets/ (fonts/shaders/eq_profiles.json — read-only,
+                                 packaged into the APK, mirrors app_paths.hh's
+                                 exe-relative half)
+  src/
+    android_host.cc/hh        — Host implementation (NativeActivity event loop,
+                                 wires FrameInput, calls into vk_canvas_core)
+    android_player_view.cc/hh — the new touch UI: layout, drawing, hit-testing.
+                                 Reuses core/ and gui/src/theme.hh + ui_metrics.hh
+                                 + ui_icons.hh unchanged.
+    safe_area.hh/cc           — NEW: DisplayCutout JNI query (see "Notch" below).
+                                 Lives next to fullscreen.hh's existing
+                                 query_nav_bar_height(), same file family.
+    storage_permission.hh/cc  — NEW: SAF folder-picker intent + MANAGE_EXTERNAL_STORAGE
+                                 request flow (JNI, see "Storage" below).
+    android_folder_watch.cpp  — core/src/os/ addition IF linux_folder_watch.cpp's
+                                 inotify calls turn out not to just work unmodified
+                                 on a real granted path (needs on-device verification
+                                 once the toolchain exists — see "Build tooling gap").
+    app_paths_android.cc      — Android's app_paths.hh backend: AAssetManager for
+                                 read-only assets, Context-provided internal storage
+                                 path for matrix_player.db / log / atlas cache.
+  CMakeLists.txt               — reached via app/build.gradle's externalNativeBuild;
+                                 add_subdirectory(core), add_subdirectory(framework/
+                                 audio_engine), add_subdirectory(framework/vk_canvas/core);
+                                 links ae_core/ae_usb/ae_aaudio/ae_mediacodec/ae_flac/
+                                 ae_mp3/ae_dsd + vk_canvas_core directly (no C ABI).
+\end{verbatim}
+
+\subsection{Storage \& permissions}\label{storage--permissions}
+
+Chosen: \textbf{SAF folder picker once (\texttt{ACTION\_OPEN\_DOCUMENT\_TREE}), for user
+consent and discoverability of what\textquotesingle s being granted) + \texttt{MANAGE\_EXTERNAL\_STORAGE}}
+("All files access", a special permission the user grants once in system
+Settings --- available to sideloaded apps without Play Store review) instead of
+the reference app\textquotesingle s \texttt{targetSdk}-pinning trick. Consequence: \texttt{core/library.cpp}\textquotesingle s
+\texttt{std::filesystem} walk and \texttt{core/src/decoder.cpp}\textquotesingle s POSIX file opens work on
+real paths, completely unmodified --- no \texttt{content://} URI resolution anywhere in
+this port, no per-file JNI round-trip. \texttt{FolderWatcher}\textquotesingle s Linux backend
+(\texttt{inotify}) very likely works unmodified too, since Android runs a real Linux
+kernel and a granted path is a granted path --- flagged in the layout above as
+needing on-device confirmation rather than assumed, since it can\textquotesingle t be tested
+without the toolchain.
+
+\texttt{storage\_permission.hh/cc} is the one new file: launches the
+\texttt{Settings.ACTION\_MANAGE\_APP\_ALL\_FILES\_ACCESS\_PERMISSION} intent via JNI (same
+call shape as \texttt{fullscreen.hh}\textquotesingle s existing JNI helpers --- \texttt{env\_for()} +
+\texttt{check\_exc()} from \texttt{jni\_util.hh}), and separately the \texttt{ACTION\_OPEN\_DOCUMENT\_TREE}
+picker for the consent step. Neither requires a \texttt{.java} file --- both are Intents
+built and fired from C++ against the \texttt{NativeActivity}\textquotesingle s own \texttt{Activity} object.
+
+\subsection{Audio engine integration}\label{audio-engine-integration}
+
+\texttt{android/CMakeLists.txt} treats \texttt{framework/audio\_engine} exactly like
+\texttt{gui/CMakeLists.txt} treats it on desktop: \texttt{add\_subdirectory}, link the C++
+targets directly. This requires one small, principled addition to
+\texttt{framework/audio\_engine/CMakeLists.txt} (its own \texttt{CLAUDE.md} says read it
+before touching it --- done): an \texttt{if(ANDROID)} block defining \texttt{ae\_aaudio}
+(\texttt{backends/aaudio/aaudio\_sink.cpp} + \texttt{aaudio\_source.cpp}) and \texttt{ae\_mediacodec}
+(\texttt{backends/mediacodec/mediacodec\_decoder.cpp}) as \texttt{STATIC} targets, mirroring
+the existing \texttt{ae\_alsa}/\texttt{ae\_jack} conditional-target pattern exactly (same
+style, same place in the file). This does not touch or replace
+\texttt{platform/android/}\textquotesingle s existing self-contained Gradle project --- that stays as
+an independent, valid path for a Java-consuming app; this port simply doesn\textquotesingle t
+use it.
+
+\begin{quote}
+\textbf{What actually happened (2026-08-13).} That block was designed here and
+then \textbf{never written}. \texttt{android/CMakeLists.txt} linked \texttt{ae\_aaudio} and
+\texttt{ae\_mediacodec} from the start and nothing defined either ---
+\texttt{git\ log\ -S\ ae\_aaudio} over audio\_engine\textquotesingle s \texttt{CMakeLists.txt} returns no commit
+at all. Nobody noticed because nobody built this target: the first attempt to
+do so failed three times before even reaching it (missing SDK platform,
+\texttt{ui\_min\_text\_size.gen.h} looked for only under \texttt{build/windows/}, then this).
+
+It exists now, with one deliberate narrowing from the design above:
+\textbf{\texttt{ae\_aaudio} is the SINK ONLY, and \texttt{ae\_mediacodec} is not built.}
+\texttt{aaudio\_source.cpp} is capture, which this slice has no use for. Dropping
+MediaCodec is the more interesting call: this engine decodes FLAC and MP3
+with its own vendored libFLAC/libmpg123 on every platform ON PURPOSE, because
+some phones ship no FLAC decoder --- so \texttt{AMediaCodec} would be a second,
+device-dependent decode path for formats already covered, and would make
+"bit-perfect everywhere" a claim that varies by handset. Adding either back
+is one line.
+\end{quote}
+
+\subsection{Rendering integration}\label{rendering-integration}
+
+\texttt{android/CMakeLists.txt} also does \texttt{add\_subdirectory(framework/vk\_canvas/core)}
+and links \texttt{vk\_canvas\_core} directly, matching
+\texttt{framework/vk\_canvas/platform/android/CMakeLists.txt}\textquotesingle s own pattern for its
+demo. \texttt{android\_host.cc} is this port\textquotesingle s \texttt{NativeActivity} entry point (glue
+event loop, \texttt{FrameInput} wiring, \texttt{Canvas}/\texttt{Renderer} setup) --- structurally the
+Android sibling of \texttt{gui/src/os/windows\_host.cc} / \texttt{linux\_host.cc}, implementing
+the same \texttt{Host} interface (\texttt{gui/src/host.hh}) so \texttt{android\_player\_view.cc} can
+be written against the same seam the desktop UI already proves out.
+
+It wires in four helper files from \texttt{vk\_canvas/platform/android/} that exist
+today but the demo itself doesn\textquotesingle t yet call (\texttt{app.cc}\textquotesingle s own comment: "WIP
+Android glue, not yet wired"):
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{input\_handler.cc} --- touch input → \texttt{InputSink}/\texttt{FrameInput}.
+\item
+  \texttt{orientation.cc} --- physical-orientation sensor (device held sideways while
+  the window itself stays portrait-locked).
+\item
+  \texttt{fullscreen.hh} --- immersive mode + \texttt{query\_nav\_bar\_height()}.
+\item
+  \texttt{jni\_util.hh} --- the \texttt{env\_for()}/\texttt{check\_exc()} substrate everything above
+  (and the new \texttt{safe\_area.hh}) is built on.
+\end{itemize}
+
+\subsubsection{Notch / display-cutout precision}\label{notch--display-cutout-precision}
+
+Answered directly during design: \textbf{yes, fully precise, and it does not need a
+\texttt{.java} file --- but it does need one new JNI call}, because
+\texttt{android.view.DisplayCutout} has no NDK/C equivalent at all (unlike, say,
+sensor data, which the NDK exposes natively). The call chain, guarded exactly
+like every other call in \texttt{jni\_util.hh} (\texttt{check\_exc} after each step, so a
+missing method --- pre-API-28 devices --- degrades to "no cutout" rather than
+crashing):
+
+\begin{verbatim}
+activity.getWindow().getDecorView().getRootWindowInsets().getDisplayCutout()
+    .getSafeInsetTop() / Left() / Right() / Bottom()   // exact pixels
+\end{verbatim}
+
+\texttt{safe\_area.hh/cc} implements this, same file family and JNI conventions as
+\texttt{fullscreen.hh}. Deliberately NOT using \texttt{android\_app::contentRect} (the
+glue-provided rect, no JNI needed) as the primary source: \texttt{contentRect}
+reflects general system-bar insets but stops being trustworthy for the cutout
+specifically once the window goes edge-to-edge/immersive --- which is exactly
+the rendering mode this app wants for a full-screen Vulkan canvas. Re-query on
+window resize / content-rect-changed events, the same way \texttt{fullscreen.hh}\textquotesingle s
+immersive flags are re-applied on \texttt{APP\_CMD\_GAINED\_FOCUS}.
+
+\subsection{UI}\label{ui}
+
+\texttt{android\_player\_view.cc/hh} is new, touch-first: bottom navigation instead of
+a sidebar, gesture-driven panel transitions instead of desktop overlay clicks,
+layout computed from \texttt{vk\_canvas/core/layout.hh}\textquotesingle s resolution-robust helpers
+(\texttt{UiScale}, \texttt{dockTop/Bottom/Left/Right}) the same way the demos already do.
+Draws through the same \texttt{Canvas}/\texttt{widgets::} primitives \texttt{player\_view.cc} uses on
+desktop. \texttt{core/} (library scan, DB, decoder, variants, EQ manager/profiles,
+stats) is consumed unchanged --- no new files there beyond the possible
+\texttt{android\_folder\_watch.cpp} noted above.
+
+\subsection{\texorpdfstring{\texttt{app\_paths} for Android}{app\_paths for Android}}\label{app_paths-for-android}
+
+Desktop\textquotesingle s split --- read-only assets exe-relative, writable state via
+\texttt{stateDir()} --- maps to: read-only assets (\texttt{fonts/}, \texttt{assets/shaders/},
+\texttt{eq\_profiles.json}) packaged into the APK and read through vk\_canvas\textquotesingle s
+existing \texttt{AssetReader} seam (already Android-implemented, APK-asset-backed);
+writable state (\texttt{matrix\_player.db}, the log, the atlas cache) goes to the
+path the Android \texttt{Context} provides for the app\textquotesingle s own internal storage ---
+resolved once via a JNI call at startup (\texttt{getFilesDir()}), not hardcoded,
+following the same "single source of truth" rule \texttt{app\_paths.hh} already
+documents for the other two platforms.
+
+\subsection{Build tooling --- resolved}\label{build-tooling--resolved}
+
+Originally this design assumed no Android toolchain was available and that
+implementation would be written unbuilt/unverified. That gap is now closed:
+the SDK/NDK/JDK were installed and verified mid-design (custom root
+\texttt{C:\textbackslash{}Users\textbackslash{}nava\textbackslash{}Android\_SDK\_etc}, matching every version this design already
+targeted for consistency with \texttt{framework/audio\_engine}\textquotesingle s and
+\texttt{framework/vk\_canvas}\textquotesingle s own Android projects):
+
+\begin{verbatim}
+JDK 17.0.20 (Temurin)
+build-tools;35.0.0
+platforms;android-35
+ndk;29.0.14206865
+cmake;3.22.1
+platform-tools 37.0.1 (adb confirmed responding)
+\end{verbatim}
+
+\texttt{JAVA\_HOME}, \texttt{ANDROID\_HOME}, \texttt{ANDROID\_SDK\_ROOT}, \texttt{ANDROID\_NDK\_HOME} and \texttt{Path}
+(\texttt{cmdline-tools\textbackslash{}latest\textbackslash{}bin}, \texttt{platform-tools}, JDK \texttt{bin}) are all set at User
+scope and confirmed live in a fresh shell. The Vulkan SDK (\texttt{slangc}, needed
+for \texttt{vk\_canvas}\textquotesingle s shader compile step) is already on \texttt{PATH} from prior desktop
+work.
+
+Implementation now proceeds as buildable code, verified by actually invoking
+Gradle/CMake as each piece lands --- not written speculatively and left for a
+future session to compile. No device/emulator is confirmed available yet, so
+on-device-only checks (the \texttt{inotify}-on-Android question, runtime JNI
+behavior, the notch/cutout query on a real display) still land as flagged
+follow-ups until a device or emulator is confirmed.
+
+\subsection{Testing}\label{testing}
+
+No device, no emulator, no toolchain --- nothing here can run
+\texttt{dsp\_null\_test}-style verification in this session. The audio/DSP paths
+themselves are untouched (same \texttt{ae\_core}/backends code as desktop, already
+covered by \texttt{dsp\_null\_test}); what\textquotesingle s new and unverified is entirely the
+Android-side glue (JNI calls, CMake wiring, storage permissions, the touch
+UI). The follow-up checklist (see above) is the concrete list of what to
+smoke-test once a build is possible.
+
+\end{document}

@@ -1,0 +1,200 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\section{AOAS client backend --- Matrix Player as the first client of the Android One Audio Server}\label{aoas-client-backend--matrix-player-as-the-first-client-of-the-android-one-audio-server}
+
+Date: 2026-08-28
+Status: implemented
+Sibling project: \texttt{AndroidOneAudioServer\_AOAS} (its \texttt{CLAUDE.md} and \texttt{docs/design.md}
+are the authority on the server; this doc covers only the client side).
+
+\subsection{What this is}\label{what-this-is}
+
+AOAS is a standalone Android service that owns the USB permission grant and the
+live isochronous stream to one DAC, forever. Exactly one client app at a time
+feeds it raw PCM through a shared-memory ring; AOAS copies those bytes to the
+USB endpoint untouched. Matrix Player gains a fifth \texttt{AudioBackend} ---
+\texttt{AudioBackend::Aoas} --- that makes the phone a client of that server instead of
+racing it for the DAC. The other three backends (USB direct, AAudio, and
+nothing on the desktop) are unchanged; \texttt{Aoas} is Android-only and compiled only
+by \texttt{android/CMakeLists.txt}.
+
+\subsection{Why a Java file exists at all}\label{why-a-java-file-exists-at-all}
+
+\texttt{IAoas} is an AIDL contract generated with the \textbf{Java} backend (AOAS\textquotesingle s
+CLAUDE.md, open question 1: the NDK ships libbinder\_ndk\textquotesingle s C headers only; the
+C++ headers the generated code needs exist only in the platform build, and
+hand-crafting Binder parcels is hand-rolling the wire format --- the thing the
+Java backend exists to prevent). So the client needs one Java class.
+
+\texttt{android/app/src/main/java/io/nava/matrixplayer/AoasClient.java} is that class,
+and it holds \textbf{no audio decisions}: it binds the service, caches the \texttt{IAoas}
+proxy, calls \texttt{acquire()}/\texttt{release()}/\texttt{activeFormat()}/\texttt{pendingPlaybackMs()}/
+\texttt{deviceInfo()} when C++ asks, delivers the ring fd to native synchronously
+inside \texttt{acquire()}, and forwards \texttt{onOwnershipLost} down. Every method is a
+straight line; if logic starts accumulating there, it is in the wrong file.
+This mirrors AOAS\textquotesingle s own split (\texttt{AoasBinder.java} is a shell over \texttt{AoasServer}),
+in the opposite direction.
+
+The class references native via four \texttt{native} methods, and therefore needs
+\texttt{System.loadLibrary("matrix\_player\_android")} in a static block even though the
+library is already mapped: NativeActivity \texttt{dlopen()}s it from native code,
+which never registers it with the JVM for symbol lookup (the same rule
+app\_shell\textquotesingle s CLAUDE.md records for \texttt{AppShellActivity} subclasses).
+
+Native finds the class \textbf{through the activity\textquotesingle s classloader}, never
+\texttt{FindClass()}: the glue thread\textquotesingle s default loader is the system one, which cannot
+see app classes. \texttt{matrixAoasSetApp(android\_app*)} (called from
+\texttt{android/src/main.cc} before \texttt{create()}) hands over the \texttt{android\_app*}; the
+first JNI use walks \texttt{activity.getClassLoader().loadClass(...)} and caches a
+global ref plus the method ids.
+
+\subsection{The lifecycle, and the two server rules that shape it}\label{the-lifecycle-and-the-two-server-rules-that-shape-it}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  \textbf{\texttt{acquire()} refuses while anyone owns the device --- including the current
+  owner.} There is no re-acquire. So \emph{every} format change and every
+  \texttt{flush()} goes release → acquire. The AIDL doc\textquotesingle s silent-handover promise
+  covers this: an identical format leaves the isochronous stream untouched,
+  and a different one re-locks the clock, which the design accepts rather
+  than hides (AOAS never resamples).
+\item
+  \textbf{The producer may not move \texttt{readPos}.} \texttt{ShmRing} is symmetric code but the
+  indices have owners: the client owns \texttt{writePos}, AOAS owns \texttt{readPos}. A
+  client-side \texttt{clear()} would corrupt the consumer\textquotesingle s index, and there is no
+  legal way to discard buffered audio from the producer side. Therefore:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \texttt{stop()} = \texttt{release()} --- AOAS discards the ring and pads silence, so Stop
+    is immediate while the stream itself stays open (the whole point of AOAS).
+  \item
+    \texttt{flush()} = \texttt{release()} + \texttt{acquire(same\ format)} --- the silent self-handover
+    used as a flush. This is what \texttt{PlayerWindow} calls at a manual Next, where
+    the USB path clears its own ring: without it the previous track\textquotesingle s tail
+    would drain into the new track\textquotesingle s start.
+  \end{itemize}
+\end{enumerate}
+
+\texttt{configure()} acquires (so \texttt{ERR\_FORMAT\_UNSUPPORTED} surfaces at configure, with
+\texttt{lastError()} carrying it into \texttt{audioNotice\_}); \texttt{start()} re-acquires only if
+\texttt{stop()} released meanwhile; \texttt{close()} releases but leaves the service bound ---
+rebinding costs seconds, and a started AOAS keeps running on its own anyway.
+
+\subsection{Bit-exactness}\label{bit-exactness}
+
+The ring carries \textbf{wire bytes}: \texttt{frameBytes\ =\ channels\ ×\ subslotBytes}, where
+\texttt{activeFormat()}\textquotesingle s subslot may be wider than requested (24-bit in a 4-byte
+subslot). The client packs with the same primitives \texttt{UsbAudioDriver} uses ---
+\texttt{ae::usbpack::packInt32Dyn}/\texttt{storeLEDyn} and \texttt{ae::wireScaleNative}, dithering
+the float path at 16-bit exactly as the driver does (\texttt{DitherLCG}, no noise
+shaping). The startup fade is omitted: the driver fades per \texttt{configure()}
+because its stream restarts; an AOAS relay does not, and a ramp on every track
+would be an alteration. The 4-byte subslot fast path writes the caller\textquotesingle s int32
+buffer into the ring unconverted, which is the bit-perfect claim the
+signal-chain page makes. \texttt{strictBitperfect} is accepted: the relay is
+passthrough by construction, and a format the DAC cannot do comes back as
+\texttt{ERR\_FORMAT\_UNSUPPORTED} from the server instead of being quietly converted.
+
+\texttt{probeRates()} returns empty --- \texttt{IAoas} exposes no rate list. \texttt{pickOutputRate}\textquotesingle s
+fallback is 48 kHz, which is a guess, and the second \texttt{configure()} then either
+works or reports the server\textquotesingle s refusal honestly.
+
+\subsection{What the client may not trust}\label{what-the-client-may-not-trust}
+
+The ring geometry arrives over Binder (\texttt{ParcelFileDescriptor}) and the header
+was written by another process. The client \texttt{fstat}s the fd for its own mapping
+length and lets \texttt{ShmRing::attach} verify magic/version --- the same discipline as
+the server\textquotesingle s note 3 in \texttt{shm\_ring.hh}, mirrored. \texttt{ShmRing::clear()} is never
+called from this side (see rule 2 above).
+
+\subsection{Contract files are verbatim copies}\label{contract-files-are-verbatim-copies}
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{third\_party/aoas/shm\_ring.hh} --- copied from AOAS \texttt{native/shm\_ring.hh}.
+\item
+  \texttt{android/app/src/main/aidl/io/nava/aoas/*.aidl} --- copied from AOAS \texttt{aidl/},
+  which AOAS places at its repo root precisely so clients can compile against
+  it. Both must stay byte-identical to the originals; \texttt{attach()}\textquotesingle s magic and
+  version check catches a drifted copy only at runtime, so keep them in sync by
+  hand when AOAS\textquotesingle s contract changes.
+\end{itemize}
+
+\subsection{Signing}\label{signing}
+
+\texttt{io.nava.aoas.BIND\_AOAS} is signature-level: Matrix Player can bind AOAS only
+when both APKs carry the same signing certificate. Two debug builds on one
+machine share \texttt{\textasciitilde{}/.android/debug.keystore}, so debug + debug binds; a release
+build signed with \texttt{bruno.jks} will not bind a debug-signed AOAS. The manifest
+also declares \texttt{\textless{}queries\textgreater{}} for \texttt{io.nava.aoas} --- without it, Android 11+ package
+visibility makes \texttt{bindService} fail as if the service did not exist.
+
+\subsection{Device identity}\label{device-identity}
+
+\texttt{getActiveDeviceKey()} returns \texttt{"aoas"} for this backend. The DAC behind the
+relay is not addressable by VID:PID through \texttt{IAoas} (only \texttt{deviceInfo()}, a
+human-readable string), and AutoEQ assignments are keyed by \emph{output} --- the
+same one-slot model \texttt{"alsa"} and \texttt{"jack"} use. If AOAS ever exposes
+descriptors through the contract, the key should become VID:PID, because the
+EQ profile follows the DAC\textquotesingle s drivers, not the relay.
+
+\end{document}

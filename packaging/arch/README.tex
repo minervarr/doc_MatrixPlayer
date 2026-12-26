@@ -1,0 +1,293 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\newenvironment{Shaded}{}{}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.49,0.56,0.16}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.53,0.00,0.00}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.56,0.13,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.73,0.13,0.13}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.02,0.16,0.49}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{\textbf{#1}}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.40,0.40,0.40}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.74,0.48,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.73,0.40,0.53}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.10,0.09,0.49}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\usepackage{longtable,booktabs,array}
+\usepackage{caption}
+\captionsetup[table]{skip=6pt}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\begin{quote}
+NOTE (2026-12-26): the package recipe now lives in \texttt{src\_linux\_MatrixPlayer/packaging/arch} and is built with \texttt{src\_linux\_MatrixPlayer/scripts/make-package.sh} (universal variant by default). This text describes the old monolith layout; see \texttt{ESTRUCTURA.tex}.
+\end{quote}
+
+\section{Arch packages}\label{arch-packages}
+
+Four microarchitecture variants, built in one pass, meant to be \textbf{uploaded}.
+Each is self-contained: a person downloads exactly one file and installs it.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{scripts/linux/build.sh} \AttributeTok{{-}{-}packages}     \CommentTok{\# {-}\textgreater{} dist/linux/*.pkg.tar.zst}
+\end{Highlighting}
+\end{Shaded}
+
+or directly:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\BuiltInTok{cd}\NormalTok{ packaging/arch}
+\ExtensionTok{makepkg}                               \CommentTok{\# all four}
+\ExtensionTok{makepkg} \AttributeTok{{-}{-}pkg}\NormalTok{ matrix{-}player{-}v3        }\CommentTok{\# just one}
+\end{Highlighting}
+\end{Shaded}
+
+Builds the last \textbf{pushed} commit on \texttt{main}, not your working tree. Commit and
+push first with \texttt{./git\_wrapper\ save} --- it pushes submodules before the parent,
+and a parent commit pointing at unpushed submodule commits fails in
+\texttt{prepare()}.
+
+\subsection{For whoever downloads one}\label{for-whoever-downloads-one}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{sudo}\NormalTok{ pacman }\AttributeTok{{-}U}\NormalTok{ matrix{-}player{-}v3{-}0.1.0.rNN.gXXXXXXX{-}1{-}x86\_64.pkg.tar.zst}
+\end{Highlighting}
+\end{Shaded}
+
+Which one to pick:
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lll@{}}
+\toprule\noalign{}
+Package & Needs & Who \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{matrix-player-universal} & nothing & \textbf{any} x86-64 CPU --- the safe choice \\
+\texttt{matrix-player-v3} & AVX2, BMI2 & Intel Haswell (2013+), AMD Zen (2017+) \\
+\texttt{matrix-player-v4} & AVX-512 & Intel Skylake-X / Ice Lake+, AMD Zen 4+ \\
+\texttt{matrix-player-zen4} & Zen 4 tuning & AMD Ryzen 7000 / EPYC Genoa \\
+\end{longtable}
+}
+
+They can check what their CPU supports without installing anything:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{/lib/ld{-}linux{-}x86{-}64.so.2} \AttributeTok{{-}{-}help} \KeywordTok{|} \FunctionTok{grep} \AttributeTok{{-}A4} \StringTok{\textquotesingle{}Subdirectories of glibc{-}hwcaps\textquotesingle{}}
+\end{Highlighting}
+\end{Shaded}
+
+Levels marked \texttt{(supported,\ searched)} will run. If in doubt, \texttt{universal}.
+
+All four \texttt{provide} and \texttt{conflict} with \texttt{matrix-player}, so pacman refuses to
+hold two at once and swapping variants is a single \texttt{pacman\ -U}.
+
+\subsection{Why self-contained rather than a shared data package}\label{why-self-contained-rather-than-a-shared-data-package}
+
+Splitting the 124 MB of fonts into a \texttt{matrix-player-data} package would cut the
+upload from \textasciitilde520 MB to \textasciitilde148 MB. It is deliberately \textbf{not} done: \texttt{pacman\ -U} on
+a single downloaded file would then fail with an unsatisfiable dependency
+unless the person also found and downloaded the data package. "Download one
+file, it works" is worth more than the bytes.
+
+\subsection{What gets installed}\label{what-gets-installed}
+
+\begin{verbatim}
+/opt/matrix_player/            root:root, read-only
+  matrix_player  fonts/  assets/shaders/  eq_profiles.json
+/usr/bin/matrix_player         -> symlink into the above
+/usr/lib/udev/rules.d/70-matrix-player-usb.rules
+/usr/share/applications/matrix-player.desktop
+/usr/share/icons/hicolor/scalable/apps/matrix-player.svg
+/usr/share/licenses/matrix-player-<variant>/
+
+~/.matrix_player/              theirs; survives `pacman -R`
+  matrix_player.db  matrix_player.log  ui-atlas.<fingerprint>.msdf.cache
+\end{verbatim}
+
+\textbf{\texttt{/usr/bin/matrix\_player} is a symlink, not a wrapper script.}
+\texttt{readlink("/proc/self/exe")} resolves symlinks, so \texttt{app\_paths::exeDir()} still
+reports \texttt{/opt/matrix\_player/}. Nothing else is needed.
+
+\textbf{The read-only/writable split is a source feature, not a packaging hack.}
+\texttt{-DMATRIX\_STATE\_HOME=.matrix\_player} (see \texttt{gui/src/app\_paths.hh}) sends the DB,
+log and atlas cache to \texttt{\$HOME}. Leave it unset --- as every ordinary build does ---
+and all three stay beside the binary. \texttt{build/linux/} and the \texttt{-\/-share} tarballs
+are unaffected. Not XDG: a plain dotdir, depending on no specification.
+
+\textbf{The atlas cache has to be per-user.} \texttt{bakeFallbackGlyphs()} bakes whichever
+CJK/Hangul/Kana codepoints the listener\textquotesingle s own library contains and re-bakes on
+rescan. \textasciitilde45 MB, growing with their music --- never shareable between users, which
+is why no permission arrangement in \texttt{/opt} would have been right.
+
+\textbf{There are no \texttt{install()} rules in the tree}, so \texttt{package()} does all the work
+by hand. Do not switch to \texttt{cmake\ -\/-install}: soxr and freetype register their
+own install rules into the top-level install set, so it would install \emph{their}
+headers and libraries and not \texttt{matrix\_player}.
+
+\subsection{Build flags}\label{build-flags}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+Flag & Why \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{-DMATRIX\_STATE\_HOME=.matrix\_player} & The whole reason a read-only \texttt{/opt} install works. \\
+\texttt{-DMATRIX\_ARCH\_LEVEL=} \emph{(per variant)} & Empty for universal; \texttt{v3}/\texttt{v4}/\texttt{znver4} otherwise. \\
+\texttt{-DVCE\_SLANGC=...} & \texttt{slangc} is required at build time; no \texttt{.spv} is committed. \texttt{cmake/MatrixSlangc.cmake} now probes \texttt{PATH}, \texttt{\$VULKAN\_SDK} and \texttt{/opt/shader-slang\{,-bin\}/bin}, so the explicit flag is only an override for an unusual prefix. \\
+\texttt{-DAUDIO\_ENGINE\_BUILD\_TOOLS=OFF} & Defaults to ON and would build eight smoke-test executables nothing packages. \\
+\end{longtable}
+}
+
+\textbf{\texttt{-march=native} is deliberately never used.} It bakes in whatever the build
+machine supports and SIGILLs on anything older --- fine for a local install,
+never for an upload.
+
+\texttt{-ffp-contract=off} is \textbf{not} passed here --- the root \texttt{CMakeLists.txt} applies
+it to every build. It is load-bearing for exactly these variants: at v3 and
+above FMA exists, GCC\textquotesingle s default contraction fuses the EQ\textquotesingle s biquad accumulator,
+and \texttt{dsp\_null\_test} then fails exact-equality against the frozen oracle.
+Measured: \texttt{-march=native} without it fails test {[}2{]} at \texttt{dsp\_null\_test.cpp:481}.
+
+\subsection{check()}\label{check}
+
+Runs \texttt{dsp\_null\_test} once \textbf{per variant}, each in its own minimal Debug tree.
+Cheap despite appearances --- only that one target is built and \texttt{ae\_core} is an
+INTERFACE target, so it is a configure plus two compile steps, not a fifth
+full build.
+
+A variant this machine cannot execute dies with SIGILL and is reported
+\texttt{SKIPPED}, never folded into "passed". On an i7-11800H all four actually run
+and pass, zen4 included --- it and Tiger Lake share AVX-512 and GCC emits nothing
+Zen-only here. Build on a pre-AVX-512 CPU and v4/zen4 become build-only.
+
+\subsection{Cost}\label{cost}
+
+Four full Release builds with LTO, roughly 30 minutes. There is no sharing to
+be had: changing \texttt{-march} invalidates everything, including the in-tree libFLAC,
+libmpg123, libusb, freetype, msdfgen and libjpeg-turbo. The split package does
+at least share one clone, one submodule fetch and one mpg123 extraction across
+all four.
+
+\subsection{Known deviations from Arch policy}\label{known-deviations-from-arch-policy}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{\texttt{prepare()} touches the network} (\texttt{git\ submodule\ update\ -\/-init\ -\/-recursive}). Ten submodules three levels deep; the full \texttt{git\ config\ submodule.*.url} dance is not worth writing for a release build run by hand.
+  This is what makes it unsuitable for the AUR as written.
+\item
+  \textbf{\texttt{makepkg} clones this repo into \texttt{packaging/arch/src/}.} Gitignored, but a
+  copy of the tree does live inside the tree while building. Move this
+  directory out of the repo if that bothers you --- nothing depends on its
+  location.
+\end{itemize}
+
+\subsection{mpg123}\label{mpg123}
+
+\texttt{libmpg123} is not in git. \texttt{initialize\_files.py} normally downloads it, which
+cannot happen inside \texttt{build()}, so the PKGBUILD lists the release tarball in
+\texttt{source=()} and symlinks it into place. If the pin in \texttt{initialize\_files.py}
+changes, update \texttt{\_mpg123ver} and the checksum here to match.
+
+Silent-failure warning: if that symlink is ever wrong, \texttt{core/CMakeLists.txt}
+only \emph{warns} about the missing \texttt{ae\_mp3} target and every uploaded package would
+quietly play everything except MP3. \texttt{prepare()} therefore checks for
+\texttt{src/libmpg123/libmpg123.c} and aborts rather than let it pass.
+
+\end{document}

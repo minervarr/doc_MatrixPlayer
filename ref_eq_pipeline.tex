@@ -1,0 +1,240 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{longtable,booktabs,array}
+\usepackage{caption}
+\captionsetup[table]{skip=6pt}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\section{Reference EQ Audio Pipeline}\label{reference-eq-audio-pipeline}
+
+\subsection{Overview}\label{overview}
+
+Reference EQ is the non-bitperfect playback mode. It applies parametric EQ filters in
+64-bit double precision on the decoded audio, then writes to the DAC at the highest
+quality the output device supports. Bitperfect mode is unchanged --- it aborts on any
+format mismatch.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{Signal chain}\label{signal-chain}
+
+\subsubsection{When source rate == device rate (no resampling needed)}\label{when-source-rate--device-rate-no-resampling-needed}
+
+\begin{verbatim}
+FLAC file
+    → dr_flac decode → int32 (left-justified, lossless)
+    → EQ biquads in 64-bit double (in-place)
+    → single quantize snap → int32
+    → DAC at device's native rate and bit depth
+\end{verbatim}
+
+\subsubsection{When source rate != device rate (resampling needed --- e.g. Bluetooth)}\label{when-source-rate--device-rate-resampling-needed--eg-bluetooth}
+
+\begin{verbatim}
+FLAC file
+    → dr_flac decode → int32 (left-justified, lossless)
+    → EqManager::processToDouble() → double[] (EQ applied, no quantize yet)
+    → soxr FLOAT64_I + SOXR_VHQ (28-bit precision, ~140 dB SNR)
+    → double[] at device rate
+    → TPDF dither + single quantize → int32 at device's max bit depth
+    → DAC
+\end{verbatim}
+
+The key design principle: \textbf{single quantization point}. All processing stays in 64-bit
+double until the very last step. Quantizing before resampling would introduce a second
+rounding error; here it happens exactly once.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{Device format negotiation}\label{device-format-negotiation}
+
+On \texttt{onPlay()}, the player negotiates the best format the device supports:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Try WASAPI exclusive at the file\textquotesingle s native rate and 32-bit.
+\item
+  If that fails (non-bitperfect mode only):
+
+  \begin{itemize}
+  \tightlist
+  \item
+    WASAPI: call \texttt{WasapiOutput::probeRates()} --- tests 8 standard rates
+    \texttt{\{44100,\ 48000,\ 88200,\ 96000,\ 176400,\ 192000,\ 352800,\ 384000\}} via
+    \texttt{IsFormatSupported} (exclusive, no \texttt{Initialize} call).
+  \item
+    USB Direct: use \texttt{usbDriver\_.getOutputRates()} from UAC descriptor parsing.
+  \item
+    \texttt{pickOutputRate()} selects the best match (prefers integer multiples of source rate).
+  \item
+    Retry exclusive configure at the negotiated rate.
+  \end{itemize}
+\item
+  If exclusive still fails (e.g. Bluetooth, which never supports exclusive mode):
+  fall back to WASAPI shared mode. The OS mix rate (typically 48 kHz) becomes
+  \texttt{outSr}. The resample path handles the mismatch.
+\item
+  \texttt{WasapiOutput::getMaxBitDepth()} queries the device ceiling by probing
+  Int32 → Int24In32 → Int16 in order. The first that passes becomes \texttt{capturedBits}.
+  USB Direct uses \texttt{usbDriver\_.getConfiguredBitDepth()}.
+\end{enumerate}
+
+All of this is automatic --- no user toggle needed. The same Ref EQ button works on a
+hi-res USB DAC (exclusive, 32-bit, no resample) and on Bluetooth headphones
+(shared, 16-bit, resampled).
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{\texorpdfstring{Word-length reduction (\texttt{ae::Requantizer})}{Word-length reduction (ae::Requantizer)}}\label{word-length-reduction-aerequantizer}
+
+Everything upstream is 64-bit double, 1.0 = full scale. When the output is
+narrower than 32 bits, \texttt{ae::Requantizer} (\texttt{core/dsp/requantize.h}) is the ONE
+place the signal meets a finite grid:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Grid:} rounds to the output\textquotesingle s own N-bit grid (step 2\^{}(N-1), round-half-even,
+  clamped to the grid ends) and returns it left-justified in an int32, so the
+  adapters\textquotesingle{} shifts / sub-slot packing remove only zero bits. Unity gain: a
+  left-justified N-bit source maps back to itself.
+\item
+  \textbf{16-bit:} TPDF dither of +-1 LSB peak plus first-order error feedback
+  (noise moves away from the ear\textquotesingle s most sensitive region). Feedback is clamped
+  so a clipped sample cannot start a runaway.
+\item
+  \textbf{24-bit:} correct rounding, no dither (error \textasciitilde-146 dBFS, below any DAC).
+\item
+  \textbf{32-bit:} bypass.
+\item
+  \textbf{Nothing to reduce:} rates match, EQ off, source no deeper than the output -\textgreater{}
+  samples go out untouched. Dithering would add noise to a bit-exact stream.
+\item
+  \textbf{State:} the dither sequence and per-channel feedback belong to one stream.
+  \texttt{PlayerWindow::requant\_} is reset at each track start; a generator restarted
+  per buffer repeats its noise (heard as a tone).
+\end{itemize}
+
+History: this replaced \texttt{ae::TpdfQuantizer} / \texttt{NoiseShapedQuantizer} (\texttt{dither.h}),
+which scaled by \texttt{kIntNNMax\ *\ 2\^{}(32-NN)} and so rounded to the INT32 grid. Their
+dither was \textasciitilde1 int32 step (inert), the low bits stayed nonzero, and the adapter\textquotesingle s
+shift was the real, undithered truncation. They are no longer used by the app and
+are kept only until their frozen oracle sections in \texttt{dsp\_null\_test} are retired.
+\texttt{tests/requantize\_test.cpp} asserts properties (on-grid, error bound, no bias,
+sub-LSB linearity, channel independence, reproducibility), not a frozen copy.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{Key implementation locations}\label{key-implementation-locations}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+What & Where \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+EQ biquad filters (double math) & \texttt{framework/audio\_engine/core/include/core/dsp/eq\_processor.h} --- \texttt{processStereoCascade()}, \texttt{process32()} \\
+EQ → double (no snap) & \texttt{eq\_processor.h} --- \texttt{processToDouble()} \\
+EqManager resample-aware path & \texttt{core/src/eq\_manager.cpp} --- \texttt{processToDouble()} \\
+soxr resampler setup + callback & \texttt{gui/src/player\_view.cc} --- Ref EQ branch in \texttt{onPlay()} \\
+Word-length reduction & \texttt{framework/audio\_engine/core/include/core/dsp/requantize.h} --- \texttt{ae::Requantizer} (tests: \texttt{tests/requantize\_test.cpp}) \\
+Exact inline rounding (\texttt{llround}/\texttt{lrint} replacements) & \texttt{core/dsp/round.h} --- \texttt{ae::roundHalfAway}, \texttt{ae::roundHalfEven} \\
+Bit-exactness gate for all of the above & \texttt{framework/audio\_engine/tests/dsp\_null\_test.cpp} \\
+WASAPI rate probing & \texttt{gui/src/wasapi\_output.cc} --- \texttt{probeRates()}, \texttt{getMaxBitDepth()} \\
+Rate selection logic & \texttt{gui/src/player\_view.cc} --- \texttt{pickOutputRate()} (prefers integer multiples) \\
+\end{longtable}
+}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{Bitperfect mode (unchanged)}\label{bitperfect-mode-unchanged}
+
+Bitperfect mode decodes via the same lossless int32 path but skips EQ entirely and
+writes verbatim to the DAC. If the device doesn\textquotesingle t support the file\textquotesingle s native rate or
+bit depth, playback is aborted with an error message --- no resampling, no fallback.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{Known limitations}\label{known-limitations}
+
+\begin{itemize}
+\tightlist
+\item
+  Gapless transitions that require a rate change (e.g. 44.1 kHz → 96 kHz album) still
+  trigger a full \texttt{onPlay()} restart with an audible gap. Only same-rate transitions
+  are seamless.
+\item
+  The soxr resampler has a small startup latency (\textasciitilde20 ms at VHQ quality) on the first
+  callback. This is absorbed by the ring buffer pre-fill before \texttt{output\_-\textgreater{}start()}.
+\item
+  DSD is not yet supported in either mode.
+\end{itemize}
+
+\end{document}

@@ -1,0 +1,368 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\newenvironment{Shaded}{}{}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.49,0.56,0.16}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.53,0.00,0.00}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.56,0.13,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.73,0.13,0.13}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.02,0.16,0.49}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{\textbf{#1}}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.40,0.40,0.40}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.74,0.48,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.73,0.40,0.53}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.10,0.09,0.49}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\section{Release-type classification + quality-color aura + sidebar restructure}\label{release-type-classification--quality-color-aura--sidebar-restructure}
+
+\subsection{Context}\label{context}
+
+Matrix Player currently treats every scanned folder as an undifferentiated
+"album" and has no concept of audio-quality visualization beyond a plain text
+badge (\texttt{formatQualityBadge}, \texttt{player\_view.cc:767}). The user recalls a feature
+from a sibling Android music player (same author, "minervarr") that:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Classified each release as Album / EP / Single / Remix and let the user
+  browse by that type.
+\item
+  Colored album covers and track lists by audio quality tier (sample
+  rate/bit depth/DSD), with a "homogeneous vs mixed" rule: if every track in
+  an album shares the same quality tier, the whole track list gets one
+  colored border ("aura"); if tracks differ, each row gets its own color
+  instead.
+\item
+  Cached the expensive-to-compute inputs (classification, aggregate sample
+  rate) in the app\textquotesingle s own database for efficiency.
+\end{enumerate}
+
+The reference Android app was cloned to
+\texttt{/home/nava/Documents/Files/code/reference/media\_player} (outside this
+project) and inspected directly --- the exact logic below is transcribed from
+its source, not reconstructed from memory, and verified by reading the files
+directly (not solely trusting a sub-agent\textquotesingle s report).
+
+A prerequisite the user explicitly called out: Matrix Player\textquotesingle s own database
+(\texttt{matrix\_player.db}, via the \texttt{Db} class) must never be mixed with or write to
+the external \texttt{.streamer/library.db} (see \texttt{core/streamer\_db.h}, added in a
+previous session for artist bio/image). This was independently audited during
+this session --- \texttt{StreamerDb} opens with \texttt{SQLITE\_OPEN\_READONLY} and contains no
+\texttt{INSERT}/\texttt{UPDATE}/\texttt{DELETE} anywhere; \texttt{Db} and \texttt{StreamerDb} are separate
+classes/files/connections with no shared code path. This spec\textquotesingle s new columns
+only ever go into \texttt{Db}\textquotesingle s own \texttt{albums} table --- confirmed compliant, and this
+constraint is repeated here so implementation doesn\textquotesingle t regress it.
+
+\subsection{Reference logic (verbatim from the Android app, for exact porting)}\label{reference-logic-verbatim-from-the-android-app-for-exact-porting}
+
+\textbf{Classification} (\texttt{AlbumDao.java:130-168}):
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\KeywordTok{private} \DataTypeTok{int} \FunctionTok{classifyRelease}\OperatorTok{(}\NormalTok{SQLiteDatabase db}\OperatorTok{,} \DataTypeTok{long}\NormalTok{ albumId}\OperatorTok{,} \BuiltInTok{String}\NormalTok{ albumName}\OperatorTok{,} \DataTypeTok{int}\NormalTok{ trackCount}\OperatorTok{)} \OperatorTok{\{}
+    \ControlFlowTok{if} \OperatorTok{(}\FunctionTok{isRemixAlbum}\OperatorTok{(}\NormalTok{db}\OperatorTok{,}\NormalTok{ albumId}\OperatorTok{,}\NormalTok{ albumName}\OperatorTok{,}\NormalTok{ trackCount}\OperatorTok{))} \ControlFlowTok{return} \DecValTok{3}\OperatorTok{;} \CommentTok{// REMIX}
+    \ControlFlowTok{if} \OperatorTok{(}\NormalTok{trackCount }\OperatorTok{==} \DecValTok{1}\OperatorTok{)} \ControlFlowTok{return} \DecValTok{2}\OperatorTok{;}   \CommentTok{// SINGLE}
+    \ControlFlowTok{if} \OperatorTok{(}\NormalTok{trackCount }\OperatorTok{\textless{}=} \DecValTok{4}\OperatorTok{)} \ControlFlowTok{return} \DecValTok{1}\OperatorTok{;}   \CommentTok{// EP}
+    \ControlFlowTok{return} \DecValTok{0}\OperatorTok{;}                        \CommentTok{// ALBUM}
+\OperatorTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+Remix detection: album name matches \texttt{\textbackslash{}b(remix\textbar{}remixes\textbar{}remixed\textbar{}rmx)\textbackslash{}b}
+(case-insensitive), OR count per-track title matches (\texttt{isRemixTrack}: title
+contains "remix"/"rmx", or matches \texttt{\textbackslash{}b\textbackslash{}w+\textbackslash{}s+mix\textbackslash{}b}, \texttt{\textbackslash{}(.*mix.*\textbackslash{})},
+\texttt{\textbackslash{}{[}.*mix.*\textbackslash{}{]}}, EXCLUDING literal titles "remix"/"mix"/"the remix"/"the mix")
+and \texttt{remixCount\ ==\ trackCount\ \textbar{}\textbar{}\ (remixCount\ \textgreater{}=\ 2\ \&\&\ remixCount\ *\ 2\ \textgreater{}\ trackCount)}.
+
+\textbf{Quality-color palette} (\texttt{CategoryAdapter.java:70-86},
+\texttt{GroupedFragment.java:340-350} --- identical thresholds in both):
+
+\begin{verbatim}
+DSD (format DSF/DFF/DS*)      -> WHITE
+sampleRate >= 352800           -> #FFA500 (orange)  — DXD / very-high-rate PCM
+sampleRate >= 64000             -> #00FFFF (cyan)    — hi-res PCM (88.2/96/176.4/192kHz)
+sampleRate >= 44100             -> YELLOW              — standard CD-quality PCM
+else                             -> no border (transparent)
+\end{verbatim}
+
+\textbf{Homogeneity / "aura" logic} (\texttt{GroupedFragment.java:337-376}): iterate the
+album\textquotesingle s tracks, compute each track\textquotesingle s tier color; if every track\textquotesingle s color
+matches, the \emph{whole} track-list container gets a single colored stroke; the
+moment one track\textquotesingle s tier differs, \texttt{isMixed\ =\ true} and each row gets its own
+tier-color border instead --- never both, never neither.
+
+\textbf{Caching} (\texttt{MatrixPlayerDatabase.java:85-99}, \texttt{AlbumDao.java:38-42}): the
+\texttt{albums} table stores \texttt{avg\_sample\_rate} (SQL \texttt{AVG} across tracks) and
+\texttt{has\_dsd} (SQL \texttt{MAX(CASE...)}), computed once during a library rebuild --- not
+recomputed per render. The homogeneity check itself is NOT cached --- it\textquotesingle s
+recomputed live each time an album\textquotesingle s detail view opens, from the in-memory
+track list, since that\textquotesingle s O(track count) and cheap.
+
+\subsection{Design for the C++ port}\label{design-for-the-c-port}
+
+\subsubsection{1. Sidebar restructure}\label{1-sidebar-restructure}
+
+Today \texttt{activeNavItem\_} (\texttt{player\_view.hh:444}) is a binary 0=Albums/1=Settings
+switch, and the sidebar draws exactly two nav items (\texttt{player\_view.cc:853-854}).
+Split this into two independent pieces of state:
+
+\begin{itemize}
+\tightlist
+\item
+  A \textbf{content-type filter} replacing the single "Albums" item with four:
+  \textbf{Albums / EPs / Singles / Remixes} --- same visual family as today (grey
+  hover pill, accent-tint pill + left bar when active), filtering the
+  existing grid by each album\textquotesingle s cached \texttt{release\_type}. All four share the
+  same grid-drawing code path (\texttt{drawFrame()}\textquotesingle s grid block,
+  \texttt{player\_view.cc:881-982}); the only change is which \texttt{gridIndices\_} get
+  included in the current filter.
+\item
+  A \textbf{Settings gear}, spatially separated at the bottom of the sidebar below
+  a \texttt{CLR\_SEPARATOR} hairline --- never inside the content-type list. Clicking
+  it opens the existing Settings flow unchanged. Returning from Settings goes
+  back to whichever content-type filter was active before (not hardcoded to
+  Albums).
+\item
+  New icon: \texttt{UiIcon::Settings} in \texttt{drawUiIcon} (\texttt{player\_view.cc:648-670}) ---
+  same 36-unit-grid vector style as Play/Stop/Prev/Next. A 5-tooth gear
+  silhouette: a central hub (rounded rect, near-circle) plus 5 trapezoidal
+  teeth placed at 72° increments, computed via \texttt{cos}/\texttt{sin} around the icon\textquotesingle s
+  center (no \texttt{Canvas::setRotation} needed --- the tooth vertices are just
+  computed directly per angle and drawn as \texttt{triangle}/\texttt{rect} calls, matching
+  how existing icons are hand-built from primitives). Solid silhouette, no
+  center hole (simpler, reads better at small sizes); a hollow-center variant
+  is a trivial follow-up since the exact background color behind each call
+  site is always known.
+\end{itemize}
+
+State changes needed: replace \texttt{activeNavItem\_}\textquotesingle s single int with (a) an
+\texttt{enum\ class\ AlbumTypeFilter\ \{\ Album,\ Ep,\ Single,\ Remix\ \}} plus an
+\texttt{albumTypeFilter\_} member driving grid filtering, and (b) a separate
+\texttt{settingsOpen\_} bool toggled only by the gear. Existing \texttt{activeNavItem\_\ !=\ 0}
+checks throughout \texttt{player\_view.cc} (grid hit-testing, drawFrame branches,
+mouse handling --- see the \textasciitilde15 call sites found via grep) get migrated to check
+\texttt{settingsOpen\_} instead; the four content filters replace the implicit
+"activeNavItem\_ == 0" meaning "Albums."
+
+\subsubsection{\texorpdfstring{2. Classification: computed once, cached in \texttt{Db}\textquotesingle s own \texttt{albums} table}{2. Classification: computed once, cached in Db\textquotesingle s own albums table}}\label{2-classification-computed-once-cached-in-dbs-own-albums-table}
+
+Add to \texttt{Album} struct (\texttt{core/include/core/library.h}): \texttt{int\ releaseType} (0
+Album/1 EP/2 Single/3 Remix), \texttt{int\ avgSampleRate}, \texttt{bool\ hasDsd}. Computed in
+\texttt{buildAlbums()} (\texttt{core/src/library.cpp:107-137}, the shared tail every scan
+variant already funnels through) using the exact thresholds/regex above
+(C++ \texttt{\textless{}regex\textgreater{}} for the remix patterns, translated 1:1 from the Java
+\texttt{Pattern}s). \texttt{avgSampleRate}/\texttt{hasDsd} computed by iterating the album\textquotesingle s
+already-collected \texttt{Track} list (mean of \texttt{sampleRate} where \texttt{\textgreater{}\ 0}; \texttt{hasDsd}
+stays permanently \texttt{false} today since this app has no DSD/DSF file decoding
+yet per \texttt{CLAUDE.md}\textquotesingle s "Not yet wired: DoP" --- the field is kept for forward
+compatibility with the existing palette, not dead code, just unreachable
+until DSD decode lands).
+
+\texttt{Db::saveAlbums}/\texttt{loadAlbums} (\texttt{core/src/db.cpp:156-280}) gain the three new
+columns via the existing \texttt{ALTER\ TABLE} migration pattern
+(\texttt{core/src/db.cpp:53-61}), same as every prior schema change.
+
+\subsubsection{3. Quality-color palette: new documented theme tokens}\label{3-quality-color-palette-new-documented-theme-tokens}
+
+Add to \texttt{gui/src/theme.hh}, following the existing documented-exception
+pattern used for \texttt{CLR\_ERROR}/\texttt{CLR\_WARNING}:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\AttributeTok{static} \KeywordTok{constexpr}\NormalTok{ ColorRef CLR\_QUALITY\_DSD      }\OperatorTok{=}\NormalTok{ RGB}\OperatorTok{(}\DecValTok{255}\OperatorTok{,} \DecValTok{255}\OperatorTok{,} \DecValTok{255}\OperatorTok{);}
+\AttributeTok{static} \KeywordTok{constexpr}\NormalTok{ ColorRef CLR\_QUALITY\_DXD      }\OperatorTok{=}\NormalTok{ RGB}\OperatorTok{(}\DecValTok{255}\OperatorTok{,} \DecValTok{165}\OperatorTok{,} \DecValTok{0}\OperatorTok{);}   \CommentTok{// \#FFA500}
+\AttributeTok{static} \KeywordTok{constexpr}\NormalTok{ ColorRef CLR\_QUALITY\_HIRES    }\OperatorTok{=}\NormalTok{ RGB}\OperatorTok{(}\DecValTok{0}\OperatorTok{,} \DecValTok{255}\OperatorTok{,} \DecValTok{255}\OperatorTok{);}   \CommentTok{// \#00FFFF}
+\AttributeTok{static} \KeywordTok{constexpr}\NormalTok{ ColorRef CLR\_QUALITY\_STANDARD }\OperatorTok{=}\NormalTok{ RGB}\OperatorTok{(}\DecValTok{255}\OperatorTok{,} \DecValTok{255}\OperatorTok{,} \DecValTok{0}\OperatorTok{);}   \CommentTok{// yellow}
+\end{Highlighting}
+\end{Shaded}
+
+with a comment documenting this as a deliberate, scoped second palette for
+\emph{objective audio-quality metadata}, never for UI state/hover (which stays
+green-only per \texttt{UI\_DESIGN\_SYSTEM.md} rule 1). \texttt{docs/UI\_DESIGN\_SYSTEM.md}
+gets a new subsection documenting these tokens and where they\textquotesingle re drawn,
+per the doc\textquotesingle s own "update both the code and this doc" rule.
+
+A small helper (new, e.g. in \texttt{player\_view.cc} near \texttt{formatQualityBadge}):
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{// Returns \{false,...\} for "no border" (below CD quality), matching the}
+\CommentTok{// Android reference\textquotesingle{}s TRANSPARENT case.}
+\KeywordTok{struct}\NormalTok{ QualityColor }\OperatorTok{\{} \DataTypeTok{bool}\NormalTok{ hasColor}\OperatorTok{;}\NormalTok{ ColorRef color}\OperatorTok{;} \OperatorTok{\};}
+\AttributeTok{static}\NormalTok{ QualityColor qualityColorFor}\OperatorTok{(}\DataTypeTok{int}\NormalTok{ sampleRate}\OperatorTok{,} \DataTypeTok{bool}\NormalTok{ isDsd}\OperatorTok{);}
+\end{Highlighting}
+\end{Shaded}
+
+\subsubsection{4. Where it\textquotesingle s drawn}\label{4-where-its-drawn}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Grid tile} (\texttt{player\_view.cc}, grid draw loop \textasciitilde897-980): a thin
+  (2-3px) border hugging the art\textquotesingle s exact bounds, using the album\textquotesingle s cached
+  \texttt{avgSampleRate}/\texttt{hasDsd}. This sits \emph{inside} the existing outer
+  hover/selection/now-playing rings (drawn at \texttt{x-6..x-9} offsets, i.e.
+  outside the art) --- a new, non-competing layer, not a replacement.
+\item
+  \textbf{Album view / track list} (\texttt{player\_view.cc:1122+} track row loop): at
+  album-open time, iterate \texttt{album.tracks}, compute each track\textquotesingle s tier via
+  \texttt{qualityColorFor(t.sampleRate,\ false)} (DSD not reachable yet), and either:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    all same tier and it has a color → draw one square-cornered border
+    (4 \texttt{canvas.rect} hairline calls, the same technique already used for the
+    settings-row outlined box at \texttt{player\_view.cc:1029-1032} --- square, not
+    Android\textquotesingle s 16dp rounded corners, per this project\textquotesingle s
+    \texttt{UI\_CORNER\_RADIUS\ =\ 0} rule) around the track-list region
+    (\texttt{trackListLeft\_}/\texttt{trackListRight\_}/\texttt{trackListTop\_}/\texttt{tracksBottom},
+    already computed at \texttt{player\_view.cc:1115-1171}), or
+  \item
+    mixed → no list-wide border; each row gets its own thin border in its
+    own track\textquotesingle s tier color instead.
+  \end{itemize}
+\end{itemize}
+
+\subsubsection{5. Database boundary (explicitly verified, not just assumed)}\label{5-database-boundary-explicitly-verified-not-just-assumed}
+
+All three new columns (\texttt{release\_type}, \texttt{avg\_sample\_rate}, \texttt{has\_dsd}) are
+added only to \texttt{Db}\textquotesingle s own \texttt{albums} table (\texttt{core/src/db.cpp}). \texttt{StreamerDb}
+(\texttt{core/src/streamer\_db.cpp}) is untouched by this feature --- confirmed via
+direct grep audit that it opens \texttt{SQLITE\_OPEN\_READONLY} and contains zero
+write statements, and that \texttt{Db}/\texttt{StreamerDb} share no code, connection, or
+schema. This spec adds no new coupling between them.
+
+\subsection{Non-goals / explicitly out of scope}\label{non-goals--explicitly-out-of-scope}
+
+\begin{itemize}
+\tightlist
+\item
+  Artist/Folder browsing tabs (the Android reference has them; not requested
+  here).
+\item
+  DSD/DSF file decoding (unrelated prior TODO item; \texttt{hasDsd} stays \texttt{false}
+  until that lands, harmlessly).
+\item
+  Caching the per-track homogeneity check itself (Android doesn\textquotesingle t either ---
+  it\textquotesingle s recomputed live from in-memory tracks, which is cheap).
+\item
+  Using \texttt{.streamer}\textquotesingle s own \texttt{release\_type}/\texttt{product\_type} values as a
+  classification hint --- deliberately not layered in; this spec replicates
+  the Android heuristic exactly, as requested ("de la misma forma").
+\end{itemize}
+
+\subsection{Verification plan}\label{verification-plan}
+
+No automated test suite exists in this repo (per \texttt{CLAUDE.md}). Manual plan:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Build (\texttt{scripts/linux/build.sh\ -\/-debug}); confirm compile/link.
+\item
+  Run against the real library (\texttt{/home/nava/Documents/Usick}); confirm the
+  sidebar shows Albums/EPs/Singles/Remixes + a bottom-separated gear, and
+  that Settings still opens/closes correctly and returns to the prior filter.
+\item
+  Cross-check classification against known albums via
+  \texttt{sqlite3\ .../.streamer/library.db\ "SELECT\ id,title,tracks\_count\ FROM\ albums;"}
+  --- e.g. \texttt{yx5nv8hwqxkoc} "Claire" (3 tracks) should classify as EP,
+  \texttt{lpgj56m5yxrzb} "Player Of Games" (1 track) as Single, multi-track albums
+  as Album, and any album with "Remix"-titled tracks as Remix.
+\item
+  Confirm an album with uniform sample rate shows one list-wide aura border
+  in the correct tier color, and (if a mixed-quality album exists or is
+  constructed for testing) confirm per-row borders instead.
+\item
+  Confirm grid tiles show the quality border without visually conflicting
+  with hover/selection/now-playing rings.
+\item
+  Re-confirm \texttt{.streamer/library.db}\textquotesingle s mtime/hash is unchanged after a full
+  session (same check as the prior bio/image feature).
+\end{enumerate}
+
+\end{document}

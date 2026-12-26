@@ -1,0 +1,349 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\section{\texorpdfstring{Android runs the real app: a third \texttt{Host}, not a third UI}{Android runs the real app: a third Host, not a third UI}}\label{android-runs-the-real-app-a-third-host-not-a-third-ui}
+
+\textbf{Date:} 2026-08-14
+\textbf{Supersedes (in part):} \texttt{2026-08-08-android-native-port-design.md}
+\textbf{Status:} implemented and \textbf{running on hardware} (moto g06, Android 15) ---
+see "Hardware bring-up" below for the six defects that only a real device
+could have shown, five of which were older than this work
+
+\subsection{Context}\label{context}
+
+The 2026-08-08 port shipped \texttt{AndroidPlayerView}: a flat, touch-scrollable
+track list with its own layout and its own drawing, justified by the rule that
+opened this project\textquotesingle s Android section ---
+
+\begin{quote}
+\texttt{AndroidPlayerView} is NOT a port of \texttt{PlayerWindow}, and \texttt{AndroidHost} is NOT
+an implementation of \texttt{Host}. {[}\ldots{]} a touch, phone-sized UI is genuinely
+different from a sidebar-and-grid desktop one.
+\end{quote}
+
+Two days of work followed that rule faithfully: \texttt{ui\_orientation.cc} and
+\texttt{rail\_layout.cc} crossed because they were pure, then \texttt{bar\_a.cc} crossed behind
+a plain-data \texttt{BarAModel}, verified by 40 byte-identical \texttt{matrix\_ui\_capture}
+screenshots. It worked, and the phone still did not look like the app --- it
+showed the desktop\textquotesingle s navigation rail floating over a list of file names. Bar B,
+the grid, the album view, the search and the panels were all still to come, at
+roughly one extraction each.
+
+The user\textquotesingle s response to seeing it was the whole reason this document exists:
+\emph{"no es nada igual a lo que existe en el escritorio; haz que sea lo mismísimo."}
+
+\subsection{What the exploration found}\label{what-the-exploration-found}
+
+The rule rested on a premise nobody had checked. Checking it took three greps:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{\texttt{gui/src/player\_view.cc} includes no OS header.} Not one. Its complete
+  platform coupling is \texttt{Host} (a pure virtual interface), \texttt{AudioOutput}
+  (another one), and \texttt{art\_view.hh}.
+\item
+  \textbf{\texttt{PlayerWindow::run()} is a loop over \texttt{host\_-\textgreater{}pump()}} and nothing else.
+\item
+  \textbf{Android already linked \texttt{matrix\_core}} --- \texttt{Db}, sqlite3, \texttt{scanLibrary},
+  \texttt{facets}, \texttt{variants} --- and had its own \texttt{app\_paths\_android.cc}. All present,
+  all unused.
+\item
+  \texttt{tools/ui\_capture} already contained a \texttt{HeadlessHost\ :\ public\ Host} whose
+  every method is an honest no-op, which is a working existence proof that the
+  seam does not require a window, a monitor, or a cursor.
+\end{enumerate}
+
+\texttt{PlayerWindow} was therefore \textbf{already portable in fact}. The 4000 lines of
+drawing were never the obstacle; the missing 350-line \texttt{Host} was.
+
+The second half of the rule --- \emph{"\texttt{Host::init()} is hard-typed to the concrete
+\texttt{PlayerWindow}, with no seam another owner could implement"} --- was true and
+turned out to be irrelevant: once Android runs \texttt{PlayerWindow} itself, there is
+no other owner that wants to implement it.
+
+\subsection{Decision}\label{decision}
+
+Write \texttt{AndroidHost\ :\ public\ Host}. Delete \texttt{AndroidPlayerView}. The phone runs
+\texttt{gui/src/player\_view.cc}.
+
+This is cheaper than the extraction path by roughly an order of magnitude AND
+strictly better on the goal, because "identical" stops being a target to
+converge on and becomes a property of compiling one file for two platforms.
+
+\textbf{It does not make the extraction work pointless, and does not cancel it.}
+\texttt{bar\_a.cc} stays split. The extraction\textquotesingle s real customer was never Android --- it
+is the framework, and a second application (\texttt{streamer}) that wants to draw this
+app\textquotesingle s furniture without inheriting its state. That work continues, on its own
+schedule, as framework work rather than as port work.
+
+\subsection{What had to be built}\label{what-had-to-be-built}
+
+\subsubsection{1. Surface loss (the only structural change)}\label{1-surface-loss-the-only-structural-change}
+
+Desktop windows are born once and die once, so \texttt{create()} builds the \texttt{Renderer}
+once and \texttt{shutdown()} tears it down. Android destroys the surface \textbf{every time
+the listener leaves the app} and creates a new one on return.
+
+\texttt{PlayerWindow::onSurfaceLost()} / \texttt{onSurfaceRecreated()} are the GPU-only
+halves of \texttt{shutdown()} and \texttt{create()}. Neither desktop host calls either --- they
+are dead code on Windows and Linux by construction, not by accident.
+
+The invariant they enforce: \textbf{CPU-side state survives, GPU-side state does
+not.} The loaded faces and the \texttt{RasterFont}\textquotesingle s placed cells persist; the
+Renderer, the swapchain, every art texture and the glyph atlas image do not.
+This exact distinction had already caused a latent bug two days earlier ---
+\texttt{AndroidHost::initFonts()} returned early on a single \texttt{fontsReady\_} flag, which
+would have left the second window with no atlas and made every string on screen
+vanish after the first backgrounding, with no error anywhere.
+
+Three details are load-bearing and were found by writing it, not by reasoning:
+
+\begin{itemize}
+\tightlist
+\item
+  The art textures\textquotesingle{} \textbf{cache keys} (\texttt{trackPanelArtTexAlbum\_},
+  \texttt{transportArtTexPath\_}) must be cleared alongside the handles. A handle reset
+  to invalid while its key still names the old album leaves each loader
+  convinced it is already showing the right thing, so the art never returns.
+\item
+  \texttt{glyphBaker\_} owns Vulkan pipelines; GPU baking is dropped (\texttt{useGpuBake(false)})
+  rather than re-armed, since it is opt-in and measured slower anyway.
+\item
+  \texttt{run()} must not draw when \texttt{renderer\_} is null, and must let \texttt{pump()} block
+  while it is --- otherwise a backgrounded app spins on a dirty flag nobody can
+  service.
+\end{itemize}
+
+\subsubsection{\texorpdfstring{2. \texttt{Host::dataReader()}}{2. Host::dataReader()}}\label{2-hostdatareader}
+
+Fonts are files beside the executable on desktop and entries inside the APK on
+Android. One new method on \texttt{Host} removes the difference from \texttt{create()}:
+\texttt{exeDir()} returns \texttt{""} on Android, so \texttt{exeDir()\ +\ "fonts/…"} \textbf{is} the asset
+name AAssetManager wants. Same string, two readers.
+
+Deliberately separate from \texttt{assetReader()} (rooted at \texttt{\textless{}exe\textgreater{}/assets/} for
+shaders), and deliberately not used for the music library --- album art and audio
+files are ordinary absolute paths on every platform.
+
+\subsubsection{\texorpdfstring{3. \texttt{ArtWindow} declines}{3. ArtWindow declines}}\label{3-artwindow-declines}
+
+\texttt{player\_view.hh} holds \texttt{ArtWindow\ artWin\_} \textbf{by value}, so \texttt{art\_view.hh} has to
+compile under the NDK, and it includes Win32 or Wayland headers. A phone has
+neither a second monitor nor a second top-level window, so the Android branch is
+a class with the same surface that returns \texttt{false} from \texttt{create()}.
+
+It \textbf{declines} rather than being \texttt{\#ifdef}\textquotesingle d out because \texttt{ensureArtWindow()}
+already treats a refused \texttt{create()} as permanent (\texttt{artWinFailed\_}). That keeps
+all nine \texttt{artWin\_} call sites in \texttt{player\_view.cc} free of any knowledge that
+Android exists --- which is the property this whole design is protecting.
+
+\subsubsection{4. Touch, translated honestly}\label{4-touch-translated-honestly}
+
+24 px slop. Under it the gesture is a tap and the press is delivered \textbf{at
+release}, so a finger that slides off cancels --- the way a button behaves
+everywhere. Past it the gesture becomes wheel deltas for good, and the press
+never happens: a drag must scroll and must not press what was under it when it
+started. The wheel is fed the finger\textquotesingle s own pixel displacement, so content
+tracks the finger rather than stepping.
+
+Hover follows the finger. That is the only hover a touch screen has, and it is
+not a lie: the desktop\textquotesingle s hover means "the pointer is here", and here it is.
+
+\subsubsection{\texorpdfstring{5. \texttt{AAudioOutput}}{5. AAudioOutput}}\label{5-aaudiooutput}
+
+Modelled on \texttt{AlsaOutput}. Two differences, both AAudio\textquotesingle s doing rather than
+simplifications: there is \textbf{no device list} (the system owns the route and
+moves it when headphones are plugged in --- a list here would be one the app
+cannot honour), and the stream is \textbf{always 16-bit}. So \texttt{strictBitperfect} on a
+deeper source is refused outright, and \texttt{deviceMaxBits} is stated as 16 --- which
+is what makes the signal-chain readout report "truncated to 16-bit device"
+instead of claiming bit-perfect on a phone.
+
+\subsection{Verification}\label{verification}
+
+Desktop, after every step:
+
+\begin{itemize}
+\tightlist
+\item
+  8 assert tests + \texttt{dsp\_null\_test} (\texttt{===\ PASS\ (20498565\ checks)\ ===}).
+\item
+  \textbf{The 20 \texttt{matrix\_ui\_capture} states in 1920×1080 and 1080×1920, byte-identical
+  to the pre-change baseline.} This is the primary check: nothing in this work
+  should move a desktop pixel, so any difference is a bug and not an
+  improvement. Run four times across the change; identical each time.
+\end{itemize}
+
+Android:
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{BUILD\ SUCCESSFUL}; both APKs (\textasciitilde103 MB).
+\item
+  \texttt{unzip\ -l\ …apk\ \textbar{}\ grep\ -c\ "assets/fonts/"} → \textbf{69}; shaders → \textbf{14}.
+\item
+  \texttt{nm\ -DC\ …/libmatrix\_player\_android.so\ \textbar{}\ grep\ -c\ \textquotesingle{}PlayerWindow::\textquotesingle{}} → \textbf{143},
+  including \texttt{create}, \texttt{run}, \texttt{drawFrame}, \texttt{onSurfaceLost}, \texttt{onSurfaceRecreated}.
+  This is what distinguishes "the app crossed" from "it compiled".
+\end{itemize}
+
+\subsection{Hardware bring-up (same day, moto g06 / Android 15, 720x1640)}\label{hardware-bring-up-same-day-moto-g06--android-15-720x1640}
+
+The app runs: the album grid with real artwork, the album view, both bars, the
+New Computer Modern face with its CJK fallback, playback through AAudio, and
+both orientations. \textbf{Leaving the app and returning keeps the process and
+redraws everything} --- the path §1 exists for, and the one that had the least
+evidence behind it.
+
+Six defects surfaced, and the shape of the list is the finding: \textbf{only one was
+introduced by this work.} The rest had been in the tree for months and could
+not be seen on a desktop.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{SIGSEGV before the first frame} (mine). Android delivers \texttt{APP\_CMD\_RESUME}
+  while \texttt{AndroidHost::init()} is still pumping for its first window, and
+  \texttt{onResume()} asked \texttt{PlayerWindow} about its music roots --- but \texttt{create()}
+  opens the database \emph{after} \texttt{init()} returns. Null \texttt{sqlite3*}. The guard
+  existed (\texttt{appReady\_}) and was only being applied to the Renderer; it now
+  lives inside the function that has the requirement, not in its callers.
+\item
+  \textbf{Immersive mode was a silent no-op.} \texttt{fullscreen.hh} used
+  \texttt{setSystemUiVisibility}, deprecated in API 30 and \textbf{ignored from Android 15}
+  for apps targeting 35+. It ran, raised nothing, and did nothing. Fixed in the
+  vk\_canvas submodule with \texttt{WindowInsetsController}, legacy kept as fallback.
+\item
+  \textbf{Hiding the bars created the cutout problem.} While the status bar is
+  shown, Android keeps the window clear of the camera hole \emph{because the bar
+  covers it}. Hide it and the window goes edge to edge --- the full 720x1640
+  panel --- and bar A lands under a 70 px notch. Hence \texttt{Host::safeInsets()},
+  which reports the cutout and deliberately \textbf{not} the navigation bar: a bar
+  is software and gets hidden, a cutout is glass and can only be avoided.
+\item
+  \textbf{\texttt{preTransform\ =\ caps.currentTransform}} (renderer.cc). That is a
+  \emph{promise} that the app has already rotated its own rendering, not a request
+  for rotation. It never was true. On a desktop \texttt{currentTransform} is always
+  IDENTITY so the line could not fail; on the phone it becomes \texttt{ROTATE\_90} and
+  the whole UI came out upside down and squashed. Now asks for IDENTITY when
+  advertised and lets the compositor rotate.
+\item
+  \textbf{A stale \texttt{canDraw} across \texttt{pump()}} (mine, introduced hours earlier).
+  \texttt{run()} decided "there is a renderer" \emph{before} \texttt{host\_-\textgreater{}pump()} and used the
+  answer \emph{after} it --- and pump() is exactly where \texttt{APP\_CMD\_TERM\_WINDOW}
+  destroys the Renderer. Surfaced only because fixing (2) made the window get
+  recreated during startup. \textbf{Rule: nothing decided before pump() may be
+  trusted after it.}
+\item
+  \textbf{The Audio Settings radio showed a backend that was not playing.} It
+  re-derived its selection from the saved \texttt{audio\_backend} string; on a fresh
+  install nothing is saved, no case matched, and the loop fell through to
+  index 0 --- always USB Direct. Meanwhile \texttt{create()} defaults to AAudio on
+  Android, ALSA on Linux, WASAPI on Windows. \textbf{A first-run Linux build has the
+  same lie}; the phone only made it audible, because there the speakers
+  contradict the panel. Now read straight off \texttt{audioBackend\_}.
+\end{enumerate}
+
+Two more of the same family, found by reading rather than by crashing: the
+audio-notice strip was laid out as a tall narrow column in the horizontal
+orientation while its drawing code assumed a wide short one (giant warning
+triangle, text pushed off the strip); and \textbf{no build on this machine had an MP3
+decoder at all}, because \texttt{python3\ initialize\_files.py} had never been run and
+its two \texttt{message(WARNING)} lines scrolled past in the configure output.
+
+The lesson worth carrying: a desktop-only project accumulates code whose
+failure modes are unreachable on a desktop. Five of these six were latent, and
+none of them needed the port to be wrong to exist.
+
+\subsection{Known gaps, stated rather than hidden}\label{known-gaps-stated-rather-than-hidden}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{No keyboard.} \texttt{onCharPortable()} is never fed, so the guided-search box can
+  be seen and not typed into. The IME is separate work.
+\item
+  \textbf{It looks identical and will touch worse.} The rail\textquotesingle s letters are sized for a
+  mouse. A touch-ergonomics pass is design work, not seam work.
+\item
+  \textbf{libjpeg-turbo is not built for the NDK} (its CMake refuses
+  \texttt{add\_subdirectory}), so JPEG art decodes through \texttt{stb\_image}. Its known cost is
+  aspect distortion on non-square decode boxes; grid art is square.
+\item
+  \textbf{Windows has been edited blind.} The surface seam, \texttt{dataReader()} and the
+  \texttt{AudioBackend} enum all touch it; it needs \texttt{scripts\textbackslash{}windows\textbackslash{}build.ps1\ -Debug}
+  from MSYS2 UCRT64.
+\end{itemize}
+
+\subsection{What this unlocks, and what it does not}\label{what-this-unlocks-and-what-it-does-not}
+
+It unlocks the framework step, and it is a precondition for it rather than a
+detour: \texttt{host.hh} can now be split into a portable core (window, pump, input,
+timer, cross-thread event, assets, screen size) and a Matrix-specific remainder,
+with \textbf{three} real implementations to check the cut against instead of two.
+
+It does not authorise doing that yet. \texttt{docs/android-platform-reuse.md} asks that
+nothing be consolidated into the framework until one of the two apps has been
+seen running on a device, and cites \texttt{platform/android/input\_handler.hh} --- pushed
+up validated by the compiler alone, and used by nobody since. That warning
+applies to this work exactly as written.
+
+\end{document}

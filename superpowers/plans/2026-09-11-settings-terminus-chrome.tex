@@ -1,0 +1,1606 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\newenvironment{Shaded}{}{}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.49,0.56,0.16}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.53,0.00,0.00}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.56,0.13,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.73,0.13,0.13}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.02,0.16,0.49}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{\textbf{#1}}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.40,0.40,0.40}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.74,0.48,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.73,0.40,0.53}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.10,0.09,0.49}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\usepackage{longtable,booktabs,array}
+\usepackage{caption}
+\captionsetup[table]{skip=6pt}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\section{Settings-panel chrome in Terminus Implementation Plan}\label{settings-panel-chrome-in-terminus-implementation-plan}
+
+\begin{quote}
+\textbf{For agentic workers:} REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (\texttt{-\ {[}\ {]}}) syntax for tracking.
+\end{quote}
+
+\textbf{Goal:} Draw Settings\textquotesingle{} fixed UI vocabulary (headers, button labels, section captions, toggle words, short status lines) in Terminus, ALL CAPS, across all five Settings panels --- while runtime data (folder paths, device names, EQ profile names, literal shell commands) stays in the existing serif face, unconditionally.
+
+\textbf{Architecture:} Extend the existing single-glyph Terminus module (\texttt{terminus\_glyph.hh/.cc}) with a running-text layer (\texttt{resolveText}/\texttt{terminusTextWidth}/\texttt{drawTerminusText}) that falls back to serif on the first unrepresentable character. Bake the full printable ASCII range once (not one letter at a time). Give the two shared panel widgets (\texttt{panels::drawHeader}, \texttt{panels::drawButton}) an opt-in flag so only Settings converts. Convert every direct \texttt{canvas.textStyled} call inside the five panel-drawing functions that carries a \textbf{compile-time literal string} --- never one built by concatenating a literal with runtime data, even when that data happens to be ASCII.
+
+\textbf{Tech Stack:} C++17, vk\_canvas \texttt{Canvas}, CMake/Ninja, Python 3 + Pillow (bake tool only), plain-\texttt{assert} Debug tests.
+
+\textbf{Spec:} \texttt{docs/superpowers/specs/2026-09-11-settings-terminus-chrome-design.md}.
+
+\subsection{A refinement the spec\textquotesingle s rule needed, found during planning}\label{a-refinement-the-specs-rule-needed-found-during-planning}
+
+The spec states one mechanical rule: a string draws in Terminus if every
+character is representable, and falls back to serif automatically otherwise.
+That rule is sufficient to protect \textbf{non-ASCII} data (an accented folder
+name, a Cyrillic device string) automatically. It is \textbf{not} sufficient to
+protect \textbf{ASCII} data --- a USB device name like \texttt{Hiby\ FC4}, a literal \texttt{adb}
+command embedding a MAC address, or a sentence built as \texttt{"Now:\ "\ +\ codecName}
+would happily pass the all-ASCII test and get shouted in blocky caps, which is
+wrong: a device\textquotesingle s actual name must never be re-cased, and a command the
+listener is meant to copy-paste must never be reformatted.
+
+So the actual rule this plan applies has two parts:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  A call site whose string argument is \textbf{entirely a compile-time literal}
+  (a header title, a button label, a status sentence, one of a small closed
+  set of literals selected by an index) is wrapped --- Terminus if every
+  character resolves, serif automatically otherwise (the spec\textquotesingle s rule, doing
+  real work here: several of these literals use an em dash and correctly
+  fall back).
+\item
+  A call site whose string is built by \textbf{concatenating a literal with a
+  runtime value} (a device name, a database key, a profile name, an
+  assembled notice) --- or is \textbf{entirely} runtime data --- is left as a plain,
+  unwrapped \texttt{canvas.textStyled} call, unconditionally serif, regardless of
+  whether that particular value happens to be ASCII today.
+\end{enumerate}
+
+Every task below states which rule applies at each call site it touches.
+
+\subsection{Global Constraints}\label{global-constraints}
+
+\begin{itemize}
+\tightlist
+\item
+  Commit ONLY with \texttt{./git\_wrapper\ commit\ "\textless{}msg\textgreater{}"}; bare message, no \texttt{Co-Authored-By}/\texttt{Claude-Session} trailers (workspace CLAUDE.md overrides).
+\item
+  No change to any submodule (\texttt{framework/*}). \texttt{widgets::drawFitButton}, \texttt{widgets::drawRadioRow}, \texttt{widgets::drawToggle}, and \texttt{widgets::drawScrollList} all live in \texttt{framework/vk\_canvas} and are \textbf{read but never edited} --- see Task 2 and Task 7\textquotesingle s "explicitly not done" list for what stays serif because of this.
+\item
+  Scripted edits that insert non-ASCII into C++: use real characters or raw strings --- never \texttt{\textbackslash{}xE2\textbackslash{}x80\textbackslash{}x94} inside a normal Python string (memory: heredoc-utf8-double-encoding). Grep for \texttt{\textbackslash{}xc3\textbackslash{}xa2\textbackslash{}xc2\textbackslash{}x80\textbackslash{}xc2\textbackslash{}x94} before every commit.
+\item
+  Terminus: integer scale only, nearest sampling; the existing two strikes (\texttt{ter-u16b.otb}, \texttt{ter-u32b.otb}) are reused --- no new strike in this plan.
+\item
+  Test convention: Debug-only executables, \texttt{\#undef\ NDEBUG}, plain \texttt{assert}, no engine linked for the pure half.
+\item
+  Verification loop per task: \texttt{scripts/linux/build.sh\ -\/-debug} → all test binaries → captures as stated in the task.
+\item
+  The bake script (\texttt{tools/terminus/bake\_glyphs.py}) is verified empirically in this plan (Task 1, Step 1) rather than assumed --- the full candidate character set was test-baked during planning and produced zero errors at both strikes.
+\end{itemize}
+
+\subsection{File map}\label{file-map}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lll@{}}
+\toprule\noalign{}
+File & Responsibility & Task \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{tools/terminus/bake\_glyphs.py} & \texttt{GLYPHS} becomes the full printable-ASCII-minus-lowercase set; the "empty glyph is an error" check gets a space exception & 1 \\
+\texttt{gui/src/terminus\_glyphs.gen.h} & Regenerated: 69 glyphs × 2 strikes & 1 \\
+\texttt{gui/src/terminus\_glyph.hh} & Declares \texttt{terminus::resolveText}, \texttt{terminusTextWidth}, \texttt{drawTerminusText} & 1 \\
+\texttt{gui/src/terminus\_glyph.cc} & Implements \texttt{resolveText} (pure) and \texttt{terminusTextWidth} (pure) & 1 \\
+\texttt{gui/src/terminus\_glyph\_draw.cc} & Implements \texttt{drawTerminusText} (Canvas-dependent) & 1 \\
+\texttt{gui/src/terminus\_glyph\_test.cc} & Asserts every real chrome string round-trips with zero fallback, plus fallback examples & 1 \\
+\texttt{gui/src/panels/settings\_panels.hh/.cc} & \texttt{drawHeader}/\texttt{drawButton} gain \texttt{bool\ terminusChrome\ =\ false} & 2 \\
+\texttt{gui/src/player\_view.cc} --- \texttt{drawActivePanel} & Shared Close button passes \texttt{terminusChrome\ =\ true} & 2 \\
+\texttt{gui/src/player\_view.cc} --- \texttt{drawManageFolders}, \texttt{drawFolderPicker} & Convert (Task 3) & 3 \\
+\texttt{gui/src/player\_view.cc} --- \texttt{drawInterfaceSettings} & Convert (Task 4) & 4 \\
+\texttt{gui/src/player\_view.cc} --- \texttt{drawEqSettings} & Convert (Task 5) & 5 \\
+\texttt{gui/src/player\_view.cc} --- \texttt{drawAudioSettings}, \texttt{drawBluetoothCodecSection} & Convert (Task 6) & 6 \\
+\texttt{docs/UI\_DESIGN\_SYSTEM.md}, \texttt{CLAUDE.md} & Document the running-text Terminus layer and the two-part rule & 7 \\
+\end{longtable}
+}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsubsection{Task 1: Terminus running text --- bake the full set, resolve/measure/draw a string}\label{task-1-terminus-running-text--bake-the-full-set-resolvemeasuredraw-a-string}
+
+\textbf{Files:}
+
+\begin{itemize}
+\tightlist
+\item
+  Modify: \texttt{tools/terminus/bake\_glyphs.py}, \texttt{gui/src/terminus\_glyphs.gen.h} (generated), \texttt{gui/src/terminus\_glyph.hh}, \texttt{gui/src/terminus\_glyph.cc}, \texttt{gui/src/terminus\_glyph\_draw.cc}, \texttt{gui/src/terminus\_glyph\_test.cc}
+\end{itemize}
+
+\textbf{Interfaces:}
+
+\begin{itemize}
+\tightlist
+\item
+  Consumes: existing \texttt{terminus::Glyph}, \texttt{terminus::Pick}, \texttt{terminus::pickStrike}, \texttt{terminus::Run}, \texttt{terminus::runs} --- unchanged.
+\item
+  Produces:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \texttt{bool\ terminus::resolveText(const\ std::string\&,\ float\ targetPx,\ std::vector\textless{}const\ terminus::Glyph*\textgreater{}\&\ out,\ int\&\ outScale);} --- pure.
+  \item
+    \texttt{float\ terminusTextWidth(const\ std::string\&,\ float\ targetPx);} --- pure; returns \texttt{-1.0f} (never a real width) when unrepresentable, distinct from an empty string\textquotesingle s \texttt{0.0f}.
+  \item
+    \texttt{bool\ drawTerminusText(Canvas\&,\ const\ std::string\&,\ float\ x,\ float\ y,\ float\ targetPx,\ const\ Color\&);} --- same \texttt{(x,\ y)} = top-left convention as \texttt{Canvas::text}/\texttt{textStyled}; draws nothing and returns \texttt{false} on the first unresolvable character.
+  \end{itemize}
+\end{itemize}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 1: Update the bake script}
+\end{itemize}
+
+In \texttt{tools/terminus/bake\_glyphs.py}, change:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{GLYPHS }\OperatorTok{=} \StringTok{"S"}            \CommentTok{\# Settings. Add characters here, rerun, commit both.}
+\end{Highlighting}
+\end{Shaded}
+
+to:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# The full printable{-}ASCII set MINUS lowercase (0x20 space through 0x7E \textquotesingle{}\textasciitilde{}\textquotesingle{},}
+\CommentTok{\# skipping \textquotesingle{}a\textquotesingle{}{-}\textquotesingle{}z\textquotesingle{}): drawTerminusText folds ASCII lowercase to its capital\textquotesingle{}s}
+\CommentTok{\# glyph at lookup time, so baking lowercase too would double the table for}
+\CommentTok{\# entries nothing ever looks up. Baking the WHOLE set up front, rather than}
+\CommentTok{\# one letter at a time the way \textasciigrave{}S\textasciigrave{}/\textasciigrave{}F\textasciigrave{} were, means a future Settings copy}
+\CommentTok{\# change never needs a re{-}bake {-}{-} only a genuinely new (non{-}ASCII) character}
+\CommentTok{\# would. Verified empirically during planning: all 69 chars bake cleanly at}
+\CommentTok{\# both strikes, no grey pixels, no missing glyphs (see the design spec).}
+\NormalTok{GLYPHS }\OperatorTok{=} \StringTok{""}\NormalTok{.join(}\BuiltInTok{chr}\NormalTok{(c) }\ControlFlowTok{for}\NormalTok{ c }\KeywordTok{in} \BuiltInTok{range}\NormalTok{(}\BaseNTok{0x20}\NormalTok{, }\BaseNTok{0x7F}\NormalTok{) }\ControlFlowTok{if} \KeywordTok{not}\NormalTok{ (}\BaseNTok{0x61} \OperatorTok{\textless{}=}\NormalTok{ c }\OperatorTok{\textless{}=} \BaseNTok{0x7A}\NormalTok{))}
+\end{Highlighting}
+\end{Shaded}
+
+And in \texttt{bake()}, change:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+    \ControlFlowTok{if} \KeywordTok{not} \BuiltInTok{any}\NormalTok{(rows):}
+\NormalTok{        sys.exit(}\SpecialStringTok{f"}\SpecialCharTok{\{}\NormalTok{path}\SpecialCharTok{\}}\SpecialStringTok{: }\SpecialCharTok{\{}\NormalTok{ch}\SpecialCharTok{!r\}}\SpecialStringTok{ baked empty"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+to:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+    \ControlFlowTok{if} \KeywordTok{not} \BuiltInTok{any}\NormalTok{(rows) }\KeywordTok{and}\NormalTok{ ch }\OperatorTok{!=} \StringTok{" "}\NormalTok{:}
+\NormalTok{        sys.exit(}\SpecialStringTok{f"}\SpecialCharTok{\{}\NormalTok{path}\SpecialCharTok{\}}\SpecialStringTok{: }\SpecialCharTok{\{}\NormalTok{ch}\SpecialCharTok{!r\}}\SpecialStringTok{ baked empty"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+(Space is the one legitimately all-zero-row glyph --- its only job is to occupy \texttt{cellW} pixels of advance. Verified during planning: Pillow returns a proper non-degenerate \texttt{(cellW,\ size)} mask for \texttt{"\ "} in both Terminus strikes, so it never hits the earlier "no glyph" check.)
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 2: Run the bake, verify the count}
+\end{itemize}
+
+Run: \texttt{python3\ tools/terminus/bake\_glyphs.py}
+Expected: \texttt{wrote\ ../../gui/src/terminus\_glyphs.gen.h\ \ (69\ glyph(s)\ x\ 2\ strikes)}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 3: Extend the header} --- \texttt{gui/src/terminus\_glyph.hh}
+\end{itemize}
+
+Add, inside \texttt{namespace\ terminus\ \{\ ...\ \}}, right after the existing \texttt{void\ runs(...)} declaration:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{// Resolves every character of \textasciigrave{}text\textasciigrave{} against the strike \textasciigrave{}targetPx\textasciigrave{} picks,}
+\CommentTok{// after folding ASCII lowercase to its capital (drawTerminusText\textquotesingle{}s whole}
+\CommentTok{// reason for existing is that callers keep writing normal mixed{-}case string}
+\CommentTok{// literals). Returns false on the FIRST unresolvable character {-}{-} any byte}
+\CommentTok{// \textgreater{}= 0x80 (a UTF{-}8 lead or continuation byte) is never baked, which is what}
+\CommentTok{// makes any non{-}ASCII string fall back automatically; \textasciigrave{}out\textasciigrave{}/\textasciigrave{}outScale\textasciigrave{} are}
+\CommentTok{// left in an unspecified partial state on failure and must not be used.}
+\DataTypeTok{bool}\NormalTok{ resolveText}\OperatorTok{(}\AttributeTok{const} \BuiltInTok{std::}\NormalTok{string}\OperatorTok{\&}\NormalTok{ text}\OperatorTok{,} \DataTypeTok{float}\NormalTok{ targetPx}\OperatorTok{,}
+                 \BuiltInTok{std::}\NormalTok{vector}\OperatorTok{\textless{}}\AttributeTok{const}\NormalTok{ Glyph}\OperatorTok{*\textgreater{}\&}\NormalTok{ out}\OperatorTok{,} \DataTypeTok{int}\OperatorTok{\&}\NormalTok{ outScale}\OperatorTok{);}
+\end{Highlighting}
+\end{Shaded}
+
+Then, after the closing \texttt{\}\ //\ namespace\ terminus} and before \texttt{bool\ drawTerminusGlyph(...)}, add:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{// The advance width \textasciigrave{}text\textasciigrave{} would occupy at drawTerminusText\textquotesingle{}s chosen strike}
+\CommentTok{// and scale {-}{-} for centering/right{-}alignment, mirroring Canvas::textWidth().}
+\CommentTok{// Returns {-}1.0f, never a real width, when the string cannot be represented}
+\CommentTok{// (distinct from a legitimately empty string\textquotesingle{}s width of 0). Pure {-}{-} no}
+\CommentTok{// Canvas {-}{-} so terminus\_glyph\_test can assert on real chrome strings without}
+\CommentTok{// linking the renderer.}
+\DataTypeTok{float}\NormalTok{ terminusTextWidth}\OperatorTok{(}\AttributeTok{const} \BuiltInTok{std::}\NormalTok{string}\OperatorTok{\&}\NormalTok{ text}\OperatorTok{,} \DataTypeTok{float}\NormalTok{ targetPx}\OperatorTok{);}
+\end{Highlighting}
+\end{Shaded}
+
+And after \texttt{bool\ drawTerminusGlyph(...)}\textquotesingle s declaration, add:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{// Draws \textasciigrave{}text\textasciigrave{} left{-}aligned from (x, y) {-}{-} the same (x, y) = top{-}left}
+\CommentTok{// convention Canvas::text()/textStyled() already use. The chosen strike\textquotesingle{}s}
+\CommentTok{// actual cell height is rarely exactly targetPx (16 or 32 times an integer}
+\CommentTok{// scale), so the vertical placement is offset internally to keep a caller\textquotesingle{}s}
+\CommentTok{// EXISTING centering math (built around targetPx) correct without change {-}{-}}
+\CommentTok{// passing the same (x, y, targetPx) as an equivalent canvas.text() call lines}
+\CommentTok{// the two up. Draws nothing and returns false if any character is}
+\CommentTok{// unresolvable {-}{-} never half a string.}
+\DataTypeTok{bool}\NormalTok{ drawTerminusText}\OperatorTok{(}\NormalTok{Canvas}\OperatorTok{\&}\NormalTok{ c}\OperatorTok{,} \AttributeTok{const} \BuiltInTok{std::}\NormalTok{string}\OperatorTok{\&}\NormalTok{ text}\OperatorTok{,} \DataTypeTok{float}\NormalTok{ x}\OperatorTok{,} \DataTypeTok{float}\NormalTok{ y}\OperatorTok{,}
+                      \DataTypeTok{float}\NormalTok{ targetPx}\OperatorTok{,} \AttributeTok{const}\NormalTok{ Color}\OperatorTok{\&}\NormalTok{ col}\OperatorTok{);}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 4: Write the failing test} --- append to \texttt{gui/src/terminus\_glyph\_test.cc}, before \texttt{printf(...)}:
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+    \CommentTok{// ── Running text: resolve, measure, and the two{-}part fallback rule ─────}
+    \CommentTok{//}
+    \CommentTok{// ASCII (any case) round{-}trips; a byte outside 0x20{-}0x7E (here: the "é" in}
+    \CommentTok{// a synthetic folder name, and a real em{-}dash sentence lifted verbatim}
+    \CommentTok{// from drawAudioSettings) does not, and terminusTextWidth reports that as}
+    \CommentTok{// {-}1.0f rather than 0 {-}{-} 0 is a legitimately empty string\textquotesingle{}s answer.}
+    \OtherTok{assert}\OperatorTok{(}\NormalTok{terminusTextWidth}\OperatorTok{(}\StringTok{""}\OperatorTok{,} \FloatTok{20.0}\BuiltInTok{f}\OperatorTok{)} \OperatorTok{==} \FloatTok{0.0}\BuiltInTok{f}\OperatorTok{);}
+    \OtherTok{assert}\OperatorTok{(}\NormalTok{terminusTextWidth}\OperatorTok{(}\StringTok{"Done"}\OperatorTok{,} \FloatTok{20.0}\BuiltInTok{f}\OperatorTok{)} \OperatorTok{\textgreater{}} \FloatTok{0.0}\BuiltInTok{f}\OperatorTok{);}
+    \OtherTok{assert}\OperatorTok{(}\NormalTok{terminusTextWidth}\OperatorTok{(}\StringTok{"done"}\OperatorTok{,} \FloatTok{20.0}\BuiltInTok{f}\OperatorTok{)} \OperatorTok{==}\NormalTok{ terminusTextWidth}\OperatorTok{(}\StringTok{"DONE"}\OperatorTok{,} \FloatTok{20.0}\BuiltInTok{f}\OperatorTok{));}  \CommentTok{// case{-}folded}
+    \OtherTok{assert}\OperatorTok{(}\NormalTok{terminusTextWidth}\OperatorTok{(}\StringTok{"café"}\OperatorTok{,} \FloatTok{20.0}\BuiltInTok{f}\OperatorTok{)} \OperatorTok{\textless{}} \FloatTok{0.0}\BuiltInTok{f}\OperatorTok{);}
+    \OtherTok{assert}\OperatorTok{(}\NormalTok{terminusTextWidth}\OperatorTok{(}\StringTok{"SBC is a lossy encode }\SpecialCharTok{\textbackslash{}xE2\textbackslash{}x80\textbackslash{}x94}\StringTok{ this route can never be bit{-}perfect."}\OperatorTok{,}
+                             \FloatTok{20.0}\BuiltInTok{f}\OperatorTok{)} \OperatorTok{\textless{}} \FloatTok{0.0}\BuiltInTok{f}\OperatorTok{);}   \CommentTok{// a real em{-}dash sentence from drawAudioSettings}
+
+    \CommentTok{// Every literal chrome string actually wrapped in Settings (Tasks 3{-}6)}
+    \CommentTok{// must round{-}trip with ZERO fallback {-}{-} the same "a missing glyph is a}
+    \CommentTok{// build{-}time failure" discipline the Settings S already has, extended to}
+    \CommentTok{// whole strings. If a future edit adds a character outside the baked}
+    \CommentTok{// ASCII set to one of these, this line is what catches it.}
+    \AttributeTok{static} \AttributeTok{const} \DataTypeTok{char}\OperatorTok{*}\NormalTok{ kChromeStrings}\OperatorTok{[]} \OperatorTok{=} \OperatorTok{\{}
+        \StringTok{"Music Folders"}\OperatorTok{,} \StringTok{"No music folders added yet."}\OperatorTok{,} \StringTok{"Remove Selected"}\OperatorTok{,} \StringTok{"Done"}\OperatorTok{,}
+        \StringTok{"Close"}\OperatorTok{,}
+        \StringTok{"Audio Output Settings"}\OperatorTok{,} \StringTok{"Output backend:"}\OperatorTok{,} \StringTok{"USB DAC:"}\OperatorTok{,}
+        \StringTok{"No USB audio devices found."}\OperatorTok{,} \StringTok{"Device:"}\OperatorTok{,} \StringTok{"Mode:"}\OperatorTok{,} \StringTok{"Starting port:"}\OperatorTok{,}
+        \StringTok{"No running JACK server found (or no physical playback ports)."}\OperatorTok{,}
+        \StringTok{"Headphones:"}\OperatorTok{,} \StringTok{"No paired A2DP device. Pair and connect a pair of headphones first."}\OperatorTok{,}
+        \StringTok{"Android chooses the output route itself, and follows it when you"}\OperatorTok{,}
+        \StringTok{"16{-}bit output. Not a bit{-}perfect path for deeper sources."}\OperatorTok{,}
+        \StringTok{"Release the device in your sound server first; only one app can stream to it."}\OperatorTok{,}
+        \StringTok{"Playback goes through the AOAS service, which owns the USB"}\OperatorTok{,}
+        \StringTok{"and silent across app switches. AOAS must be installed and"}\OperatorTok{,}
+        \StringTok{"signed with the same key as this app. There is no device to pick here."}\OperatorTok{,}
+        \StringTok{"Apply"}\OperatorTok{,}
+        \StringTok{"Bluetooth codec"}\OperatorTok{,} \StringTok{"No Bluetooth headphones connected."}\OperatorTok{,}
+        \StringTok{"This phone has not granted codec control. Two ways to get it:"}\OperatorTok{,}
+        \StringTok{"Pair as companion device"}\OperatorTok{,} \StringTok{"...or, from a computer, once:"}\OperatorTok{,} \StringTok{"Forget"}\OperatorTok{,}
+        \StringTok{"Apply saves this against these headphones and re{-}applies it whenever they reconnect."}\OperatorTok{,}
+        \StringTok{"EQ / AutoEQ Profiles"}\OperatorTok{,} \StringTok{"My Drivers"}\OperatorTok{,} \StringTok{"All Profiles"}\OperatorTok{,} \StringTok{"Best only"}\OperatorTok{,} \StringTok{"Every source"}\OperatorTok{,}
+        \StringTok{"No saved drivers match."}\OperatorTok{,} \StringTok{"No profiles match."}\OperatorTok{,}
+        \StringTok{"Select"}\OperatorTok{,} \StringTok{"Pin"}\OperatorTok{,} \StringTok{"Unpin"}\OperatorTok{,} \StringTok{"Remove"}\OperatorTok{,} \StringTok{"Assign to Device"}\OperatorTok{,} \StringTok{"Clear"}\OperatorTok{,}
+        \StringTok{"Select Music Folder"}\OperatorTok{,} \StringTok{"No subfolders here."}\OperatorTok{,} \StringTok{"Cancel"}\OperatorTok{,} \StringTok{"Select This Folder"}\OperatorTok{,}
+        \StringTok{"Interface"}\OperatorTok{,} \StringTok{"Scrolling"}\OperatorTok{,} \StringTok{"Flicking a list throws it, and it slows to a stop on its own."}\OperatorTok{,}
+    \OperatorTok{\};}
+    \ControlFlowTok{for} \OperatorTok{(}\AttributeTok{const} \DataTypeTok{char}\OperatorTok{*}\NormalTok{ s }\OperatorTok{:}\NormalTok{ kChromeStrings}\OperatorTok{)}
+        \OtherTok{assert}\OperatorTok{(}\NormalTok{terminusTextWidth}\OperatorTok{(}\NormalTok{s}\OperatorTok{,} \FloatTok{20.0}\BuiltInTok{f}\OperatorTok{)} \OperatorTok{\textgreater{}=} \FloatTok{0.0}\BuiltInTok{f}\OperatorTok{);}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 5: Build, see it fail}
+\end{itemize}
+
+Run: \texttt{scripts/linux/build.sh\ -\/-debug}
+Expected: FAIL --- \texttt{terminusTextWidth}/\texttt{resolveText} undeclared.
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 6: Implement} --- \texttt{gui/src/terminus\_glyph.cc}, inside \texttt{namespace\ terminus\ \{\ ...\ \}}, after \texttt{runs(...)}:
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\DataTypeTok{bool}\NormalTok{ resolveText}\OperatorTok{(}\AttributeTok{const} \BuiltInTok{std::}\NormalTok{string}\OperatorTok{\&}\NormalTok{ text}\OperatorTok{,} \DataTypeTok{float}\NormalTok{ targetPx}\OperatorTok{,}
+                 \BuiltInTok{std::}\NormalTok{vector}\OperatorTok{\textless{}}\AttributeTok{const}\NormalTok{ Glyph}\OperatorTok{*\textgreater{}\&}\NormalTok{ out}\OperatorTok{,} \DataTypeTok{int}\OperatorTok{\&}\NormalTok{ outScale}\OperatorTok{)} \OperatorTok{\{}
+\NormalTok{    out}\OperatorTok{.}\NormalTok{clear}\OperatorTok{();}
+\NormalTok{    out}\OperatorTok{.}\NormalTok{reserve}\OperatorTok{(}\NormalTok{text}\OperatorTok{.}\NormalTok{size}\OperatorTok{());}
+\NormalTok{    outScale }\OperatorTok{=} \DecValTok{1}\OperatorTok{;}
+    \ControlFlowTok{for} \OperatorTok{(}\DataTypeTok{unsigned} \DataTypeTok{char}\NormalTok{ ch }\OperatorTok{:}\NormalTok{ text}\OperatorTok{)} \OperatorTok{\{}
+        \AttributeTok{const} \DataTypeTok{char32\_t}\NormalTok{ up }\OperatorTok{=} \OperatorTok{(}\NormalTok{ch }\OperatorTok{\textgreater{}=} \CharTok{\textquotesingle{}a\textquotesingle{}} \OperatorTok{\&\&}\NormalTok{ ch }\OperatorTok{\textless{}=} \CharTok{\textquotesingle{}z\textquotesingle{}}\OperatorTok{)} \OperatorTok{?} \OperatorTok{(}\DataTypeTok{char32\_t}\OperatorTok{)(}\NormalTok{ch }\OperatorTok{{-}} \CharTok{\textquotesingle{}a\textquotesingle{}} \OperatorTok{+} \CharTok{\textquotesingle{}A\textquotesingle{}}\OperatorTok{)}
+                                                     \OperatorTok{:} \OperatorTok{(}\DataTypeTok{char32\_t}\OperatorTok{)}\NormalTok{ch}\OperatorTok{;}
+        \AttributeTok{const}\NormalTok{ Pick p }\OperatorTok{=}\NormalTok{ pickStrike}\OperatorTok{(}\NormalTok{up}\OperatorTok{,}\NormalTok{ targetPx}\OperatorTok{);}
+        \ControlFlowTok{if} \OperatorTok{(!}\NormalTok{p}\OperatorTok{.}\NormalTok{glyph}\OperatorTok{)} \ControlFlowTok{return} \KeywordTok{false}\OperatorTok{;}
+\NormalTok{        out}\OperatorTok{.}\NormalTok{push\_back}\OperatorTok{(}\NormalTok{p}\OperatorTok{.}\NormalTok{glyph}\OperatorTok{);}
+\NormalTok{        outScale }\OperatorTok{=}\NormalTok{ p}\OperatorTok{.}\NormalTok{scale}\OperatorTok{;}   \CommentTok{// identical for every glyph at this targetPx}
+    \OperatorTok{\}}
+    \ControlFlowTok{return} \KeywordTok{true}\OperatorTok{;}
+\OperatorTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+Then, at file scope, after the closing \texttt{\}\ //\ namespace\ terminus}:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\DataTypeTok{float}\NormalTok{ terminusTextWidth}\OperatorTok{(}\AttributeTok{const} \BuiltInTok{std::}\NormalTok{string}\OperatorTok{\&}\NormalTok{ text}\OperatorTok{,} \DataTypeTok{float}\NormalTok{ targetPx}\OperatorTok{)} \OperatorTok{\{}
+    \ControlFlowTok{if} \OperatorTok{(}\NormalTok{text}\OperatorTok{.}\NormalTok{empty}\OperatorTok{())} \ControlFlowTok{return} \FloatTok{0.0}\BuiltInTok{f}\OperatorTok{;}
+    \BuiltInTok{std::}\NormalTok{vector}\OperatorTok{\textless{}}\AttributeTok{const}\NormalTok{ terminus}\OperatorTok{::}\NormalTok{Glyph}\OperatorTok{*\textgreater{}}\NormalTok{ glyphs}\OperatorTok{;}
+    \DataTypeTok{int}\NormalTok{ scale }\OperatorTok{=} \DecValTok{1}\OperatorTok{;}
+    \ControlFlowTok{if} \OperatorTok{(!}\NormalTok{terminus}\OperatorTok{::}\NormalTok{resolveText}\OperatorTok{(}\NormalTok{text}\OperatorTok{,}\NormalTok{ targetPx}\OperatorTok{,}\NormalTok{ glyphs}\OperatorTok{,}\NormalTok{ scale}\OperatorTok{))} \ControlFlowTok{return} \OperatorTok{{-}}\FloatTok{1.0}\BuiltInTok{f}\OperatorTok{;}
+    \DataTypeTok{float}\NormalTok{ total }\OperatorTok{=} \FloatTok{0.0}\BuiltInTok{f}\OperatorTok{;}
+    \ControlFlowTok{for} \OperatorTok{(}\AttributeTok{const}\NormalTok{ terminus}\OperatorTok{::}\NormalTok{Glyph}\OperatorTok{*}\NormalTok{ g }\OperatorTok{:}\NormalTok{ glyphs}\OperatorTok{)}\NormalTok{ total }\OperatorTok{+=} \OperatorTok{(}\DataTypeTok{float}\OperatorTok{)(}\NormalTok{g}\OperatorTok{{-}\textgreater{}}\NormalTok{cellW }\OperatorTok{*}\NormalTok{ scale}\OperatorTok{);}
+    \ControlFlowTok{return}\NormalTok{ total}\OperatorTok{;}
+\OperatorTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 7: Implement the draw half} --- \texttt{gui/src/terminus\_glyph\_draw.cc}, append:
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\DataTypeTok{bool}\NormalTok{ drawTerminusText}\OperatorTok{(}\NormalTok{Canvas}\OperatorTok{\&}\NormalTok{ c}\OperatorTok{,} \AttributeTok{const} \BuiltInTok{std::}\NormalTok{string}\OperatorTok{\&}\NormalTok{ text}\OperatorTok{,} \DataTypeTok{float}\NormalTok{ x}\OperatorTok{,} \DataTypeTok{float}\NormalTok{ y}\OperatorTok{,}
+                      \DataTypeTok{float}\NormalTok{ targetPx}\OperatorTok{,} \AttributeTok{const}\NormalTok{ Color}\OperatorTok{\&}\NormalTok{ col}\OperatorTok{)} \OperatorTok{\{}
+    \BuiltInTok{std::}\NormalTok{vector}\OperatorTok{\textless{}}\AttributeTok{const}\NormalTok{ terminus}\OperatorTok{::}\NormalTok{Glyph}\OperatorTok{*\textgreater{}}\NormalTok{ glyphs}\OperatorTok{;}
+    \DataTypeTok{int}\NormalTok{ scale }\OperatorTok{=} \DecValTok{1}\OperatorTok{;}
+    \ControlFlowTok{if} \OperatorTok{(!}\NormalTok{terminus}\OperatorTok{::}\NormalTok{resolveText}\OperatorTok{(}\NormalTok{text}\OperatorTok{,}\NormalTok{ targetPx}\OperatorTok{,}\NormalTok{ glyphs}\OperatorTok{,}\NormalTok{ scale}\OperatorTok{))} \ControlFlowTok{return} \KeywordTok{false}\OperatorTok{;}
+    \ControlFlowTok{if} \OperatorTok{(}\NormalTok{glyphs}\OperatorTok{.}\NormalTok{empty}\OperatorTok{())} \ControlFlowTok{return} \KeywordTok{true}\OperatorTok{;}   \CommentTok{// nothing to draw; not a failure}
+    \AttributeTok{const} \DataTypeTok{float}\NormalTok{ cellH }\OperatorTok{=} \OperatorTok{(}\DataTypeTok{float}\OperatorTok{)(}\NormalTok{glyphs}\OperatorTok{[}\DecValTok{0}\OperatorTok{]{-}\textgreater{}}\NormalTok{cellH }\OperatorTok{*}\NormalTok{ scale}\OperatorTok{);}
+    \AttributeTok{const} \DataTypeTok{float}\NormalTok{ oy }\OperatorTok{=} \BuiltInTok{std::}\NormalTok{floor}\OperatorTok{(}\NormalTok{y }\OperatorTok{+} \OperatorTok{(}\NormalTok{targetPx }\OperatorTok{{-}}\NormalTok{ cellH}\OperatorTok{)} \OperatorTok{*} \FloatTok{0.5}\BuiltInTok{f}\OperatorTok{);}
+    \DataTypeTok{float}\NormalTok{ pen }\OperatorTok{=} \BuiltInTok{std::}\NormalTok{floor}\OperatorTok{(}\NormalTok{x}\OperatorTok{);}
+    \BuiltInTok{std::}\NormalTok{vector}\OperatorTok{\textless{}}\NormalTok{terminus}\OperatorTok{::}\NormalTok{Run}\OperatorTok{\textgreater{}}\NormalTok{ rs}\OperatorTok{;}
+    \ControlFlowTok{for} \OperatorTok{(}\AttributeTok{const}\NormalTok{ terminus}\OperatorTok{::}\NormalTok{Glyph}\OperatorTok{*}\NormalTok{ g }\OperatorTok{:}\NormalTok{ glyphs}\OperatorTok{)} \OperatorTok{\{}
+\NormalTok{        terminus}\OperatorTok{::}\NormalTok{runs}\OperatorTok{(*}\NormalTok{g}\OperatorTok{,}\NormalTok{ scale}\OperatorTok{,}\NormalTok{ rs}\OperatorTok{);}
+        \ControlFlowTok{for} \OperatorTok{(}\AttributeTok{const}\NormalTok{ terminus}\OperatorTok{::}\NormalTok{Run}\OperatorTok{\&}\NormalTok{ r }\OperatorTok{:}\NormalTok{ rs}\OperatorTok{)}
+\NormalTok{            c}\OperatorTok{.}\NormalTok{rect}\OperatorTok{(}\NormalTok{pen }\OperatorTok{+} \OperatorTok{(}\DataTypeTok{float}\OperatorTok{)}\NormalTok{r}\OperatorTok{.}\NormalTok{x}\OperatorTok{,}\NormalTok{ oy }\OperatorTok{+} \OperatorTok{(}\DataTypeTok{float}\OperatorTok{)}\NormalTok{r}\OperatorTok{.}\NormalTok{y}\OperatorTok{,} \OperatorTok{(}\DataTypeTok{float}\OperatorTok{)}\NormalTok{r}\OperatorTok{.}\NormalTok{w}\OperatorTok{,} \OperatorTok{(}\DataTypeTok{float}\OperatorTok{)}\NormalTok{r}\OperatorTok{.}\NormalTok{h}\OperatorTok{,}\NormalTok{ col}\OperatorTok{);}
+\NormalTok{        pen }\OperatorTok{+=} \OperatorTok{(}\DataTypeTok{float}\OperatorTok{)(}\NormalTok{g}\OperatorTok{{-}\textgreater{}}\NormalTok{cellW }\OperatorTok{*}\NormalTok{ scale}\OperatorTok{);}
+    \OperatorTok{\}}
+    \ControlFlowTok{return} \KeywordTok{true}\OperatorTok{;}
+\OperatorTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 8: Build and run}
+\end{itemize}
+
+Run: \texttt{scripts/linux/build.sh\ -\/-debug\ \&\&\ ./build/linux\_debug/gui/terminus\_glyph\_test}
+Expected: \texttt{terminus\_glyph\_test:\ all\ assertions\ passed}. Run the full 13-test list; all pass. \texttt{ui\_capture} byte-identical to HEAD (nothing draws with the new functions yet).
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 9: Commit}
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{grep} \AttributeTok{{-}rlP} \StringTok{\textquotesingle{}\textbackslash{}xc3\textbackslash{}xa2\textbackslash{}xc2\textbackslash{}x80\textbackslash{}xc2\textbackslash{}x94\textquotesingle{}}\NormalTok{ gui/src tools/terminus }\KeywordTok{||} \BuiltInTok{echo}\NormalTok{ clean}
+\ExtensionTok{./git\_wrapper}\NormalTok{ commit }\StringTok{"Terminus running text: the full printable ASCII set, resolve/measure/draw a string"}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsubsection{\texorpdfstring{Task 2: \texttt{drawHeader}/\texttt{drawButton} gain an opt-in Terminus mode}{Task 2: drawHeader/drawButton gain an opt-in Terminus mode}}\label{task-2-drawheaderdrawbutton-gain-an-opt-in-terminus-mode}
+
+\textbf{Files:}
+
+\begin{itemize}
+\tightlist
+\item
+  Modify: \texttt{gui/src/panels/settings\_panels.hh}, \texttt{gui/src/panels/settings\_panels.cc}, \texttt{gui/src/player\_view.cc} (\texttt{drawActivePanel} only)
+\end{itemize}
+
+\textbf{Interfaces:}
+
+\begin{itemize}
+\tightlist
+\item
+  Consumes (Task 1): \texttt{terminusTextWidth}, \texttt{drawTerminusText}.
+\item
+  Produces: \texttt{panels::drawHeader(...,\ bool\ terminusChrome\ =\ false)}, \texttt{panels::drawButton(...,\ bool\ terminusChrome\ =\ false)} --- both default \texttt{false}, so \texttt{EqSwitcher} and \texttt{drawSignalChain} (which also call these) are unaffected.
+\end{itemize}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 1: Update the declarations} --- \texttt{gui/src/panels/settings\_panels.hh}
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{// A small rectangular action button (Done/Cancel/Remove/Assign/Select),}
+\CommentTok{// right{-}aligned text inside a border, matching the settings{-}page row style.}
+\CommentTok{// terminusChrome: draw the label in Terminus (ALL CAPS, falling back to the}
+\CommentTok{// normal fit{-}button label automatically if it isn\textquotesingle{}t representable or}
+\CommentTok{// doesn\textquotesingle{}t fit at Terminus\textquotesingle{}s own nominal size) instead of the proportional}
+\CommentTok{// serif label. Default false so EqSwitcher/drawSignalChain, which also call}
+\CommentTok{// this, are untouched {-}{-} only Settings passes true.}
+\DataTypeTok{void}\NormalTok{ drawButton}\OperatorTok{(}\NormalTok{Canvas}\OperatorTok{\&}\NormalTok{ canvas}\OperatorTok{,} \AttributeTok{const}\NormalTok{ LayoutRect}\OperatorTok{\&}\NormalTok{ rc}\OperatorTok{,} \AttributeTok{const} \BuiltInTok{std::}\NormalTok{string}\OperatorTok{\&}\NormalTok{ label}\OperatorTok{,}
+                 \DataTypeTok{bool}\NormalTok{ hover}\OperatorTok{,} \DataTypeTok{float}\NormalTok{ textSize}\OperatorTok{,} \DataTypeTok{bool}\NormalTok{ primary }\OperatorTok{=} \KeywordTok{false}\OperatorTok{,}
+                 \DataTypeTok{bool}\NormalTok{ terminusChrome }\OperatorTok{=} \KeywordTok{false}\OperatorTok{);}
+
+\CommentTok{// Panel chrome: title bar + "Close" affordance. Returns the content area}
+\CommentTok{// below the header (what the panel\textquotesingle{}s own drawing should treat as its rect).}
+\CommentTok{// closeRc receives the close button\textquotesingle{}s hit{-}test rect (top{-}right corner).}
+\CommentTok{// terminusChrome: draw the title in Terminus. Same default{-}false reasoning}
+\CommentTok{// as drawButton above.}
+\NormalTok{LayoutRect drawHeader}\OperatorTok{(}\NormalTok{Canvas}\OperatorTok{\&}\NormalTok{ canvas}\OperatorTok{,} \AttributeTok{const}\NormalTok{ LayoutRect}\OperatorTok{\&}\NormalTok{ area}\OperatorTok{,} \AttributeTok{const} \BuiltInTok{std::}\NormalTok{string}\OperatorTok{\&}\NormalTok{ title}\OperatorTok{,}
+                      \DataTypeTok{float}\NormalTok{ scale}\OperatorTok{,} \DataTypeTok{float}\NormalTok{ headerTextSize}\OperatorTok{,}\NormalTok{ LayoutRect}\OperatorTok{\&}\NormalTok{ closeRc}\OperatorTok{,}
+                      \DataTypeTok{bool}\NormalTok{ terminusChrome }\OperatorTok{=} \KeywordTok{false}\OperatorTok{);}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 2: Implement} --- \texttt{gui/src/panels/settings\_panels.cc}
+\end{itemize}
+
+Add \texttt{\#include\ "terminus\_glyph.hh"} after the existing includes. Replace \texttt{drawButton}\textquotesingle s body:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\DataTypeTok{void}\NormalTok{ drawButton}\OperatorTok{(}\NormalTok{Canvas}\OperatorTok{\&}\NormalTok{ canvas}\OperatorTok{,} \AttributeTok{const}\NormalTok{ LayoutRect}\OperatorTok{\&}\NormalTok{ rc}\OperatorTok{,} \AttributeTok{const} \BuiltInTok{std::}\NormalTok{string}\OperatorTok{\&}\NormalTok{ label}\OperatorTok{,}
+                 \DataTypeTok{bool}\NormalTok{ hover}\OperatorTok{,} \DataTypeTok{float}\NormalTok{ textSize}\OperatorTok{,} \DataTypeTok{bool}\NormalTok{ primary}\OperatorTok{,} \DataTypeTok{bool}\NormalTok{ terminusChrome}\OperatorTok{)} \OperatorTok{\{}
+    \OperatorTok{(}\DataTypeTok{void}\OperatorTok{)}\NormalTok{textSize}\OperatorTok{;}   \CommentTok{// drawFitButton sizes the label to the button proportionally}
+\NormalTok{    Rect r }\OperatorTok{=}\NormalTok{ toRect}\OperatorTok{(}\NormalTok{rc}\OperatorTok{);}
+    \DataTypeTok{float}\NormalTok{ radius }\OperatorTok{=}\NormalTok{ UI\_CORNER\_RADIUS}\OperatorTok{;}   \CommentTok{// uniform rounding — reads as a real button}
+\NormalTok{    Color bg}\OperatorTok{,}\NormalTok{ fg}\OperatorTok{;}
+    \ControlFlowTok{if} \OperatorTok{(}\NormalTok{primary}\OperatorTok{)} \OperatorTok{\{}
+\NormalTok{        bg }\OperatorTok{=}\NormalTok{ hover }\OperatorTok{?}\NormalTok{ lift}\OperatorTok{(}\NormalTok{CLR\_ACCENT}\OperatorTok{,} \DecValTok{28}\OperatorTok{)} \OperatorTok{:}\NormalTok{ toColor}\OperatorTok{(}\NormalTok{CLR\_ACCENT}\OperatorTok{);}
+\NormalTok{        fg }\OperatorTok{=}\NormalTok{ toColor}\OperatorTok{(}\NormalTok{CLR\_BG\_MAIN}\OperatorTok{);}
+    \OperatorTok{\}} \ControlFlowTok{else} \OperatorTok{\{}
+\NormalTok{        bg }\OperatorTok{=}\NormalTok{ lift}\OperatorTok{(}\NormalTok{CLR\_BG\_MAIN}\OperatorTok{,}\NormalTok{ hover }\OperatorTok{?} \DecValTok{56} \OperatorTok{:} \DecValTok{34}\OperatorTok{);}
+\NormalTok{        fg }\OperatorTok{=}\NormalTok{ toColor}\OperatorTok{(}\NormalTok{CLR\_TEXT\_PRIMARY}\OperatorTok{);}
+    \OperatorTok{\}}
+
+    \ControlFlowTok{if} \OperatorTok{(}\NormalTok{terminusChrome}\OperatorTok{)} \OperatorTok{\{}
+        \CommentTok{// Terminus is monospace, so there is no shrink{-}to{-}fit curve to}
+        \CommentTok{// replicate: either the label fits on one line at drawFitButton\textquotesingle{}s}
+        \CommentTok{// own nominal size (r.h * 0.34, "Canvas::button\textquotesingle{}s label proportion")}
+        \CommentTok{// or the ORIGINAL serif path — with its shrink and two{-}line logic —}
+        \CommentTok{// runs unchanged below. Every label a Settings button actually uses}
+        \CommentTok{// fits at this size (terminus\_glyph\_test enumerates them); this is}
+        \CommentTok{// the escape hatch for the day one doesn\textquotesingle{}t.}
+        \AttributeTok{const} \DataTypeTok{float}\NormalTok{ s    }\OperatorTok{=}\NormalTok{ r}\OperatorTok{.}\NormalTok{h }\OperatorTok{*} \FloatTok{0.34}\BuiltInTok{f}\OperatorTok{;}
+        \AttributeTok{const} \DataTypeTok{float}\NormalTok{ maxW }\OperatorTok{=}\NormalTok{ r}\OperatorTok{.}\NormalTok{w }\OperatorTok{{-}}\NormalTok{ r}\OperatorTok{.}\NormalTok{h }\OperatorTok{*} \FloatTok{0.35}\BuiltInTok{f}\OperatorTok{;}
+        \AttributeTok{const} \DataTypeTok{float}\NormalTok{ tw   }\OperatorTok{=}\NormalTok{ terminusTextWidth}\OperatorTok{(}\NormalTok{label}\OperatorTok{,}\NormalTok{ s}\OperatorTok{);}
+        \ControlFlowTok{if} \OperatorTok{(}\NormalTok{tw }\OperatorTok{\textgreater{}=} \FloatTok{0.0}\BuiltInTok{f} \OperatorTok{\&\&}\NormalTok{ tw }\OperatorTok{\textless{}=}\NormalTok{ maxW}\OperatorTok{)} \OperatorTok{\{}
+\NormalTok{            canvas}\OperatorTok{.}\NormalTok{rect}\OperatorTok{(}\NormalTok{r}\OperatorTok{.}\NormalTok{x}\OperatorTok{,}\NormalTok{ r}\OperatorTok{.}\NormalTok{y}\OperatorTok{,}\NormalTok{ r}\OperatorTok{.}\NormalTok{w}\OperatorTok{,}\NormalTok{ r}\OperatorTok{.}\NormalTok{h}\OperatorTok{,}\NormalTok{ bg}\OperatorTok{,}\NormalTok{ radius}\OperatorTok{);}
+\NormalTok{            drawTerminusText}\OperatorTok{(}\NormalTok{canvas}\OperatorTok{,}\NormalTok{ label}\OperatorTok{,}\NormalTok{ r}\OperatorTok{.}\NormalTok{x }\OperatorTok{+} \OperatorTok{(}\NormalTok{r}\OperatorTok{.}\NormalTok{w }\OperatorTok{{-}}\NormalTok{ tw}\OperatorTok{)} \OperatorTok{*} \FloatTok{0.5}\BuiltInTok{f}\OperatorTok{,}
+\NormalTok{                             r}\OperatorTok{.}\NormalTok{y }\OperatorTok{+} \OperatorTok{(}\NormalTok{r}\OperatorTok{.}\NormalTok{h }\OperatorTok{{-}}\NormalTok{ s}\OperatorTok{)} \OperatorTok{*} \FloatTok{0.5}\BuiltInTok{f}\OperatorTok{,}\NormalTok{ s}\OperatorTok{,}\NormalTok{ fg}\OperatorTok{);}
+            \ControlFlowTok{return}\OperatorTok{;}
+        \OperatorTok{\}}
+    \OperatorTok{\}}
+    \CommentTok{// Single line: shrink{-}then{-}ellipsis rather than wrapping a button label.}
+\NormalTok{    widgets}\OperatorTok{::}\NormalTok{drawFitButton}\OperatorTok{(}\NormalTok{canvas}\OperatorTok{,}\NormalTok{ r}\OperatorTok{,}\NormalTok{ label}\OperatorTok{,}\NormalTok{ bg}\OperatorTok{,}\NormalTok{ fg}\OperatorTok{,}\NormalTok{ radius}\OperatorTok{,}\NormalTok{ widgets}\OperatorTok{::}\NormalTok{kTextFit}\OperatorTok{,} \KeywordTok{false}\OperatorTok{);}
+\OperatorTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+Replace \texttt{drawHeader}\textquotesingle s body:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{LayoutRect drawHeader}\OperatorTok{(}\NormalTok{Canvas}\OperatorTok{\&}\NormalTok{ canvas}\OperatorTok{,} \AttributeTok{const}\NormalTok{ LayoutRect}\OperatorTok{\&}\NormalTok{ area}\OperatorTok{,} \AttributeTok{const} \BuiltInTok{std::}\NormalTok{string}\OperatorTok{\&}\NormalTok{ title}\OperatorTok{,}
+                      \DataTypeTok{float}\NormalTok{ scale}\OperatorTok{,} \DataTypeTok{float}\NormalTok{ headerTextSize}\OperatorTok{,}\NormalTok{ LayoutRect}\OperatorTok{\&}\NormalTok{ closeRc}\OperatorTok{,}
+                      \DataTypeTok{bool}\NormalTok{ terminusChrome}\OperatorTok{)} \OperatorTok{\{}
+\NormalTok{    Rect a }\OperatorTok{=}\NormalTok{ toRect}\OperatorTok{(}\NormalTok{area}\OperatorTok{);}
+\NormalTok{    canvas}\OperatorTok{.}\NormalTok{rect}\OperatorTok{(}\NormalTok{a}\OperatorTok{.}\NormalTok{x}\OperatorTok{,}\NormalTok{ a}\OperatorTok{.}\NormalTok{y}\OperatorTok{,}\NormalTok{ a}\OperatorTok{.}\NormalTok{w}\OperatorTok{,}\NormalTok{ a}\OperatorTok{.}\NormalTok{h}\OperatorTok{,}\NormalTok{ toColor}\OperatorTok{(}\NormalTok{CLR\_BG\_MAIN}\OperatorTok{));}
+
+    \DataTypeTok{float}\NormalTok{ headerH }\OperatorTok{=} \FloatTok{91.0}\BuiltInTok{f} \OperatorTok{*}\NormalTok{ scale}\OperatorTok{;}
+    \AttributeTok{const} \DataTypeTok{float}\NormalTok{ tx }\OperatorTok{=}\NormalTok{ a}\OperatorTok{.}\NormalTok{x }\OperatorTok{+} \FloatTok{39.0}\BuiltInTok{f} \OperatorTok{*}\NormalTok{ scale}\OperatorTok{,}\NormalTok{ ty }\OperatorTok{=}\NormalTok{ a}\OperatorTok{.}\NormalTok{y }\OperatorTok{+}\NormalTok{ headerH }\OperatorTok{*} \FloatTok{0.5}\BuiltInTok{f} \OperatorTok{{-}}\NormalTok{ headerTextSize }\OperatorTok{*} \FloatTok{0.5}\BuiltInTok{f}\OperatorTok{;}
+    \AttributeTok{const}\NormalTok{ Color primaryCol }\OperatorTok{=}\NormalTok{ toColor}\OperatorTok{(}\NormalTok{CLR\_TEXT\_PRIMARY}\OperatorTok{);}
+    \ControlFlowTok{if} \OperatorTok{(!}\NormalTok{terminusChrome }\OperatorTok{||} \OperatorTok{!}\NormalTok{drawTerminusText}\OperatorTok{(}\NormalTok{canvas}\OperatorTok{,}\NormalTok{ title}\OperatorTok{,}\NormalTok{ tx}\OperatorTok{,}\NormalTok{ ty}\OperatorTok{,}\NormalTok{ headerTextSize}\OperatorTok{,}\NormalTok{ primaryCol}\OperatorTok{))}
+\NormalTok{        canvas}\OperatorTok{.}\NormalTok{textStyled}\OperatorTok{(}\NormalTok{title}\OperatorTok{,}\NormalTok{ tx}\OperatorTok{,}\NormalTok{ ty}\OperatorTok{,}\NormalTok{ headerTextSize}\OperatorTok{,}\NormalTok{ primaryCol}\OperatorTok{,}\NormalTok{ FontStyle}\OperatorTok{::}\NormalTok{Bold}\OperatorTok{);}
+\NormalTok{    canvas}\OperatorTok{.}\NormalTok{rect}\OperatorTok{(}\NormalTok{a}\OperatorTok{.}\NormalTok{x}\OperatorTok{,}\NormalTok{ a}\OperatorTok{.}\NormalTok{y }\OperatorTok{+}\NormalTok{ headerH}\OperatorTok{,}\NormalTok{ a}\OperatorTok{.}\NormalTok{w}\OperatorTok{,} \BuiltInTok{std::}\NormalTok{max}\OperatorTok{(}\FloatTok{1.0}\BuiltInTok{f}\OperatorTok{,} \BuiltInTok{std::}\NormalTok{round}\OperatorTok{(}\NormalTok{scale}\OperatorTok{)),}
+\NormalTok{                toColor}\OperatorTok{(}\NormalTok{CLR\_SEPARATOR}\OperatorTok{));}
+
+    \DataTypeTok{float}\NormalTok{ closeW }\OperatorTok{=} \FloatTok{147.0}\BuiltInTok{f} \OperatorTok{*}\NormalTok{ scale}\OperatorTok{,}\NormalTok{ closeH }\OperatorTok{=} \FloatTok{52.0}\BuiltInTok{f} \OperatorTok{*}\NormalTok{ scale}\OperatorTok{;}
+    \DataTypeTok{float}\NormalTok{ closeMargin }\OperatorTok{=} \FloatTok{32.0}\BuiltInTok{f} \OperatorTok{*}\NormalTok{ scale}\OperatorTok{;}
+\NormalTok{    closeRc }\OperatorTok{=} \OperatorTok{\{} \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)(}\NormalTok{area}\OperatorTok{.}\NormalTok{right }\OperatorTok{{-}}\NormalTok{ closeW }\OperatorTok{{-}}\NormalTok{ closeMargin}\OperatorTok{),} \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)(}\NormalTok{area}\OperatorTok{.}\NormalTok{top }\OperatorTok{+} \OperatorTok{(}\NormalTok{headerH }\OperatorTok{{-}}\NormalTok{ closeH}\OperatorTok{)} \OperatorTok{*} \FloatTok{0.5}\BuiltInTok{f}\OperatorTok{),}
+                \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)(}\NormalTok{area}\OperatorTok{.}\NormalTok{right }\OperatorTok{{-}}\NormalTok{ closeMargin}\OperatorTok{),}          \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)(}\NormalTok{area}\OperatorTok{.}\NormalTok{top }\OperatorTok{+} \OperatorTok{(}\NormalTok{headerH }\OperatorTok{+}\NormalTok{ closeH}\OperatorTok{)} \OperatorTok{*} \FloatTok{0.5}\BuiltInTok{f}\OperatorTok{)} \OperatorTok{\};}
+
+    \ControlFlowTok{return} \OperatorTok{\{}\NormalTok{ area}\OperatorTok{.}\NormalTok{left}\OperatorTok{,} \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)(}\NormalTok{area}\OperatorTok{.}\NormalTok{top }\OperatorTok{+}\NormalTok{ headerH}\OperatorTok{),}\NormalTok{ area}\OperatorTok{.}\NormalTok{right}\OperatorTok{,}\NormalTok{ area}\OperatorTok{.}\NormalTok{bottom }\OperatorTok{\};}
+\OperatorTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 3: \texttt{drawActivePanel}\textquotesingle s shared Close button} --- \texttt{gui/src/player\_view.cc}
+\end{itemize}
+
+Find (near line 4810):
+
+\begin{Shaded}
+\begin{Highlighting}[]
+    \ControlFlowTok{if} \OperatorTok{(}\NormalTok{closeRc}\OperatorTok{)}
+\NormalTok{        panels}\OperatorTok{::}\NormalTok{drawButton}\OperatorTok{(}\NormalTok{canvas}\OperatorTok{,} \OperatorTok{*}\NormalTok{closeRc}\OperatorTok{,} \StringTok{"Close"}\OperatorTok{,}\NormalTok{ hoverClose}\OperatorTok{,} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{text}\OperatorTok{.}\NormalTok{body}\OperatorTok{);}
+\end{Highlighting}
+\end{Shaded}
+
+Replace with:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+    \CommentTok{// Covers Manage Folders, Audio Settings, EQ Settings and the folder}
+    \CommentTok{// picker\textquotesingle{}s Close in one place. "Close" is a fixed literal — Terminus,}
+    \CommentTok{// no fallback expected.}
+    \ControlFlowTok{if} \OperatorTok{(}\NormalTok{closeRc}\OperatorTok{)}
+\NormalTok{        panels}\OperatorTok{::}\NormalTok{drawButton}\OperatorTok{(}\NormalTok{canvas}\OperatorTok{,} \OperatorTok{*}\NormalTok{closeRc}\OperatorTok{,} \StringTok{"Close"}\OperatorTok{,}\NormalTok{ hoverClose}\OperatorTok{,} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{text}\OperatorTok{.}\NormalTok{body}\OperatorTok{,}
+                           \KeywordTok{false}\OperatorTok{,} \KeywordTok{true}\OperatorTok{);}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 4: Build and capture}
+\end{itemize}
+
+Run: \texttt{scripts/linux/build.sh\ -\/-debug}, all 13 tests pass.
+Run \texttt{matrix\_ui\_capture\ -\/-out\ \textless{}dir\textgreater{}} and diff \texttt{30-settings}-family states against HEAD: the Close corner on Manage Folders/Audio Settings/EQ Settings/Folder Picker now reads in Terminus; every panel\textquotesingle s TITLE is unchanged (headers still pass \texttt{false} --- Task 3-6 flip that per panel). \texttt{EqSwitcher}/\texttt{45-eq-switcher} and \texttt{drawSignalChain}/\texttt{44-*} states must be \textbf{byte-identical} to HEAD --- the whole point of the default-false parameter.
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 5: Commit}
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{./git\_wrapper}\NormalTok{ commit }\StringTok{"Settings widgets: drawHeader/drawButton can draw their label in Terminus"}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsubsection{Task 3: Manage Folders and the Folder Picker}\label{task-3-manage-folders-and-the-folder-picker}
+
+\textbf{Files:} Modify \texttt{gui/src/player\_view.cc} --- \texttt{drawManageFolders}, \texttt{drawFolderPicker}.
+
+\textbf{Interfaces:} Consumes Task 1 (\texttt{drawTerminusText}) and Task 2 (\texttt{terminusChrome} params).
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 1: \texttt{drawManageFolders}} --- replace the whole function body (line 5140):
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\DataTypeTok{void}\NormalTok{ PlayerWindow}\OperatorTok{::}\NormalTok{drawManageFolders}\OperatorTok{(}\NormalTok{Canvas}\OperatorTok{\&}\NormalTok{ canvas}\OperatorTok{,} \AttributeTok{const}\NormalTok{ LayoutRect}\OperatorTok{\&}\NormalTok{ area}\OperatorTok{)} \OperatorTok{\{}
+\NormalTok{    LayoutRect content }\OperatorTok{=}\NormalTok{ panels}\OperatorTok{::}\NormalTok{drawHeader}\OperatorTok{(}\NormalTok{canvas}\OperatorTok{,}\NormalTok{ area}\OperatorTok{,} \StringTok{"Music Folders"}\OperatorTok{,} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{scale}\OperatorTok{,}
+                                            \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{text}\OperatorTok{.}\NormalTok{header}\OperatorTok{,} \VariableTok{mfCloseRc\_}\OperatorTok{,} \KeywordTok{true}\OperatorTok{);}
+    \DataTypeTok{float}\NormalTok{ pad }\OperatorTok{=} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{space}\OperatorTok{(}\NormalTok{SP\_LG}\OperatorTok{);}
+    \DataTypeTok{float}\NormalTok{ btnH }\OperatorTok{=} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{space}\OperatorTok{(}\FloatTok{58.0}\BuiltInTok{f}\OperatorTok{);}
+
+\NormalTok{    LayoutRect listArea }\OperatorTok{=} \OperatorTok{\{}\NormalTok{ content}\OperatorTok{.}\NormalTok{left}\OperatorTok{,} \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)(}\NormalTok{content}\OperatorTok{.}\NormalTok{top }\OperatorTok{+}\NormalTok{ pad}\OperatorTok{),}
+\NormalTok{                            content}\OperatorTok{.}\NormalTok{right}\OperatorTok{,} \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)(}\NormalTok{content}\OperatorTok{.}\NormalTok{bottom }\OperatorTok{{-}} \OperatorTok{(}\NormalTok{btnH }\OperatorTok{+}\NormalTok{ pad }\OperatorTok{*} \DecValTok{2}\OperatorTok{))} \OperatorTok{\};}
+    \VariableTok{mfListArea\_} \OperatorTok{=}\NormalTok{ listArea}\OperatorTok{;}
+    \DataTypeTok{float}\NormalTok{ mfRowH }\OperatorTok{=}\NormalTok{ panelRowH}\OperatorTok{();}
+    \CommentTok{// Folder PATHS are data and go through the (untouchable) submodule row}
+    \CommentTok{// list unchanged {-}{-} see CLAUDE.md\textquotesingle{}s bar\_a.cc rule, same reasoning here.}
+    \VariableTok{mfListRows\_} \OperatorTok{=}\NormalTok{ widgets}\OperatorTok{::}\NormalTok{drawScrollList}\OperatorTok{(}\NormalTok{canvas}\OperatorTok{,}\NormalTok{ toRect}\OperatorTok{(}\NormalTok{listArea}\OperatorTok{),} \VariableTok{mfRoots\_}\OperatorTok{,}
+                                          \VariableTok{mfSelectedRow\_}\OperatorTok{,} \OperatorTok{(}\DataTypeTok{float}\OperatorTok{)}\VariableTok{mfScrollY\_}\OperatorTok{,}\NormalTok{ mfRowH}\OperatorTok{,}
+                                          \VariableTok{mfHoverRow\_}\OperatorTok{,}\NormalTok{ widgets}\OperatorTok{::}\NormalTok{kTextFree}\OperatorTok{,}\NormalTok{ matrixListStyle}\OperatorTok{());}
+\NormalTok{    panels}\OperatorTok{::}\NormalTok{drawScrollbar}\OperatorTok{(}\NormalTok{canvas}\OperatorTok{,}\NormalTok{ listArea}\OperatorTok{,} \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)((}\DataTypeTok{float}\OperatorTok{)}\VariableTok{mfRoots\_}\OperatorTok{.}\NormalTok{size}\OperatorTok{()} \OperatorTok{*}\NormalTok{ mfRowH}\OperatorTok{),} \VariableTok{mfScrollY\_}\OperatorTok{,} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{scale}\OperatorTok{);}
+    \ControlFlowTok{if} \OperatorTok{(}\VariableTok{mfRoots\_}\OperatorTok{.}\NormalTok{empty}\OperatorTok{())} \OperatorTok{\{}
+\NormalTok{        Rect a }\OperatorTok{=}\NormalTok{ toRect}\OperatorTok{(}\NormalTok{listArea}\OperatorTok{);}
+        \AttributeTok{const} \DataTypeTok{float}\NormalTok{ ex }\OperatorTok{=}\NormalTok{ a}\OperatorTok{.}\NormalTok{x }\OperatorTok{+} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{space}\OperatorTok{(}\FloatTok{22.0}\BuiltInTok{f}\OperatorTok{),}\NormalTok{ ey }\OperatorTok{=}\NormalTok{ a}\OperatorTok{.}\NormalTok{y }\OperatorTok{+} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{space}\OperatorTok{(}\FloatTok{22.0}\BuiltInTok{f}\OperatorTok{);}
+        \CommentTok{// A fixed literal: Terminus, falling back to the serif italic if it}
+        \CommentTok{// ever isn\textquotesingle{}t representable.}
+        \ControlFlowTok{if} \OperatorTok{(!}\NormalTok{drawTerminusText}\OperatorTok{(}\NormalTok{canvas}\OperatorTok{,} \StringTok{"No music folders added yet."}\OperatorTok{,}\NormalTok{ ex}\OperatorTok{,}\NormalTok{ ey}\OperatorTok{,}
+                              \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{text}\OperatorTok{.}\NormalTok{body}\OperatorTok{,}\NormalTok{ toColor}\OperatorTok{(}\NormalTok{CLR\_TEXT\_DIM}\OperatorTok{)))}
+\NormalTok{            canvas}\OperatorTok{.}\NormalTok{textStyled}\OperatorTok{(}\StringTok{"No music folders added yet."}\OperatorTok{,}\NormalTok{ ex}\OperatorTok{,}\NormalTok{ ey}\OperatorTok{,}
+                              \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{text}\OperatorTok{.}\NormalTok{body}\OperatorTok{,}\NormalTok{ toColor}\OperatorTok{(}\NormalTok{CLR\_TEXT\_DIM}\OperatorTok{),}\NormalTok{ FontStyle}\OperatorTok{::}\NormalTok{Italic}\OperatorTok{);}
+    \OperatorTok{\}}
+
+    \DataTypeTok{float}\NormalTok{ btnW }\OperatorTok{=} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{space}\OperatorTok{(}\FloatTok{277.0}\BuiltInTok{f}\OperatorTok{);}
+    \DataTypeTok{int}\NormalTok{ by }\OperatorTok{=} \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)(}\NormalTok{content}\OperatorTok{.}\NormalTok{bottom }\OperatorTok{{-}} \OperatorTok{(}\NormalTok{btnH }\OperatorTok{+}\NormalTok{ pad}\OperatorTok{));}
+    \KeywordTok{auto}\NormalTok{ mfRects }\OperatorTok{=}\NormalTok{ panels}\OperatorTok{::}\NormalTok{layoutEdgePair}\OperatorTok{(}
+\NormalTok{        content}\OperatorTok{,}\NormalTok{ pad}\OperatorTok{,}\NormalTok{ btnW}\OperatorTok{,}\NormalTok{ btnW}\OperatorTok{,}
+        \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{space}\OperatorTok{(}\NormalTok{panels}\OperatorTok{::}\NormalTok{kMinActionBtnW}\OperatorTok{),} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{space}\OperatorTok{(}\NormalTok{SP\_MD}\OperatorTok{),}\NormalTok{ by}\OperatorTok{,} \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)}\NormalTok{btnH}\OperatorTok{);}
+    \VariableTok{mfBtnRemove\_} \OperatorTok{=}\NormalTok{ mfRects}\OperatorTok{.}\NormalTok{first}\OperatorTok{;}
+    \VariableTok{mfBtnDone\_}   \OperatorTok{=}\NormalTok{ mfRects}\OperatorTok{.}\NormalTok{second}\OperatorTok{;}
+\NormalTok{    panels}\OperatorTok{::}\NormalTok{drawButton}\OperatorTok{(}\NormalTok{canvas}\OperatorTok{,} \VariableTok{mfBtnRemove\_}\OperatorTok{,} \StringTok{"Remove Selected"}\OperatorTok{,} \VariableTok{mfHoverRemove\_}\OperatorTok{,}
+                       \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{text}\OperatorTok{.}\NormalTok{body}\OperatorTok{,} \KeywordTok{false}\OperatorTok{,} \KeywordTok{true}\OperatorTok{);}
+\NormalTok{    panels}\OperatorTok{::}\NormalTok{drawButton}\OperatorTok{(}\NormalTok{canvas}\OperatorTok{,} \VariableTok{mfBtnDone\_}\OperatorTok{,} \StringTok{"Done"}\OperatorTok{,} \VariableTok{mfHoverDone\_}\OperatorTok{,} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{text}\OperatorTok{.}\NormalTok{body}\OperatorTok{,} \KeywordTok{true}\OperatorTok{,} \KeywordTok{true}\OperatorTok{);}
+\OperatorTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 2: \texttt{drawFolderPicker}} --- replace the whole function body (line 6794):
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\DataTypeTok{void}\NormalTok{ PlayerWindow}\OperatorTok{::}\NormalTok{drawFolderPicker}\OperatorTok{(}\NormalTok{Canvas}\OperatorTok{\&}\NormalTok{ canvas}\OperatorTok{,} \AttributeTok{const}\NormalTok{ LayoutRect}\OperatorTok{\&}\NormalTok{ area}\OperatorTok{)} \OperatorTok{\{}
+\NormalTok{    LayoutRect content }\OperatorTok{=}\NormalTok{ panels}\OperatorTok{::}\NormalTok{drawHeader}\OperatorTok{(}\NormalTok{canvas}\OperatorTok{,}\NormalTok{ area}\OperatorTok{,} \StringTok{"Select Music Folder"}\OperatorTok{,} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{scale}\OperatorTok{,}
+                                            \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{text}\OperatorTok{.}\NormalTok{header}\OperatorTok{,} \VariableTok{fpCloseRc\_}\OperatorTok{,} \KeywordTok{true}\OperatorTok{);}
+\NormalTok{    Rect c }\OperatorTok{=}\NormalTok{ toRect}\OperatorTok{(}\NormalTok{content}\OperatorTok{);}
+    \DataTypeTok{float}\NormalTok{ pad }\OperatorTok{=} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{space}\OperatorTok{(}\NormalTok{SP\_LG}\OperatorTok{);}
+
+    \CommentTok{// A filesystem path is DATA and stays serif unconditionally — it is}
+    \CommentTok{// exactly the string the two{-}part rule (see this plan\textquotesingle{}s preamble) exists}
+    \CommentTok{// to protect, regardless of whether it happens to be pure ASCII today.}
+\NormalTok{    canvas}\OperatorTok{.}\NormalTok{textStyled}\OperatorTok{(}\NormalTok{truncateToWidth}\OperatorTok{(}\NormalTok{canvas}\OperatorTok{,} \VariableTok{fpCurrentDir\_}\OperatorTok{,}\NormalTok{ c}\OperatorTok{.}\NormalTok{w }\OperatorTok{{-}} \FloatTok{2.0}\BuiltInTok{f} \OperatorTok{*}\NormalTok{ pad}\OperatorTok{,} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{text}\OperatorTok{.}\NormalTok{secondary}\OperatorTok{,}\NormalTok{ FontStyle}\OperatorTok{::}\NormalTok{Math}\OperatorTok{),}
+\NormalTok{                      c}\OperatorTok{.}\NormalTok{x }\OperatorTok{+}\NormalTok{ pad}\OperatorTok{,}\NormalTok{ c}\OperatorTok{.}\NormalTok{y }\OperatorTok{+}\NormalTok{ pad}\OperatorTok{,} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{text}\OperatorTok{.}\NormalTok{secondary}\OperatorTok{,}\NormalTok{ toColor}\OperatorTok{(}\NormalTok{CLR\_TEXT\_DIM}\OperatorTok{),}\NormalTok{ FontStyle}\OperatorTok{::}\NormalTok{Math}\OperatorTok{);}
+
+    \DataTypeTok{float}\NormalTok{ listTop }\OperatorTok{=}\NormalTok{ pad }\OperatorTok{*} \FloatTok{2.0}\BuiltInTok{f} \OperatorTok{+} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{text}\OperatorTok{.}\NormalTok{secondary }\OperatorTok{*} \FloatTok{1.4}\BuiltInTok{f}\OperatorTok{;}
+    \DataTypeTok{float}\NormalTok{ btnH }\OperatorTok{=} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{space}\OperatorTok{(}\FloatTok{58.0}\BuiltInTok{f}\OperatorTok{);}
+\NormalTok{    LayoutRect listArea }\OperatorTok{=} \OperatorTok{\{}\NormalTok{ content}\OperatorTok{.}\NormalTok{left}\OperatorTok{,} \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)(}\NormalTok{content}\OperatorTok{.}\NormalTok{top }\OperatorTok{+}\NormalTok{ listTop}\OperatorTok{),}
+\NormalTok{                            content}\OperatorTok{.}\NormalTok{right}\OperatorTok{,} \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)(}\NormalTok{content}\OperatorTok{.}\NormalTok{bottom }\OperatorTok{{-}} \OperatorTok{(}\NormalTok{btnH }\OperatorTok{+}\NormalTok{ pad }\OperatorTok{*} \FloatTok{2.0}\BuiltInTok{f}\OperatorTok{))} \OperatorTok{\};}
+    \VariableTok{fpListArea\_} \OperatorTok{=}\NormalTok{ listArea}\OperatorTok{;}
+
+    \BuiltInTok{std::}\NormalTok{vector}\OperatorTok{\textless{}}\BuiltInTok{std::}\NormalTok{string}\OperatorTok{\textgreater{}}\NormalTok{ labels}\OperatorTok{;}
+\NormalTok{    labels}\OperatorTok{.}\NormalTok{reserve}\OperatorTok{(}\VariableTok{fpEntries\_}\OperatorTok{.}\NormalTok{size}\OperatorTok{()} \OperatorTok{+} \DecValTok{1}\OperatorTok{);}
+    \ControlFlowTok{if} \OperatorTok{(}\VariableTok{fpHasParent\_}\OperatorTok{)}\NormalTok{ labels}\OperatorTok{.}\NormalTok{push\_back}\OperatorTok{(}\StringTok{".. (parent folder)"}\OperatorTok{);}
+\NormalTok{    labels}\OperatorTok{.}\NormalTok{insert}\OperatorTok{(}\NormalTok{labels}\OperatorTok{.}\NormalTok{end}\OperatorTok{(),} \VariableTok{fpEntries\_}\OperatorTok{.}\NormalTok{begin}\OperatorTok{(),} \VariableTok{fpEntries\_}\OperatorTok{.}\NormalTok{end}\OperatorTok{());}
+
+    \DataTypeTok{float}\NormalTok{ fpRowH }\OperatorTok{=}\NormalTok{ panelRowH}\OperatorTok{();}
+    \VariableTok{fpListRows\_} \OperatorTok{=}\NormalTok{ widgets}\OperatorTok{::}\NormalTok{drawScrollList}\OperatorTok{(}\NormalTok{canvas}\OperatorTok{,}\NormalTok{ toRect}\OperatorTok{(}\NormalTok{listArea}\OperatorTok{),}\NormalTok{ labels}\OperatorTok{,}
+                                          \OperatorTok{{-}}\DecValTok{1}\OperatorTok{,} \OperatorTok{(}\DataTypeTok{float}\OperatorTok{)}\VariableTok{fpScrollY\_}\OperatorTok{,}\NormalTok{ fpRowH}\OperatorTok{,}
+                                          \VariableTok{fpHoverRow\_}\OperatorTok{,}\NormalTok{ widgets}\OperatorTok{::}\NormalTok{kTextFree}\OperatorTok{,}\NormalTok{ matrixListStyle}\OperatorTok{());}
+\NormalTok{    panels}\OperatorTok{::}\NormalTok{drawScrollbar}\OperatorTok{(}\NormalTok{canvas}\OperatorTok{,}\NormalTok{ listArea}\OperatorTok{,} \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)((}\DataTypeTok{float}\OperatorTok{)}\NormalTok{labels}\OperatorTok{.}\NormalTok{size}\OperatorTok{()} \OperatorTok{*}\NormalTok{ fpRowH}\OperatorTok{),} \VariableTok{fpScrollY\_}\OperatorTok{,} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{scale}\OperatorTok{);}
+    \ControlFlowTok{if} \OperatorTok{(}\NormalTok{labels}\OperatorTok{.}\NormalTok{empty}\OperatorTok{())} \OperatorTok{\{}
+\NormalTok{        Rect a }\OperatorTok{=}\NormalTok{ toRect}\OperatorTok{(}\NormalTok{listArea}\OperatorTok{);}
+        \AttributeTok{const} \DataTypeTok{float}\NormalTok{ ex }\OperatorTok{=}\NormalTok{ a}\OperatorTok{.}\NormalTok{x }\OperatorTok{+} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{space}\OperatorTok{(}\FloatTok{22.0}\BuiltInTok{f}\OperatorTok{),}\NormalTok{ ey }\OperatorTok{=}\NormalTok{ a}\OperatorTok{.}\NormalTok{y }\OperatorTok{+} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{space}\OperatorTok{(}\FloatTok{22.0}\BuiltInTok{f}\OperatorTok{);}
+        \ControlFlowTok{if} \OperatorTok{(!}\NormalTok{drawTerminusText}\OperatorTok{(}\NormalTok{canvas}\OperatorTok{,} \StringTok{"No subfolders here."}\OperatorTok{,}\NormalTok{ ex}\OperatorTok{,}\NormalTok{ ey}\OperatorTok{,}
+                              \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{text}\OperatorTok{.}\NormalTok{body}\OperatorTok{,}\NormalTok{ toColor}\OperatorTok{(}\NormalTok{CLR\_TEXT\_DIM}\OperatorTok{)))}
+\NormalTok{            canvas}\OperatorTok{.}\NormalTok{textStyled}\OperatorTok{(}\StringTok{"No subfolders here."}\OperatorTok{,}\NormalTok{ ex}\OperatorTok{,}\NormalTok{ ey}\OperatorTok{,}
+                              \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{text}\OperatorTok{.}\NormalTok{body}\OperatorTok{,}\NormalTok{ toColor}\OperatorTok{(}\NormalTok{CLR\_TEXT\_DIM}\OperatorTok{),}\NormalTok{ FontStyle}\OperatorTok{::}\NormalTok{Italic}\OperatorTok{);}
+    \OperatorTok{\}}
+
+    \DataTypeTok{float}\NormalTok{ btnW }\OperatorTok{=} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{space}\OperatorTok{(}\FloatTok{326.0}\BuiltInTok{f}\OperatorTok{);}
+    \DataTypeTok{int}\NormalTok{ by }\OperatorTok{=} \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)(}\NormalTok{content}\OperatorTok{.}\NormalTok{bottom }\OperatorTok{{-}} \OperatorTok{(}\NormalTok{btnH }\OperatorTok{+}\NormalTok{ pad}\OperatorTok{));}
+    \KeywordTok{auto}\NormalTok{ fpRects }\OperatorTok{=}\NormalTok{ panels}\OperatorTok{::}\NormalTok{layoutEdgePair}\OperatorTok{(}
+\NormalTok{        content}\OperatorTok{,}\NormalTok{ pad}\OperatorTok{,}\NormalTok{ btnW}\OperatorTok{,}\NormalTok{ btnW}\OperatorTok{,}
+        \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{space}\OperatorTok{(}\NormalTok{panels}\OperatorTok{::}\NormalTok{kMinActionBtnW}\OperatorTok{),} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{space}\OperatorTok{(}\NormalTok{SP\_MD}\OperatorTok{),}\NormalTok{ by}\OperatorTok{,} \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)}\NormalTok{btnH}\OperatorTok{);}
+    \VariableTok{fpBtnCancel\_} \OperatorTok{=}\NormalTok{ fpRects}\OperatorTok{.}\NormalTok{first}\OperatorTok{;}
+    \VariableTok{fpBtnSelect\_} \OperatorTok{=}\NormalTok{ fpRects}\OperatorTok{.}\NormalTok{second}\OperatorTok{;}
+\NormalTok{    panels}\OperatorTok{::}\NormalTok{drawButton}\OperatorTok{(}\NormalTok{canvas}\OperatorTok{,} \VariableTok{fpBtnCancel\_}\OperatorTok{,} \StringTok{"Cancel"}\OperatorTok{,} \VariableTok{fpHoverCancel\_}\OperatorTok{,} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{text}\OperatorTok{.}\NormalTok{body}\OperatorTok{,} \KeywordTok{false}\OperatorTok{,} \KeywordTok{true}\OperatorTok{);}
+\NormalTok{    panels}\OperatorTok{::}\NormalTok{drawButton}\OperatorTok{(}\NormalTok{canvas}\OperatorTok{,} \VariableTok{fpBtnSelect\_}\OperatorTok{,} \StringTok{"Select This Folder"}\OperatorTok{,} \VariableTok{fpHoverSelect\_}\OperatorTok{,} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{text}\OperatorTok{.}\NormalTok{body}\OperatorTok{,} \KeywordTok{true}\OperatorTok{,} \KeywordTok{true}\OperatorTok{);}
+\OperatorTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 3: Build, test, capture}
+\end{itemize}
+
+Run: \texttt{scripts/linux/build.sh\ -\/-debug}, all 13 tests pass.
+Capture \texttt{matrix\_ui\_capture\ -\/-out\ \textless{}dir\textgreater{}} --- look at Manage Folders and the Folder Picker (open it via Manage Folders\textquotesingle{} "Add folder" route) at desktop size and both phone sizes: header, buttons and the empty-state message read in Terminus; the folder path and any listed folder names stay serif exactly as before.
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 4: Commit}
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{./git\_wrapper}\NormalTok{ commit }\StringTok{"Manage Folders and the Folder Picker: chrome in Terminus"}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsubsection{Task 4: Interface Settings}\label{task-4-interface-settings}
+
+\textbf{Files:} Modify \texttt{gui/src/player\_view.cc} --- \texttt{drawInterfaceSettings}.
+
+\textbf{Interfaces:} Same as Task 3.
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 1: Replace the whole function body} (line 8776):
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\DataTypeTok{void}\NormalTok{ PlayerWindow}\OperatorTok{::}\NormalTok{drawInterfaceSettings}\OperatorTok{(}\NormalTok{Canvas}\OperatorTok{\&}\NormalTok{ canvas}\OperatorTok{,} \AttributeTok{const}\NormalTok{ LayoutRect}\OperatorTok{\&}\NormalTok{ area}\OperatorTok{)} \OperatorTok{\{}
+\NormalTok{    LayoutRect content }\OperatorTok{=}\NormalTok{ panels}\OperatorTok{::}\NormalTok{drawHeader}\OperatorTok{(}\NormalTok{canvas}\OperatorTok{,}\NormalTok{ area}\OperatorTok{,} \StringTok{"Interface"}\OperatorTok{,}
+                                            \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{scale}\OperatorTok{,} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{text}\OperatorTok{.}\NormalTok{header}\OperatorTok{,} \VariableTok{isCloseRc\_}\OperatorTok{,} \KeywordTok{true}\OperatorTok{);}
+\NormalTok{    Rect c }\OperatorTok{=}\NormalTok{ toRect}\OperatorTok{(}\NormalTok{content}\OperatorTok{);}
+    \CommentTok{// A fixed{-}literal helper: Terminus, falling back to the original serif}
+    \CommentTok{// draw automatically (several of these sentences use an em dash and are}
+    \CommentTok{// EXPECTED to fall back — see this plan\textquotesingle{}s preamble).}
+    \KeywordTok{auto}\NormalTok{ chromeText }\OperatorTok{=} \OperatorTok{[\&](}\AttributeTok{const} \BuiltInTok{std::}\NormalTok{string}\OperatorTok{\&}\NormalTok{ s}\OperatorTok{,} \DataTypeTok{float}\NormalTok{ x}\OperatorTok{,} \DataTypeTok{float}\NormalTok{ y}\OperatorTok{,} \DataTypeTok{float}\NormalTok{ sz}\OperatorTok{,}
+\NormalTok{                          ColorRef col}\OperatorTok{,}\NormalTok{ FontStyle style}\OperatorTok{)} \OperatorTok{\{}
+        \ControlFlowTok{if} \OperatorTok{(!}\NormalTok{drawTerminusText}\OperatorTok{(}\NormalTok{canvas}\OperatorTok{,}\NormalTok{ s}\OperatorTok{,}\NormalTok{ x}\OperatorTok{,}\NormalTok{ y}\OperatorTok{,}\NormalTok{ sz}\OperatorTok{,}\NormalTok{ toColor}\OperatorTok{(}\NormalTok{col}\OperatorTok{)))}
+\NormalTok{            canvas}\OperatorTok{.}\NormalTok{textStyled}\OperatorTok{(}\NormalTok{s}\OperatorTok{,}\NormalTok{ x}\OperatorTok{,}\NormalTok{ y}\OperatorTok{,}\NormalTok{ sz}\OperatorTok{,}\NormalTok{ toColor}\OperatorTok{(}\NormalTok{col}\OperatorTok{),}\NormalTok{ style}\OperatorTok{);}
+    \OperatorTok{\};}
+
+    \AttributeTok{const} \DataTypeTok{float}\NormalTok{ pad  }\OperatorTok{=} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{space}\OperatorTok{(}\NormalTok{SP\_LG}\OperatorTok{);}
+    \AttributeTok{const} \DataTypeTok{float}\NormalTok{ rowH }\OperatorTok{=}\NormalTok{ panelRowH}\OperatorTok{();}
+    \DataTypeTok{float}\NormalTok{ y }\OperatorTok{=}\NormalTok{ c}\OperatorTok{.}\NormalTok{y }\OperatorTok{+}\NormalTok{ pad}\OperatorTok{;}
+
+\NormalTok{    chromeText}\OperatorTok{(}\StringTok{"Scrolling"}\OperatorTok{,}\NormalTok{ c}\OperatorTok{.}\NormalTok{x }\OperatorTok{+}\NormalTok{ pad}\OperatorTok{,}\NormalTok{ y}\OperatorTok{,} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{text}\OperatorTok{.}\NormalTok{body}\OperatorTok{,}\NormalTok{ CLR\_TEXT\_DIM}\OperatorTok{,}\NormalTok{ FontStyle}\OperatorTok{::}\NormalTok{Bold}\OperatorTok{);}
+\NormalTok{    y }\OperatorTok{+=}\NormalTok{ rowH}\OperatorTok{;}
+
+    \CommentTok{// Two toggles, not one, and the reason is worth stating on screen as well}
+    \CommentTok{// as in the code: a finger and a wheel start from opposite conventions, so}
+    \CommentTok{// a single "reverse scrolling" switch is necessarily wrong on one of them.}
+    \CommentTok{// Each row says which direction it currently means rather than making the}
+    \CommentTok{// listener reason about the word "invert".}
+    \KeywordTok{struct}\NormalTok{ Row }\OperatorTok{\{}\NormalTok{ LayoutRect}\OperatorTok{*}\NormalTok{ rc}\OperatorTok{;} \DataTypeTok{bool}\NormalTok{ on}\OperatorTok{;} \AttributeTok{const} \DataTypeTok{char}\OperatorTok{*}\NormalTok{ title}\OperatorTok{;} \AttributeTok{const} \DataTypeTok{char}\OperatorTok{*}\NormalTok{ onS}\OperatorTok{;} \AttributeTok{const} \DataTypeTok{char}\OperatorTok{*}\NormalTok{ offS}\OperatorTok{;} \OperatorTok{\};}
+    \AttributeTok{const}\NormalTok{ Row rows}\OperatorTok{[]} \OperatorTok{=} \OperatorTok{\{}
+        \OperatorTok{\{} \OperatorTok{\&}\VariableTok{isRowTouch\_}\OperatorTok{,} \VariableTok{scrollInvertTouch\_}\OperatorTok{,} \StringTok{"Touch"}\OperatorTok{,}
+          \StringTok{"Reversed — the content moves against your finger"}\OperatorTok{,}
+          \StringTok{"Natural — the content follows your finger"} \OperatorTok{\},}
+        \OperatorTok{\{} \OperatorTok{\&}\VariableTok{isRowWheel\_}\OperatorTok{,} \VariableTok{scrollInvertWheel\_}\OperatorTok{,} \StringTok{"Mouse wheel"}\OperatorTok{,}
+          \StringTok{"Reversed — wheel away scrolls down"}\OperatorTok{,}
+          \StringTok{"Traditional — wheel away scrolls up"} \OperatorTok{\},}
+    \OperatorTok{\};}
+    \ControlFlowTok{for} \OperatorTok{(}\DataTypeTok{int}\NormalTok{ i }\OperatorTok{=} \DecValTok{0}\OperatorTok{;}\NormalTok{ i }\OperatorTok{\textless{}} \DecValTok{2}\OperatorTok{;}\NormalTok{ i}\OperatorTok{++)} \OperatorTok{\{}
+\NormalTok{        LayoutRect rc }\OperatorTok{=} \OperatorTok{\{} \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)(}\NormalTok{c}\OperatorTok{.}\NormalTok{x }\OperatorTok{+}\NormalTok{ pad}\OperatorTok{),} \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)}\NormalTok{y}\OperatorTok{,} \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)(}\NormalTok{c}\OperatorTok{.}\NormalTok{x }\OperatorTok{+}\NormalTok{ c}\OperatorTok{.}\NormalTok{w }\OperatorTok{{-}}\NormalTok{ pad}\OperatorTok{),} \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)(}\NormalTok{y }\OperatorTok{+}\NormalTok{ rowH}\OperatorTok{)} \OperatorTok{\};}
+        \OperatorTok{*}\NormalTok{rows}\OperatorTok{[}\NormalTok{i}\OperatorTok{].}\NormalTok{rc }\OperatorTok{=}\NormalTok{ rc}\OperatorTok{;}
+        \ControlFlowTok{if} \OperatorTok{(}\VariableTok{isHoverRow\_} \OperatorTok{==}\NormalTok{ i}\OperatorTok{)}
+\NormalTok{            canvas}\OperatorTok{.}\NormalTok{rect}\OperatorTok{((}\DataTypeTok{float}\OperatorTok{)}\NormalTok{rc}\OperatorTok{.}\NormalTok{left}\OperatorTok{,} \OperatorTok{(}\DataTypeTok{float}\OperatorTok{)}\NormalTok{rc}\OperatorTok{.}\NormalTok{top}\OperatorTok{,} \OperatorTok{(}\DataTypeTok{float}\OperatorTok{)(}\NormalTok{rc}\OperatorTok{.}\NormalTok{right }\OperatorTok{{-}}\NormalTok{ rc}\OperatorTok{.}\NormalTok{left}\OperatorTok{),}
+                        \OperatorTok{(}\DataTypeTok{float}\OperatorTok{)(}\NormalTok{rc}\OperatorTok{.}\NormalTok{bottom }\OperatorTok{{-}}\NormalTok{ rc}\OperatorTok{.}\NormalTok{top}\OperatorTok{),}\NormalTok{ toColor}\OperatorTok{(}\NormalTok{CLR\_HOVER}\OperatorTok{),}\NormalTok{ UI\_CORNER\_RADIUS}\OperatorTok{);}
+\NormalTok{        widgets}\OperatorTok{::}\NormalTok{ToggleStyle st}\OperatorTok{;}
+\NormalTok{        st}\OperatorTok{.}\NormalTok{onColor   }\OperatorTok{=}\NormalTok{ toColor}\OperatorTok{(}\NormalTok{CLR\_ACCENT}\OperatorTok{);}
+\NormalTok{        st}\OperatorTok{.}\NormalTok{offColor  }\OperatorTok{=}\NormalTok{ toColor}\OperatorTok{(}\NormalTok{CLR\_SEPARATOR}\OperatorTok{);}
+\NormalTok{        st}\OperatorTok{.}\NormalTok{knobColor }\OperatorTok{=}\NormalTok{ toColor}\OperatorTok{(}\NormalTok{CLR\_TEXT\_PRIMARY}\OperatorTok{);}
+        \CommentTok{// widgets::drawToggle draws its own title ("Touch"/"Mouse wheel")}
+        \CommentTok{// internally — a vk\_canvas submodule call, left untouched. It stays}
+        \CommentTok{// serif; see this plan\textquotesingle{}s Task 7 "explicitly not done" list.}
+\NormalTok{        widgets}\OperatorTok{::}\NormalTok{drawToggle}\OperatorTok{(}\NormalTok{canvas}\OperatorTok{,}\NormalTok{ toRect}\OperatorTok{(}\NormalTok{rc}\OperatorTok{),}\NormalTok{ rows}\OperatorTok{[}\NormalTok{i}\OperatorTok{].}\NormalTok{on}\OperatorTok{,}\NormalTok{ rows}\OperatorTok{[}\NormalTok{i}\OperatorTok{].}\NormalTok{title}\OperatorTok{,}\NormalTok{ st}\OperatorTok{);}
+\NormalTok{        y }\OperatorTok{+=}\NormalTok{ rowH}\OperatorTok{;}
+        \CommentTok{// The state in words, under the switch. Both sentences use an em}
+        \CommentTok{// dash, so they fall back to serif every time — expected, not a bug.}
+\NormalTok{        chromeText}\OperatorTok{(}\NormalTok{rows}\OperatorTok{[}\NormalTok{i}\OperatorTok{].}\NormalTok{on }\OperatorTok{?}\NormalTok{ rows}\OperatorTok{[}\NormalTok{i}\OperatorTok{].}\NormalTok{onS }\OperatorTok{:}\NormalTok{ rows}\OperatorTok{[}\NormalTok{i}\OperatorTok{].}\NormalTok{offS}\OperatorTok{,}
+\NormalTok{                  c}\OperatorTok{.}\NormalTok{x }\OperatorTok{+}\NormalTok{ pad }\OperatorTok{+} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{space}\OperatorTok{(}\NormalTok{SP\_MD}\OperatorTok{),}\NormalTok{ y}\OperatorTok{,} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{text}\OperatorTok{.}\NormalTok{secondary}\OperatorTok{,}
+\NormalTok{                  CLR\_TEXT\_DIM}\OperatorTok{,}\NormalTok{ FontStyle}\OperatorTok{::}\NormalTok{Italic}\OperatorTok{);}
+\NormalTok{        y }\OperatorTok{+=}\NormalTok{ rowH }\OperatorTok{*} \FloatTok{0.9}\BuiltInTok{f}\OperatorTok{;}
+    \OperatorTok{\}}
+
+\NormalTok{    y }\OperatorTok{+=}\NormalTok{ rowH }\OperatorTok{*} \FloatTok{0.5}\BuiltInTok{f}\OperatorTok{;}
+\NormalTok{    chromeText}\OperatorTok{(}\StringTok{"Flicking a list throws it, and it slows to a stop on its own."}\OperatorTok{,}
+\NormalTok{              c}\OperatorTok{.}\NormalTok{x }\OperatorTok{+}\NormalTok{ pad}\OperatorTok{,}\NormalTok{ y}\OperatorTok{,} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{text}\OperatorTok{.}\NormalTok{secondary}\OperatorTok{,}\NormalTok{ CLR\_TEXT\_DIM}\OperatorTok{,}\NormalTok{ FontStyle}\OperatorTok{::}\NormalTok{Italic}\OperatorTok{);}
+
+\NormalTok{    panels}\OperatorTok{::}\NormalTok{drawButton}\OperatorTok{(}\NormalTok{canvas}\OperatorTok{,} \VariableTok{isCloseRc\_}\OperatorTok{,} \StringTok{"Close"}\OperatorTok{,} \VariableTok{isHoverClose\_}\OperatorTok{,} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{text}\OperatorTok{.}\NormalTok{body}\OperatorTok{,} \KeywordTok{false}\OperatorTok{,} \KeywordTok{true}\OperatorTok{);}
+\OperatorTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 2: Build, test, capture, commit}
+\end{itemize}
+
+Run: \texttt{scripts/linux/build.sh\ -\/-debug}, 13 tests pass. Capture the Interface panel; header/"Scrolling"/"Flicking..."/"Close" read in Terminus, the two toggle rows\textquotesingle{} state sentences stay serif (em dash), the toggle titles ("Touch"/"Mouse wheel") stay serif (submodule).
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{./git\_wrapper}\NormalTok{ commit }\StringTok{"Interface Settings: chrome in Terminus"}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsubsection{Task 5: EQ Settings}\label{task-5-eq-settings}
+
+\textbf{Files:} Modify \texttt{gui/src/player\_view.cc} --- \texttt{drawEqSettings}.
+
+\textbf{Interfaces:} Consumes Task 1\textquotesingle s \texttt{terminusTextWidth}/\texttt{drawTerminusText} directly (the tab strip does its own centering, the pattern the spec calls out as needing width-before-draw) as well as the wrapped-lambda idiom.
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 1: Replace the whole function body} (line 6027):
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\DataTypeTok{void}\NormalTok{ PlayerWindow}\OperatorTok{::}\NormalTok{drawEqSettings}\OperatorTok{(}\NormalTok{Canvas}\OperatorTok{\&}\NormalTok{ canvas}\OperatorTok{,} \AttributeTok{const}\NormalTok{ LayoutRect}\OperatorTok{\&}\NormalTok{ area}\OperatorTok{)} \OperatorTok{\{}
+\NormalTok{    ensureEqProfiles}\OperatorTok{();}
+\NormalTok{    LayoutRect content }\OperatorTok{=}\NormalTok{ panels}\OperatorTok{::}\NormalTok{drawHeader}\OperatorTok{(}\NormalTok{canvas}\OperatorTok{,}\NormalTok{ area}\OperatorTok{,} \StringTok{"EQ / AutoEQ Profiles"}\OperatorTok{,} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{scale}\OperatorTok{,}
+                                            \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{text}\OperatorTok{.}\NormalTok{header}\OperatorTok{,} \VariableTok{eqCloseRc\_}\OperatorTok{,} \KeywordTok{true}\OperatorTok{);}
+\NormalTok{    Rect c }\OperatorTok{=}\NormalTok{ toRect}\OperatorTok{(}\NormalTok{content}\OperatorTok{);}
+    \DataTypeTok{float}\NormalTok{ pad }\OperatorTok{=} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{space}\OperatorTok{(}\NormalTok{SP\_LG}\OperatorTok{);}
+    \DataTypeTok{float}\NormalTok{ y }\OperatorTok{=}\NormalTok{ c}\OperatorTok{.}\NormalTok{y }\OperatorTok{+}\NormalTok{ pad}\OperatorTok{;}
+    \KeywordTok{auto}\NormalTok{ chromeText }\OperatorTok{=} \OperatorTok{[\&](}\AttributeTok{const} \BuiltInTok{std::}\NormalTok{string}\OperatorTok{\&}\NormalTok{ s}\OperatorTok{,} \DataTypeTok{float}\NormalTok{ x}\OperatorTok{,} \DataTypeTok{float}\NormalTok{ yy}\OperatorTok{,} \DataTypeTok{float}\NormalTok{ sz}\OperatorTok{,}
+\NormalTok{                          ColorRef col}\OperatorTok{,}\NormalTok{ FontStyle style}\OperatorTok{)} \OperatorTok{\{}
+        \ControlFlowTok{if} \OperatorTok{(!}\NormalTok{drawTerminusText}\OperatorTok{(}\NormalTok{canvas}\OperatorTok{,}\NormalTok{ s}\OperatorTok{,}\NormalTok{ x}\OperatorTok{,}\NormalTok{ yy}\OperatorTok{,}\NormalTok{ sz}\OperatorTok{,}\NormalTok{ toColor}\OperatorTok{(}\NormalTok{col}\OperatorTok{)))}
+\NormalTok{            canvas}\OperatorTok{.}\NormalTok{textStyled}\OperatorTok{(}\NormalTok{s}\OperatorTok{,}\NormalTok{ x}\OperatorTok{,}\NormalTok{ yy}\OperatorTok{,}\NormalTok{ sz}\OperatorTok{,}\NormalTok{ toColor}\OperatorTok{(}\NormalTok{col}\OperatorTok{),}\NormalTok{ style}\OperatorTok{);}
+    \OperatorTok{\};}
+
+    \CommentTok{// Mono, because "32BB:0004" is an identifier, not a name. The family}
+    \CommentTok{// already carries a face that says so, and it is the one with the most}
+    \CommentTok{// legibility headroom of the four (9.14px floor against the serif\textquotesingle{}s}
+    \CommentTok{// 18.29px — see min\_text\_size in the root CMakeLists). Driver and album}
+    \CommentTok{// names stay serif: the rule is about what the string IS, not where it sits.}
+    \CommentTok{// Both header lines come from the cache: the assignment is a database read,}
+    \CommentTok{// and re{-}running it per frame bought nothing — see eqAssignLineDirty\_.}
+    \ControlFlowTok{if} \OperatorTok{(}\VariableTok{eqAssignLineDirty\_}\OperatorTok{)} \OperatorTok{\{}
+        \VariableTok{eqDeviceLine\_} \OperatorTok{=} \StringTok{"Device: "} \OperatorTok{+} \VariableTok{eqDeviceKey\_}\OperatorTok{;}
+\NormalTok{        EqAssignment assign}\OperatorTok{;}
+        \ControlFlowTok{if} \OperatorTok{(}\VariableTok{db\_}\OperatorTok{.}\NormalTok{loadEqAssignment}\OperatorTok{(}\VariableTok{eqDeviceKey\_}\OperatorTok{,}\NormalTok{ assign}\OperatorTok{)} \OperatorTok{||} \VariableTok{db\_}\OperatorTok{.}\NormalTok{loadEqAssignment}\OperatorTok{(}\StringTok{"global"}\OperatorTok{,}\NormalTok{ assign}\OperatorTok{))}
+            \VariableTok{eqAssignLine\_} \OperatorTok{=} \StringTok{"Current EQ: "} \OperatorTok{+}\NormalTok{ assign}\OperatorTok{.}\NormalTok{name}\OperatorTok{;}
+        \ControlFlowTok{else}
+            \VariableTok{eqAssignLine\_} \OperatorTok{=} \StringTok{"No EQ assigned"}\OperatorTok{;}
+        \VariableTok{eqAssignLineDirty\_} \OperatorTok{=} \KeywordTok{false}\OperatorTok{;}
+    \OperatorTok{\}}
+
+    \CommentTok{// Both lines are LITERAL PREFIX + RUNTIME DATA (a device key, a profile}
+    \CommentTok{// name) — the two{-}part rule (this plan\textquotesingle{}s preamble) says leave these}
+    \CommentTok{// unconditionally serif, never attempt Terminus even though the data is}
+    \CommentTok{// usually ASCII: a profile\textquotesingle{}s real name must not be re{-}cased.}
+\NormalTok{    canvas}\OperatorTok{.}\NormalTok{textStyled}\OperatorTok{(}\VariableTok{eqDeviceLine\_}\OperatorTok{,}\NormalTok{ c}\OperatorTok{.}\NormalTok{x }\OperatorTok{+}\NormalTok{ pad}\OperatorTok{,}\NormalTok{ y}\OperatorTok{,} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{text}\OperatorTok{.}\NormalTok{secondary}\OperatorTok{,}\NormalTok{ toColor}\OperatorTok{(}\NormalTok{CLR\_TEXT\_DIM}\OperatorTok{),}\NormalTok{ FontStyle}\OperatorTok{::}\NormalTok{Math}\OperatorTok{);}
+\NormalTok{    y }\OperatorTok{+=} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{text}\OperatorTok{.}\NormalTok{secondary }\OperatorTok{*} \FloatTok{1.6}\BuiltInTok{f}\OperatorTok{;}
+
+\NormalTok{    canvas}\OperatorTok{.}\NormalTok{textStyled}\OperatorTok{(}\VariableTok{eqAssignLine\_}\OperatorTok{,}\NormalTok{ c}\OperatorTok{.}\NormalTok{x }\OperatorTok{+}\NormalTok{ pad}\OperatorTok{,}\NormalTok{ y}\OperatorTok{,} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{text}\OperatorTok{.}\NormalTok{secondary}\OperatorTok{,}\NormalTok{ toColor}\OperatorTok{(}\NormalTok{CLR\_ACCENT}\OperatorTok{),}\NormalTok{ FontStyle}\OperatorTok{::}\NormalTok{Roman}\OperatorTok{);}
+\NormalTok{    y }\OperatorTok{+=} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{text}\OperatorTok{.}\NormalTok{secondary }\OperatorTok{*} \FloatTok{1.8}\BuiltInTok{f}\OperatorTok{;}
+
+    \ControlFlowTok{if} \OperatorTok{(}\VariableTok{eqBitperfectActive\_}\OperatorTok{)} \OperatorTok{\{}
+        \CommentTok{// A fixed literal (falls back — em dash).}
+\NormalTok{        chromeText}\OperatorTok{(}\StringTok{"Bitperfect mode active — EQ applies once Reference EQ mode is enabled."}\OperatorTok{,}
+\NormalTok{                  c}\OperatorTok{.}\NormalTok{x }\OperatorTok{+}\NormalTok{ pad}\OperatorTok{,}\NormalTok{ y}\OperatorTok{,} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{text}\OperatorTok{.}\NormalTok{secondary}\OperatorTok{,}\NormalTok{ CLR\_TEXT\_DIM}\OperatorTok{,}\NormalTok{ FontStyle}\OperatorTok{::}\NormalTok{Italic}\OperatorTok{);}
+\NormalTok{        y }\OperatorTok{+=} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{text}\OperatorTok{.}\NormalTok{secondary }\OperatorTok{*} \FloatTok{1.6}\BuiltInTok{f}\OperatorTok{;}
+    \OperatorTok{\}}
+
+    \CommentTok{// Two views over one list: the saved set, or the whole catalogue. This is}
+    \CommentTok{// also the ONLY place a saved pair is pinned or removed — the sidebar}
+    \CommentTok{// block stays a pure switcher, with no room for a per{-}row × at space(277).}
+    \OperatorTok{\{}
+        \DataTypeTok{float}\NormalTok{ tabH }\OperatorTok{=} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{space}\OperatorTok{(}\FloatTok{52.0}\BuiltInTok{f}\OperatorTok{);}
+        \KeywordTok{auto}\NormalTok{ tabRects }\OperatorTok{=}\NormalTok{ panels}\OperatorTok{::}\NormalTok{layoutButtonRow}\OperatorTok{(}\NormalTok{content}\OperatorTok{,}\NormalTok{ pad}\OperatorTok{,} \DecValTok{3}\OperatorTok{,} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{space}\OperatorTok{(}\FloatTok{200.0}\BuiltInTok{f}\OperatorTok{),}
+                                                \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{space}\OperatorTok{(}\NormalTok{SP\_SM}\OperatorTok{),} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{space}\OperatorTok{(}\NormalTok{panels}\OperatorTok{::}\NormalTok{kMinActionBtnW}\OperatorTok{),}
+                                                \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)}\NormalTok{y}\OperatorTok{,} \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)}\NormalTok{tabH}\OperatorTok{,} \CommentTok{/*alignRight=*/}\KeywordTok{false}\OperatorTok{);}
+        \VariableTok{eqTabMine\_} \OperatorTok{=}\NormalTok{ tabRects}\OperatorTok{[}\DecValTok{0}\OperatorTok{];}
+        \VariableTok{eqTabAll\_}  \OperatorTok{=}\NormalTok{ tabRects}\OperatorTok{[}\DecValTok{1}\OperatorTok{];}
+        \VariableTok{eqTabRecommended\_} \OperatorTok{=}\NormalTok{ tabRects}\OperatorTok{[}\DecValTok{2}\OperatorTok{];}
+        \KeywordTok{auto}\NormalTok{ tab }\OperatorTok{=} \OperatorTok{[\&](}\AttributeTok{const}\NormalTok{ LayoutRect}\OperatorTok{\&}\NormalTok{ rc}\OperatorTok{,} \AttributeTok{const} \DataTypeTok{char}\OperatorTok{*}\NormalTok{ label}\OperatorTok{,} \DataTypeTok{bool}\NormalTok{ active}\OperatorTok{,} \DataTypeTok{bool}\NormalTok{ hovered}\OperatorTok{)} \OperatorTok{\{}
+\NormalTok{            Rect r }\OperatorTok{=}\NormalTok{ toRect}\OperatorTok{(}\NormalTok{rc}\OperatorTok{);}
+            \CommentTok{// Accent = state, hover = neutral (UI\_DESIGN\_SYSTEM.md §1.4).}
+            \ControlFlowTok{if} \OperatorTok{(}\NormalTok{active}\OperatorTok{)}
+\NormalTok{                canvas}\OperatorTok{.}\NormalTok{rect}\OperatorTok{(}\NormalTok{r}\OperatorTok{.}\NormalTok{x}\OperatorTok{,}\NormalTok{ r}\OperatorTok{.}\NormalTok{y}\OperatorTok{,}\NormalTok{ r}\OperatorTok{.}\NormalTok{w}\OperatorTok{,}\NormalTok{ r}\OperatorTok{.}\NormalTok{h}\OperatorTok{,}
+\NormalTok{                            toColor}\OperatorTok{(}\NormalTok{CLR\_ACCENT}\OperatorTok{,}\NormalTok{ UI\_SELECT\_TINT\_ALPHA}\OperatorTok{),}\NormalTok{ UI\_CORNER\_RADIUS}\OperatorTok{);}
+            \ControlFlowTok{else} \ControlFlowTok{if} \OperatorTok{(}\NormalTok{hovered}\OperatorTok{)}
+\NormalTok{                canvas}\OperatorTok{.}\NormalTok{rect}\OperatorTok{(}\NormalTok{r}\OperatorTok{.}\NormalTok{x}\OperatorTok{,}\NormalTok{ r}\OperatorTok{.}\NormalTok{y}\OperatorTok{,}\NormalTok{ r}\OperatorTok{.}\NormalTok{w}\OperatorTok{,}\NormalTok{ r}\OperatorTok{.}\NormalTok{h}\OperatorTok{,}\NormalTok{ toColor}\OperatorTok{(}\NormalTok{CLR\_HOVER}\OperatorTok{),}\NormalTok{ UI\_CORNER\_RADIUS}\OperatorTok{);}
+            \ControlFlowTok{if} \OperatorTok{(}\NormalTok{active}\OperatorTok{)}
+\NormalTok{                canvas}\OperatorTok{.}\NormalTok{rect}\OperatorTok{(}\NormalTok{r}\OperatorTok{.}\NormalTok{x}\OperatorTok{,}\NormalTok{ r}\OperatorTok{.}\NormalTok{y }\OperatorTok{+}\NormalTok{ r}\OperatorTok{.}\NormalTok{h }\OperatorTok{{-}} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{stroke}\OperatorTok{(}\FloatTok{2.0}\BuiltInTok{f}\OperatorTok{),}\NormalTok{ r}\OperatorTok{.}\NormalTok{w}\OperatorTok{,}
+                            \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{stroke}\OperatorTok{(}\FloatTok{2.0}\BuiltInTok{f}\OperatorTok{),}\NormalTok{ toColor}\OperatorTok{(}\NormalTok{CLR\_ACCENT}\OperatorTok{));}
+            \AttributeTok{const}\NormalTok{ ColorRef col }\OperatorTok{=}\NormalTok{ active }\OperatorTok{?}\NormalTok{ CLR\_ACCENT }\OperatorTok{:}\NormalTok{ CLR\_TEXT\_SECONDARY}\OperatorTok{;}
+            \CommentTok{// Centering needs the width BEFORE drawing, so terminusTextWidth}
+            \CommentTok{// is called first — the pattern the spec\textquotesingle{}s API doc calls out.}
+            \AttributeTok{const} \DataTypeTok{float}\NormalTok{ tw }\OperatorTok{=}\NormalTok{ terminusTextWidth}\OperatorTok{(}\NormalTok{label}\OperatorTok{,} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{text}\OperatorTok{.}\NormalTok{body}\OperatorTok{);}
+            \ControlFlowTok{if} \OperatorTok{(}\NormalTok{tw }\OperatorTok{\textgreater{}=} \FloatTok{0.0}\BuiltInTok{f}\OperatorTok{)} \OperatorTok{\{}
+\NormalTok{                drawTerminusText}\OperatorTok{(}\NormalTok{canvas}\OperatorTok{,}\NormalTok{ label}\OperatorTok{,}\NormalTok{ r}\OperatorTok{.}\NormalTok{x }\OperatorTok{+} \BuiltInTok{std::}\NormalTok{max}\OperatorTok{(}\FloatTok{0.0}\BuiltInTok{f}\OperatorTok{,} \OperatorTok{(}\NormalTok{r}\OperatorTok{.}\NormalTok{w }\OperatorTok{{-}}\NormalTok{ tw}\OperatorTok{)} \OperatorTok{*} \FloatTok{0.5}\BuiltInTok{f}\OperatorTok{),}
+\NormalTok{                                 r}\OperatorTok{.}\NormalTok{y }\OperatorTok{+}\NormalTok{ r}\OperatorTok{.}\NormalTok{h }\OperatorTok{*} \FloatTok{0.5}\BuiltInTok{f} \OperatorTok{{-}} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{text}\OperatorTok{.}\NormalTok{body }\OperatorTok{*} \FloatTok{0.5}\BuiltInTok{f}\OperatorTok{,}
+                                 \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{text}\OperatorTok{.}\NormalTok{body}\OperatorTok{,}\NormalTok{ toColor}\OperatorTok{(}\NormalTok{col}\OperatorTok{));}
+            \OperatorTok{\}} \ControlFlowTok{else} \OperatorTok{\{}
+                \AttributeTok{const} \DataTypeTok{float}\NormalTok{ stw }\OperatorTok{=}\NormalTok{ canvas}\OperatorTok{.}\NormalTok{textWidthStyled}\OperatorTok{(}\NormalTok{label}\OperatorTok{,} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{text}\OperatorTok{.}\NormalTok{body}\OperatorTok{,}\NormalTok{ FontStyle}\OperatorTok{::}\NormalTok{Roman}\OperatorTok{);}
+\NormalTok{                canvas}\OperatorTok{.}\NormalTok{textStyled}\OperatorTok{(}\NormalTok{label}\OperatorTok{,}\NormalTok{ r}\OperatorTok{.}\NormalTok{x }\OperatorTok{+} \BuiltInTok{std::}\NormalTok{max}\OperatorTok{(}\FloatTok{0.0}\BuiltInTok{f}\OperatorTok{,} \OperatorTok{(}\NormalTok{r}\OperatorTok{.}\NormalTok{w }\OperatorTok{{-}}\NormalTok{ stw}\OperatorTok{)} \OperatorTok{*} \FloatTok{0.5}\BuiltInTok{f}\OperatorTok{),}
+\NormalTok{                                  r}\OperatorTok{.}\NormalTok{y }\OperatorTok{+}\NormalTok{ r}\OperatorTok{.}\NormalTok{h }\OperatorTok{*} \FloatTok{0.5}\BuiltInTok{f} \OperatorTok{{-}} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{text}\OperatorTok{.}\NormalTok{body }\OperatorTok{*} \FloatTok{0.5}\BuiltInTok{f}\OperatorTok{,}
+                                  \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{text}\OperatorTok{.}\NormalTok{body}\OperatorTok{,}\NormalTok{ toColor}\OperatorTok{(}\NormalTok{col}\OperatorTok{),}\NormalTok{ FontStyle}\OperatorTok{::}\NormalTok{Roman}\OperatorTok{);}
+            \OperatorTok{\}}
+        \OperatorTok{\};}
+\NormalTok{        tab}\OperatorTok{(}\VariableTok{eqTabMine\_}\OperatorTok{,} \StringTok{"My Drivers"}\OperatorTok{,} \VariableTok{eqShowMine\_}\OperatorTok{,}  \VariableTok{eqHoverTabMine\_}\OperatorTok{);}
+\NormalTok{        tab}\OperatorTok{(}\VariableTok{eqTabAll\_}\OperatorTok{,}  \StringTok{"All Profiles"}\OperatorTok{,}  \OperatorTok{!}\VariableTok{eqShowMine\_}\OperatorTok{,} \VariableTok{eqHoverTabAll\_}\OperatorTok{);}
+\NormalTok{        tab}\OperatorTok{(}\VariableTok{eqTabRecommended\_}\OperatorTok{,} \VariableTok{eqRecommendedOnly\_} \OperatorTok{?} \StringTok{"Best only"} \OperatorTok{:} \StringTok{"Every source"}\OperatorTok{,}
+            \OperatorTok{!}\VariableTok{eqShowMine\_} \OperatorTok{\&\&} \VariableTok{eqRecommendedOnly\_}\OperatorTok{,} \VariableTok{eqHoverTabRecommended\_}\OperatorTok{);}
+\NormalTok{        y }\OperatorTok{+=}\NormalTok{ tabH }\OperatorTok{+} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{space}\OperatorTok{(}\NormalTok{SP\_SM}\OperatorTok{);}
+    \OperatorTok{\}}
+
+    \VariableTok{eqSearchRc\_} \OperatorTok{=} \OperatorTok{\{} \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)(}\NormalTok{c}\OperatorTok{.}\NormalTok{x }\OperatorTok{+}\NormalTok{ pad}\OperatorTok{),} \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)}\NormalTok{y}\OperatorTok{,} \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)(}\NormalTok{c}\OperatorTok{.}\NormalTok{x }\OperatorTok{+}\NormalTok{ c}\OperatorTok{.}\NormalTok{w }\OperatorTok{{-}}\NormalTok{ pad}\OperatorTok{),} \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)(}\NormalTok{y }\OperatorTok{+} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{space}\OperatorTok{(}\FloatTok{55.0}\BuiltInTok{f}\OperatorTok{))} \OperatorTok{\};}
+\NormalTok{    drawSearchField}\OperatorTok{(}\NormalTok{canvas}\OperatorTok{,} \VariableTok{eqSearchRc\_}\OperatorTok{,} \VariableTok{eqSearch\_}\OperatorTok{,} \VariableTok{eqSearchFocused\_}\OperatorTok{,} \StringTok{"Search profiles"}\OperatorTok{,}
+                    \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{text}\OperatorTok{.}\NormalTok{body}\OperatorTok{);}
+\NormalTok{    y }\OperatorTok{+=} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{space}\OperatorTok{(}\FloatTok{55.0}\BuiltInTok{f}\OperatorTok{)} \OperatorTok{+} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{space}\OperatorTok{(}\FloatTok{16.0}\BuiltInTok{f}\OperatorTok{);}
+
+    \DataTypeTok{float}\NormalTok{ btnH }\OperatorTok{=} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{space}\OperatorTok{(}\FloatTok{58.0}\BuiltInTok{f}\OperatorTok{);}
+\NormalTok{    LayoutRect listArea }\OperatorTok{=} \OperatorTok{\{}\NormalTok{ content}\OperatorTok{.}\NormalTok{left}\OperatorTok{,} \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)}\NormalTok{y}\OperatorTok{,}\NormalTok{ content}\OperatorTok{.}\NormalTok{right}\OperatorTok{,} \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)(}\NormalTok{content}\OperatorTok{.}\NormalTok{bottom }\OperatorTok{{-}} \OperatorTok{(}\NormalTok{btnH }\OperatorTok{+}\NormalTok{ pad }\OperatorTok{*} \DecValTok{2}\OperatorTok{))} \OperatorTok{\};}
+    \VariableTok{eqListArea\_} \OperatorTok{=}\NormalTok{ listArea}\OperatorTok{;}
+
+    \BuiltInTok{std::}\NormalTok{vector}\OperatorTok{\textless{}}\BuiltInTok{std::}\NormalTok{string}\OperatorTok{\textgreater{}}\NormalTok{ labels}\OperatorTok{;}
+\NormalTok{    labels}\OperatorTok{.}\NormalTok{reserve}\OperatorTok{(}\VariableTok{eqFilteredIndices\_}\OperatorTok{.}\NormalTok{size}\OperatorTok{());}
+    \KeywordTok{auto}\OperatorTok{\&}\NormalTok{ all }\OperatorTok{=} \VariableTok{eqProfiles\_}\OperatorTok{.}\NormalTok{getAll}\OperatorTok{();}
+    \ControlFlowTok{for} \OperatorTok{(}\DataTypeTok{int}\NormalTok{ idx }\OperatorTok{:} \VariableTok{eqFilteredIndices\_}\OperatorTok{)} \OperatorTok{\{}
+        \BuiltInTok{std::}\NormalTok{string label }\OperatorTok{=}\NormalTok{ all}\OperatorTok{[}\NormalTok{idx}\OperatorTok{].}\NormalTok{name}\OperatorTok{;}
+        \ControlFlowTok{if} \OperatorTok{(!}\NormalTok{all}\OperatorTok{[}\NormalTok{idx}\OperatorTok{].}\NormalTok{form}\OperatorTok{.}\NormalTok{empty}\OperatorTok{())}\NormalTok{ label }\OperatorTok{+=} \StringTok{"  ("} \OperatorTok{+}\NormalTok{ all}\OperatorTok{[}\NormalTok{idx}\OperatorTok{].}\NormalTok{form }\OperatorTok{+} \StringTok{")"}\OperatorTok{;}
+        \ControlFlowTok{if} \OperatorTok{(!}\VariableTok{eqRecommendedOnly\_} \OperatorTok{||} \VariableTok{eqShowMine\_}\OperatorTok{)} \OperatorTok{\{}
+\NormalTok{            label }\OperatorTok{+=} \StringTok{"  ·  "} \OperatorTok{+}\NormalTok{ all}\OperatorTok{[}\NormalTok{idx}\OperatorTok{].}\NormalTok{source}\OperatorTok{;}
+            \ControlFlowTok{if} \OperatorTok{(!}\NormalTok{all}\OperatorTok{[}\NormalTok{idx}\OperatorTok{].}\NormalTok{rig}\OperatorTok{.}\NormalTok{empty}\OperatorTok{())}\NormalTok{ label }\OperatorTok{+=} \StringTok{" / "} \OperatorTok{+}\NormalTok{ all}\OperatorTok{[}\NormalTok{idx}\OperatorTok{].}\NormalTok{rig}\OperatorTok{;}
+        \OperatorTok{\}}
+        \ControlFlowTok{if} \OperatorTok{(}\VariableTok{eqShowMine\_}\OperatorTok{)} \OperatorTok{\{}
+            \ControlFlowTok{for} \OperatorTok{(}\AttributeTok{const} \KeywordTok{auto}\OperatorTok{\&}\NormalTok{ h }\OperatorTok{:} \VariableTok{eqHeadphones\_}\OperatorTok{)} \OperatorTok{\{}
+                \ControlFlowTok{if} \OperatorTok{(}\NormalTok{h}\OperatorTok{.}\NormalTok{name }\OperatorTok{==}\NormalTok{ all}\OperatorTok{[}\NormalTok{idx}\OperatorTok{].}\NormalTok{name }\OperatorTok{\&\&}\NormalTok{ h}\OperatorTok{.}\NormalTok{source }\OperatorTok{==}\NormalTok{ all}\OperatorTok{[}\NormalTok{idx}\OperatorTok{].}\NormalTok{source }\OperatorTok{\&\&}
+\NormalTok{                    h}\OperatorTok{.}\NormalTok{form }\OperatorTok{==}\NormalTok{ all}\OperatorTok{[}\NormalTok{idx}\OperatorTok{].}\NormalTok{form}\OperatorTok{)} \OperatorTok{\{}
+                    \ControlFlowTok{if} \OperatorTok{(}\NormalTok{h}\OperatorTok{.}\NormalTok{pinned}\OperatorTok{)}\NormalTok{ label }\OperatorTok{+=} \StringTok{"  — pinned"}\OperatorTok{;}
+                    \ControlFlowTok{break}\OperatorTok{;}
+                \OperatorTok{\}}
+            \OperatorTok{\}}
+        \OperatorTok{\}}
+\NormalTok{        labels}\OperatorTok{.}\NormalTok{push\_back}\OperatorTok{(}\NormalTok{label}\OperatorTok{);}
+    \OperatorTok{\}}
+    \CommentTok{// Profile names/sources/rigs are data and go through the untouchable}
+    \CommentTok{// row{-}list widget unchanged.}
+    \DataTypeTok{float}\NormalTok{ eqRowH }\OperatorTok{=}\NormalTok{ panelRowH}\OperatorTok{();}
+    \VariableTok{eqListRows\_} \OperatorTok{=}\NormalTok{ widgets}\OperatorTok{::}\NormalTok{drawScrollList}\OperatorTok{(}\NormalTok{canvas}\OperatorTok{,}\NormalTok{ toRect}\OperatorTok{(}\NormalTok{listArea}\OperatorTok{),}\NormalTok{ labels}\OperatorTok{,}
+                                          \VariableTok{eqSelectedRow\_}\OperatorTok{,} \OperatorTok{(}\DataTypeTok{float}\OperatorTok{)}\VariableTok{eqScrollY\_}\OperatorTok{,}\NormalTok{ eqRowH}\OperatorTok{,}
+                                          \VariableTok{eqHoverRow\_}\OperatorTok{,}\NormalTok{ widgets}\OperatorTok{::}\NormalTok{kTextFree}\OperatorTok{,}\NormalTok{ matrixListStyle}\OperatorTok{());}
+\NormalTok{    panels}\OperatorTok{::}\NormalTok{drawScrollbar}\OperatorTok{(}\NormalTok{canvas}\OperatorTok{,}\NormalTok{ listArea}\OperatorTok{,} \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)((}\DataTypeTok{float}\OperatorTok{)}\NormalTok{labels}\OperatorTok{.}\NormalTok{size}\OperatorTok{()} \OperatorTok{*}\NormalTok{ eqRowH}\OperatorTok{),} \VariableTok{eqScrollY\_}\OperatorTok{,} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{scale}\OperatorTok{);}
+    \ControlFlowTok{if} \OperatorTok{(}\NormalTok{labels}\OperatorTok{.}\NormalTok{empty}\OperatorTok{())} \OperatorTok{\{}
+\NormalTok{        Rect a }\OperatorTok{=}\NormalTok{ toRect}\OperatorTok{(}\NormalTok{listArea}\OperatorTok{);}
+        \CommentTok{// All THREE branches are fixed literals (no data embedded) — safe to}
+        \CommentTok{// wrap uniformly regardless of which one is picked at runtime.}
+        \AttributeTok{const} \DataTypeTok{char}\OperatorTok{*}\NormalTok{ msg }\OperatorTok{=} \VariableTok{eqShowMine\_}
+            \OperatorTok{?} \OperatorTok{(}\VariableTok{eqSearch\_}\OperatorTok{.}\NormalTok{empty}\OperatorTok{()}
+                 \OperatorTok{?} \StringTok{"No drivers saved yet — pick a profile under All Profiles "}
+                   \StringTok{"and listen for a minute."}
+                 \OperatorTok{:} \StringTok{"No saved drivers match."}\OperatorTok{)}
+            \OperatorTok{:} \StringTok{"No profiles match."}\OperatorTok{;}
+\NormalTok{        chromeText}\OperatorTok{(}\NormalTok{msg}\OperatorTok{,}\NormalTok{ a}\OperatorTok{.}\NormalTok{x }\OperatorTok{+} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{space}\OperatorTok{(}\FloatTok{22.0}\BuiltInTok{f}\OperatorTok{),}\NormalTok{ a}\OperatorTok{.}\NormalTok{y }\OperatorTok{+} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{space}\OperatorTok{(}\FloatTok{22.0}\BuiltInTok{f}\OperatorTok{),}
+                  \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{text}\OperatorTok{.}\NormalTok{body}\OperatorTok{,}\NormalTok{ CLR\_TEXT\_DIM}\OperatorTok{,}\NormalTok{ FontStyle}\OperatorTok{::}\NormalTok{Italic}\OperatorTok{);}
+    \OperatorTok{\}}
+
+    \DataTypeTok{int}\NormalTok{ by }\OperatorTok{=} \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)(}\NormalTok{content}\OperatorTok{.}\NormalTok{bottom }\OperatorTok{{-}} \OperatorTok{(}\NormalTok{btnH }\OperatorTok{+}\NormalTok{ pad}\OperatorTok{));}
+    \DataTypeTok{int}\NormalTok{ eqBtnCount }\OperatorTok{=} \VariableTok{eqShowMine\_} \OperatorTok{?} \DecValTok{3} \OperatorTok{:} \DecValTok{2}\OperatorTok{;}
+    \KeywordTok{auto}\NormalTok{ eqBtnRects }\OperatorTok{=}\NormalTok{ panels}\OperatorTok{::}\NormalTok{layoutButtonRow}\OperatorTok{(}\NormalTok{content}\OperatorTok{,}\NormalTok{ pad}\OperatorTok{,}\NormalTok{ eqBtnCount}\OperatorTok{,} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{space}\OperatorTok{(}\FloatTok{277.0}\BuiltInTok{f}\OperatorTok{),}
+                                              \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{space}\OperatorTok{(}\NormalTok{SP\_MD}\OperatorTok{),} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{space}\OperatorTok{(}\NormalTok{panels}\OperatorTok{::}\NormalTok{kMinActionBtnW}\OperatorTok{),}
+\NormalTok{                                              by}\OperatorTok{,} \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)}\NormalTok{btnH}\OperatorTok{);}
+    \VariableTok{eqBtnAssign\_} \OperatorTok{=}\NormalTok{ eqBtnRects}\OperatorTok{[}\DecValTok{0}\OperatorTok{];}
+    \ControlFlowTok{if} \OperatorTok{(}\VariableTok{eqShowMine\_}\OperatorTok{)} \OperatorTok{\{}
+        \AttributeTok{const}\NormalTok{ EqHeadphone}\OperatorTok{*}\NormalTok{ sel }\OperatorTok{=}\NormalTok{ eqSelectedHeadphone}\OperatorTok{();}
+        \VariableTok{eqBtnPin\_}    \OperatorTok{=}\NormalTok{ eqBtnRects}\OperatorTok{[}\DecValTok{1}\OperatorTok{];}
+        \VariableTok{eqBtnRemove\_} \OperatorTok{=}\NormalTok{ eqBtnRects}\OperatorTok{[}\DecValTok{2}\OperatorTok{];}
+        \VariableTok{eqBtnClear\_}  \OperatorTok{=} \OperatorTok{\{\};}
+\NormalTok{        panels}\OperatorTok{::}\NormalTok{drawButton}\OperatorTok{(}\NormalTok{canvas}\OperatorTok{,} \VariableTok{eqBtnAssign\_}\OperatorTok{,} \StringTok{"Select"}\OperatorTok{,} \VariableTok{eqHoverAssign\_}\OperatorTok{,} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{text}\OperatorTok{.}\NormalTok{body}\OperatorTok{,} \KeywordTok{true}\OperatorTok{,} \KeywordTok{true}\OperatorTok{);}
+\NormalTok{        panels}\OperatorTok{::}\NormalTok{drawButton}\OperatorTok{(}\NormalTok{canvas}\OperatorTok{,} \VariableTok{eqBtnPin\_}\OperatorTok{,}
+                           \OperatorTok{(}\NormalTok{sel }\OperatorTok{\&\&}\NormalTok{ sel}\OperatorTok{{-}\textgreater{}}\NormalTok{pinned}\OperatorTok{)} \OperatorTok{?} \StringTok{"Unpin"} \OperatorTok{:} \StringTok{"Pin"}\OperatorTok{,}
+                           \VariableTok{eqHoverPin\_}\OperatorTok{,} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{text}\OperatorTok{.}\NormalTok{body}\OperatorTok{,} \KeywordTok{false}\OperatorTok{,} \KeywordTok{true}\OperatorTok{);}
+\NormalTok{        panels}\OperatorTok{::}\NormalTok{drawButton}\OperatorTok{(}\NormalTok{canvas}\OperatorTok{,} \VariableTok{eqBtnRemove\_}\OperatorTok{,} \StringTok{"Remove"}\OperatorTok{,} \VariableTok{eqHoverRemove\_}\OperatorTok{,} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{text}\OperatorTok{.}\NormalTok{body}\OperatorTok{,} \KeywordTok{false}\OperatorTok{,} \KeywordTok{true}\OperatorTok{);}
+    \OperatorTok{\}} \ControlFlowTok{else} \OperatorTok{\{}
+        \VariableTok{eqBtnClear\_}  \OperatorTok{=}\NormalTok{ eqBtnRects}\OperatorTok{[}\DecValTok{1}\OperatorTok{];}
+        \VariableTok{eqBtnPin\_}    \OperatorTok{=} \OperatorTok{\{\};}
+        \VariableTok{eqBtnRemove\_} \OperatorTok{=} \OperatorTok{\{\};}
+\NormalTok{        panels}\OperatorTok{::}\NormalTok{drawButton}\OperatorTok{(}\NormalTok{canvas}\OperatorTok{,} \VariableTok{eqBtnAssign\_}\OperatorTok{,} \StringTok{"Assign to Device"}\OperatorTok{,} \VariableTok{eqHoverAssign\_}\OperatorTok{,} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{text}\OperatorTok{.}\NormalTok{body}\OperatorTok{,} \KeywordTok{true}\OperatorTok{,} \KeywordTok{true}\OperatorTok{);}
+\NormalTok{        panels}\OperatorTok{::}\NormalTok{drawButton}\OperatorTok{(}\NormalTok{canvas}\OperatorTok{,} \VariableTok{eqBtnClear\_}\OperatorTok{,} \StringTok{"Clear"}\OperatorTok{,} \VariableTok{eqHoverClear\_}\OperatorTok{,} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{text}\OperatorTok{.}\NormalTok{body}\OperatorTok{,} \KeywordTok{false}\OperatorTok{,} \KeywordTok{true}\OperatorTok{);}
+    \OperatorTok{\}}
+\OperatorTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 2: Build, test, capture, commit}
+\end{itemize}
+
+Run: \texttt{scripts/linux/build.sh\ -\/-debug}, 13 tests pass. Capture EQ Settings in both tabs (My Drivers / All Profiles) at desktop and phone sizes: header, tab labels, empty-state message, and every button read in Terminus; the device/assignment lines and every profile row stay serif.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{./git\_wrapper}\NormalTok{ commit }\StringTok{"EQ Settings: chrome in Terminus"}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsubsection{Task 6: Audio Settings and its Bluetooth codec section}\label{task-6-audio-settings-and-its-bluetooth-codec-section}
+
+\textbf{Files:} Modify \texttt{gui/src/player\_view.cc} --- \texttt{drawAudioSettings}, \texttt{drawBluetoothCodecSection}.
+
+\textbf{Interfaces:} Same as Task 3-5. This task has the plan\textquotesingle s only three genuinely runtime-data call sites (\texttt{btDevice\_.name}, \texttt{bt\_codec::adbGrantCommand()}, \texttt{btNotice\_}) plus two literal-prefix-plus-data strings that must stay \textbf{unwrapped} --- called out explicitly below.
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 1: Replace \texttt{drawAudioSettings}\textquotesingle s whole body} (line 5299):
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\DataTypeTok{void}\NormalTok{ PlayerWindow}\OperatorTok{::}\NormalTok{drawAudioSettings}\OperatorTok{(}\NormalTok{Canvas}\OperatorTok{\&}\NormalTok{ canvas}\OperatorTok{,} \AttributeTok{const}\NormalTok{ LayoutRect}\OperatorTok{\&}\NormalTok{ area}\OperatorTok{)} \OperatorTok{\{}
+\NormalTok{    LayoutRect content }\OperatorTok{=}\NormalTok{ panels}\OperatorTok{::}\NormalTok{drawHeader}\OperatorTok{(}\NormalTok{canvas}\OperatorTok{,}\NormalTok{ area}\OperatorTok{,} \StringTok{"Audio Output Settings"}\OperatorTok{,} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{scale}\OperatorTok{,}
+                                            \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{text}\OperatorTok{.}\NormalTok{header}\OperatorTok{,} \VariableTok{asCloseRc\_}\OperatorTok{,} \KeywordTok{true}\OperatorTok{);}
+\NormalTok{    Rect c }\OperatorTok{=}\NormalTok{ toRect}\OperatorTok{(}\NormalTok{content}\OperatorTok{);}
+    \DataTypeTok{float}\NormalTok{ pad }\OperatorTok{=} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{space}\OperatorTok{(}\NormalTok{SP\_LG}\OperatorTok{);}
+    \DataTypeTok{float}\NormalTok{ y }\OperatorTok{=}\NormalTok{ c}\OperatorTok{.}\NormalTok{y }\OperatorTok{+}\NormalTok{ pad}\OperatorTok{;}
+    \CommentTok{// Every direct call in this function is a fixed literal (no runtime data}
+    \CommentTok{// concatenated in) — see drawBluetoothCodecSection below for the ones}
+    \CommentTok{// that are NOT and must stay unwrapped.}
+    \KeywordTok{auto}\NormalTok{ chromeText }\OperatorTok{=} \OperatorTok{[\&](}\AttributeTok{const} \BuiltInTok{std::}\NormalTok{string}\OperatorTok{\&}\NormalTok{ s}\OperatorTok{,} \DataTypeTok{float}\NormalTok{ x}\OperatorTok{,} \DataTypeTok{float}\NormalTok{ yy}\OperatorTok{,} \DataTypeTok{float}\NormalTok{ sz}\OperatorTok{,}
+\NormalTok{                          ColorRef col}\OperatorTok{,}\NormalTok{ FontStyle style}\OperatorTok{)} \OperatorTok{\{}
+        \ControlFlowTok{if} \OperatorTok{(!}\NormalTok{drawTerminusText}\OperatorTok{(}\NormalTok{canvas}\OperatorTok{,}\NormalTok{ s}\OperatorTok{,}\NormalTok{ x}\OperatorTok{,}\NormalTok{ yy}\OperatorTok{,}\NormalTok{ sz}\OperatorTok{,}\NormalTok{ toColor}\OperatorTok{(}\NormalTok{col}\OperatorTok{)))}
+\NormalTok{            canvas}\OperatorTok{.}\NormalTok{textStyled}\OperatorTok{(}\NormalTok{s}\OperatorTok{,}\NormalTok{ x}\OperatorTok{,}\NormalTok{ yy}\OperatorTok{,}\NormalTok{ sz}\OperatorTok{,}\NormalTok{ toColor}\OperatorTok{(}\NormalTok{col}\OperatorTok{),}\NormalTok{ style}\OperatorTok{);}
+    \OperatorTok{\};}
+
+\NormalTok{    chromeText}\OperatorTok{(}\StringTok{"Output backend:"}\OperatorTok{,}\NormalTok{ c}\OperatorTok{.}\NormalTok{x }\OperatorTok{+}\NormalTok{ pad}\OperatorTok{,}\NormalTok{ y}\OperatorTok{,} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{text}\OperatorTok{.}\NormalTok{body}\OperatorTok{,}\NormalTok{ CLR\_TEXT\_DIM}\OperatorTok{,}\NormalTok{ FontStyle}\OperatorTok{::}\NormalTok{Roman}\OperatorTok{);}
+\NormalTok{    y }\OperatorTok{+=} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{text}\OperatorTok{.}\NormalTok{body }\OperatorTok{*} \FloatTok{1.8}\BuiltInTok{f}\OperatorTok{;}
+
+    \DataTypeTok{float}\NormalTok{ rowH }\OperatorTok{=} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{space}\OperatorTok{(}\FloatTok{55.0}\BuiltInTok{f}\OperatorTok{);}
+    \VariableTok{asBackendRowRects\_}\OperatorTok{.}\NormalTok{assign}\OperatorTok{(}\VariableTok{asBackendOptions\_}\OperatorTok{.}\NormalTok{size}\OperatorTok{(),}\NormalTok{ LayoutRect}\OperatorTok{\{\});}
+    \ControlFlowTok{for} \OperatorTok{(}\DataTypeTok{int}\NormalTok{ i }\OperatorTok{=} \DecValTok{0}\OperatorTok{;}\NormalTok{ i }\OperatorTok{\textless{}} \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)}\VariableTok{asBackendOptions\_}\OperatorTok{.}\NormalTok{size}\OperatorTok{();}\NormalTok{ i}\OperatorTok{++)} \OperatorTok{\{}
+\NormalTok{        LayoutRect rc }\OperatorTok{=} \OperatorTok{\{} \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)(}\NormalTok{c}\OperatorTok{.}\NormalTok{x }\OperatorTok{+}\NormalTok{ pad}\OperatorTok{),} \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)}\NormalTok{y}\OperatorTok{,} \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)(}\NormalTok{c}\OperatorTok{.}\NormalTok{x }\OperatorTok{+}\NormalTok{ c}\OperatorTok{.}\NormalTok{w }\OperatorTok{{-}}\NormalTok{ pad}\OperatorTok{),} \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)(}\NormalTok{y }\OperatorTok{+}\NormalTok{ rowH}\OperatorTok{)} \OperatorTok{\};}
+        \DataTypeTok{bool}\NormalTok{ sel }\OperatorTok{=} \OperatorTok{(}\NormalTok{i }\OperatorTok{==} \VariableTok{asBackendSelIdx\_}\OperatorTok{);}
+        \CommentTok{// widgets::drawRadioRow draws its own label (a backend name here) —}
+        \CommentTok{// a vk\_canvas submodule call, left untouched; stays serif.}
+\NormalTok{        Rect hit }\OperatorTok{=}\NormalTok{ widgets}\OperatorTok{::}\NormalTok{drawRadioRow}\OperatorTok{(}\NormalTok{canvas}\OperatorTok{,}\NormalTok{ toRect}\OperatorTok{(}\NormalTok{rc}\OperatorTok{),}\NormalTok{ sel}\OperatorTok{,} \OperatorTok{(}\NormalTok{i }\OperatorTok{==} \VariableTok{asHoverBackendRow\_}\OperatorTok{),}
+\NormalTok{                                         backendDisplayName}\OperatorTok{(}\VariableTok{asBackendOptions\_}\OperatorTok{[}\NormalTok{i}\OperatorTok{]),}
+\NormalTok{                                         widgets}\OperatorTok{::}\NormalTok{kTextFree}\OperatorTok{,}\NormalTok{ matrixRadioStyle}\OperatorTok{());}
+        \VariableTok{asBackendRowRects\_}\OperatorTok{[}\NormalTok{i}\OperatorTok{]} \OperatorTok{=}\NormalTok{ toLayoutRect}\OperatorTok{(}\NormalTok{hit}\OperatorTok{);}
+\NormalTok{        y }\OperatorTok{+=}\NormalTok{ rowH}\OperatorTok{;}
+    \OperatorTok{\}}
+\NormalTok{    y }\OperatorTok{+=} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{space}\OperatorTok{(}\NormalTok{SP\_MD}\OperatorTok{);}
+
+\NormalTok{    AudioBackend sel }\OperatorTok{=} \VariableTok{asBackendOptions\_}\OperatorTok{.}\NormalTok{empty}\OperatorTok{()} \OperatorTok{?}\NormalTok{ AudioBackend}\OperatorTok{::}\NormalTok{Usb }\OperatorTok{:} \VariableTok{asBackendOptions\_}\OperatorTok{[}\VariableTok{asBackendSelIdx\_}\OperatorTok{];}
+
+    \DataTypeTok{float}\NormalTok{ btnH }\OperatorTok{=} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{space}\OperatorTok{(}\FloatTok{58.0}\BuiltInTok{f}\OperatorTok{);}
+    \DataTypeTok{float}\NormalTok{ listTop }\OperatorTok{=}\NormalTok{ y }\OperatorTok{+} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{text}\OperatorTok{.}\NormalTok{body }\OperatorTok{*} \FloatTok{1.6}\BuiltInTok{f}\OperatorTok{;}
+    \DataTypeTok{float}\NormalTok{ listBottomLimit }\OperatorTok{=} \OperatorTok{(}\DataTypeTok{float}\OperatorTok{)}\NormalTok{content}\OperatorTok{.}\NormalTok{bottom }\OperatorTok{{-}}\NormalTok{ pad }\OperatorTok{{-}}\NormalTok{ btnH }\OperatorTok{{-}}\NormalTok{ pad}\OperatorTok{;}
+\PreprocessorTok{\#ifdef \_WIN32}
+    \ControlFlowTok{if} \OperatorTok{(}\NormalTok{sel }\OperatorTok{==}\NormalTok{ AudioBackend}\OperatorTok{::}\NormalTok{Wasapi}\OperatorTok{)}
+\NormalTok{        listBottomLimit }\OperatorTok{{-}=} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{space}\OperatorTok{(}\NormalTok{SP\_MD}\OperatorTok{)} \OperatorTok{+} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{text}\OperatorTok{.}\NormalTok{body }\OperatorTok{*} \FloatTok{1.6}\BuiltInTok{f} \OperatorTok{+} \FloatTok{2.0}\BuiltInTok{f} \OperatorTok{*}\NormalTok{ rowH }\OperatorTok{+} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{space}\OperatorTok{(}\NormalTok{SP\_MD}\OperatorTok{);}
+\PreprocessorTok{\#endif}
+    \DataTypeTok{float}\NormalTok{ listRowH }\OperatorTok{=}\NormalTok{ panelRowH}\OperatorTok{();}
+    \KeywordTok{auto}\NormalTok{ listHeightFor }\OperatorTok{=} \OperatorTok{[\&](}\DataTypeTok{int}\NormalTok{ rowCount}\OperatorTok{)} \OperatorTok{\{}
+        \DataTypeTok{float}\NormalTok{ minH  }\OperatorTok{=} \FloatTok{3.0}\BuiltInTok{f} \OperatorTok{*}\NormalTok{ listRowH}\OperatorTok{;}
+        \DataTypeTok{float}\NormalTok{ avail }\OperatorTok{=} \BuiltInTok{std::}\NormalTok{max}\OperatorTok{(}\NormalTok{listBottomLimit }\OperatorTok{{-}}\NormalTok{ listTop}\OperatorTok{,}\NormalTok{ minH}\OperatorTok{);}
+        \ControlFlowTok{return} \BuiltInTok{std::}\NormalTok{clamp}\OperatorTok{((}\DataTypeTok{float}\OperatorTok{)}\NormalTok{rowCount }\OperatorTok{*}\NormalTok{ listRowH}\OperatorTok{,}\NormalTok{ minH}\OperatorTok{,}\NormalTok{ avail}\OperatorTok{);}
+    \OperatorTok{\};}
+
+    \ControlFlowTok{if} \OperatorTok{(}\NormalTok{sel }\OperatorTok{==}\NormalTok{ AudioBackend}\OperatorTok{::}\NormalTok{Usb}\OperatorTok{)} \OperatorTok{\{}
+\NormalTok{        chromeText}\OperatorTok{(}\StringTok{"USB DAC:"}\OperatorTok{,}\NormalTok{ c}\OperatorTok{.}\NormalTok{x }\OperatorTok{+}\NormalTok{ pad}\OperatorTok{,}\NormalTok{ y}\OperatorTok{,} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{text}\OperatorTok{.}\NormalTok{body}\OperatorTok{,}\NormalTok{ CLR\_TEXT\_DIM}\OperatorTok{,}\NormalTok{ FontStyle}\OperatorTok{::}\NormalTok{Roman}\OperatorTok{);}
+\NormalTok{        y }\OperatorTok{+=} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{text}\OperatorTok{.}\NormalTok{body }\OperatorTok{*} \FloatTok{1.6}\BuiltInTok{f}\OperatorTok{;}
+        \BuiltInTok{std::}\NormalTok{vector}\OperatorTok{\textless{}}\BuiltInTok{std::}\NormalTok{string}\OperatorTok{\textgreater{}}\NormalTok{ labels}\OperatorTok{;}
+        \ControlFlowTok{for} \OperatorTok{(}\KeywordTok{auto}\OperatorTok{\&}\NormalTok{ d }\OperatorTok{:} \VariableTok{asUsbDevices\_}\OperatorTok{)}\NormalTok{ labels}\OperatorTok{.}\NormalTok{push\_back}\OperatorTok{(}\NormalTok{d}\OperatorTok{.}\NormalTok{name}\OperatorTok{);}
+        \DataTypeTok{float}\NormalTok{ listH }\OperatorTok{=}\NormalTok{ listHeightFor}\OperatorTok{((}\DataTypeTok{int}\OperatorTok{)}\NormalTok{labels}\OperatorTok{.}\NormalTok{size}\OperatorTok{());}
+        \VariableTok{asDeviceListArea\_} \OperatorTok{=} \OperatorTok{\{} \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)(}\NormalTok{c}\OperatorTok{.}\NormalTok{x }\OperatorTok{+}\NormalTok{ pad}\OperatorTok{),} \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)}\NormalTok{y}\OperatorTok{,} \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)(}\NormalTok{c}\OperatorTok{.}\NormalTok{x }\OperatorTok{+}\NormalTok{ c}\OperatorTok{.}\NormalTok{w }\OperatorTok{{-}}\NormalTok{ pad}\OperatorTok{),} \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)(}\NormalTok{y }\OperatorTok{+}\NormalTok{ listH}\OperatorTok{)} \OperatorTok{\};}
+        \VariableTok{asDeviceListRows\_} \OperatorTok{=}\NormalTok{ widgets}\OperatorTok{::}\NormalTok{drawScrollList}\OperatorTok{(}\NormalTok{canvas}\OperatorTok{,}\NormalTok{ toRect}\OperatorTok{(}\VariableTok{asDeviceListArea\_}\OperatorTok{),}\NormalTok{ labels}\OperatorTok{,}
+                                                    \VariableTok{asUsbSel\_}\OperatorTok{,} \OperatorTok{(}\DataTypeTok{float}\OperatorTok{)}\VariableTok{asDeviceScrollY\_}\OperatorTok{,}\NormalTok{ listRowH}\OperatorTok{,}
+                                                    \VariableTok{asHoverDeviceRow\_}\OperatorTok{,}\NormalTok{ widgets}\OperatorTok{::}\NormalTok{kTextFree}\OperatorTok{,}\NormalTok{ matrixListStyle}\OperatorTok{());}
+\NormalTok{        panels}\OperatorTok{::}\NormalTok{drawScrollbar}\OperatorTok{(}\NormalTok{canvas}\OperatorTok{,} \VariableTok{asDeviceListArea\_}\OperatorTok{,} \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)((}\DataTypeTok{float}\OperatorTok{)}\NormalTok{labels}\OperatorTok{.}\NormalTok{size}\OperatorTok{()} \OperatorTok{*}\NormalTok{ listRowH}\OperatorTok{),}
+                              \VariableTok{asDeviceScrollY\_}\OperatorTok{,} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{scale}\OperatorTok{);}
+        \ControlFlowTok{if} \OperatorTok{(}\NormalTok{labels}\OperatorTok{.}\NormalTok{empty}\OperatorTok{())} \OperatorTok{\{}
+\NormalTok{            Rect a }\OperatorTok{=}\NormalTok{ toRect}\OperatorTok{(}\VariableTok{asDeviceListArea\_}\OperatorTok{);}
+\NormalTok{            chromeText}\OperatorTok{(}\StringTok{"No USB audio devices found."}\OperatorTok{,}\NormalTok{ a}\OperatorTok{.}\NormalTok{x }\OperatorTok{+} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{space}\OperatorTok{(}\FloatTok{22.0}\BuiltInTok{f}\OperatorTok{),}\NormalTok{ a}\OperatorTok{.}\NormalTok{y }\OperatorTok{+} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{space}\OperatorTok{(}\FloatTok{22.0}\BuiltInTok{f}\OperatorTok{),}
+                      \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{text}\OperatorTok{.}\NormalTok{body}\OperatorTok{,}\NormalTok{ CLR\_TEXT\_DIM}\OperatorTok{,}\NormalTok{ FontStyle}\OperatorTok{::}\NormalTok{Italic}\OperatorTok{);}
+        \OperatorTok{\}}
+\NormalTok{        y }\OperatorTok{+=}\NormalTok{ listH }\OperatorTok{+} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{space}\OperatorTok{(}\NormalTok{SP\_MD}\OperatorTok{);}
+    \OperatorTok{\}}
+\PreprocessorTok{\#ifdef \_WIN32}
+    \ControlFlowTok{else} \ControlFlowTok{if} \OperatorTok{(}\NormalTok{sel }\OperatorTok{==}\NormalTok{ AudioBackend}\OperatorTok{::}\NormalTok{Wasapi}\OperatorTok{)} \OperatorTok{\{}
+\NormalTok{        chromeText}\OperatorTok{(}\StringTok{"Device:"}\OperatorTok{,}\NormalTok{ c}\OperatorTok{.}\NormalTok{x }\OperatorTok{+}\NormalTok{ pad}\OperatorTok{,}\NormalTok{ y}\OperatorTok{,} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{text}\OperatorTok{.}\NormalTok{body}\OperatorTok{,}\NormalTok{ CLR\_TEXT\_DIM}\OperatorTok{,}\NormalTok{ FontStyle}\OperatorTok{::}\NormalTok{Roman}\OperatorTok{);}
+\NormalTok{        y }\OperatorTok{+=} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{text}\OperatorTok{.}\NormalTok{body }\OperatorTok{*} \FloatTok{1.6}\BuiltInTok{f}\OperatorTok{;}
+        \BuiltInTok{std::}\NormalTok{vector}\OperatorTok{\textless{}}\BuiltInTok{std::}\NormalTok{string}\OperatorTok{\textgreater{}}\NormalTok{ labels}\OperatorTok{;}
+\NormalTok{        labels}\OperatorTok{.}\NormalTok{push\_back}\OperatorTok{(}\StringTok{"(Default device)"}\OperatorTok{);}
+        \ControlFlowTok{for} \OperatorTok{(}\KeywordTok{auto}\OperatorTok{\&}\NormalTok{ d }\OperatorTok{:} \VariableTok{asWasapiDevices\_}\OperatorTok{)}\NormalTok{ labels}\OperatorTok{.}\NormalTok{push\_back}\OperatorTok{(}\NormalTok{wideToUtf8}\OperatorTok{(}\NormalTok{d}\OperatorTok{.}\NormalTok{name}\OperatorTok{));}
+        \DataTypeTok{float}\NormalTok{ listH }\OperatorTok{=}\NormalTok{ listHeightFor}\OperatorTok{((}\DataTypeTok{int}\OperatorTok{)}\NormalTok{labels}\OperatorTok{.}\NormalTok{size}\OperatorTok{());}
+        \VariableTok{asDeviceListArea\_} \OperatorTok{=} \OperatorTok{\{} \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)(}\NormalTok{c}\OperatorTok{.}\NormalTok{x }\OperatorTok{+}\NormalTok{ pad}\OperatorTok{),} \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)}\NormalTok{y}\OperatorTok{,} \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)(}\NormalTok{c}\OperatorTok{.}\NormalTok{x }\OperatorTok{+}\NormalTok{ c}\OperatorTok{.}\NormalTok{w }\OperatorTok{{-}}\NormalTok{ pad}\OperatorTok{),} \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)(}\NormalTok{y }\OperatorTok{+}\NormalTok{ listH}\OperatorTok{)} \OperatorTok{\};}
+        \VariableTok{asDeviceListRows\_} \OperatorTok{=}\NormalTok{ widgets}\OperatorTok{::}\NormalTok{drawScrollList}\OperatorTok{(}\NormalTok{canvas}\OperatorTok{,}\NormalTok{ toRect}\OperatorTok{(}\VariableTok{asDeviceListArea\_}\OperatorTok{),}\NormalTok{ labels}\OperatorTok{,}
+                                                    \VariableTok{asWasapiSel\_}\OperatorTok{,} \OperatorTok{(}\DataTypeTok{float}\OperatorTok{)}\VariableTok{asDeviceScrollY\_}\OperatorTok{,}\NormalTok{ listRowH}\OperatorTok{,}
+                                                    \VariableTok{asHoverDeviceRow\_}\OperatorTok{,}\NormalTok{ widgets}\OperatorTok{::}\NormalTok{kTextFree}\OperatorTok{,}\NormalTok{ matrixListStyle}\OperatorTok{());}
+\NormalTok{        panels}\OperatorTok{::}\NormalTok{drawScrollbar}\OperatorTok{(}\NormalTok{canvas}\OperatorTok{,} \VariableTok{asDeviceListArea\_}\OperatorTok{,} \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)((}\DataTypeTok{float}\OperatorTok{)}\NormalTok{labels}\OperatorTok{.}\NormalTok{size}\OperatorTok{()} \OperatorTok{*}\NormalTok{ listRowH}\OperatorTok{),}
+                              \VariableTok{asDeviceScrollY\_}\OperatorTok{,} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{scale}\OperatorTok{);}
+\NormalTok{        y }\OperatorTok{+=}\NormalTok{ listH }\OperatorTok{+} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{space}\OperatorTok{(}\NormalTok{SP\_MD}\OperatorTok{);}
+
+\NormalTok{        chromeText}\OperatorTok{(}\StringTok{"Mode:"}\OperatorTok{,}\NormalTok{ c}\OperatorTok{.}\NormalTok{x }\OperatorTok{+}\NormalTok{ pad}\OperatorTok{,}\NormalTok{ y}\OperatorTok{,} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{text}\OperatorTok{.}\NormalTok{body}\OperatorTok{,}\NormalTok{ CLR\_TEXT\_DIM}\OperatorTok{,}\NormalTok{ FontStyle}\OperatorTok{::}\NormalTok{Roman}\OperatorTok{);}
+\NormalTok{        y }\OperatorTok{+=} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{text}\OperatorTok{.}\NormalTok{body }\OperatorTok{*} \FloatTok{1.6}\BuiltInTok{f}\OperatorTok{;}
+        \AttributeTok{static} \AttributeTok{const} \DataTypeTok{char}\OperatorTok{*}\NormalTok{ kModeLabels}\OperatorTok{[}\DecValTok{2}\OperatorTok{]} \OperatorTok{=} \OperatorTok{\{}
+            \StringTok{"Shared }\SpecialCharTok{\textbackslash{}xE2\textbackslash{}x80\textbackslash{}x94}\StringTok{ other apps can play simultaneously"}\OperatorTok{,}
+            \StringTok{"Exclusive }\SpecialCharTok{\textbackslash{}xE2\textbackslash{}x80\textbackslash{}x94}\StringTok{ lower latency, blocks other apps"} \OperatorTok{\};}
+        \ControlFlowTok{for} \OperatorTok{(}\DataTypeTok{int}\NormalTok{ i }\OperatorTok{=} \DecValTok{0}\OperatorTok{;}\NormalTok{ i }\OperatorTok{\textless{}} \DecValTok{2}\OperatorTok{;}\NormalTok{ i}\OperatorTok{++)} \OperatorTok{\{}
+\NormalTok{            LayoutRect rc }\OperatorTok{=} \OperatorTok{\{} \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)(}\NormalTok{c}\OperatorTok{.}\NormalTok{x }\OperatorTok{+}\NormalTok{ pad}\OperatorTok{),} \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)}\NormalTok{y}\OperatorTok{,} \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)(}\NormalTok{c}\OperatorTok{.}\NormalTok{x }\OperatorTok{+}\NormalTok{ c}\OperatorTok{.}\NormalTok{w }\OperatorTok{{-}}\NormalTok{ pad}\OperatorTok{),} \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)(}\NormalTok{y }\OperatorTok{+}\NormalTok{ rowH}\OperatorTok{)} \OperatorTok{\};}
+            \DataTypeTok{bool}\NormalTok{ s2 }\OperatorTok{=} \OperatorTok{(}\VariableTok{asExclusive\_} \OperatorTok{==} \OperatorTok{(}\NormalTok{i }\OperatorTok{==} \DecValTok{1}\OperatorTok{));}
+\NormalTok{            Rect hit }\OperatorTok{=}\NormalTok{ widgets}\OperatorTok{::}\NormalTok{drawRadioRow}\OperatorTok{(}\NormalTok{canvas}\OperatorTok{,}\NormalTok{ toRect}\OperatorTok{(}\NormalTok{rc}\OperatorTok{),}\NormalTok{ s2}\OperatorTok{,} \OperatorTok{(}\NormalTok{i }\OperatorTok{==} \VariableTok{asHoverModeRow\_}\OperatorTok{),}
+\NormalTok{                                             kModeLabels}\OperatorTok{[}\NormalTok{i}\OperatorTok{],}\NormalTok{ widgets}\OperatorTok{::}\NormalTok{kTextFree}\OperatorTok{,}\NormalTok{ matrixRadioStyle}\OperatorTok{());}
+            \VariableTok{asModeRows\_}\OperatorTok{[}\NormalTok{i}\OperatorTok{]} \OperatorTok{=}\NormalTok{ toLayoutRect}\OperatorTok{(}\NormalTok{hit}\OperatorTok{);}
+\NormalTok{            y }\OperatorTok{+=}\NormalTok{ rowH}\OperatorTok{;}
+        \OperatorTok{\}}
+\NormalTok{        y }\OperatorTok{+=} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{space}\OperatorTok{(}\NormalTok{SP\_MD}\OperatorTok{);}
+    \OperatorTok{\}}
+\PreprocessorTok{\#else}
+\PreprocessorTok{\#ifdef MATRIX\_HAVE\_ALSA}
+    \ControlFlowTok{else} \ControlFlowTok{if} \OperatorTok{(}\NormalTok{sel }\OperatorTok{==}\NormalTok{ AudioBackend}\OperatorTok{::}\NormalTok{Alsa}\OperatorTok{)} \OperatorTok{\{}
+\NormalTok{        chromeText}\OperatorTok{(}\StringTok{"Device:"}\OperatorTok{,}\NormalTok{ c}\OperatorTok{.}\NormalTok{x }\OperatorTok{+}\NormalTok{ pad}\OperatorTok{,}\NormalTok{ y}\OperatorTok{,} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{text}\OperatorTok{.}\NormalTok{body}\OperatorTok{,}\NormalTok{ CLR\_TEXT\_DIM}\OperatorTok{,}\NormalTok{ FontStyle}\OperatorTok{::}\NormalTok{Roman}\OperatorTok{);}
+\NormalTok{        y }\OperatorTok{+=} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{text}\OperatorTok{.}\NormalTok{body }\OperatorTok{*} \FloatTok{1.6}\BuiltInTok{f}\OperatorTok{;}
+        \BuiltInTok{std::}\NormalTok{vector}\OperatorTok{\textless{}}\BuiltInTok{std::}\NormalTok{string}\OperatorTok{\textgreater{}}\NormalTok{ labels}\OperatorTok{;}
+\NormalTok{        labels}\OperatorTok{.}\NormalTok{push\_back}\OperatorTok{(}\StringTok{"(System default)"}\OperatorTok{);}
+        \ControlFlowTok{for} \OperatorTok{(}\KeywordTok{auto}\OperatorTok{\&}\NormalTok{ d }\OperatorTok{:} \VariableTok{asAlsaDevices\_}\OperatorTok{)}\NormalTok{ labels}\OperatorTok{.}\NormalTok{push\_back}\OperatorTok{(}\NormalTok{d}\OperatorTok{.}\NormalTok{name}\OperatorTok{);}
+        \DataTypeTok{float}\NormalTok{ listH }\OperatorTok{=}\NormalTok{ listHeightFor}\OperatorTok{((}\DataTypeTok{int}\OperatorTok{)}\NormalTok{labels}\OperatorTok{.}\NormalTok{size}\OperatorTok{());}
+        \VariableTok{asDeviceListArea\_} \OperatorTok{=} \OperatorTok{\{} \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)(}\NormalTok{c}\OperatorTok{.}\NormalTok{x }\OperatorTok{+}\NormalTok{ pad}\OperatorTok{),} \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)}\NormalTok{y}\OperatorTok{,} \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)(}\NormalTok{c}\OperatorTok{.}\NormalTok{x }\OperatorTok{+}\NormalTok{ c}\OperatorTok{.}\NormalTok{w }\OperatorTok{{-}}\NormalTok{ pad}\OperatorTok{),} \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)(}\NormalTok{y }\OperatorTok{+}\NormalTok{ listH}\OperatorTok{)} \OperatorTok{\};}
+        \VariableTok{asDeviceListRows\_} \OperatorTok{=}\NormalTok{ widgets}\OperatorTok{::}\NormalTok{drawScrollList}\OperatorTok{(}\NormalTok{canvas}\OperatorTok{,}\NormalTok{ toRect}\OperatorTok{(}\VariableTok{asDeviceListArea\_}\OperatorTok{),}\NormalTok{ labels}\OperatorTok{,}
+                                                    \VariableTok{asAlsaSel\_}\OperatorTok{,} \OperatorTok{(}\DataTypeTok{float}\OperatorTok{)}\VariableTok{asDeviceScrollY\_}\OperatorTok{,}\NormalTok{ listRowH}\OperatorTok{,}
+                                                    \VariableTok{asHoverDeviceRow\_}\OperatorTok{,}\NormalTok{ widgets}\OperatorTok{::}\NormalTok{kTextFree}\OperatorTok{,}\NormalTok{ matrixListStyle}\OperatorTok{());}
+\NormalTok{        panels}\OperatorTok{::}\NormalTok{drawScrollbar}\OperatorTok{(}\NormalTok{canvas}\OperatorTok{,} \VariableTok{asDeviceListArea\_}\OperatorTok{,} \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)((}\DataTypeTok{float}\OperatorTok{)}\NormalTok{labels}\OperatorTok{.}\NormalTok{size}\OperatorTok{()} \OperatorTok{*}\NormalTok{ listRowH}\OperatorTok{),}
+                              \VariableTok{asDeviceScrollY\_}\OperatorTok{,} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{scale}\OperatorTok{);}
+\NormalTok{        y }\OperatorTok{+=}\NormalTok{ listH }\OperatorTok{+} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{space}\OperatorTok{(}\NormalTok{SP\_MD}\OperatorTok{);}
+    \OperatorTok{\}}
+\PreprocessorTok{\#endif}
+\PreprocessorTok{\#ifdef MATRIX\_HAVE\_JACK}
+    \ControlFlowTok{else} \ControlFlowTok{if} \OperatorTok{(}\NormalTok{sel }\OperatorTok{==}\NormalTok{ AudioBackend}\OperatorTok{::}\NormalTok{Jack}\OperatorTok{)} \OperatorTok{\{}
+\NormalTok{        chromeText}\OperatorTok{(}\StringTok{"Starting port:"}\OperatorTok{,}\NormalTok{ c}\OperatorTok{.}\NormalTok{x }\OperatorTok{+}\NormalTok{ pad}\OperatorTok{,}\NormalTok{ y}\OperatorTok{,} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{text}\OperatorTok{.}\NormalTok{body}\OperatorTok{,}\NormalTok{ CLR\_TEXT\_DIM}\OperatorTok{,}\NormalTok{ FontStyle}\OperatorTok{::}\NormalTok{Roman}\OperatorTok{);}
+\NormalTok{        y }\OperatorTok{+=} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{text}\OperatorTok{.}\NormalTok{body }\OperatorTok{*} \FloatTok{1.6}\BuiltInTok{f}\OperatorTok{;}
+        \BuiltInTok{std::}\NormalTok{vector}\OperatorTok{\textless{}}\BuiltInTok{std::}\NormalTok{string}\OperatorTok{\textgreater{}}\NormalTok{ labels}\OperatorTok{;}
+\NormalTok{        labels}\OperatorTok{.}\NormalTok{push\_back}\OperatorTok{(}\StringTok{"(Auto{-}connect to first available ports)"}\OperatorTok{);}
+        \ControlFlowTok{for} \OperatorTok{(}\KeywordTok{auto}\OperatorTok{\&}\NormalTok{ p }\OperatorTok{:} \VariableTok{asJackPorts\_}\OperatorTok{)}\NormalTok{ labels}\OperatorTok{.}\NormalTok{push\_back}\OperatorTok{(}\NormalTok{p}\OperatorTok{.}\NormalTok{portName}\OperatorTok{);}
+        \DataTypeTok{float}\NormalTok{ listH }\OperatorTok{=}\NormalTok{ listHeightFor}\OperatorTok{((}\DataTypeTok{int}\OperatorTok{)}\NormalTok{labels}\OperatorTok{.}\NormalTok{size}\OperatorTok{());}
+        \VariableTok{asDeviceListArea\_} \OperatorTok{=} \OperatorTok{\{} \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)(}\NormalTok{c}\OperatorTok{.}\NormalTok{x }\OperatorTok{+}\NormalTok{ pad}\OperatorTok{),} \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)}\NormalTok{y}\OperatorTok{,} \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)(}\NormalTok{c}\OperatorTok{.}\NormalTok{x }\OperatorTok{+}\NormalTok{ c}\OperatorTok{.}\NormalTok{w }\OperatorTok{{-}}\NormalTok{ pad}\OperatorTok{),} \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)(}\NormalTok{y }\OperatorTok{+}\NormalTok{ listH}\OperatorTok{)} \OperatorTok{\};}
+        \VariableTok{asDeviceListRows\_} \OperatorTok{=}\NormalTok{ widgets}\OperatorTok{::}\NormalTok{drawScrollList}\OperatorTok{(}\NormalTok{canvas}\OperatorTok{,}\NormalTok{ toRect}\OperatorTok{(}\VariableTok{asDeviceListArea\_}\OperatorTok{),}\NormalTok{ labels}\OperatorTok{,}
+                                                    \VariableTok{asJackSel\_}\OperatorTok{,} \OperatorTok{(}\DataTypeTok{float}\OperatorTok{)}\VariableTok{asDeviceScrollY\_}\OperatorTok{,}\NormalTok{ listRowH}\OperatorTok{,}
+                                                    \VariableTok{asHoverDeviceRow\_}\OperatorTok{,}\NormalTok{ widgets}\OperatorTok{::}\NormalTok{kTextFree}\OperatorTok{,}\NormalTok{ matrixListStyle}\OperatorTok{());}
+\NormalTok{        panels}\OperatorTok{::}\NormalTok{drawScrollbar}\OperatorTok{(}\NormalTok{canvas}\OperatorTok{,} \VariableTok{asDeviceListArea\_}\OperatorTok{,} \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)((}\DataTypeTok{float}\OperatorTok{)}\NormalTok{labels}\OperatorTok{.}\NormalTok{size}\OperatorTok{()} \OperatorTok{*}\NormalTok{ listRowH}\OperatorTok{),}
+                              \VariableTok{asDeviceScrollY\_}\OperatorTok{,} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{scale}\OperatorTok{);}
+        \ControlFlowTok{if} \OperatorTok{(}\VariableTok{asJackPorts\_}\OperatorTok{.}\NormalTok{empty}\OperatorTok{())} \OperatorTok{\{}
+\NormalTok{            Rect a }\OperatorTok{=}\NormalTok{ toRect}\OperatorTok{(}\VariableTok{asDeviceListArea\_}\OperatorTok{);}
+\NormalTok{            chromeText}\OperatorTok{(}\StringTok{"No running JACK server found (or no physical playback ports)."}\OperatorTok{,}
+\NormalTok{                      a}\OperatorTok{.}\NormalTok{x }\OperatorTok{+} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{space}\OperatorTok{(}\FloatTok{22.0}\BuiltInTok{f}\OperatorTok{),}\NormalTok{ a}\OperatorTok{.}\NormalTok{y }\OperatorTok{+} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{space}\OperatorTok{(}\FloatTok{98.0}\BuiltInTok{f}\OperatorTok{),}
+                      \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{text}\OperatorTok{.}\NormalTok{body}\OperatorTok{,}\NormalTok{ CLR\_TEXT\_DIM}\OperatorTok{,}\NormalTok{ FontStyle}\OperatorTok{::}\NormalTok{Italic}\OperatorTok{);}
+        \OperatorTok{\}}
+\NormalTok{        y }\OperatorTok{+=}\NormalTok{ listH }\OperatorTok{+} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{space}\OperatorTok{(}\NormalTok{SP\_MD}\OperatorTok{);}
+    \OperatorTok{\}}
+\PreprocessorTok{\#endif}
+\PreprocessorTok{\#ifdef MATRIX\_HAVE\_BLUETOOTH}
+    \ControlFlowTok{else} \ControlFlowTok{if} \OperatorTok{(}\NormalTok{sel }\OperatorTok{==}\NormalTok{ AudioBackend}\OperatorTok{::}\NormalTok{Bluetooth}\OperatorTok{)} \OperatorTok{\{}
+\NormalTok{        chromeText}\OperatorTok{(}\StringTok{"Headphones:"}\OperatorTok{,}\NormalTok{ c}\OperatorTok{.}\NormalTok{x }\OperatorTok{+}\NormalTok{ pad}\OperatorTok{,}\NormalTok{ y}\OperatorTok{,} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{text}\OperatorTok{.}\NormalTok{body}\OperatorTok{,}\NormalTok{ CLR\_TEXT\_DIM}\OperatorTok{,}\NormalTok{ FontStyle}\OperatorTok{::}\NormalTok{Roman}\OperatorTok{);}
+\NormalTok{        y }\OperatorTok{+=} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{text}\OperatorTok{.}\NormalTok{body }\OperatorTok{*} \FloatTok{1.6}\BuiltInTok{f}\OperatorTok{;}
+        \BuiltInTok{std::}\NormalTok{vector}\OperatorTok{\textless{}}\BuiltInTok{std::}\NormalTok{string}\OperatorTok{\textgreater{}}\NormalTok{ labels}\OperatorTok{;}
+        \ControlFlowTok{for} \OperatorTok{(}\KeywordTok{auto}\OperatorTok{\&}\NormalTok{ d }\OperatorTok{:} \VariableTok{asBtDevices\_}\OperatorTok{)} \OperatorTok{\{}
+            \BuiltInTok{std::}\NormalTok{string label }\OperatorTok{=}\NormalTok{ d}\OperatorTok{.}\NormalTok{name}\OperatorTok{;}
+            \ControlFlowTok{if} \OperatorTok{(!}\NormalTok{d}\OperatorTok{.}\NormalTok{connected}\OperatorTok{)}\NormalTok{  label }\OperatorTok{+=} \StringTok{"  — not connected"}\OperatorTok{;}
+            \ControlFlowTok{else} \ControlFlowTok{if} \OperatorTok{(}\NormalTok{d}\OperatorTok{.}\NormalTok{busy}\OperatorTok{)}\NormalTok{   label }\OperatorTok{+=} \StringTok{"  — in use by another app"}\OperatorTok{;}
+\NormalTok{            labels}\OperatorTok{.}\NormalTok{push\_back}\OperatorTok{(}\BuiltInTok{std::}\NormalTok{move}\OperatorTok{(}\NormalTok{label}\OperatorTok{));}
+        \OperatorTok{\}}
+        \DataTypeTok{float}\NormalTok{ listH }\OperatorTok{=}\NormalTok{ listHeightFor}\OperatorTok{(}\BuiltInTok{std::}\NormalTok{max}\OperatorTok{(}\DecValTok{1}\OperatorTok{,} \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)}\NormalTok{labels}\OperatorTok{.}\NormalTok{size}\OperatorTok{()));}
+        \VariableTok{asDeviceListArea\_} \OperatorTok{=} \OperatorTok{\{} \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)(}\NormalTok{c}\OperatorTok{.}\NormalTok{x }\OperatorTok{+}\NormalTok{ pad}\OperatorTok{),} \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)}\NormalTok{y}\OperatorTok{,} \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)(}\NormalTok{c}\OperatorTok{.}\NormalTok{x }\OperatorTok{+}\NormalTok{ c}\OperatorTok{.}\NormalTok{w }\OperatorTok{{-}}\NormalTok{ pad}\OperatorTok{),} \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)(}\NormalTok{y }\OperatorTok{+}\NormalTok{ listH}\OperatorTok{)} \OperatorTok{\};}
+        \VariableTok{asDeviceListRows\_} \OperatorTok{=}\NormalTok{ widgets}\OperatorTok{::}\NormalTok{drawScrollList}\OperatorTok{(}\NormalTok{canvas}\OperatorTok{,}\NormalTok{ toRect}\OperatorTok{(}\VariableTok{asDeviceListArea\_}\OperatorTok{),}\NormalTok{ labels}\OperatorTok{,}
+                                                    \VariableTok{asBtSel\_}\OperatorTok{,} \OperatorTok{(}\DataTypeTok{float}\OperatorTok{)}\VariableTok{asDeviceScrollY\_}\OperatorTok{,}\NormalTok{ listRowH}\OperatorTok{,}
+                                                    \VariableTok{asHoverDeviceRow\_}\OperatorTok{,}\NormalTok{ widgets}\OperatorTok{::}\NormalTok{kTextFree}\OperatorTok{,}\NormalTok{ matrixListStyle}\OperatorTok{());}
+\NormalTok{        panels}\OperatorTok{::}\NormalTok{drawScrollbar}\OperatorTok{(}\NormalTok{canvas}\OperatorTok{,} \VariableTok{asDeviceListArea\_}\OperatorTok{,} \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)((}\DataTypeTok{float}\OperatorTok{)}\NormalTok{labels}\OperatorTok{.}\NormalTok{size}\OperatorTok{()} \OperatorTok{*}\NormalTok{ listRowH}\OperatorTok{),}
+                              \VariableTok{asDeviceScrollY\_}\OperatorTok{,} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{scale}\OperatorTok{);}
+        \ControlFlowTok{if} \OperatorTok{(}\VariableTok{asBtDevices\_}\OperatorTok{.}\NormalTok{empty}\OperatorTok{())} \OperatorTok{\{}
+\NormalTok{            Rect a }\OperatorTok{=}\NormalTok{ toRect}\OperatorTok{(}\VariableTok{asDeviceListArea\_}\OperatorTok{);}
+\NormalTok{            chromeText}\OperatorTok{(}\StringTok{"No paired A2DP device. Pair and connect a pair of headphones first."}\OperatorTok{,}
+\NormalTok{                      a}\OperatorTok{.}\NormalTok{x }\OperatorTok{+} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{space}\OperatorTok{(}\FloatTok{22.0}\BuiltInTok{f}\OperatorTok{),}\NormalTok{ a}\OperatorTok{.}\NormalTok{y }\OperatorTok{+} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{space}\OperatorTok{(}\FloatTok{98.0}\BuiltInTok{f}\OperatorTok{),}
+                      \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{text}\OperatorTok{.}\NormalTok{body}\OperatorTok{,}\NormalTok{ CLR\_TEXT\_DIM}\OperatorTok{,}\NormalTok{ FontStyle}\OperatorTok{::}\NormalTok{Italic}\OperatorTok{);}
+        \OperatorTok{\}}
+\NormalTok{        y }\OperatorTok{+=}\NormalTok{ listH }\OperatorTok{+} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{space}\OperatorTok{(}\NormalTok{SP\_MD}\OperatorTok{);}
+
+\NormalTok{        chromeText}\OperatorTok{(}\StringTok{"SBC is a lossy encode — this route can never be bit{-}perfect."}\OperatorTok{,}
+\NormalTok{                  c}\OperatorTok{.}\NormalTok{x }\OperatorTok{+}\NormalTok{ pad}\OperatorTok{,}\NormalTok{ y}\OperatorTok{,} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{text}\OperatorTok{.}\NormalTok{body}\OperatorTok{,}\NormalTok{ CLR\_WARNING}\OperatorTok{,}\NormalTok{ FontStyle}\OperatorTok{::}\NormalTok{Italic}\OperatorTok{);}
+\NormalTok{        y }\OperatorTok{+=} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{text}\OperatorTok{.}\NormalTok{body }\OperatorTok{*} \FloatTok{1.8}\BuiltInTok{f}\OperatorTok{;}
+\NormalTok{        chromeText}\OperatorTok{(}\StringTok{"Release the device in your sound server first; only one app can stream to it."}\OperatorTok{,}
+\NormalTok{                  c}\OperatorTok{.}\NormalTok{x }\OperatorTok{+}\NormalTok{ pad}\OperatorTok{,}\NormalTok{ y}\OperatorTok{,} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{text}\OperatorTok{.}\NormalTok{body}\OperatorTok{,}\NormalTok{ CLR\_TEXT\_DIM}\OperatorTok{,}\NormalTok{ FontStyle}\OperatorTok{::}\NormalTok{Italic}\OperatorTok{);}
+\NormalTok{        y }\OperatorTok{+=} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{text}\OperatorTok{.}\NormalTok{body }\OperatorTok{*} \FloatTok{1.6}\BuiltInTok{f} \OperatorTok{+} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{space}\OperatorTok{(}\NormalTok{SP\_MD}\OperatorTok{);}
+    \OperatorTok{\}}
+\PreprocessorTok{\#endif}
+\PreprocessorTok{\#ifdef MATRIX\_HAVE\_AAUDIO}
+    \ControlFlowTok{else} \ControlFlowTok{if} \OperatorTok{(}\NormalTok{sel }\OperatorTok{==}\NormalTok{ AudioBackend}\OperatorTok{::}\NormalTok{AAudio}\OperatorTok{)} \OperatorTok{\{}
+        \VariableTok{asDeviceListArea\_} \OperatorTok{=} \OperatorTok{\{\};}
+        \VariableTok{asDeviceListRows\_}\OperatorTok{.}\NormalTok{clear}\OperatorTok{();}
+\NormalTok{        chromeText}\OperatorTok{(}\StringTok{"Android chooses the output route itself, and follows it when you"}\OperatorTok{,}
+\NormalTok{                  c}\OperatorTok{.}\NormalTok{x }\OperatorTok{+}\NormalTok{ pad}\OperatorTok{,}\NormalTok{ y}\OperatorTok{,} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{text}\OperatorTok{.}\NormalTok{body}\OperatorTok{,}\NormalTok{ CLR\_TEXT\_DIM}\OperatorTok{,}\NormalTok{ FontStyle}\OperatorTok{::}\NormalTok{Italic}\OperatorTok{);}
+\NormalTok{        y }\OperatorTok{+=} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{text}\OperatorTok{.}\NormalTok{body }\OperatorTok{*} \FloatTok{1.4}\BuiltInTok{f}\OperatorTok{;}
+\NormalTok{        chromeText}\OperatorTok{(}\StringTok{"plug in headphones — there is no device to pick here."}\OperatorTok{,}
+\NormalTok{                  c}\OperatorTok{.}\NormalTok{x }\OperatorTok{+}\NormalTok{ pad}\OperatorTok{,}\NormalTok{ y}\OperatorTok{,} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{text}\OperatorTok{.}\NormalTok{body}\OperatorTok{,}\NormalTok{ CLR\_TEXT\_DIM}\OperatorTok{,}\NormalTok{ FontStyle}\OperatorTok{::}\NormalTok{Italic}\OperatorTok{);}
+\NormalTok{        y }\OperatorTok{+=} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{text}\OperatorTok{.}\NormalTok{body }\OperatorTok{*} \FloatTok{1.9}\BuiltInTok{f}\OperatorTok{;}
+\NormalTok{        chromeText}\OperatorTok{(}\StringTok{"16{-}bit output. Not a bit{-}perfect path for deeper sources."}\OperatorTok{,}
+\NormalTok{                  c}\OperatorTok{.}\NormalTok{x }\OperatorTok{+}\NormalTok{ pad}\OperatorTok{,}\NormalTok{ y}\OperatorTok{,} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{text}\OperatorTok{.}\NormalTok{body}\OperatorTok{,}\NormalTok{ CLR\_TEXT\_DIM}\OperatorTok{,}\NormalTok{ FontStyle}\OperatorTok{::}\NormalTok{Italic}\OperatorTok{);}
+\NormalTok{        y }\OperatorTok{+=} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{space}\OperatorTok{(}\NormalTok{SP\_MD}\OperatorTok{)} \OperatorTok{+} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{text}\OperatorTok{.}\NormalTok{body}\OperatorTok{;}
+
+\NormalTok{        drawBluetoothCodecSection}\OperatorTok{(}\NormalTok{canvas}\OperatorTok{,}\NormalTok{ c}\OperatorTok{,}\NormalTok{ y}\OperatorTok{,}\NormalTok{ pad}\OperatorTok{);}
+    \OperatorTok{\}}
+\PreprocessorTok{\#endif}
+\PreprocessorTok{\#ifdef MATRIX\_HAVE\_AOAS}
+    \ControlFlowTok{else} \ControlFlowTok{if} \OperatorTok{(}\NormalTok{sel }\OperatorTok{==}\NormalTok{ AudioBackend}\OperatorTok{::}\NormalTok{Aoas}\OperatorTok{)} \OperatorTok{\{}
+        \VariableTok{asDeviceListArea\_} \OperatorTok{=} \OperatorTok{\{\};}
+        \VariableTok{asDeviceListRows\_}\OperatorTok{.}\NormalTok{clear}\OperatorTok{();}
+\NormalTok{        chromeText}\OperatorTok{(}\StringTok{"Playback goes through the AOAS service, which owns the USB"}\OperatorTok{,}
+\NormalTok{                  c}\OperatorTok{.}\NormalTok{x }\OperatorTok{+}\NormalTok{ pad}\OperatorTok{,}\NormalTok{ y}\OperatorTok{,} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{text}\OperatorTok{.}\NormalTok{body}\OperatorTok{,}\NormalTok{ CLR\_TEXT\_DIM}\OperatorTok{,}\NormalTok{ FontStyle}\OperatorTok{::}\NormalTok{Italic}\OperatorTok{);}
+\NormalTok{        y }\OperatorTok{+=} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{text}\OperatorTok{.}\NormalTok{body }\OperatorTok{*} \FloatTok{1.4}\BuiltInTok{f}\OperatorTok{;}
+\NormalTok{        chromeText}\OperatorTok{(}\StringTok{"permission and the DAC\textquotesingle{}s isochronous stream — bit{-}exact,"}\OperatorTok{,}
+\NormalTok{                  c}\OperatorTok{.}\NormalTok{x }\OperatorTok{+}\NormalTok{ pad}\OperatorTok{,}\NormalTok{ y}\OperatorTok{,} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{text}\OperatorTok{.}\NormalTok{body}\OperatorTok{,}\NormalTok{ CLR\_TEXT\_DIM}\OperatorTok{,}\NormalTok{ FontStyle}\OperatorTok{::}\NormalTok{Italic}\OperatorTok{);}
+\NormalTok{        y }\OperatorTok{+=} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{text}\OperatorTok{.}\NormalTok{body }\OperatorTok{*} \FloatTok{1.4}\BuiltInTok{f}\OperatorTok{;}
+\NormalTok{        chromeText}\OperatorTok{(}\StringTok{"and silent across app switches. AOAS must be installed and"}\OperatorTok{,}
+\NormalTok{                  c}\OperatorTok{.}\NormalTok{x }\OperatorTok{+}\NormalTok{ pad}\OperatorTok{,}\NormalTok{ y}\OperatorTok{,} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{text}\OperatorTok{.}\NormalTok{body}\OperatorTok{,}\NormalTok{ CLR\_TEXT\_DIM}\OperatorTok{,}\NormalTok{ FontStyle}\OperatorTok{::}\NormalTok{Italic}\OperatorTok{);}
+\NormalTok{        y }\OperatorTok{+=} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{text}\OperatorTok{.}\NormalTok{body }\OperatorTok{*} \FloatTok{1.4}\BuiltInTok{f}\OperatorTok{;}
+\NormalTok{        chromeText}\OperatorTok{(}\StringTok{"signed with the same key as this app. There is no device to pick here."}\OperatorTok{,}
+\NormalTok{                  c}\OperatorTok{.}\NormalTok{x }\OperatorTok{+}\NormalTok{ pad}\OperatorTok{,}\NormalTok{ y}\OperatorTok{,} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{text}\OperatorTok{.}\NormalTok{body}\OperatorTok{,}\NormalTok{ CLR\_TEXT\_DIM}\OperatorTok{,}\NormalTok{ FontStyle}\OperatorTok{::}\NormalTok{Italic}\OperatorTok{);}
+\NormalTok{        y }\OperatorTok{+=} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{space}\OperatorTok{(}\NormalTok{SP\_MD}\OperatorTok{)} \OperatorTok{+} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{text}\OperatorTok{.}\NormalTok{body}\OperatorTok{;}
+    \OperatorTok{\}}
+\PreprocessorTok{\#endif}
+\PreprocessorTok{\#endif}
+
+    \DataTypeTok{int}\NormalTok{ by }\OperatorTok{=} \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)(}\NormalTok{content}\OperatorTok{.}\NormalTok{bottom }\OperatorTok{{-}} \OperatorTok{(}\NormalTok{btnH }\OperatorTok{+}\NormalTok{ pad}\OperatorTok{));}
+    \KeywordTok{auto}\NormalTok{ asRects }\OperatorTok{=}\NormalTok{ panels}\OperatorTok{::}\NormalTok{layoutButtonRow}\OperatorTok{(}\NormalTok{content}\OperatorTok{,}\NormalTok{ pad}\OperatorTok{,} \DecValTok{1}\OperatorTok{,} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{space}\OperatorTok{(}\FloatTok{196.0}\BuiltInTok{f}\OperatorTok{),} \FloatTok{0.0}\BuiltInTok{f}\OperatorTok{,}
+                                           \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{space}\OperatorTok{(}\NormalTok{panels}\OperatorTok{::}\NormalTok{kMinActionBtnW}\OperatorTok{),}\NormalTok{ by}\OperatorTok{,} \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)}\NormalTok{btnH}\OperatorTok{);}
+    \VariableTok{asBtnApply\_} \OperatorTok{=}\NormalTok{ asRects}\OperatorTok{[}\DecValTok{0}\OperatorTok{];}
+\NormalTok{    panels}\OperatorTok{::}\NormalTok{drawButton}\OperatorTok{(}\NormalTok{canvas}\OperatorTok{,} \VariableTok{asBtnApply\_}\OperatorTok{,} \StringTok{"Apply"}\OperatorTok{,} \VariableTok{asHoverApply\_}\OperatorTok{,} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{text}\OperatorTok{.}\NormalTok{body}\OperatorTok{,} \KeywordTok{true}\OperatorTok{,} \KeywordTok{true}\OperatorTok{);}
+\OperatorTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+(\texttt{kModeLabels} keeps its \texttt{\textbackslash{}xE2\textbackslash{}x80\textbackslash{}x94} escapes exactly as they already are in the file --- this step is a pure \texttt{chromeText}-wrapping pass, not a rewrite of existing bytes. Do not retype these two lines from a Python string.)
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 2: Replace \texttt{drawBluetoothCodecSection}\textquotesingle s whole body} (line 5604):
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\DataTypeTok{void}\NormalTok{ PlayerWindow}\OperatorTok{::}\NormalTok{drawBluetoothCodecSection}\OperatorTok{(}\NormalTok{Canvas}\OperatorTok{\&}\NormalTok{ canvas}\OperatorTok{,} \AttributeTok{const}\NormalTok{ Rect}\OperatorTok{\&}\NormalTok{ c}\OperatorTok{,} \DataTypeTok{float}\OperatorTok{\&}\NormalTok{ y}\OperatorTok{,} \DataTypeTok{float}\NormalTok{ pad}\OperatorTok{)} \OperatorTok{\{}
+    \VariableTok{asBtCodecRows\_}\OperatorTok{.}\NormalTok{clear}\OperatorTok{();}
+    \VariableTok{asBtRateRc\_} \OperatorTok{=} \VariableTok{asBtBitsRc\_} \OperatorTok{=} \VariableTok{asBtQualityRc\_} \OperatorTok{=} \VariableTok{asBtEnableRc\_} \OperatorTok{=} \VariableTok{asBtForgetRc\_} \OperatorTok{=}\NormalTok{ LayoutRect}\OperatorTok{\{\};}
+
+    \AttributeTok{const}\NormalTok{ bt\_codec}\OperatorTok{::}\NormalTok{Capability cap }\OperatorTok{=} \VariableTok{asBtCap\_}\OperatorTok{;}
+    \ControlFlowTok{if} \OperatorTok{(}\NormalTok{cap }\OperatorTok{==}\NormalTok{ bt\_codec}\OperatorTok{::}\NormalTok{Capability}\OperatorTok{::}\NormalTok{Unavailable }\OperatorTok{\&\&} \VariableTok{btDevice\_}\OperatorTok{.}\NormalTok{empty}\OperatorTok{())} \ControlFlowTok{return}\OperatorTok{;}
+
+    \KeywordTok{auto}\NormalTok{ chromeText }\OperatorTok{=} \OperatorTok{[\&](}\AttributeTok{const} \BuiltInTok{std::}\NormalTok{string}\OperatorTok{\&}\NormalTok{ s}\OperatorTok{,} \DataTypeTok{float}\NormalTok{ x}\OperatorTok{,} \DataTypeTok{float}\NormalTok{ yy}\OperatorTok{,} \DataTypeTok{float}\NormalTok{ sz}\OperatorTok{,}
+\NormalTok{                          ColorRef col}\OperatorTok{,}\NormalTok{ FontStyle style}\OperatorTok{)} \OperatorTok{\{}
+        \ControlFlowTok{if} \OperatorTok{(!}\NormalTok{drawTerminusText}\OperatorTok{(}\NormalTok{canvas}\OperatorTok{,}\NormalTok{ s}\OperatorTok{,}\NormalTok{ x}\OperatorTok{,}\NormalTok{ yy}\OperatorTok{,}\NormalTok{ sz}\OperatorTok{,}\NormalTok{ toColor}\OperatorTok{(}\NormalTok{col}\OperatorTok{)))}
+\NormalTok{            canvas}\OperatorTok{.}\NormalTok{textStyled}\OperatorTok{(}\NormalTok{s}\OperatorTok{,}\NormalTok{ x}\OperatorTok{,}\NormalTok{ yy}\OperatorTok{,}\NormalTok{ sz}\OperatorTok{,}\NormalTok{ toColor}\OperatorTok{(}\NormalTok{col}\OperatorTok{),}\NormalTok{ style}\OperatorTok{);}
+    \OperatorTok{\};}
+
+    \AttributeTok{const} \DataTypeTok{float}\NormalTok{ lineH }\OperatorTok{=} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{text}\OperatorTok{.}\NormalTok{body }\OperatorTok{*} \FloatTok{1.5}\BuiltInTok{f}\OperatorTok{;}
+\NormalTok{    chromeText}\OperatorTok{(}\StringTok{"Bluetooth codec"}\OperatorTok{,}\NormalTok{ c}\OperatorTok{.}\NormalTok{x }\OperatorTok{+}\NormalTok{ pad}\OperatorTok{,}\NormalTok{ y}\OperatorTok{,} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{text}\OperatorTok{.}\NormalTok{body}\OperatorTok{,}\NormalTok{ CLR\_TEXT\_DIM}\OperatorTok{,}\NormalTok{ FontStyle}\OperatorTok{::}\NormalTok{Bold}\OperatorTok{);}
+\NormalTok{    y }\OperatorTok{+=}\NormalTok{ lineH }\OperatorTok{*} \FloatTok{1.2}\BuiltInTok{f}\OperatorTok{;}
+
+    \ControlFlowTok{if} \OperatorTok{(}\VariableTok{btDevice\_}\OperatorTok{.}\NormalTok{empty}\OperatorTok{())} \OperatorTok{\{}
+\NormalTok{        chromeText}\OperatorTok{(}\StringTok{"No Bluetooth headphones connected."}\OperatorTok{,}\NormalTok{ c}\OperatorTok{.}\NormalTok{x }\OperatorTok{+}\NormalTok{ pad}\OperatorTok{,}\NormalTok{ y}\OperatorTok{,}
+                  \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{text}\OperatorTok{.}\NormalTok{body}\OperatorTok{,}\NormalTok{ CLR\_TEXT\_DIM}\OperatorTok{,}\NormalTok{ FontStyle}\OperatorTok{::}\NormalTok{Italic}\OperatorTok{);}
+\NormalTok{        y }\OperatorTok{+=}\NormalTok{ lineH}\OperatorTok{;}
+        \ControlFlowTok{return}\OperatorTok{;}
+    \OperatorTok{\}}
+
+    \CommentTok{// The device NAME is pure data — stays serif unconditionally, never}
+    \CommentTok{// attempts Terminus even though most Bluetooth names are ASCII.}
+\NormalTok{    canvas}\OperatorTok{.}\NormalTok{textStyled}\OperatorTok{(}\VariableTok{btDevice\_}\OperatorTok{.}\NormalTok{name}\OperatorTok{,}\NormalTok{ c}\OperatorTok{.}\NormalTok{x }\OperatorTok{+}\NormalTok{ pad}\OperatorTok{,}\NormalTok{ y}\OperatorTok{,} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{text}\OperatorTok{.}\NormalTok{body}\OperatorTok{,}
+\NormalTok{                      toColor}\OperatorTok{(}\NormalTok{CLR\_TEXT\_PRIMARY}\OperatorTok{),}\NormalTok{ FontStyle}\OperatorTok{::}\NormalTok{Roman}\OperatorTok{);}
+\NormalTok{    y }\OperatorTok{+=}\NormalTok{ lineH}\OperatorTok{;}
+
+    \CommentTok{// What is actually running, always — this needs no permission and it is the}
+    \CommentTok{// single most useful line on the page for a listener on Bluetooth.}
+    \AttributeTok{const} \BuiltInTok{std::}\NormalTok{string now }\OperatorTok{=} \VariableTok{btActive\_}\OperatorTok{.}\NormalTok{valid}\OperatorTok{()} \OperatorTok{?}\NormalTok{ bt\_codec}\OperatorTok{::}\NormalTok{summary}\OperatorTok{(}\VariableTok{btActive\_}\OperatorTok{)}
+                                              \OperatorTok{:} \BuiltInTok{std::}\NormalTok{string}\OperatorTok{(}\StringTok{"unknown"}\OperatorTok{);}
+    \CommentTok{// LITERAL PREFIX + DATA (the negotiated codec summary) — unwrapped, per}
+    \CommentTok{// the two{-}part rule: "Now: SBC 44100Hz 16bit" must read exactly as the}
+    \CommentTok{// stack reports it, never reformatted.}
+\NormalTok{    canvas}\OperatorTok{.}\NormalTok{textStyled}\OperatorTok{(}\StringTok{"Now: "} \OperatorTok{+}\NormalTok{ now}\OperatorTok{,}\NormalTok{ c}\OperatorTok{.}\NormalTok{x }\OperatorTok{+}\NormalTok{ pad}\OperatorTok{,}\NormalTok{ y}\OperatorTok{,} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{text}\OperatorTok{.}\NormalTok{body}\OperatorTok{,}
+\NormalTok{                      toColor}\OperatorTok{(}\VariableTok{btActive\_}\OperatorTok{.}\NormalTok{valid}\OperatorTok{()} \OperatorTok{?}\NormalTok{ CLR\_WARNING }\OperatorTok{:}\NormalTok{ CLR\_TEXT\_DIM}\OperatorTok{),}\NormalTok{ FontStyle}\OperatorTok{::}\NormalTok{Roman}\OperatorTok{);}
+\NormalTok{    y }\OperatorTok{+=}\NormalTok{ lineH }\OperatorTok{*} \FloatTok{1.3}\BuiltInTok{f}\OperatorTok{;}
+
+    \ControlFlowTok{if} \OperatorTok{(}\NormalTok{cap }\OperatorTok{!=}\NormalTok{ bt\_codec}\OperatorTok{::}\NormalTok{Capability}\OperatorTok{::}\NormalTok{Writable}\OperatorTok{)} \OperatorTok{\{}
+\NormalTok{        chromeText}\OperatorTok{(}\StringTok{"This phone has not granted codec control. Two ways to get it:"}\OperatorTok{,}
+\NormalTok{                  c}\OperatorTok{.}\NormalTok{x }\OperatorTok{+}\NormalTok{ pad}\OperatorTok{,}\NormalTok{ y}\OperatorTok{,} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{text}\OperatorTok{.}\NormalTok{body}\OperatorTok{,}\NormalTok{ CLR\_TEXT\_DIM}\OperatorTok{,}\NormalTok{ FontStyle}\OperatorTok{::}\NormalTok{Italic}\OperatorTok{);}
+\NormalTok{        y }\OperatorTok{+=}\NormalTok{ lineH}\OperatorTok{;}
+
+        \AttributeTok{const} \DataTypeTok{float}\NormalTok{ btnH }\OperatorTok{=} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{space}\OperatorTok{(}\FloatTok{50.0}\BuiltInTok{f}\OperatorTok{);}
+        \VariableTok{asBtEnableRc\_} \OperatorTok{=} \OperatorTok{\{} \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)(}\NormalTok{c}\OperatorTok{.}\NormalTok{x }\OperatorTok{+}\NormalTok{ pad}\OperatorTok{),} \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)}\NormalTok{y}\OperatorTok{,}
+                          \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)(}\NormalTok{c}\OperatorTok{.}\NormalTok{x }\OperatorTok{+}\NormalTok{ pad }\OperatorTok{+} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{space}\OperatorTok{(}\FloatTok{330.0}\BuiltInTok{f}\OperatorTok{)),} \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)(}\NormalTok{y }\OperatorTok{+}\NormalTok{ btnH}\OperatorTok{)} \OperatorTok{\};}
+\NormalTok{        panels}\OperatorTok{::}\NormalTok{drawButton}\OperatorTok{(}\NormalTok{canvas}\OperatorTok{,} \VariableTok{asBtEnableRc\_}\OperatorTok{,} \StringTok{"Pair as companion device"}\OperatorTok{,}
+                           \VariableTok{asHoverBtEnable\_}\OperatorTok{,} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{text}\OperatorTok{.}\NormalTok{body}\OperatorTok{,} \KeywordTok{false}\OperatorTok{,} \KeywordTok{true}\OperatorTok{);}
+\NormalTok{        y }\OperatorTok{+=}\NormalTok{ btnH }\OperatorTok{+} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{space}\OperatorTok{(}\NormalTok{SP\_SM}\OperatorTok{);}
+
+\NormalTok{        chromeText}\OperatorTok{(}\StringTok{"...or, from a computer, once:"}\OperatorTok{,}\NormalTok{ c}\OperatorTok{.}\NormalTok{x }\OperatorTok{+}\NormalTok{ pad}\OperatorTok{,}\NormalTok{ y}\OperatorTok{,}
+                  \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{text}\OperatorTok{.}\NormalTok{body}\OperatorTok{,}\NormalTok{ CLR\_TEXT\_DIM}\OperatorTok{,}\NormalTok{ FontStyle}\OperatorTok{::}\NormalTok{Italic}\OperatorTok{);}
+\NormalTok{        y }\OperatorTok{+=}\NormalTok{ lineH}\OperatorTok{;}
+        \CommentTok{// The literal adb command is DATA (it embeds this device\textquotesingle{}s MAC) —}
+        \CommentTok{// stays serif unconditionally. It is also the one string on this}
+        \CommentTok{// page a listener may need to copy character{-}for{-}character.}
+\NormalTok{        canvas}\OperatorTok{.}\NormalTok{textStyled}\OperatorTok{(}\NormalTok{bt\_codec}\OperatorTok{::}\NormalTok{adbGrantCommand}\OperatorTok{(),}\NormalTok{ c}\OperatorTok{.}\NormalTok{x }\OperatorTok{+}\NormalTok{ pad}\OperatorTok{,}\NormalTok{ y}\OperatorTok{,}
+                          \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{text}\OperatorTok{.}\NormalTok{secondary}\OperatorTok{,}\NormalTok{ toColor}\OperatorTok{(}\NormalTok{CLR\_TEXT\_SECONDARY}\OperatorTok{),}\NormalTok{ FontStyle}\OperatorTok{::}\NormalTok{Roman}\OperatorTok{);}
+\NormalTok{        y }\OperatorTok{+=}\NormalTok{ lineH }\OperatorTok{*} \FloatTok{1.4}\BuiltInTok{f}\OperatorTok{;}
+        \ControlFlowTok{return}\OperatorTok{;}
+    \OperatorTok{\}}
+
+\NormalTok{    seedBtEditFromDevice}\OperatorTok{();}
+
+    \AttributeTok{const} \DataTypeTok{float}\NormalTok{ rowH }\OperatorTok{=} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{space}\OperatorTok{(}\FloatTok{48.0}\BuiltInTok{f}\OperatorTok{);}
+    \VariableTok{asBtCodecRows\_}\OperatorTok{.}\NormalTok{assign}\OperatorTok{(}\VariableTok{asBtSelectable\_}\OperatorTok{.}\NormalTok{size}\OperatorTok{(),}\NormalTok{ LayoutRect}\OperatorTok{\{\});}
+    \ControlFlowTok{for} \OperatorTok{(}\DataTypeTok{int}\NormalTok{ i }\OperatorTok{=} \DecValTok{0}\OperatorTok{;}\NormalTok{ i }\OperatorTok{\textless{}} \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)}\VariableTok{asBtSelectable\_}\OperatorTok{.}\NormalTok{size}\OperatorTok{();}\NormalTok{ i}\OperatorTok{++)} \OperatorTok{\{}
+\NormalTok{        LayoutRect rc }\OperatorTok{=} \OperatorTok{\{} \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)(}\NormalTok{c}\OperatorTok{.}\NormalTok{x }\OperatorTok{+}\NormalTok{ pad}\OperatorTok{),} \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)}\NormalTok{y}\OperatorTok{,} \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)(}\NormalTok{c}\OperatorTok{.}\NormalTok{x }\OperatorTok{+}\NormalTok{ c}\OperatorTok{.}\NormalTok{w }\OperatorTok{{-}}\NormalTok{ pad}\OperatorTok{),} \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)(}\NormalTok{y }\OperatorTok{+}\NormalTok{ rowH}\OperatorTok{)} \OperatorTok{\};}
+        \CommentTok{// widgets::drawRadioRow draws its own label (a codec name) —}
+        \CommentTok{// submodule call, untouched, stays serif.}
+\NormalTok{        Rect hit }\OperatorTok{=}\NormalTok{ widgets}\OperatorTok{::}\NormalTok{drawRadioRow}\OperatorTok{(}\NormalTok{canvas}\OperatorTok{,}\NormalTok{ toRect}\OperatorTok{(}\NormalTok{rc}\OperatorTok{),}
+                                         \VariableTok{asBtEdit\_}\OperatorTok{.}\NormalTok{codec }\OperatorTok{==} \VariableTok{asBtSelectable\_}\OperatorTok{[}\NormalTok{i}\OperatorTok{].}\NormalTok{id}\OperatorTok{,}
+                                         \OperatorTok{(}\NormalTok{i }\OperatorTok{==} \VariableTok{asHoverBtCodecRow\_}\OperatorTok{),}
+                                         \VariableTok{asBtSelectable\_}\OperatorTok{[}\NormalTok{i}\OperatorTok{].}\NormalTok{name}\OperatorTok{,}
+\NormalTok{                                         widgets}\OperatorTok{::}\NormalTok{kTextFree}\OperatorTok{,}\NormalTok{ matrixRadioStyle}\OperatorTok{());}
+        \VariableTok{asBtCodecRows\_}\OperatorTok{[}\NormalTok{i}\OperatorTok{]} \OperatorTok{=}\NormalTok{ toLayoutRect}\OperatorTok{(}\NormalTok{hit}\OperatorTok{);}
+\NormalTok{        y }\OperatorTok{+=}\NormalTok{ rowH}\OperatorTok{;}
+    \OperatorTok{\}}
+    \ControlFlowTok{if} \OperatorTok{(}\VariableTok{asBtSelectable\_}\OperatorTok{.}\NormalTok{empty}\OperatorTok{())} \OperatorTok{\{}
+        \CommentTok{// LITERAL both before AND after the embedded device name — unwrapped}
+        \CommentTok{// per the two{-}part rule; the name must not be re{-}cased mid{-}sentence.}
+\NormalTok{        canvas}\OperatorTok{.}\NormalTok{textStyled}\OperatorTok{(}\StringTok{"This phone will not say which codecs "} \OperatorTok{+} \VariableTok{btDevice\_}\OperatorTok{.}\NormalTok{name }\OperatorTok{+}
+                          \StringTok{" supports, so none can be offered."}\OperatorTok{,}
+\NormalTok{                          c}\OperatorTok{.}\NormalTok{x }\OperatorTok{+}\NormalTok{ pad}\OperatorTok{,}\NormalTok{ y}\OperatorTok{,} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{text}\OperatorTok{.}\NormalTok{body}\OperatorTok{,}\NormalTok{ toColor}\OperatorTok{(}\NormalTok{CLR\_TEXT\_DIM}\OperatorTok{),}
+\NormalTok{                          FontStyle}\OperatorTok{::}\NormalTok{Italic}\OperatorTok{);}
+\NormalTok{        y }\OperatorTok{+=}\NormalTok{ lineH }\OperatorTok{*} \FloatTok{1.4}\BuiltInTok{f}\OperatorTok{;}
+    \OperatorTok{\}}
+\NormalTok{    y }\OperatorTok{+=} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{space}\OperatorTok{(}\NormalTok{SP\_SM}\OperatorTok{);}
+
+    \CommentTok{// Rate, depth and LDAC quality: each label is chosen from a small, fixed,}
+    \CommentTok{// developer{-}authored set (see bt\_codec.hh), not open{-}ended data — chrome,}
+    \CommentTok{// wrapped like any other button.}
+    \AttributeTok{const} \DataTypeTok{float}\NormalTok{ btnH }\OperatorTok{=} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{space}\OperatorTok{(}\FloatTok{50.0}\BuiltInTok{f}\OperatorTok{);}
+    \AttributeTok{const} \DataTypeTok{float}\NormalTok{ btnW }\OperatorTok{=} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{space}\OperatorTok{(}\FloatTok{200.0}\BuiltInTok{f}\OperatorTok{);}
+    \DataTypeTok{float}\NormalTok{ bx }\OperatorTok{=} \OperatorTok{(}\DataTypeTok{float}\OperatorTok{)}\NormalTok{c}\OperatorTok{.}\NormalTok{x }\OperatorTok{+}\NormalTok{ pad}\OperatorTok{;}
+    \VariableTok{asBtRateRc\_} \OperatorTok{=} \OperatorTok{\{} \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)}\NormalTok{bx}\OperatorTok{,} \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)}\NormalTok{y}\OperatorTok{,} \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)(}\NormalTok{bx }\OperatorTok{+}\NormalTok{ btnW}\OperatorTok{),} \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)(}\NormalTok{y }\OperatorTok{+}\NormalTok{ btnH}\OperatorTok{)} \OperatorTok{\};}
+\NormalTok{    panels}\OperatorTok{::}\NormalTok{drawButton}\OperatorTok{(}\NormalTok{canvas}\OperatorTok{,} \VariableTok{asBtRateRc\_}\OperatorTok{,}\NormalTok{ bt\_codec}\OperatorTok{::}\NormalTok{sampleRateLabel}\OperatorTok{(}\VariableTok{asBtEdit\_}\OperatorTok{.}\NormalTok{sampleRate}\OperatorTok{),}
+                       \VariableTok{asHoverBtRate\_}\OperatorTok{,} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{text}\OperatorTok{.}\NormalTok{body}\OperatorTok{,} \KeywordTok{false}\OperatorTok{,} \KeywordTok{true}\OperatorTok{);}
+\NormalTok{    bx }\OperatorTok{+=}\NormalTok{ btnW }\OperatorTok{+} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{space}\OperatorTok{(}\NormalTok{SP\_SM}\OperatorTok{);}
+    \VariableTok{asBtBitsRc\_} \OperatorTok{=} \OperatorTok{\{} \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)}\NormalTok{bx}\OperatorTok{,} \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)}\NormalTok{y}\OperatorTok{,} \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)(}\NormalTok{bx }\OperatorTok{+}\NormalTok{ btnW}\OperatorTok{),} \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)(}\NormalTok{y }\OperatorTok{+}\NormalTok{ btnH}\OperatorTok{)} \OperatorTok{\};}
+\NormalTok{    panels}\OperatorTok{::}\NormalTok{drawButton}\OperatorTok{(}\NormalTok{canvas}\OperatorTok{,} \VariableTok{asBtBitsRc\_}\OperatorTok{,}\NormalTok{ bt\_codec}\OperatorTok{::}\NormalTok{bitDepthLabel}\OperatorTok{(}\VariableTok{asBtEdit\_}\OperatorTok{.}\NormalTok{bits}\OperatorTok{),}
+                       \VariableTok{asHoverBtBits\_}\OperatorTok{,} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{text}\OperatorTok{.}\NormalTok{body}\OperatorTok{,} \KeywordTok{false}\OperatorTok{,} \KeywordTok{true}\OperatorTok{);}
+\NormalTok{    bx }\OperatorTok{+=}\NormalTok{ btnW }\OperatorTok{+} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{space}\OperatorTok{(}\NormalTok{SP\_SM}\OperatorTok{);}
+    \ControlFlowTok{if} \OperatorTok{(}\VariableTok{asBtEdit\_}\OperatorTok{.}\NormalTok{codec }\OperatorTok{==}\NormalTok{ bt\_codec}\OperatorTok{::}\NormalTok{kLdac}\OperatorTok{)} \OperatorTok{\{}
+        \VariableTok{asBtQualityRc\_} \OperatorTok{=} \OperatorTok{\{} \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)}\NormalTok{bx}\OperatorTok{,} \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)}\NormalTok{y}\OperatorTok{,} \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)(}\NormalTok{bx }\OperatorTok{+}\NormalTok{ btnW}\OperatorTok{),} \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)(}\NormalTok{y }\OperatorTok{+}\NormalTok{ btnH}\OperatorTok{)} \OperatorTok{\};}
+\NormalTok{        panels}\OperatorTok{::}\NormalTok{drawButton}\OperatorTok{(}\NormalTok{canvas}\OperatorTok{,} \VariableTok{asBtQualityRc\_}\OperatorTok{,}
+\NormalTok{                           bt\_codec}\OperatorTok{::}\NormalTok{ldacQualityLabel}\OperatorTok{(}\VariableTok{asBtEdit\_}\OperatorTok{.}\NormalTok{ldacQuality}\OperatorTok{),}
+                           \VariableTok{asHoverBtQuality\_}\OperatorTok{,} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{text}\OperatorTok{.}\NormalTok{body}\OperatorTok{,} \KeywordTok{false}\OperatorTok{,} \KeywordTok{true}\OperatorTok{);}
+    \OperatorTok{\}}
+\NormalTok{    y }\OperatorTok{+=}\NormalTok{ btnH }\OperatorTok{+} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{space}\OperatorTok{(}\NormalTok{SP\_SM}\OperatorTok{);}
+
+\NormalTok{    BtCodecPref existing}\OperatorTok{;}
+    \ControlFlowTok{if} \OperatorTok{(}\VariableTok{db\_}\OperatorTok{.}\NormalTok{loadBtCodec}\OperatorTok{(}\VariableTok{btDevice\_}\OperatorTok{.}\NormalTok{mac}\OperatorTok{,}\NormalTok{ existing}\OperatorTok{))} \OperatorTok{\{}
+        \VariableTok{asBtForgetRc\_} \OperatorTok{=} \OperatorTok{\{} \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)(}\NormalTok{c}\OperatorTok{.}\NormalTok{x }\OperatorTok{+}\NormalTok{ pad}\OperatorTok{),} \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)}\NormalTok{y}\OperatorTok{,}
+                          \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)(}\NormalTok{c}\OperatorTok{.}\NormalTok{x }\OperatorTok{+}\NormalTok{ pad }\OperatorTok{+} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{space}\OperatorTok{(}\FloatTok{200.0}\BuiltInTok{f}\OperatorTok{)),} \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)(}\NormalTok{y }\OperatorTok{+}\NormalTok{ btnH}\OperatorTok{)} \OperatorTok{\};}
+\NormalTok{        panels}\OperatorTok{::}\NormalTok{drawButton}\OperatorTok{(}\NormalTok{canvas}\OperatorTok{,} \VariableTok{asBtForgetRc\_}\OperatorTok{,} \StringTok{"Forget"}\OperatorTok{,} \VariableTok{asHoverBtForget\_}\OperatorTok{,} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{text}\OperatorTok{.}\NormalTok{body}\OperatorTok{,} \KeywordTok{false}\OperatorTok{,} \KeywordTok{true}\OperatorTok{);}
+\NormalTok{        y }\OperatorTok{+=}\NormalTok{ btnH }\OperatorTok{+} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{space}\OperatorTok{(}\NormalTok{SP\_SM}\OperatorTok{);}
+    \OperatorTok{\}}
+
+\NormalTok{    chromeText}\OperatorTok{(}\StringTok{"Apply saves this against these headphones and re{-}applies it "}
+              \StringTok{"whenever they reconnect."}\OperatorTok{,}
+\NormalTok{              c}\OperatorTok{.}\NormalTok{x }\OperatorTok{+}\NormalTok{ pad}\OperatorTok{,}\NormalTok{ y}\OperatorTok{,} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{text}\OperatorTok{.}\NormalTok{secondary}\OperatorTok{,}\NormalTok{ CLR\_TEXT\_DIM}\OperatorTok{,}\NormalTok{ FontStyle}\OperatorTok{::}\NormalTok{Italic}\OperatorTok{);}
+\NormalTok{    y }\OperatorTok{+=}\NormalTok{ lineH}\OperatorTok{;}
+    \ControlFlowTok{if} \OperatorTok{(!}\VariableTok{btNotice\_}\OperatorTok{.}\NormalTok{empty}\OperatorTok{())} \OperatorTok{\{}
+        \CommentTok{// An assembled runtime notice — data, stays serif unconditionally.}
+\NormalTok{        canvas}\OperatorTok{.}\NormalTok{textStyled}\OperatorTok{(}\VariableTok{btNotice\_}\OperatorTok{,}\NormalTok{ c}\OperatorTok{.}\NormalTok{x }\OperatorTok{+}\NormalTok{ pad}\OperatorTok{,}\NormalTok{ y}\OperatorTok{,} \VariableTok{metrics\_}\OperatorTok{.}\NormalTok{text}\OperatorTok{.}\NormalTok{secondary}\OperatorTok{,}
+\NormalTok{                          toColor}\OperatorTok{(}\NormalTok{CLR\_WARNING}\OperatorTok{),}\NormalTok{ FontStyle}\OperatorTok{::}\NormalTok{Italic}\OperatorTok{);}
+\NormalTok{        y }\OperatorTok{+=}\NormalTok{ lineH}\OperatorTok{;}
+    \OperatorTok{\}}
+\OperatorTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 3: Build, test, capture}
+\end{itemize}
+
+Run: \texttt{scripts/linux/build.sh\ -\/-debug}, 13 tests pass. Capture Audio Settings with each backend selected that this build has (\texttt{USB} always; \texttt{ALSA}/\texttt{JACK}/\texttt{Bluetooth} on Linux) at desktop and phone sizes: labels/captions/buttons read in Terminus; device names, the running-codec line ("Now: ..."), the adb command, and any Bluetooth notice all stay exactly serif, in their original case. Specifically confirm: \texttt{"Now:\ SBC\ ..."} is NOT drawn as \texttt{"NOW:\ SBC\ ..."}.
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 4: Commit}
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{grep} \AttributeTok{{-}rlP} \StringTok{\textquotesingle{}\textbackslash{}xc3\textbackslash{}xa2\textbackslash{}xc2\textbackslash{}x80\textbackslash{}xc2\textbackslash{}x94\textquotesingle{}}\NormalTok{ gui/src }\KeywordTok{||} \BuiltInTok{echo}\NormalTok{ clean}
+\ExtensionTok{./git\_wrapper}\NormalTok{ commit }\StringTok{"Audio Settings and its Bluetooth codec section: chrome in Terminus, data stays serif"}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsubsection{Task 7: Documentation and full verification}\label{task-7-documentation-and-full-verification}
+
+\textbf{Files:} Modify \texttt{docs/UI\_DESIGN\_SYSTEM.md}, \texttt{CLAUDE.md}.
+
+\begin{itemize}
+\item[$\square$]
+  \textbf{Step 1: \texttt{docs/UI\_DESIGN\_SYSTEM.md}} --- add a short subsection near §8.1\textquotesingle s sidebar/nav material (or a new §8.1b) describing: the running-text Terminus layer (\texttt{resolveText}/\texttt{terminusTextWidth}/\texttt{drawTerminusText}), ALL CAPS as the visual result, the two-part classification rule (literal → attempt Terminus; anything built from runtime data → always serif), and the explicit list of what stays serif because of the submodule boundary (\texttt{widgets::drawFitButton}\textquotesingle s two-line/shrink path when Terminus doesn\textquotesingle t fit, \texttt{widgets::drawRadioRow}\textquotesingle s row labels, \texttt{widgets::drawToggle}\textquotesingle s titles, \texttt{widgets::drawScrollList}\textquotesingle s rows).
+\item[$\square$]
+  \textbf{Step 2: \texttt{CLAUDE.md}} --- in the Settings panels section, add a paragraph: Settings\textquotesingle{} chrome (headers, buttons, fixed captions) draws in Terminus via \texttt{drawTerminusText}/\texttt{terminusTextWidth} (\texttt{gui/src/terminus\_glyph.hh}); the classification rule is NOT "is this ASCII" alone --- a call site built from runtime data (a device name, a database key, an assembled notice) is written as a plain, permanently-serif \texttt{canvas.textStyled} call regardless of that data\textquotesingle s script, and only a call whose whole string is a compile-time literal is wrapped. Cross-reference the spec and this plan by filename.
+\item[$\square$]
+  \textbf{Step 3: Full verification}
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{scripts/linux/build.sh} \AttributeTok{{-}{-}debug} \KeywordTok{\&\&} \ExtensionTok{scripts/linux/build.sh} \AttributeTok{{-}{-}release}
+\end{Highlighting}
+\end{Shaded}
+
+All 13 test binaries pass (unchanged count --- this plan adds assertions to an existing test, not a new binary). Then:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{./build/linux\_debug/gui/matrix\_ui\_capture} \AttributeTok{{-}{-}out} \OperatorTok{\textless{}}\NormalTok{dir}\OperatorTok{\textgreater{}}
+\end{Highlighting}
+\end{Shaded}
+
+Every Settings-panel state changed; diff by eye against the pre-Task-1 baseline (not byte-compare --- the whole point is that they changed). Specifically confirm \texttt{EqSwitcher} (\texttt{45-eq-switcher}) and the signal chain (\texttt{44-*}) states are \textbf{byte-identical} to that same baseline --- the \texttt{terminusChrome} default-false parameter must have left them untouched. Then:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{./build/linux\_debug/gui/matrix\_ui\_capture} \AttributeTok{{-}{-}fixture}\NormalTok{ 60 }\AttributeTok{{-}{-}frame}\NormalTok{ 720x1640 }\AttributeTok{{-}{-}out} \OperatorTok{\textless{}}\NormalTok{dir2}\OperatorTok{\textgreater{}}
+\ExtensionTok{./build/linux\_debug/gui/matrix\_ui\_capture} \AttributeTok{{-}{-}fixture}\NormalTok{ 60 }\AttributeTok{{-}{-}frame}\NormalTok{ 1640x720 }\AttributeTok{{-}{-}out} \OperatorTok{\textless{}}\NormalTok{dir2h}\OperatorTok{\textgreater{}}
+\end{Highlighting}
+\end{Shaded}
+
+Look at all five Settings panels at both phone sizes: the 16px-strike body text (most labels) is legible; a 32px-strike header is comfortably sized. If 16px body text reads too small, that is a follow-up (a third strike), not a defect in this plan --- see the spec\textquotesingle s "Explicitly not done here."
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\BuiltInTok{cd}\NormalTok{ android }\KeywordTok{\&\&} \VariableTok{VULKAN\_SDK}\OperatorTok{=}\NormalTok{/opt/shader{-}slang }\FunctionTok{sh}\NormalTok{ gradlew assembleRelease }\AttributeTok{{-}{-}no{-}daemon}
+\FunctionTok{nm} \AttributeTok{{-}C}\NormalTok{ app/build/intermediates/cxx/Release/}\PreprocessorTok{*}\NormalTok{/obj/arm64{-}v8a/libmatrix\_player\_android.so }\DataTypeTok{\textbackslash{}}
+  \KeywordTok{|} \FunctionTok{grep} \AttributeTok{{-}c} \StringTok{\textquotesingle{}drawTerminusText\textbackslash{}|terminusTextWidth\textbackslash{}|PlayerWindow::drawAudioSettings\textquotesingle{}}
+\end{Highlighting}
+\end{Shaded}
+
+Expect all three symbols present (â‰¥1 each).
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 4: Commit}
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{grep} \AttributeTok{{-}rlP} \StringTok{\textquotesingle{}\textbackslash{}xc3\textbackslash{}xa2\textbackslash{}xc2\textbackslash{}x80\textbackslash{}xc2\textbackslash{}x94\textquotesingle{}}\NormalTok{ docs CLAUDE.md gui/src }\KeywordTok{||} \BuiltInTok{echo}\NormalTok{ clean}
+\ExtensionTok{./git\_wrapper}\NormalTok{ commit }\StringTok{"Docs: the Settings{-}panel Terminus layer and its two{-}part classification rule"}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{Self-review (against the spec and its refinement)}\label{self-review-against-the-spec-and-its-refinement}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+Requirement & Task \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Full printable ASCII baked once, verified empirically to bake clean & 1 \\
+\texttt{resolveText}/\texttt{terminusTextWidth}/\texttt{drawTerminusText}, ASCII-fold, whole-string fallback & 1 \\
+\texttt{terminus\_glyph\_test} enumerates real chrome strings, zero-fallback assertion & 1 \\
+\texttt{drawHeader}/\texttt{drawButton} opt-in, \texttt{EqSwitcher}/signal-chain untouched & 2 \\
+All five panels\textquotesingle{} headers/buttons/captions convert & 3, 4, 5, 6 \\
+Row-list data (folder paths, device names, profile names) untouched (submodule) & 3, 5, 6 (documented) \\
+Radio-row and toggle labels untouched (submodule) & 6, 4 (documented) \\
+Literal-prefix-plus-data strings stay unconditionally serif & 6 (\texttt{Now:\ }, \texttt{btDevice\_.name}, the codecs sentence, \texttt{btNotice\_}, \texttt{adbGrantCommand()}) \\
+Docs updated with the two-part rule & 7 \\
+\end{longtable}
+}
+
+\subsection{Execution}\label{execution}
+
+Inline, in this session, task by task with the verification loop between tasks. Each task is one commit through \texttt{./git\_wrapper\ commit}. Not pushed --- \texttt{./git\_wrapper\ push} is the user\textquotesingle s call.
+
+\end{document}

@@ -1,0 +1,304 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{longtable,booktabs,array}
+\usepackage{caption}
+\captionsetup[table]{skip=6pt}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\section{Bar A: a rail you cannot mis-tap, and an EQ switcher you can read}\label{bar-a-a-rail-you-cannot-mis-tap-and-an-eq-switcher-you-can-read}
+
+\emph{2026-09-11}
+
+\subsection{What changes, in one sentence}\label{what-changes-in-one-sentence}
+
+Bar A stops separating its cells by position and shades of grey and starts
+separating them by \textbf{typeface and weight} --- Settings in Terminus, Find in
+regular Computer Modern, the filters in bold --- with the two rare cells moved
+together to the near end, and the AutoEQ quick-switcher becomes a readable
+list that takes over the content area instead of unfurling along the bar.
+
+\subsection{Why the current rail has to change}\label{why-the-current-rail-has-to-change}
+
+Measured on the phone the reports come from (moto g06, 720x1640), bar A reads
+\texttt{S\ \textbar{}\ ×\ No\ AutoEQ\ \textbar{}\ S\ A\ E\ S\ C\ L\ R\ P}:
+
+\begin{verbatim}
+near [Settings][ × | profile name ] · · · gap · · · [Search][A E S C L R P] far
+\end{verbatim}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Search sits in the letter row.} It is the cell immediately next to
+  Albums and the same size as a filter letter, so a slightly-off tap on
+  Albums opens search. Opening search collapses all seven letters, so the
+  recovery is a trip to the \texttt{×} at the far end. Search is also the one cell
+  the listener uses \emph{least} of the four things on this bar (filters,
+  playlists, EQ switching and search --- asked, not assumed).
+\item
+  \textbf{Three cells say "S".} Settings, Search and Singles are told apart only
+  by the text ladder in \texttt{bar\_a.cc} --- PRIMARY 242, SECONDARY 170, DIM 128 ---
+  and that ladder is already full: 128 is the WCAG floor.
+\item
+  \textbf{The AutoEQ list is unreadable.} It unfurls ALONG the bar, so each saved
+  profile gets a segment the size of a filter letter. Rendered at the phone\textquotesingle s
+  size with one saved profile, the name draws as \texttt{S…} --- and sideways, in the
+  horizontal layout. The listener switches between three to five profiles,
+  often; with five, each would get even less room. A 130-unit bar has no space
+  to fix this in place.
+\end{enumerate}
+
+\subsection{The rail}\label{the-rail}
+
+\begin{verbatim}
+near [S][F] | active profile name | · · · gap · · · [A E S C L R P] far
+      │  │                                            └ filters: Computer Modern BOLD
+      │  └ Find: Computer Modern regular
+      └ Settings: Terminus
+\end{verbatim}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Rare cells together at the near end, frequent cells alone at the far
+  end}, with the gap between them. A mis-tap on Albums can no longer reach
+  search. Settings stays pinned at the very near end and never moves --- the rule
+  \texttt{rail\_layout.hh} already states, because opening search must not cost what
+  was typed.
+\item
+  \textbf{Find is the letter \texttt{F}.} No filter uses F, so it cannot be mistaken for
+  one. The Search \texttt{S} disappears.
+\item
+  \textbf{The cell count does not change}: two near cells plus seven letters, where
+  today it is one plus eight. The ordinary vertical bar therefore shrinks no
+  further than it already does.
+\item
+  \textbf{An empty search closes by itself.} Tapping anywhere outside the field
+  while it holds no text and no chips calls \texttt{closeSearch()}. A search with
+  anything in it stays open --- nothing typed is ever discarded by a stray tap.
+  With search open the letters and the EQ box still hide and a close button
+  still takes the far end, exactly as today.
+\item
+  \textbf{The EQ box shows the active profile\textquotesingle s name and nothing else.} Its \texttt{×}
+  ("No AutoEQ") is removed; "No EQ" becomes the first row of the list below.
+  In bit-perfect mode the box does not exist, as today.
+\end{itemize}
+
+\subsubsection{Typography, and why it replaces the grey ladder}\label{typography-and-why-it-replaces-the-grey-ladder}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}llll@{}}
+\toprule\noalign{}
+cell & face & weight & colour (unchanged) \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Settings \texttt{S} & Terminus & bold & DIM 128 \\
+Find \texttt{F} & Computer Modern & regular & SECONDARY 170 \\
+filters \texttt{A\ E\ S\ C\ L\ R\ P} & Computer Modern & \textbf{bold} & PRIMARY 242 \\
+\end{longtable}
+}
+
+The filters get the heaviest weight because they are the most used, and bold
+holds up better in the shrunken cells of the vertical bar. The colour ladder
+stays, but it is now the \emph{second} signal rather than the only one: the only
+remaining pair of identical letters is Settings and Singles, and a 1-bit pixel
+\texttt{S} beside a bold serif \texttt{S} do not resemble each other at any size.
+
+Settings gets Terminus because it is machine chrome, not music --- the same face
+Economycs sets everything in.
+
+\subsubsection{Terminus is a bitmap font, so it is baked, not loaded}\label{terminus-is-a-bitmap-font-so-it-is-baked-not-loaded}
+
+Terminus ships as \texttt{.otb} bitmap strikes (12--32 px). It cannot enter this app\textquotesingle s
+text engine: \texttt{RasterFont} bakes from outlines, and \texttt{FontStyle} has exactly four
+slots --- Roman, Bold, Math, Italic --- all in use. So the glyph is handled the way
+Economycs handles its whole font (\texttt{gui/src/term.hh} there):
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{tools/terminus/bake\_glyphs.py} reads \texttt{ter-u16b.otb} and \texttt{ter-u32b.otb} with
+  Pillow and writes \texttt{gui/src/terminus\_glyphs.gen.h}: one bit per pixel, the
+  glyphs this app draws (today only \texttt{S}). The two \texttt{.otb} sources and Terminus\textquotesingle s
+  \texttt{LICENSE} (SIL OFL 1.1) are copied into \texttt{tools/terminus/}, so the bake does
+  not depend on another repository or on \texttt{/usr/share/fonts}. \textbf{The generated
+  header is committed}, exactly like \texttt{ui\_icons.gen.h}, so the C++ build never
+  needs Python.
+\item
+  \texttt{gui/src/terminus\_glyph.\{hh,cc\}} turns a glyph\textquotesingle s bit rows into run-length
+  rectangles and draws them with \texttt{canvas.rect()}. No atlas, no texture, no
+  sampler --- nothing a 1-bit glyph needs. Draws identically on all three
+  platforms.
+\item
+  \textbf{Integer scale only, nearest sampling}, the rule from Economycs\textquotesingle s
+  \texttt{docs/type-hierarchy.md}: a fractional scale resamples pixels into grey and
+  breaks a 1-bit face. The strike and factor are chosen from the cell\textquotesingle s target
+  height -\/- the size the filter letters are drawn at, so the three cells
+  match: the 32 px strike at \texttt{k\ =\ max(1,\ round(target\ /\ 32))}, or the 16 px
+  strike when the target is under 24 px. The glyph is centred in its cell.
+\end{itemize}
+
+\subsection{The EQ switcher}\label{the-eq-switcher}
+
+Tapping the EQ box replaces the album grid with a list --- a new
+\texttt{ContentOverlay::EqSwitcher} scene, using the same "replace the content, never
+float over it" mechanism the artwork and the signal chain already use (the
+renderer emits every rect before every glyph, so an overlay cannot cover text
+drawn earlier).
+
+\begin{verbatim}
+  No EQ
+> Sony WH-1000XM4            <   active: accent tint
+  Truthear Zero RED
+  Sennheiser HD 650
+  Moondrop Chu II
+  All profiles…                  opens the EQ Settings panel
+\end{verbatim}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Rows are full width and full name}, with touch-sized rows
+  (\texttt{space(65)}, the album view\textquotesingle s track row).
+\item
+  \textbf{Order is the existing saved-list order}: pinned, then most used, then most
+  recent (\texttt{loadEqHeadphones}). The active row is marked with the accent tint ---
+  accent is state, never hover (\texttt{UI\_DESIGN\_SYSTEM.md} §1.4). A tentative profile
+  (selected, not yet credited) keeps the SECONDARY colour it has today.
+\item
+  \textbf{Tapping a row applies it and returns to the grid}: \texttt{selectEqProfile()} for
+  a profile, \texttt{clearEqProfile()} for No EQ.
+\item
+  \textbf{"All profiles\ldots"} opens the existing EQ Settings panel, where the catalogue
+  is searched and saved rows are pinned or removed. This list is for switching
+  only.
+\item
+  \textbf{Closing without a change}: Back / Escape (\texttt{goBack()} already closes scenes),
+  or tapping the EQ box again.
+\item
+  \textbf{The bars keep working while it is open}, because it is a scene and not a
+  panel. Tapping a filter letter closes the list and switches the filter, the
+  same way the bars already behave over the artwork.
+\end{itemize}
+
+\subsection{What is removed}\label{what-is-removed}
+
+\begin{itemize}
+\tightlist
+\item
+  The along-the-bar list: \texttt{RailInput::eqListOpen}, \texttt{RailLayout::eqList},
+  \texttt{railListRow()}, the row drawing and hit-testing in \texttt{bar\_a.cc}, and the
+  \texttt{BarAItem::EqRow} / \texttt{EqNone} hit items.
+\item
+  The \texttt{×} in the EQ box, and \texttt{RailLayout::eqNone}.
+\item
+  The colour ladder\textquotesingle s role as the only thing separating the three \texttt{S} cells ---
+  the ladder itself stays.
+\end{itemize}
+
+\subsection{Testing}\label{testing}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{\texttt{rail\_layout\_test}} --- anchors updated for the new order, in all states
+  (two orientations × bit-perfect × search open). It must still assert that
+  horizontal is vertical rotated 90° counter-clockwise, rect by rect. New
+  assertion: Settings and Find are in the near cluster, and the gap separates
+  Find from the first filter letter.
+\item
+  \textbf{\texttt{terminus\_glyph\_test}} (new, pure) --- the run-length rectangles cover
+  exactly the set bits of the baked glyph and nothing else, at scales 1, 2 and
+  3; and the strike/scale choice is an integer factor for every target height.
+\item
+  \textbf{\texttt{ui\_capture}} --- a new \texttt{45-eq-switcher} state. Like the grid work, it is
+  checked with \texttt{-\/-fixture\ 60} at \texttt{-\/-frame\ 720x1640} and \texttt{-\/-frame\ 1640x720},
+  because the default captures run on an empty library. The existing rail states
+  will change and are checked by eye: \texttt{30-settings}, \texttt{40-search}, \texttt{41-search-suggest},
+  \texttt{42-search-chips}. \texttt{43-autoeq-unfurled} is \textbf{retired}: it opens the
+  along-the-bar list, which no longer exists, and \texttt{45-eq-switcher} replaces it.
+\item
+  \texttt{docs/UI\_DESIGN\_SYSTEM.md} and \texttt{CLAUDE.md} updated: the rail section, the
+  three-\texttt{S} note in \texttt{bar\_a.cc}, and \texttt{CLAUDE.md}\textquotesingle s rule 6 about the unfurled list.
+\end{itemize}
+
+\subsection{Not in scope}\label{not-in-scope}
+
+\begin{itemize}
+\tightlist
+\item
+  A search magnifier or any new SVG icon --- typeface and weight carry the
+  distinction instead. An icon can come later without changing this layout.
+\item
+  Short nicknames for saved profiles, and gesture cycling between them.
+\item
+  Terminus anywhere other than the Settings cell.
+\end{itemize}
+
+\end{document}

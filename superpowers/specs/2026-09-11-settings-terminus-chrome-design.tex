@@ -1,0 +1,350 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\newenvironment{Shaded}{}{}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.49,0.56,0.16}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.53,0.00,0.00}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.56,0.13,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.73,0.13,0.13}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.02,0.16,0.49}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{\textbf{#1}}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.40,0.40,0.40}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.74,0.48,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.73,0.40,0.53}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.10,0.09,0.49}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\usepackage{longtable,booktabs,array}
+\usepackage{caption}
+\captionsetup[table]{skip=6pt}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\section{Settings-panel chrome in Terminus --- design}\label{settings-panel-chrome-in-terminus--design}
+
+\begin{quote}
+\textbf{Superseded in part, 2026-09-11 (later the same day).} The chrome-only /
+serif-fallback rule below is void. Settings is a Terminus surface end to
+end: titles, buttons, radios, lists, search, toggles, descriptions, folder
+paths, device names, EQ profile names. Computer Modern does not appear
+inside the five Settings panels. Unrepresentable scalars fold (em dash →
+\texttt{-}, middle dot → \texttt{/}) or become \texttt{?}. List/radio/toggle/search drawing for
+Settings lives in \texttt{gui/src/panels/settings\_panels.cc} so \texttt{vk\_canvas} is not
+patched. Audio Output docks Apply below a clipped, scrollable body. The
+EQ Every-source separator is ASCII \texttt{"\ /\ "}, never a double-encoded \texttt{·}.
+Keep this file unedited below the banner --- same convention as
+\texttt{2026-08-08-android-native-port-design.md}. The live rule is in
+\texttt{CLAUDE.md} and \texttt{docs/UI\_DESIGN\_SYSTEM.md} §8.6.
+\end{quote}
+
+\textbf{Goal:} Draw Settings\textquotesingle{} fixed UI vocabulary --- panel headers, button labels,
+section captions, toggle words, short status lines --- in Terminus (the bitmap
+face already used for bar A\textquotesingle s Settings and Find cells), in ALL CAPS, so the
+Settings screens read as a terminal readout and reinforce "this is Matrix
+Player." Folder paths, device names, EQ profile names, and any other runtime
+string keep the existing serif face, because Terminus is a finite baked glyph
+set and can never represent arbitrary Unicode.
+
+\textbf{Why now:} Terminus already exists in this codebase (\texttt{gui/src/terminus\_glyph.hh/.cc},
+\texttt{tools/terminus/bake\_glyphs.py}) as a two-glyph proof (\texttt{S}, \texttt{F}) drawn as
+run-length rectangles at an integer scale. This spec extends it from "one
+centred glyph per cell" to "a run of glyphs" and applies it to the five
+Settings panels.
+
+\subsection{The one rule that decides what converts}\label{the-one-rule-that-decides-what-converts}
+
+Terminus cannot represent everything, and hand-classifying every string in
+Settings as "chrome" or "data" would be tedious and would rot as copy changes.
+Instead there is \textbf{one mechanical rule}, extending the convention
+\texttt{drawTerminusGlyph} already uses (\texttt{bool}, false on a miss):
+
+\begin{quote}
+\texttt{drawTerminusText()} tries to draw the WHOLE string in Terminus. If any
+character in it has no baked glyph, the call draws nothing and returns
+\texttt{false}; the caller then draws that exact string, unchanged, through the
+existing serif path.
+\end{quote}
+
+Consequences of this rule, all deliberate:
+
+\begin{itemize}
+\tightlist
+\item
+  A folder path or device name containing anything outside the baked set ---
+  which for non-Latin scripts is everything --- automatically stays serif. No
+  call site needs to know it is "data."
+\item
+  A short imperative label ("Remove Selected", "Done", "Apply") is plain
+  ASCII and converts.
+\item
+  A longer explanatory sentence that happens to use an em dash or curly
+  quote (this codebase\textquotesingle s prose style leans on em dashes constantly) also
+  falls back automatically, which is the right outcome: a paragraph of
+  explanation reads worse in a blocky terminal face than a short label does.
+  This is not a length rule --- it falls out of the ASCII-only rule for free.
+\item
+  Baking the FULL printable ASCII range (0x20 space through 0x7E \texttt{\textasciitilde{}}) up
+  front, rather than one letter at a time as \texttt{S}/\texttt{F} were, means future copy
+  changes in Settings never need a re-bake. Lowercase letters map to their
+  capital\textquotesingle s glyph at lookup time --- callers keep writing normal mixed-case
+  string literals; \texttt{drawTerminusText} uppercases internally. Space advances
+  the pen without drawing (needs the bake script\textquotesingle s "an all-zero glyph is an
+  error" check relaxed for exactly this one character).
+\end{itemize}
+
+\subsection{Scope: which draw functions convert}\label{scope-which-draw-functions-convert}
+
+Two shared widgets carry most of Settings\textquotesingle{} chrome:
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{panels::drawHeader} --- the page title.
+\item
+  \texttt{panels::drawButton} --- Done / Cancel / Remove / Assign / Select / Close /
+  Apply / Forget / etc.
+\end{itemize}
+
+Both are also reused by scenes built in the prior pass (\texttt{EqSwitcher},
+\texttt{drawSignalChain}) that were \textbf{not} part of this request. Each gets a new
+\texttt{bool\ terminusChrome\ =\ false} parameter so those two scenes are untouched by
+default; only the Settings call sites pass \texttt{true}.
+
+\textbf{In scope} (every direct \texttt{canvas.text}/\texttt{canvas.textStyled} call inside these
+functions is converted, via the fallback rule above):
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lll@{}}
+\toprule\noalign{}
+Function & Panel & Representative chrome strings found \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{drawManageFolders} & Manage Folders & \texttt{Music\ Folders}, \texttt{No\ music\ folders\ added\ yet.}, \texttt{Remove\ Selected}, \texttt{Done} \\
+\texttt{drawAudioSettings} & Audio Output Settings & \texttt{Audio\ Output\ Settings}, \texttt{Output\ backend:}, \texttt{USB\ DAC:}, \texttt{Device:}, \texttt{Mode:}, \texttt{Starting\ port:}, \texttt{Apply} \\
+\texttt{drawBluetoothCodecSection} & (called from Audio Settings) & \texttt{Bluetooth\ codec}, \texttt{No\ Bluetooth\ headphones\ connected.}, \texttt{Now:\ }, \texttt{Pair\ as\ companion\ device}, \texttt{Forget} \\
+\texttt{drawEqSettings} & EQ / AutoEQ Profiles & \texttt{EQ\ /\ AutoEQ\ Profiles}, \texttt{Select}, \texttt{Remove}, \texttt{Assign\ to\ Device}, \texttt{Clear} \\
+\texttt{drawFolderPicker} & Select Music Folder & \texttt{Select\ Music\ Folder}, \texttt{No\ subfolders\ here.}, \texttt{Cancel}, \texttt{Select\ This\ Folder} \\
+\texttt{drawInterfaceSettings} & Interface & \texttt{Interface}, \texttt{Scrolling}, \texttt{Close} \\
+\end{longtable}
+}
+
+This list is representative, not exhaustive --- the implementation plan
+enumerates every call site by file:line. Several longer explanatory
+paragraphs already found in these functions (e.g. "SBC is a lossy encode ---
+this route can never be bit-perfect.", "Bitperfect mode active --- EQ applies
+once Reference EQ mode is enabled.") contain em dashes and will fall back to
+serif automatically under the rule above; no special-casing needed.
+
+\textbf{Explicitly out of scope, and why:}
+
+\begin{itemize}
+\tightlist
+\item
+  Anything drawn by \texttt{widgets::drawScrollList} (a \texttt{vk\_canvas} submodule
+  widget --- off-limits per the no-submodule-changes constraint, and it is
+  exactly where the real data rows live: folder paths, USB/ALSA device
+  names, EQ profile names).
+\item
+  \texttt{EqSwitcher} and \texttt{drawSignalChain} --- not Settings, not asked for. The
+  opt-in flag on the two shared widgets is what keeps them untouched.
+\item
+  Anything already excluded by the ASCII rule (prose paragraphs with an em
+  dash, a device string with an accented character, etc.) --- this is a
+  consequence of the rule, not a separate list to maintain.
+\end{itemize}
+
+\subsection{Technical design}\label{technical-design}
+
+\textbf{\texttt{gui/src/terminus\_glyph.hh} gains two functions}, mirroring the existing
+\texttt{Canvas::text}/\texttt{Canvas::textWidth} call shape so conversion at each call site
+is close to mechanical:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{// Draws \textasciigrave{}text\textasciigrave{} left{-}aligned from (x, y) — same (x, y) = top{-}left convention}
+\CommentTok{// canvas.text() already uses. Every character is looked up after an ASCII}
+\CommentTok{// uppercase fold; the first character with no baked glyph (space excepted)}
+\CommentTok{// aborts the WHOLE call and returns false before anything is drawn — no}
+\CommentTok{// call ever emits half a string in Terminus and half missing.}
+\DataTypeTok{bool}\NormalTok{ drawTerminusText}\OperatorTok{(}\NormalTok{Canvas}\OperatorTok{\&}\NormalTok{ c}\OperatorTok{,} \AttributeTok{const} \BuiltInTok{std::}\NormalTok{string}\OperatorTok{\&}\NormalTok{ text}\OperatorTok{,} \DataTypeTok{float}\NormalTok{ x}\OperatorTok{,} \DataTypeTok{float}\NormalTok{ y}\OperatorTok{,}
+                      \DataTypeTok{float}\NormalTok{ targetPx}\OperatorTok{,} \AttributeTok{const}\NormalTok{ Color}\OperatorTok{\&}\NormalTok{ col}\OperatorTok{);}
+
+\CommentTok{// The advance width \textasciigrave{}text\textasciigrave{} would occupy at drawTerminusText\textquotesingle{}s chosen strike}
+\CommentTok{// and scale — for centering/right{-}alignment, mirroring canvas.textWidth().}
+\CommentTok{// Returns {-}1.0f, never a real width, when the string cannot be represented}
+\CommentTok{// (distinct from a legitimately empty string\textquotesingle{}s width of 0). A caller that}
+\CommentTok{// needs to center BEFORE drawing calls this first: a negative result means}
+\CommentTok{// skip straight to the serif path without calling drawTerminusText at all.}
+\DataTypeTok{float}\NormalTok{ terminusTextWidth}\OperatorTok{(}\AttributeTok{const} \BuiltInTok{std::}\NormalTok{string}\OperatorTok{\&}\NormalTok{ text}\OperatorTok{,} \DataTypeTok{float}\NormalTok{ targetPx}\OperatorTok{);}
+\end{Highlighting}
+\end{Shaded}
+
+Layout is a simple monospace advance per character (Terminus\textquotesingle s whole reason
+for existing is fixed-pitch cells) --- no kerning table, no per-pair spacing.
+\texttt{pickStrike()} (already implemented) continues to choose the 16px strike at
+×1 below 24px target, else the 32px strike at the nearest integer scale; a
+Settings header (\texttt{metrics\_.text.header}, ≈30px at reference scale) lands on
+the 32px strike ×1, and most body-sized labels (\texttt{metrics\_.text.body}, ≈22px)
+land on the 16px strike ×1. This quantization is the same one bar A\textquotesingle s
+Settings glyph already accepts; it is not solved further here --- the
+verification step below is where it gets \emph{looked at}, and a third strike is
+a follow-up if 16px body text reads too small in the captures.
+
+\textbf{Bake script} (\texttt{tools/terminus/bake\_glyphs.py}): \texttt{GLYPHS} becomes the
+printable ASCII range \texttt{chr(0x20)} through \texttt{chr(0x7E)} inclusive (uppercase
+letters only --- lowercase is never baked, since \texttt{drawTerminusText} folds case
+before lookup, and baking both would double the table for glyphs nothing
+ever looks up). The "an all-zero-row glyph is an error" check is relaxed for
+\texttt{chr(0x20)} (space) specifically, since a space\textquotesingle s only job is to occupy
+\texttt{cellW} pixels of advance.
+
+\textbf{\texttt{panels::drawHeader} / \texttt{panels::drawButton}} each gain
+\texttt{bool\ terminusChrome\ =\ false}. When true, the title/label draws through
+\texttt{drawTerminusText} with the same "fall back to the current draw on a miss"
+rule, so a button whose label happens to contain a character outside the
+baked set (none currently do, per the inventory above) still renders
+correctly instead of silently vanishing.
+
+\textbf{The five Settings draw functions} (plus \texttt{drawBluetoothCodecSection}) pass
+\texttt{terminusChrome\ =\ true} to both shared widgets and convert their own direct
+\texttt{canvas.text}/\texttt{canvas.textStyled} calls to the same \texttt{drawTerminusText}-then-
+fallback idiom bar A already established:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ControlFlowTok{if} \OperatorTok{(!}\NormalTok{drawTerminusText}\OperatorTok{(}\NormalTok{canvas}\OperatorTok{,}\NormalTok{ label}\OperatorTok{,}\NormalTok{ x}\OperatorTok{,}\NormalTok{ y}\OperatorTok{,}\NormalTok{ sz}\OperatorTok{,}\NormalTok{ color}\OperatorTok{))}
+\NormalTok{    canvas}\OperatorTok{.}\NormalTok{textStyled}\OperatorTok{(}\NormalTok{label}\OperatorTok{,}\NormalTok{ x}\OperatorTok{,}\NormalTok{ y}\OperatorTok{,}\NormalTok{ sz}\OperatorTok{,}\NormalTok{ color}\OperatorTok{,}\NormalTok{ FontStyle}\OperatorTok{::}\NormalTok{Roman}\OperatorTok{);}
+\end{Highlighting}
+\end{Shaded}
+
+\subsection{Verification}\label{verification}
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{terminus\_glyph\_test} gains an assertion list of the actual chrome strings
+  enumerated above (the full, exact list is fixed during planning) --- each
+  checked to draw through \texttt{drawTerminusText} with \textbf{zero} fallback. This is
+  the same "a missing glyph is a build-time failure" discipline the Settings
+  \texttt{S} already has, extended to whole strings: if a future edit to Settings\textquotesingle{}
+  copy introduces a character outside the baked ASCII set, this test catches
+  it rather than a user discovering a silently-serif label.
+\item
+  All 13 existing tests stay green; Debug and Release both build.
+\item
+  Headless captures of all five Settings panels (Manage Folders, Audio
+  Settings --- including the Bluetooth codec section, EQ Settings, Folder
+  Picker, Interface) at desktop size and both phone sizes, looked at by eye
+  --- specifically checking that 16px-strike body text is legible and that no
+  string that should have converted is silently still serif.
+\item
+  \texttt{EqSwitcher} and \texttt{drawSignalChain} captures byte-compared against the
+  current baseline to confirm the opt-in flag left them untouched.
+\end{itemize}
+
+\subsection{Explicitly not done here}\label{explicitly-not-done-here}
+
+\begin{itemize}
+\tightlist
+\item
+  No change to \texttt{widgets::drawScrollList} or any other \texttt{vk\_canvas} submodule
+  code --- folder/device/profile row text stays exactly as it is.
+\item
+  No change to EqSwitcher or the signal-chain scene\textquotesingle s appearance.
+\item
+  No third Terminus strike, even if 16px body text looks small in review ---
+  that would be a follow-up, decided after looking at the captures.
+\item
+  No attempt to bake non-Latin scripts. The whole design rests on "ASCII
+  chrome converts, everything else automatically doesn\textquotesingle t."
+\end{itemize}
+
+\end{document}

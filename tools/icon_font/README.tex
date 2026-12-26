@@ -1,0 +1,254 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\newenvironment{Shaded}{}{}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.49,0.56,0.16}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.53,0.00,0.00}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.56,0.13,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.73,0.13,0.13}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.02,0.16,0.49}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{\textbf{#1}}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.40,0.40,0.40}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.74,0.48,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.73,0.40,0.53}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.10,0.09,0.49}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\usepackage{longtable,booktabs,array}
+\usepackage{caption}
+\captionsetup[table]{skip=6pt}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\section{UI icon font}\label{ui-icon-font}
+
+Icons are authored as SVGs here and built into \texttt{assets/icons/matrix-icons.otf}.
+The same generator embeds the font bytes into \texttt{gui/src/ui\_icons.gen.h}, so the
+player compiles the face into the binary instead of opening a runtime file.
+Drawing an icon is then one more text quad in a pass that already runs every
+frame --- arbitrary curves, tinted at draw time, no extra GPU pass, no texture
+uploads, and none of the per-frame Bézier cost that makes real-time vector
+rendering expensive.
+
+Same idea as Apple\textquotesingle s SF Symbols, which ships as a font for the same reasons.
+
+\subsection{Editing an icon}\label{editing-an-icon}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Open the \texttt{.svg} in \texttt{icons/} with Inkscape and draw.
+\item
+  \textbf{\texttt{Path\ →\ Object\ to\ Path}} --- converts shapes/text to real outlines.
+\item
+  \textbf{\texttt{Path\ →\ Stroke\ to\ Path}} --- strokes are not outlines; unconverted strokes
+  simply vanish from the bake.
+\item
+  \textbf{\texttt{Path\ →\ Union}} --- see the warning below. This one is not optional.
+\item
+  Save (plain or Inkscape SVG, both work).
+\item
+  Rebuild:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{pip}\NormalTok{ install fonttools svgelements}
+\ExtensionTok{python3}\NormalTok{ build\_icon\_font.py}
+\end{Highlighting}
+\end{Shaded}
+\item
+  Rebuild and run \texttt{matrix\_player}.
+\end{enumerate}
+
+Both generated outputs are committed, so a normal C++ build never needs Python.
+
+\textbf{You do not need to clear the atlas cache.} The generator emits a fingerprint
+of the baked geometry into \texttt{ui\_icons.gen.h}, and that fingerprint is part of the
+cache filename (\texttt{gui/src/ui\_fonts.hh}), so any icon change automatically misses
+the old cache and re-bakes. Superseded caches are deleted on the next launch.
+
+This matters more than it sounds: the bake is gated on \texttt{hasCodepoint()}, which
+only knows whether a codepoint \emph{exists}, not whether its artwork changed. Before
+the fingerprint, editing an icon silently kept the old glyph --- changing the box
+sizes once left the gear and warning rendering \textbf{3.3× oversize}, spilling out of
+their rectangles, and the only cure was knowing to delete a file by hand.
+
+\subsection{Union is mandatory}\label{union-is-mandatory}
+
+This build sets \texttt{MSDFGEN\_USE\_SKIA=OFF}, so msdfgen has \textbf{no overlap resolver}.
+Overlapping sub-paths corrupt the multi-channel correction and show up as torn
+edges at the seams. Every icon must be one clean, non-self-intersecting outline.
+
+\texttt{build\_icon\_font.py} warns when two contours\textquotesingle{} bounding boxes partially overlap,
+which catches the common case --- but it is a heuristic, not a proof. Run
+\texttt{Path\ →\ Union} and don\textquotesingle t rely on the warning.
+
+Holes are fine and need no special handling: a contour fully nested inside
+another becomes a cut-out. msdfgen\textquotesingle s \texttt{orientContours()} works this out by
+scanline nesting parity, so the winding direction you draw in doesn\textquotesingle t matter.
+The warning icon\textquotesingle s "!" is exactly this.
+
+\subsection{Design rules}\label{design-rules}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{One colour per icon.} MTSDF stores coverage, not colour --- the app picks
+  the colour at draw time (\texttt{CLR\_TEXT\_DIM} idle, \texttt{CLR\_ACCENT} active, \ldots). Fills
+  and strokes in the SVG are ignored; only the outline is read.
+\item
+  \textbf{Square canvas.} The whole document box maps onto the glyph\textquotesingle s em box, so
+  every icon shares one coordinate frame and keeps its relative size. A
+  non-square document is letterboxed and centred rather than stretched.
+\item
+  \textbf{Draw at the size you want relative to the frame.} Because the box (not the
+  ink) is what maps onto the button, an icon drawn small inside its canvas
+  renders small. The current set uses a 36×36 canvas, inherited from the
+  primitive icons it replaced.
+\end{itemize}
+
+\subsection{Adding a new icon}\label{adding-a-new-icon}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Drop \texttt{icons/\textless{}name\textgreater{}.svg} in.
+\item
+  Add \texttt{("\textless{}name\textgreater{}",\ "\textless{}Enum\textgreater{}")} to \texttt{ICONS} in \texttt{build\_icon\_font.py} --- \textbf{append
+  only}. Codepoints are assigned by position, so renumbering would point a
+  stale atlas cache at the wrong artwork.
+\item
+  Add the enumerator to \texttt{UiIcon} in \texttt{gui/src/ui\_icons.hh} and its \texttt{case} in
+  \texttt{gui/src/ui\_icons.cc}.
+\item
+  Add it to the loop in \texttt{gui/src/ui\_icons\_test.cc} so the mapping is covered.
+\item
+  Rebuild the font, then the app.
+\end{enumerate}
+
+\subsection{How it stays sharp --- the design box}\label{how-it-stays-sharp--the-design-box}
+
+Each icon is authored inside a square \textbf{design box} measured in ems, set
+per-icon in the \texttt{ICONS} table. That box is the resolution knob: atlas cell size
+derives from the outline\textquotesingle s own bounds, so an N-em outline is baked at N × 96px.
+
+\textbf{Bigger is not better.} A bake much denser than the size an icon is actually
+drawn at gets heavily \emph{minified}, and the shader takes a single bilinear tap per
+pixel --- it smears. This is not hypothetical: a first pass put every icon in a
+4-em box (384px cells), which left the sidebar gear at \textbf{12.8×} and the warning
+at \textbf{10.4×} minification, and both looked visibly blurry. \texttt{msdf.cc:407}
+documents the identical trap for text.
+
+So match the box to where the icon is really drawn (sizes from
+\texttt{player\_view.cc}, authored at the 1080 reference, ×4 on an 8K display):
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lllll@{}}
+\toprule\noalign{}
+Icon & Drawn at & Box & Cell & Worst case \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+play / stop / prev / next & 71--284px (960 essential @8K) & 2 em & 192px & 2.7× min → 1.5× mag \\
+settings & 30--120px & 1 em & 96px & 3.2× min → 1.25× mag \\
+warning & 37--148px & 1 em & 96px & 2.6× min → 1.5× mag \\
+\end{longtable}
+}
+
+Aim to keep both ends inside roughly 0.5×--3×. Total cost is \textasciitilde3.3 MB of atlas.
+\texttt{ui\_icons\_test} bounds every box on \textbf{both} sides --- too small softens under
+magnification, too large smears under minification.
+
+If you add an icon drawn at a very different size from these, give it its own
+box rather than reusing a neighbour\textquotesingle s.
+
+\end{document}

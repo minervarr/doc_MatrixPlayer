@@ -1,0 +1,250 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\section{Linux port + repo reorg}\label{linux-port--repo-reorg}
+
+\textbf{Status}: Phases 1--9 complete.
+\textbf{Plan}: \texttt{\textasciitilde{}/.claude/plans/i-don-t-understand-wht-hashed-possum.md}
+\textbf{Branch}: \texttt{worktree-linux-port-reorg} (isolated worktree).
+
+\subsection{Why}\label{why}
+
+The user pulled the latest \texttt{audio\_engine} and \texttt{vk\_canvas} submodules; both had
+undergone their own internal restructures since Matrix\_Player last integrated
+them, breaking the CMake build (\texttt{add\_subdirectory} pointed at directories that
+no longer existed). Fixing that was combined with two other decisions made
+explicitly by the user in the same pass, rather than staged separately:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Reorganize the whole repo to the \texttt{core/}/\texttt{framework/}/\texttt{gui/}/\texttt{third\_party/}/
+  \texttt{assets/}/\texttt{scripts/\textless{}platform\textgreater{}/} convention already used by this author\textquotesingle s
+  other repos (\texttt{audio\_engine}, \texttt{scanersito}).
+\item
+  Bring up a real, working Linux/Wayland build --- this development machine is
+  Linux, and both engines already had genuine (if under-documented) Linux
+  support: \texttt{audio\_engine}\textquotesingle s ALSA/JACK backends were hardware-verified in its
+  own Phase 1; \texttt{vk\_canvas}\textquotesingle s \texttt{platform/linux/} had a real \textasciitilde900-line Wayland
+  implementation despite its own docs still calling it "planned."
+\end{enumerate}
+
+A later decision, made explicitly when Task 3 (host abstraction) turned out
+larger than planned: replace \textbf{all four} native Win32 dialogs (Manage
+Folders, Audio Settings, EQ Settings, the \texttt{SHBrowseForFolderW} folder picker)
+with vk\_canvas-native panels on \textbf{both} platforms --- not just stub them on
+Linux --- because leaving native OS dialogs as the one non-custom-rendered part
+of an otherwise fully custom-rendered app contradicts the whole point of using
+vk\_canvas. User\textquotesingle s own words: "squeeze the most of every platform... not
+something like electron."
+
+\subsection{What changed, phase by phase}\label{what-changed-phase-by-phase}
+
+\textbf{Phase 1 --- CMake dependency graph.} Fixed \texttt{add\_subdirectory} paths for the
+restructured \texttt{audio\_engine} (now \texttt{ae\_core}/\texttt{ae\_usb}/\texttt{ae\_alsa}/\texttt{ae\_jack}
+targets instead of the old \texttt{audio\_engine\_windows.lib}), fixed \texttt{eq\_manager.h}\textquotesingle s
+\texttt{\#include} path, corrected a \texttt{vk\_canvas} submodule pin that had drifted to the
+wrong commit.
+
+\textbf{Phase 2 --- Folder reorg.} Full \texttt{git\ mv} to \texttt{core/}/\texttt{framework/}/\texttt{gui/}/
+\texttt{third\_party/}/\texttt{assets/}/\texttt{scripts/\textless{}platform\textgreater{}/}; root \texttt{CMakeLists.txt} split
+into root + \texttt{core/CMakeLists.txt} + \texttt{gui/CMakeLists.txt}; new \texttt{manifest.json}.
+Found and fixed non-portable code the plan didn\textquotesingle t know existed: unconditional
+Win32 wide-char calls in \texttt{library.cpp}/\texttt{decoder.cpp}, MSVC\textquotesingle s \texttt{\_stricmp} in
+\texttt{eq\_profiles.cpp} --- all discovered only by actually attempting a Linux build,
+not by grep.
+
+\textbf{Phase 3 --- Host abstraction.} The single riskiest phase: \texttt{player\_view.cc}
+(3600+ lines) was pervasively Win32-typed --- not just the message pump, but
+\texttt{RECT}/\texttt{COLORREF}/\texttt{HWND}/\texttt{HMONITOR} throughout layout and drawing code. Split
+into three treatments: convenience POD types got portable replacements
+(\texttt{LayoutRect}, \texttt{ColorRef} --- zero call-site changes beyond the type), real OS
+handles moved behind a new \texttt{Host} interface (\texttt{gui/src/host.hh}), and
+message-shaped dispatch logic was re-routed (not rewritten) so the same
+\texttt{on*()} methods that \texttt{windows\_host.cc}\textquotesingle s \texttt{wndProc} called now get called by
+\texttt{linux\_host.cc}\textquotesingle s Wayland event callbacks instead.
+
+\textbf{Phase 4 --- Portable entry point.} \texttt{gui\_main.cc} replaces the old
+\texttt{main.cpp}; Windows bootstrap (DPI awareness, minidump crash handler,
+\texttt{timeBeginPeriod}, COM init) moved into \texttt{windows\_host.cc}\textquotesingle s own \texttt{WinMain};
+Linux got an equivalent \texttt{main()} in \texttt{linux\_host.cc} (log redirection,
+\texttt{SIGSEGV}/\texttt{SIGABRT} handler --- no minidump equivalent, a documented gap).
+
+\textbf{Phase 5 --- Real inotify FolderWatcher.} Not a stub: recursive tree watch
+(inotify has no native subtree flag, so new subdirectories are watched live
+via \texttt{IN\_CREATE}+\texttt{IN\_ISDIR}), \texttt{eventfd}+\texttt{poll()} for clean shutdown, the same
+\textasciitilde500ms coalescing debounce as the Windows \texttt{ReadDirectoryChangesW} backend.
+Smoke-tested standalone (outside the CMake tree): watched a scratch directory,
+externally created files and a new subdirectory, confirmed the callback fired
+correctly including for files created inside the newly-added subdirectory.
+
+\textbf{Phase 6 --- chrono/thread portability.} \texttt{audio\_output.h}/\texttt{log\_util.h} off
+\texttt{GetTickCount}/\texttt{SwitchToThread}/\texttt{GetLocalTime} onto
+\texttt{std::chrono}/\texttt{std::this\_thread}/\texttt{localtime\_r}.
+
+\textbf{Phase 7 --- vk\_canvas-native settings panels.} All four native dialogs
+replaced with real panels (\texttt{gui/src/panels/settings\_panels.hh/.cc} for shared
+row-list/button/header widgets, per-panel logic in \texttt{player\_view.cc}). The
+folder picker is a from-scratch subfolder browser (directory listing + ".."
+navigation + "select this folder"), removing \texttt{shlobj.h}/\texttt{SHBrowseForFolderW}
+from the Windows build too. Linux\textquotesingle s Audio Settings panel gained two new
+secondary output backends --- \texttt{AlsaOutput}/\texttt{JackOutput} (\texttt{gui/src/os/}), thin
+\texttt{AudioOutput} adapters over \texttt{audio\_engine}\textquotesingle s \texttt{AlsaSink}/\texttt{JackSink} --- mirroring
+WASAPI\textquotesingle s role on Windows. The \texttt{useWasapi\_} bool became an \texttt{AudioBackend} enum
+(\texttt{Usb}/\texttt{Wasapi}/\texttt{Alsa}/\texttt{Jack}) so \texttt{onPlay()}\textquotesingle s rate-negotiation and
+bit-depth-quantize logic branches correctly for all four backends instead of
+a Windows-only boolean silently mis-branching for the two new Linux ones.
+\texttt{AlsaOutput::enumerateDevices()}/\texttt{JackOutput::enumeratePorts()} populate a
+device-list sub-row under the ALSA/JACK backend selection (same shape as
+\texttt{WasapiOutput::enumerateDevices()}\textquotesingle s device row), persisted as
+\texttt{alsa\_device\_id}/\texttt{jack\_port} --- this was flagged by the Phase 9 final review as
+missing against the plan\textquotesingle s own Phase 7 text and added afterward, once the
+user confirmed the plan\textquotesingle s text (not the simpler first cut) should govern.
+
+\textbf{Phase 9 --- Final review + fixes.} The whole-branch review (dispatched per
+\texttt{subagent-driven-development}\textquotesingle s mandated final step) returned 3 Important and
+5 Minor findings, no Critical ones. Resolved: the ALSA/JACK device-picker gap
+above (user\textquotesingle s explicit call, since it contradicted the plan\textquotesingle s own text);
+\texttt{JackOutput::writeFloat32Blocking} now retries under backpressure instead of
+silently dropping samples when \texttt{JackSink}\textquotesingle s lock-free ring is full (mirrors
+\texttt{UsbAudioOutput}\textquotesingle s spin-then-sleep loop) --- verified against a real running
+\texttt{jackd}, not just compiled; \texttt{LinuxHost}\textquotesingle s \texttt{seekTimerFd\_} is now closed in a
+destructor instead of leaking for the process\textquotesingle s lifetime; a dead
+\texttt{Host::nativeInstance()} accessor (zero callers anywhere in \texttt{gui/}) was
+removed along with the stale comment above it that still described
+\texttt{nativeHandle()}/\texttt{nativeInstance()} as existing for dialog-parenting --- that
+rationale predates this same phase\textquotesingle s panel work; \texttt{onTimer()}\textquotesingle s device-fault
+log line said "WASAPI device fault" unconditionally even though
+\texttt{AudioOutput::hasFaulted()} is a generic interface method, now says "Audio
+device fault". Deliberately not implemented: \texttt{pendingPlaybackMs()}/
+\texttt{ringAvailable()}/\texttt{waitForData()}/\texttt{getPreBufferSamples()} overrides for
+\texttt{AlsaOutput}/\texttt{JackOutput} --- see "Not verified" below for why this is a
+documented gap rather than a fix.
+
+\textbf{Phase 8 --- Documentation.} This file; \texttt{CLAUDE.md} rewritten against the
+real final tree (it had drifted badly --- claiming a \texttt{windows\_matrix\_player/\ src/} layout that never existed on disk, and "GDI+ image loading" when the
+GUI had already moved to vk\_canvas before this session even started).
+
+\subsection{Verification stance}\label{verification-stance}
+
+Everything Linux-side in this plan was verified by actually building and
+running on this development machine --- not just compiling. That includes:
+CMake configure + full build at every staged checkpoint; \textbf{running the built
+GUI} against this machine\textquotesingle s real Wayland session (window opens, resizes,
+renders text/art, scans a library, handles USB-DAC-not-found gracefully, shuts
+down cleanly); the inotify watcher (external \texttt{touch}/\texttt{mkdir} from another
+shell); \texttt{coredumpctl}+\texttt{gdb} used twice to diagnose and fix real crashes
+(\texttt{LinuxHost::primaryMonitor()} called before its \texttt{WaylandDisplay} existed; a
+shader-asset path mismatch after the executable moved into \texttt{gui/}\textquotesingle s own build
+subdirectory).
+
+\textbf{Not verified, and not claimed as done:}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Anything Windows/MSVC-specific.} No Windows machine is available from
+  this session. \texttt{windows\_host.cc}, the WASAPI branch of Audio Settings, and
+  all four panels\textquotesingle{} Windows code paths are reviewed for platform-symmetry with
+  the Linux implementation, not built or run.
+\item
+  \textbf{Settings-panel interaction} (clicking rows, typing in the EQ search box,
+  switching backends). No input-injection tool (\texttt{ydotool}/\texttt{wtype}) is
+  installed on this machine, so this is compile-verified and code-reviewed,
+  not interactively click-tested.
+\item
+  \textbf{Essential UI mode\textquotesingle s Linux sizing} --- always opens at a 1200×700 default
+  regardless of monitor; a real per-monitor sizing pass is unimplemented.
+\item
+  \textbf{\texttt{ArtWindow}} (fullscreen album art, a second window) is Windows-only.
+  Wayland has no per-monitor window-targeting API, so porting it needs its
+  own design pass rather than a mechanical port.
+\item
+  \textbf{Real playback through the new ALSA/JACK backends} --- since the Audio
+  Settings panel itself still isn\textquotesingle t click-testable (no \texttt{ydotool}/\texttt{wtype}),
+  this was verified below the UI instead: standalone scratch programs (not
+  committed) linked directly against \texttt{AlsaOutput}/\texttt{JackOutput} and confirmed,
+  on this machine\textquotesingle s real hardware: \texttt{AlsaOutput::enumerateDevices()} lists the
+  3 real ALSA playback devices present (\texttt{hw:0,3}/\texttt{hw:0,7}/\texttt{hw:1,0});
+  \texttt{configure()}/\texttt{start()}/\texttt{writeInt32()} against the non-default \texttt{hw:1,0}
+  device play a full buffer with no error. \texttt{JackOutput::enumeratePorts()}
+  connected to this machine\textquotesingle s running \texttt{jackd} and listed its 2 real physical
+  playback ports; \texttt{configure()}/\texttt{start()}/\texttt{writeFloat32Blocking()} streamed a
+  0.3s tone through it with 0 samples dropped (28800/28800), confirming the
+  Phase 9 backpressure fix actually holds under real RT scheduling, not just
+  in review. The device-picker \emph{UI} (clicking the new device rows in Audio
+  Settings) is still not interactively verified for the same input-injection
+  reason as the other three panels.
+\item
+  \textbf{Position/gapless reporting on the secondary Linux backends} --- \texttt{AlsaOutput}/
+  \texttt{JackOutput} don\textquotesingle t override \texttt{pendingPlaybackMs()}/\texttt{ringAvailable()}/
+  \texttt{waitForData()}/\texttt{getPreBufferSamples()}; they fall back to \texttt{AudioOutput}\textquotesingle s
+  own documented "shallow backends return 0" defaults. Traced call-by-call
+  during Phase 9: the pre-buffer-wait in \texttt{onPlay()} degrades gracefully
+  (\texttt{waitForData()}\textquotesingle s \texttt{true} default just skips the wait rather than hanging),
+  but \texttt{onTimer()}\textquotesingle s displayed playback position and the format-change gapless
+  drain loop (\texttt{while\ pendingPlaybackMs()\ \textgreater{}\ 30}) both silently treat these two
+  backends as having zero internal buffering --- the seekbar will read slightly
+  ahead of true output position by whatever ALSA/JACK are actually holding
+  buffered, and a format change immediately cuts to the next track instead of
+  draining the tail, on these two backends only. Real values would need new
+  query methods on \texttt{AlsaSink}/\texttt{JackSink} themselves (a submodule change, out
+  of this pass\textquotesingle s scope) --- left as a known, named gap rather than fixed.
+\end{itemize}
+
+\end{document}

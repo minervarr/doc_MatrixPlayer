@@ -1,0 +1,679 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\newenvironment{Shaded}{}{}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.49,0.56,0.16}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.53,0.00,0.00}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.56,0.13,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.73,0.13,0.13}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.02,0.16,0.49}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{\textbf{#1}}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.40,0.40,0.40}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.74,0.48,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.73,0.40,0.53}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.10,0.09,0.49}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\section{Windows Installer Implementation Plan}\label{windows-installer-implementation-plan}
+
+\begin{quote}
+\textbf{For agentic workers:} REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (\texttt{-\ {[}\ {]}}) syntax for tracking.
+\end{quote}
+
+\textbf{Goal:} Produce a real Windows installer (\texttt{matrix-player-setup-X.Y.Z.exe}) that installs Matrix Player per-user with no admin prompt, upgrades a prior install in place when a new version is run, and never ships a scrap of development junk (no \texttt{.db}, \texttt{.log}, or glyph atlas cache).
+
+\textbf{Architecture:} Inno Setup compiles a script (\texttt{packaging/windows/matrix-player.iss}) that installs a fixed, explicit list of files into \texttt{\{localappdata\}\textbackslash{}Matrix\ Player}. A PowerShell script (\texttt{scripts/windows/package.ps1}) drives the whole pipeline: run the existing Release build, copy exactly the runtime files into a scratch staging directory (never the raw \texttt{build\textbackslash{}} tree), then invoke Inno Setup\textquotesingle s compiler (\texttt{ISCC.exe}) against the \texttt{.iss} script with the version read from \texttt{manifest.json}.
+
+\textbf{Tech Stack:} Inno Setup 6 (\texttt{ISCC.exe}, free, no MSVC dependency), PowerShell 5.1 (matches \texttt{scripts/windows/build.ps1}\textquotesingle s existing style), the project\textquotesingle s existing Release build (\texttt{scripts/windows/build.ps1}).
+
+\subsection{Global Constraints}\label{global-constraints}
+
+\begin{itemize}
+\tightlist
+\item
+  Install location: \texttt{\{localappdata\}\textbackslash{}Matrix\ Player} (per-user, no admin/UAC). Inno Setup directive: \texttt{PrivilegesRequired=lowest}.
+\item
+  \texttt{AppId} is fixed forever at \texttt{\{649F7290-7C25-48AF-94EF-D55EE9FE5C09\}} (already generated for this project --- never regenerate it; this GUID is what lets a later version detect and upgrade an earlier one in place instead of installing side-by-side).
+\item
+  Version comes from \texttt{manifest.json}\textquotesingle s \texttt{"version"} field --- the only place it\textquotesingle s written by hand. Both the \texttt{.iss} script and \texttt{package.ps1} read it from there; never hardcode a version number anywhere else.
+\item
+  Shipped file set is an explicit allowlist, copied into a scratch staging directory --- \textbf{never} a raw copy of \texttt{build\textbackslash{}}: \texttt{matrix\_player.exe}, \texttt{libc++.dll}, \texttt{libgcc\_s\_seh-1.dll}, \texttt{libwinpthread-1.dll}, \texttt{eq\_profiles.json}, \texttt{assets\textbackslash{}} (recursive), \texttt{fonts\textbackslash{}} (recursive). Nothing else, ever.
+\item
+  The installer must never list (and therefore never delete on uninstall) \texttt{matrix\_player.db}, \texttt{matrix\_player.log}, or the glyph atlas cache files --- those are the listener\textquotesingle s own library index, listening history, and EQ assignments, not program files.
+\item
+  Out of scope for this plan: code signing, an in-app update checker, CI/GitHub Actions automation, all-users/\texttt{Program\ Files} installs. Do not add any of these.
+\item
+  Output convention: \texttt{dist\textbackslash{}windows\textbackslash{}matrix-player-setup-\textless{}version\textgreater{}.exe} (mirrors the existing \texttt{dist/linux/} convention for \texttt{-\/-share} tarballs). \texttt{dist/} is already gitignored at the repo root.
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsubsection{\texorpdfstring{Task 1: Inno Setup script (\texttt{packaging/windows/matrix-player.iss})}{Task 1: Inno Setup script (packaging/windows/matrix-player.iss)}}\label{task-1-inno-setup-script-packagingwindowsmatrix-playeriss}
+
+\textbf{Files:}
+
+\begin{itemize}
+\tightlist
+\item
+  Create: \texttt{packaging/windows/matrix-player.iss}
+\item
+  Create: \texttt{packaging/windows/README.md}
+\end{itemize}
+
+\textbf{Interfaces:}
+
+\begin{itemize}
+\tightlist
+\item
+  Consumes: nothing from other tasks (this task is tested standalone with a hand-made dummy staging directory).
+\item
+  Produces: an Inno Setup script that accepts three preprocessor defines from the command line --- \texttt{MyAppVersion} (e.g. \texttt{0.1.0}), \texttt{MyStageDir} (absolute path to a directory containing the 7 allowlisted paths), \texttt{MyOutDir} (absolute path to write the compiled installer into). Task 2\textquotesingle s \texttt{package.ps1} passes all three via \texttt{/D} flags. If not passed, each falls back to a placeholder default so the script alone still compiles for a syntax check.
+\end{itemize}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 1: Install Inno Setup 6 if it isn\textquotesingle t already on this machine}
+\end{itemize}
+
+Check first:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{Test{-}Path} \StringTok{"}\PreprocessorTok{$\{}\VariableTok{env:ProgramFiles(x86)}\PreprocessorTok{\}}\StringTok{\textbackslash{}Inno Setup 6\textbackslash{}ISCC.exe"}
+\FunctionTok{Test{-}Path} \StringTok{"}\PreprocessorTok{$\{}\VariableTok{env:ProgramFiles}\PreprocessorTok{\}}\StringTok{\textbackslash{}Inno Setup 6\textbackslash{}ISCC.exe"}
+\end{Highlighting}
+\end{Shaded}
+
+If both are \texttt{False}, install it: \texttt{winget\ install\ -\/-id\ JRSoftware.InnoSetup\ -e} (or download from \url{https://jrsoftware.org/isdl.php}). Confirm afterward that one of the two paths above now exists.
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 2: Write \texttt{packaging/windows/matrix-player.iss}}
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{; Matrix Player — Windows installer (Inno Setup 6).}
+\NormalTok{;}
+\NormalTok{; AppId is fixed permanently. Do not regenerate it: it is the only thing}
+\NormalTok{; that lets Inno Setup recognize "this is the same app, a newer version" and}
+\NormalTok{; upgrade an existing install\textquotesingle{}s files in place, instead of installing a}
+\NormalTok{; second copy side{-}by{-}side. See docs/superpowers/specs/2026{-}08{-}08{-}windows{-}installer{-}design.md.}
+\NormalTok{;}
+\NormalTok{; MyAppVersion/MyStageDir/MyOutDir are passed in via /D from}
+\NormalTok{; scripts/windows/package.ps1. The fallbacks below only exist so this file}
+\NormalTok{; can be syntax{-}checked standalone (see the README in this directory).}
+\NormalTok{\#define MyAppName "Matrix Player"}
+\NormalTok{\#define MyAppExeName "matrix\_player.exe"}
+\NormalTok{\#ifndef MyAppVersion}
+\NormalTok{  \#define MyAppVersion "0.0.0"}
+\NormalTok{\#endif}
+\NormalTok{\#ifndef MyStageDir}
+\NormalTok{  \#define MyStageDir "stage"}
+\NormalTok{\#endif}
+\NormalTok{\#ifndef MyOutDir}
+\NormalTok{  \#define MyOutDir "out"}
+\NormalTok{\#endif}
+
+\NormalTok{[Setup]}
+\NormalTok{AppId=\{\{649F7290{-}7C25{-}48AF{-}94EF{-}D55EE9FE5C09\}}
+\NormalTok{AppName=\{\#MyAppName\}}
+\NormalTok{AppVersion=\{\#MyAppVersion\}}
+\NormalTok{AppPublisher=nava}
+\NormalTok{DefaultDirName=\{localappdata\}\textbackslash{}Matrix Player}
+\NormalTok{DisableProgramGroupPage=yes}
+\NormalTok{PrivilegesRequired=lowest}
+\NormalTok{ArchitecturesAllowed=x64compatible}
+\NormalTok{ArchitecturesInstallIn64BitMode=x64compatible}
+\NormalTok{OutputDir=\{\#MyOutDir\}}
+\NormalTok{OutputBaseFilename=matrix{-}player{-}setup{-}\{\#MyAppVersion\}}
+\NormalTok{Compression=lzma2/ultra64}
+\NormalTok{SolidCompression=yes}
+\NormalTok{WizardStyle=modern}
+\NormalTok{UninstallDisplayIcon=\{app\}\textbackslash{}\{\#MyAppExeName\}}
+
+\NormalTok{[Languages]}
+\NormalTok{Name: "english"; MessagesFile: "compiler:Default.isl"}
+
+\NormalTok{[Tasks]}
+\NormalTok{Name: "desktopicon"; Description: "Create a \&desktop shortcut"; GroupDescription: "Additional shortcuts:"}
+
+\NormalTok{; Every path here is what Inno Setup tracks and removes on uninstall.}
+\NormalTok{; matrix\_player.db / matrix\_player.log / the glyph atlas cache are}
+\NormalTok{; deliberately never listed — they are the listener\textquotesingle{}s library index,}
+\NormalTok{; listening history, and EQ assignments, generated at runtime, not program}
+\NormalTok{; files. Not listing them here is what keeps them untouched by uninstall.}
+\NormalTok{[Files]}
+\NormalTok{Source: "\{\#MyStageDir\}\textbackslash{}matrix\_player.exe"; DestDir: "\{app\}"; Flags: ignoreversion}
+\NormalTok{Source: "\{\#MyStageDir\}\textbackslash{}libc++.dll"; DestDir: "\{app\}"; Flags: ignoreversion}
+\NormalTok{Source: "\{\#MyStageDir\}\textbackslash{}libgcc\_s\_seh{-}1.dll"; DestDir: "\{app\}"; Flags: ignoreversion}
+\NormalTok{Source: "\{\#MyStageDir\}\textbackslash{}libwinpthread{-}1.dll"; DestDir: "\{app\}"; Flags: ignoreversion}
+\NormalTok{Source: "\{\#MyStageDir\}\textbackslash{}eq\_profiles.json"; DestDir: "\{app\}"; Flags: ignoreversion}
+\NormalTok{Source: "\{\#MyStageDir\}\textbackslash{}assets\textbackslash{}*"; DestDir: "\{app\}\textbackslash{}assets"; Flags: ignoreversion recursesubdirs createallsubdirs}
+\NormalTok{Source: "\{\#MyStageDir\}\textbackslash{}fonts\textbackslash{}*"; DestDir: "\{app\}\textbackslash{}fonts"; Flags: ignoreversion recursesubdirs createallsubdirs}
+
+\NormalTok{[Icons]}
+\NormalTok{Name: "\{autoprograms\}\textbackslash{}\{\#MyAppName\}"; Filename: "\{app\}\textbackslash{}\{\#MyAppExeName\}"}
+\NormalTok{Name: "\{autodesktop\}\textbackslash{}\{\#MyAppName\}"; Filename: "\{app\}\textbackslash{}\{\#MyAppExeName\}"; Tasks: desktopicon}
+
+\NormalTok{[Run]}
+\NormalTok{Filename: "\{app\}\textbackslash{}\{\#MyAppExeName\}"; Description: "Launch \{\#MyAppName\}"; Flags: nowait postinstall skipifsilent}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 3: Write \texttt{packaging/windows/README.md}}
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{\# Windows packaging}
+
+\NormalTok{Builds the installer produced by }\InformationTok{\textasciigrave{}scripts\textbackslash{}windows\textbackslash{}package.ps1\textasciigrave{}}\NormalTok{. Mirrors}
+\InformationTok{\textasciigrave{}packaging/arch/\textasciigrave{}}\NormalTok{\textquotesingle{}s role for Linux.}
+
+\FunctionTok{\#\# One{-}time setup}
+
+\NormalTok{Install Inno Setup 6 (free): }\InformationTok{\textasciigrave{}winget install {-}{-}id JRSoftware.InnoSetup {-}e\textasciigrave{}}\NormalTok{,}
+\NormalTok{or download from https://jrsoftware.org/isdl.php.}
+
+\FunctionTok{\#\# Build}
+
+\InformationTok{\textasciigrave{}\textasciigrave{}\textasciigrave{}bat}
+\InformationTok{scripts\textbackslash{}windows\textbackslash{}package.ps1}
+\end{Highlighting}
+\end{Shaded}
+
+Runs a Release build, stages the exact runtime file set into a scratch
+directory, and compiles \texttt{matrix-player.iss} into
+\texttt{dist\textbackslash{}windows\textbackslash{}matrix-player-setup-\textless{}version\textgreater{}.exe}. The version comes from
+\texttt{manifest.json} --- bump it there before packaging a new release.
+
+\subsection{AppId}\label{appid}
+
+\texttt{matrix-player.iss}\textquotesingle s \texttt{AppId} is a fixed GUID, generated once, and must never
+change --- it\textquotesingle s what makes running a newer installer over an older install
+upgrade in place instead of installing side-by-side. Everything else in the
+\texttt{{[}Setup{]}} section can change freely between releases.
+
+\subsection{What gets installed, and what doesn\textquotesingle t}\label{what-gets-installed-and-what-doesnt}
+
+Only \texttt{matrix\_player.exe}, the three MinGW runtime DLLs, \texttt{assets\textbackslash{}}, \texttt{fonts\textbackslash{}},
+and \texttt{eq\_profiles.json} --- exactly what \texttt{gui/CMakeLists.txt}\textquotesingle s POST\_BUILD steps
+produce next to the executable. \texttt{matrix\_player.db}, the log, and the glyph
+atlas cache are runtime-generated, never listed in \texttt{matrix-player.iss}\textquotesingle s
+\texttt{{[}Files{]}} section, and therefore never touched by install OR uninstall --- a
+listener\textquotesingle s library and listening history survive both an upgrade and a
+removal of the program itself.
+
+\begin{verbatim}
+
+- [ ] **Step 4: Syntax-check the script standalone with a dummy staging directory**
+
+```powershell
+$dummy = "packaging\windows\_dummy_stage"
+Remove-Item -Recurse -Force $dummy -ErrorAction SilentlyContinue
+New-Item -ItemType Directory -Force -Path "$dummy\assets", "$dummy\fonts" | Out-Null
+"placeholder" | Out-File "$dummy\matrix_player.exe"
+"placeholder" | Out-File "$dummy\libc++.dll"
+"placeholder" | Out-File "$dummy\libgcc_s_seh-1.dll"
+"placeholder" | Out-File "$dummy\libwinpthread-1.dll"
+"placeholder" | Out-File "$dummy\eq_profiles.json"
+"placeholder" | Out-File "$dummy\assets\dummy.txt"
+"placeholder" | Out-File "$dummy\fonts\dummy.txt"
+
+$iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+if (-not (Test-Path $iscc)) { $iscc = "${env:ProgramFiles}\Inno Setup 6\ISCC.exe" }
+& $iscc "/DMyAppVersion=0.0.0-test" "/DMyStageDir=$((Resolve-Path $dummy).Path)" "/DMyOutDir=$((Resolve-Path 'packaging\windows').Path)" "packaging\windows\matrix-player.iss"
+\end{verbatim}
+
+Expected: \texttt{ISCC.exe} exits 0 and prints \texttt{Successful\ compile} (or equivalent
+final summary line), producing
+\texttt{packaging\textbackslash{}windows\textbackslash{}matrix-player-setup-0.0.0-test.exe}.
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 5: Clean up the dummy artifacts}
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{Remove{-}Item} \OperatorTok{{-}}\NormalTok{Recurse }\OperatorTok{{-}}\NormalTok{Force }\StringTok{"packaging\textbackslash{}windows\textbackslash{}\_dummy\_stage"}
+\FunctionTok{Remove{-}Item} \OperatorTok{{-}}\NormalTok{Force }\StringTok{"packaging\textbackslash{}windows\textbackslash{}matrix{-}player{-}setup{-}0.0.0{-}test.exe"}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 6: Commit}
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{git}\NormalTok{ add packaging/windows/matrix{-}player.iss packaging/windows/README.md}
+\ExtensionTok{git\_wrapper}\NormalTok{ commit }\StringTok{"Add the Inno Setup script for the Windows installer"}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsubsection{\texorpdfstring{Task 2: Packaging driver script (\texttt{scripts/windows/package.ps1})}{Task 2: Packaging driver script (scripts/windows/package.ps1)}}\label{task-2-packaging-driver-script-scriptswindowspackageps1}
+
+\textbf{Files:}
+
+\begin{itemize}
+\tightlist
+\item
+  Create: \texttt{scripts/windows/package.ps1}
+\end{itemize}
+
+\textbf{Interfaces:}
+
+\begin{itemize}
+\tightlist
+\item
+  Consumes: \texttt{scripts/windows/build.ps1} (called with no args → Release build into \texttt{build\textbackslash{}}, per that script\textquotesingle s existing behavior); \texttt{manifest.json}\textquotesingle s \texttt{"version"} field; \texttt{packaging/windows/matrix-player.iss} from Task 1, invoked with \texttt{/DMyAppVersion=\textless{}version\textgreater{}\ /DMyStageDir=\textless{}abs\ path\textgreater{}\ /DMyOutDir=\textless{}abs\ path\textgreater{}} exactly as Task 1 defined those three defines.
+\item
+  Produces: \texttt{dist\textbackslash{}windows\textbackslash{}matrix-player-setup-\textless{}version\textgreater{}.exe}. Also produces (and leaves behind, gitignored) \texttt{dist\textbackslash{}windows\textbackslash{}stage\textbackslash{}} --- the exact 7-path allowlisted staging tree Task 3 will inspect.
+\end{itemize}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 1: Write \texttt{scripts/windows/package.ps1}}
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Windows installer packaging {-}\textgreater{} dist\textbackslash{}windows\textbackslash{}matrix{-}player{-}setup{-}\textless{}version\textgreater{}.exe}
+\CommentTok{\# Thin driver, same scripts/\textless{}platform\textgreater{}/ convention as build.ps1: runs the}
+\CommentTok{\# Release build, stages the exact runtime file set (never a raw copy of}
+\CommentTok{\# build\textbackslash{} — see the comment below), then hands the stage off to Inno Setup.}
+\CommentTok{\#}
+\CommentTok{\# Usage: scripts\textbackslash{}windows\textbackslash{}package.ps1 [{-}SkipBuild] [{-}IsccPath \textless{}path\textgreater{}]}
+\KeywordTok{param}\OperatorTok{(}
+    \OperatorTok{[}\DataTypeTok{switch}\OperatorTok{]}\VariableTok{$SkipBuild}\OperatorTok{,}
+    \OperatorTok{[}\DataTypeTok{string}\OperatorTok{]}\VariableTok{$IsccPath}
+\OperatorTok{)}
+
+\VariableTok{$ErrorActionPreference} \OperatorTok{=} \StringTok{"Stop"}
+\FunctionTok{Set{-}Location} \OperatorTok{(}\FunctionTok{Join{-}Path} \VariableTok{$PSScriptRoot} \StringTok{"..\textbackslash{}.."}\OperatorTok{)}
+
+\ControlFlowTok{if} \OperatorTok{({-}not} \VariableTok{$SkipBuild}\OperatorTok{)} \OperatorTok{\{}
+    \FunctionTok{Write{-}Host} \StringTok{"Building Release..."}
+    \OperatorTok{\&} \OperatorTok{(}\FunctionTok{Join{-}Path} \VariableTok{$PSScriptRoot} \StringTok{"build.ps1"}\OperatorTok{)}
+    \ControlFlowTok{if} \OperatorTok{(}\VariableTok{$LASTEXITCODE} \OperatorTok{{-}ne} \DecValTok{0}\OperatorTok{)} \OperatorTok{\{} \ControlFlowTok{throw} \StringTok{"Release build failed."} \OperatorTok{\}}
+\OperatorTok{\}}
+
+\VariableTok{$BuildDir} \OperatorTok{=} \StringTok{"build"}
+\ControlFlowTok{if} \OperatorTok{({-}not} \OperatorTok{(}\FunctionTok{Test{-}Path} \OperatorTok{(}\FunctionTok{Join{-}Path} \VariableTok{$BuildDir} \StringTok{"matrix\_player.exe"}\OperatorTok{)))} \OperatorTok{\{}
+    \ControlFlowTok{throw} \StringTok{"}\VariableTok{$BuildDir}\StringTok{\textbackslash{}matrix\_player.exe not found. Run without {-}SkipBuild, or run scripts\textbackslash{}windows\textbackslash{}build.ps1 first."}
+\OperatorTok{\}}
+
+\VariableTok{$Manifest} \OperatorTok{=} \FunctionTok{Get{-}Content} \StringTok{"manifest.json"} \OperatorTok{{-}}\NormalTok{Raw }\OperatorTok{|} \FunctionTok{ConvertFrom{-}Json}
+\VariableTok{$Version} \OperatorTok{=} \VariableTok{$Manifest}\OperatorTok{.}\FunctionTok{version}
+\FunctionTok{Write{-}Host} \StringTok{"Packaging Matrix Player v}\VariableTok{$Version}\StringTok{..."}
+
+\CommentTok{\# Explicit allowlist copy into a scratch directory — deliberately never a}
+\CommentTok{\# raw copy of build\textbackslash{}. A build tree that has actually been run locally (for}
+\CommentTok{\# dev testing) accumulates matrix\_player.db, matrix\_player.log, and a glyph}
+\CommentTok{\# atlas cache next to the exe; none of those are build outputs, and a plain}
+\CommentTok{\# directory copy would silently ship whoever packaged the installer\textquotesingle{}s own}
+\CommentTok{\# local listening history and library scan inside it.}
+\VariableTok{$StageDir} \OperatorTok{=} \StringTok{"dist\textbackslash{}windows\textbackslash{}stage"}
+\ControlFlowTok{if} \OperatorTok{(}\FunctionTok{Test{-}Path} \VariableTok{$StageDir}\OperatorTok{)} \OperatorTok{\{} \FunctionTok{Remove{-}Item} \OperatorTok{{-}}\NormalTok{Recurse }\OperatorTok{{-}}\NormalTok{Force }\VariableTok{$StageDir} \OperatorTok{\}}
+\FunctionTok{New{-}Item} \OperatorTok{{-}}\NormalTok{ItemType Directory }\OperatorTok{{-}}\NormalTok{Force }\OperatorTok{{-}}\NormalTok{Path }\VariableTok{$StageDir} \OperatorTok{|} \FunctionTok{Out{-}Null}
+
+\VariableTok{$FilesToStage} \OperatorTok{=} \OperatorTok{@(}
+    \StringTok{"matrix\_player.exe"}\OperatorTok{,}
+    \StringTok{"libc++.dll"}\OperatorTok{,}
+    \StringTok{"libgcc\_s\_seh{-}1.dll"}\OperatorTok{,}
+    \StringTok{"libwinpthread{-}1.dll"}\OperatorTok{,}
+    \StringTok{"eq\_profiles.json"}
+\OperatorTok{)}
+\ControlFlowTok{foreach} \OperatorTok{(}\VariableTok{$f} \KeywordTok{in} \VariableTok{$FilesToStage}\OperatorTok{)} \OperatorTok{\{}
+    \VariableTok{$src} \OperatorTok{=} \FunctionTok{Join{-}Path} \VariableTok{$BuildDir} \VariableTok{$f}
+    \ControlFlowTok{if} \OperatorTok{({-}not} \OperatorTok{(}\FunctionTok{Test{-}Path} \VariableTok{$src}\OperatorTok{))} \OperatorTok{\{} \ControlFlowTok{throw} \StringTok{"Expected build output missing: }\VariableTok{$src}\StringTok{"} \OperatorTok{\}}
+    \FunctionTok{Copy{-}Item} \VariableTok{$src} \OperatorTok{(}\FunctionTok{Join{-}Path} \VariableTok{$StageDir} \VariableTok{$f}\OperatorTok{)}
+\OperatorTok{\}}
+\ControlFlowTok{foreach} \OperatorTok{(}\VariableTok{$d} \KeywordTok{in} \OperatorTok{@(}\StringTok{"assets"}\OperatorTok{,} \StringTok{"fonts"}\OperatorTok{))} \OperatorTok{\{}
+    \VariableTok{$src} \OperatorTok{=} \FunctionTok{Join{-}Path} \VariableTok{$BuildDir} \VariableTok{$d}
+    \ControlFlowTok{if} \OperatorTok{({-}not} \OperatorTok{(}\FunctionTok{Test{-}Path} \VariableTok{$src}\OperatorTok{))} \OperatorTok{\{} \ControlFlowTok{throw} \StringTok{"Expected build output missing: }\VariableTok{$src}\StringTok{"} \OperatorTok{\}}
+    \FunctionTok{Copy{-}Item} \VariableTok{$src} \OperatorTok{(}\FunctionTok{Join{-}Path} \VariableTok{$StageDir} \VariableTok{$d}\OperatorTok{)} \OperatorTok{{-}}\NormalTok{Recurse}
+\OperatorTok{\}}
+\FunctionTok{Write{-}Host} \StringTok{"Staged }\OperatorTok{$(}\VariableTok{$FilesToStage}\OperatorTok{.}\FunctionTok{Count}\OperatorTok{)}\StringTok{ files + assets\textbackslash{} + fonts\textbackslash{} into }\VariableTok{$StageDir}\StringTok{"}
+
+\ControlFlowTok{if} \OperatorTok{({-}not} \VariableTok{$IsccPath}\OperatorTok{)} \OperatorTok{\{}
+    \VariableTok{$candidates} \OperatorTok{=} \OperatorTok{@(}
+        \StringTok{"}\PreprocessorTok{$\{}\VariableTok{env:ProgramFiles(x86)}\PreprocessorTok{\}}\StringTok{\textbackslash{}Inno Setup 6\textbackslash{}ISCC.exe"}\OperatorTok{,}
+        \StringTok{"}\PreprocessorTok{$\{}\VariableTok{env:ProgramFiles}\PreprocessorTok{\}}\StringTok{\textbackslash{}Inno Setup 6\textbackslash{}ISCC.exe"}
+    \OperatorTok{)}
+    \VariableTok{$IsccPath} \OperatorTok{=} \VariableTok{$candidates} \OperatorTok{|} \FunctionTok{Where{-}Object} \OperatorTok{\{} \FunctionTok{Test{-}Path} \VariableTok{$\_} \OperatorTok{\}} \OperatorTok{|} \FunctionTok{Select{-}Object} \OperatorTok{{-}}\NormalTok{First }\DecValTok{1}
+    \ControlFlowTok{if} \OperatorTok{({-}not} \VariableTok{$IsccPath}\OperatorTok{)} \OperatorTok{\{}
+        \VariableTok{$cmd} \OperatorTok{=} \FunctionTok{Get{-}Command}\NormalTok{ iscc}\OperatorTok{.}\FunctionTok{exe} \OperatorTok{{-}}\NormalTok{ErrorAction SilentlyContinue}
+        \ControlFlowTok{if} \OperatorTok{(}\VariableTok{$cmd}\OperatorTok{)} \OperatorTok{\{} \VariableTok{$IsccPath} \OperatorTok{=} \VariableTok{$cmd}\OperatorTok{.}\FunctionTok{Source} \OperatorTok{\}}
+    \OperatorTok{\}}
+\OperatorTok{\}}
+\ControlFlowTok{if} \OperatorTok{({-}not} \VariableTok{$IsccPath} \OperatorTok{{-}or} \OperatorTok{{-}not} \OperatorTok{(}\FunctionTok{Test{-}Path} \VariableTok{$IsccPath}\OperatorTok{))} \OperatorTok{\{}
+    \ControlFlowTok{throw} \StringTok{"Inno Setup\textquotesingle{}s ISCC.exe not found. Install it (winget install {-}{-}id JRSoftware.InnoSetup {-}e, or https://jrsoftware.org/isdl.php), or pass {-}IsccPath explicitly."}
+\OperatorTok{\}}
+
+\VariableTok{$OutDir} \OperatorTok{=} \StringTok{"dist\textbackslash{}windows"}
+\FunctionTok{New{-}Item} \OperatorTok{{-}}\NormalTok{ItemType Directory }\OperatorTok{{-}}\NormalTok{Force }\OperatorTok{{-}}\NormalTok{Path }\VariableTok{$OutDir} \OperatorTok{|} \FunctionTok{Out{-}Null}
+\VariableTok{$StageDirAbs} \OperatorTok{=} \OperatorTok{(}\FunctionTok{Resolve{-}Path} \VariableTok{$StageDir}\OperatorTok{).}\FunctionTok{Path}
+\VariableTok{$OutDirAbs} \OperatorTok{=} \OperatorTok{(}\FunctionTok{Resolve{-}Path} \VariableTok{$OutDir}\OperatorTok{).}\FunctionTok{Path}
+
+\FunctionTok{Write{-}Host} \StringTok{"Compiling installer with Inno Setup..."}
+\OperatorTok{\&} \VariableTok{$IsccPath} \StringTok{"/DMyAppVersion=}\VariableTok{$Version}\StringTok{"} \StringTok{"/DMyStageDir=}\VariableTok{$StageDirAbs}\StringTok{"} \StringTok{"/DMyOutDir=}\VariableTok{$OutDirAbs}\StringTok{"} \StringTok{"packaging\textbackslash{}windows\textbackslash{}matrix{-}player.iss"}
+\ControlFlowTok{if} \OperatorTok{(}\VariableTok{$LASTEXITCODE} \OperatorTok{{-}ne} \DecValTok{0}\OperatorTok{)} \OperatorTok{\{} \ControlFlowTok{throw} \StringTok{"Inno Setup compilation failed."} \OperatorTok{\}}
+
+\FunctionTok{Write{-}Host} \StringTok{""}
+\FunctionTok{Write{-}Host} \StringTok{"Success! Output: }\VariableTok{$OutDir}\StringTok{\textbackslash{}matrix{-}player{-}setup{-}}\VariableTok{$Version}\StringTok{.exe"}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 2: Run it end to end}
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{scripts\textbackslash{}windows\textbackslash{}package}\OperatorTok{.}\FunctionTok{ps1}
+\end{Highlighting}
+\end{Shaded}
+
+Expected: exits 0, and prints \texttt{Success!\ Output:\ dist\textbackslash{}windows\textbackslash{}matrix-player-setup-0.1.0.exe} (version will match whatever \texttt{manifest.json} currently has).
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 3: Verify the staged file set is exactly the allowlist --- nothing extra}
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{Get{-}ChildItem} \OperatorTok{{-}}\NormalTok{Recurse }\StringTok{"dist\textbackslash{}windows\textbackslash{}stage"} \OperatorTok{{-}}\NormalTok{File }\OperatorTok{|} \FunctionTok{Select{-}Object} \OperatorTok{{-}}\NormalTok{ExpandProperty Name }\OperatorTok{|} \FunctionTok{Sort{-}Object} \OperatorTok{{-}}\NormalTok{Unique}
+\end{Highlighting}
+\end{Shaded}
+
+Expected: only files under \texttt{assets\textbackslash{}}, \texttt{fonts\textbackslash{}}, plus \texttt{matrix\_player.exe},
+\texttt{libc++.dll}, \texttt{libgcc\_s\_seh-1.dll}, \texttt{libwinpthread-1.dll},
+\texttt{eq\_profiles.json} at the top level. In particular, confirm there is \textbf{no}
+\texttt{matrix\_player.db}, \texttt{matrix\_player.log}, or any file whose name contains
+\texttt{atlas} or \texttt{cache} anywhere in the listing --- if \texttt{build\textbackslash{}} had been run
+locally before packaging, those would be the leak this step catches.
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 4: Verify the installer file exists and is a reasonable size}
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{Get{-}Item} \StringTok{"dist\textbackslash{}windows\textbackslash{}matrix{-}player{-}setup{-}}\OperatorTok{$((}\FunctionTok{Get{-}Content}\NormalTok{ manifest}\OperatorTok{.}\FunctionTok{json} \OperatorTok{{-}}\NormalTok{Raw }\OperatorTok{|} \FunctionTok{ConvertFrom{-}Json}\OperatorTok{).}\FunctionTok{version}\OperatorTok{)}\StringTok{.exe"} \OperatorTok{|} \FunctionTok{Select{-}Object}\NormalTok{ Name}\OperatorTok{,}\NormalTok{ Length}
+\end{Highlighting}
+\end{Shaded}
+
+Expected: the file exists. (No fixed size threshold --- the bundled fonts
+dominate the size regardless of packaging correctness, per the existing Arch
+\texttt{PKGBUILD} comment about the same 124 MB font set.)
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 5: Commit}
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{git}\NormalTok{ add scripts/windows/package.ps1}
+\ExtensionTok{git\_wrapper}\NormalTok{ commit }\StringTok{"Add the Windows installer packaging script"}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsubsection{Task 3: End-to-end install / upgrade / uninstall verification}\label{task-3-end-to-end-install--upgrade--uninstall-verification}
+
+\textbf{Files:}
+
+\begin{itemize}
+\tightlist
+\item
+  None created or modified --- this task only runs the artifacts from Tasks 1--2 and checks their behavior. If it uncovers a bug, fix it in \texttt{packaging/windows/matrix-player.iss} or \texttt{scripts/windows/package.ps1} (from Tasks 1--2) and re-run this task from Step 1.
+\end{itemize}
+
+\textbf{Interfaces:}
+
+\begin{itemize}
+\tightlist
+\item
+  Consumes: \texttt{dist\textbackslash{}windows\textbackslash{}matrix-player-setup-\textless{}version\textgreater{}.exe} from Task 2. Inno Setup\textquotesingle s generated uninstaller, always named \texttt{unins000.exe}, written by the installer into \texttt{\{app\}} (i.e. \texttt{\%LOCALAPPDATA\%\textbackslash{}Matrix\ Player\textbackslash{}unins000.exe}) --- this is an Inno Setup convention, not something either script defines.
+\item
+  Produces: nothing consumed by a later task --- this is the final verification.
+\end{itemize}
+
+\begin{itemize}
+\tightlist
+\item[$\boxtimes$]
+  \textbf{Step 1: Clean any prior install on this machine}
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\VariableTok{$AppDir} \OperatorTok{=} \StringTok{"}\VariableTok{$env}\OperatorTok{:}\VariableTok{LOCALAPPDATA}\StringTok{\textbackslash{}Matrix Player"}
+\ControlFlowTok{if} \OperatorTok{(}\FunctionTok{Test{-}Path} \StringTok{"}\VariableTok{$AppDir}\StringTok{\textbackslash{}unins000.exe"}\OperatorTok{)} \OperatorTok{\{}
+    \OperatorTok{\&} \StringTok{"}\VariableTok{$AppDir}\StringTok{\textbackslash{}unins000.exe"} \OperatorTok{/}\NormalTok{VERYSILENT }\OperatorTok{/}\NormalTok{SUPPRESSMSGBOXES}
+    \FunctionTok{Start{-}Sleep} \OperatorTok{{-}}\NormalTok{Seconds }\DecValTok{2}
+\OperatorTok{\}}
+\FunctionTok{Remove{-}Item} \OperatorTok{{-}}\NormalTok{Recurse }\OperatorTok{{-}}\NormalTok{Force }\VariableTok{$AppDir} \OperatorTok{{-}}\NormalTok{ErrorAction SilentlyContinue}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{itemize}
+\tightlist
+\item[$\boxtimes$]
+  \textbf{Step 2: Silent-install and verify the program files + shortcut}
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\VariableTok{$Version} \OperatorTok{=} \OperatorTok{(}\FunctionTok{Get{-}Content}\NormalTok{ manifest}\OperatorTok{.}\FunctionTok{json} \OperatorTok{{-}}\NormalTok{Raw }\OperatorTok{|} \FunctionTok{ConvertFrom{-}Json}\OperatorTok{).}\FunctionTok{version}
+\OperatorTok{\&} \StringTok{"dist\textbackslash{}windows\textbackslash{}matrix{-}player{-}setup{-}}\VariableTok{$Version}\StringTok{.exe"} \OperatorTok{/}\NormalTok{VERYSILENT }\OperatorTok{/}\NormalTok{SUPPRESSMSGBOXES }\OperatorTok{/}\NormalTok{NORESTART}
+\FunctionTok{Start{-}Sleep} \OperatorTok{{-}}\NormalTok{Seconds }\DecValTok{3}
+
+\FunctionTok{Test{-}Path} \StringTok{"}\VariableTok{$env}\OperatorTok{:}\VariableTok{LOCALAPPDATA}\StringTok{\textbackslash{}Matrix Player\textbackslash{}matrix\_player.exe"}
+\FunctionTok{Get{-}ChildItem} \StringTok{"}\VariableTok{$env}\OperatorTok{:}\VariableTok{APPDATA}\StringTok{\textbackslash{}Microsoft\textbackslash{}Windows\textbackslash{}Start Menu\textbackslash{}Programs"} \OperatorTok{{-}}\NormalTok{Filter }\StringTok{"Matrix Player*"}
+\end{Highlighting}
+\end{Shaded}
+
+Expected: both \texttt{Test-Path} returns \texttt{True}, and the \texttt{Get-ChildItem} shows a
+\texttt{Matrix\ Player.lnk} shortcut.
+
+\begin{itemize}
+\tightlist
+\item[$\boxtimes$]
+  \textbf{Step 3: Plant a fake library/settings file to stand in for real user data}
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\StringTok{"fake listening history"} \OperatorTok{|} \FunctionTok{Out{-}File} \StringTok{"}\VariableTok{$env}\OperatorTok{:}\VariableTok{LOCALAPPDATA}\StringTok{\textbackslash{}Matrix Player\textbackslash{}matrix\_player.db"}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{itemize}
+\tightlist
+\item[$\boxtimes$]
+  \textbf{Step 4: Re-run the same installer over the existing install (upgrade-in-place)}
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\OperatorTok{\&} \StringTok{"dist\textbackslash{}windows\textbackslash{}matrix{-}player{-}setup{-}}\VariableTok{$Version}\StringTok{.exe"} \OperatorTok{/}\NormalTok{VERYSILENT }\OperatorTok{/}\NormalTok{SUPPRESSMSGBOXES }\OperatorTok{/}\NormalTok{NORESTART}
+\FunctionTok{Start{-}Sleep} \OperatorTok{{-}}\NormalTok{Seconds }\DecValTok{3}
+\FunctionTok{Test{-}Path} \StringTok{"}\VariableTok{$env}\OperatorTok{:}\VariableTok{LOCALAPPDATA}\StringTok{\textbackslash{}Matrix Player\textbackslash{}matrix\_player.exe"}
+\FunctionTok{Test{-}Path} \StringTok{"}\VariableTok{$env}\OperatorTok{:}\VariableTok{LOCALAPPDATA}\StringTok{\textbackslash{}Matrix Player\textbackslash{}matrix\_player.db"}
+\FunctionTok{Get{-}Content} \StringTok{"}\VariableTok{$env}\OperatorTok{:}\VariableTok{LOCALAPPDATA}\StringTok{\textbackslash{}Matrix Player\textbackslash{}matrix\_player.db"}
+\end{Highlighting}
+\end{Shaded}
+
+Expected: it does \textbf{not} prompt to uninstall first (silent flags make this
+moot, but note for a future manual/interactive run: it should not), the exe
+is still present, and \texttt{matrix\_player.db} still exists with its original
+content \texttt{fake\ listening\ history} --- proof the upgrade never touched it,
+because \texttt{matrix-player.iss}\textquotesingle s \texttt{{[}Files{]}} section never lists it.
+
+\begin{itemize}
+\tightlist
+\item[$\boxtimes$]
+  \textbf{Step 5: Uninstall and verify program files are gone but the fake data survives}
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\OperatorTok{\&} \StringTok{"}\VariableTok{$env}\OperatorTok{:}\VariableTok{LOCALAPPDATA}\StringTok{\textbackslash{}Matrix Player\textbackslash{}unins000.exe"} \OperatorTok{/}\NormalTok{VERYSILENT }\OperatorTok{/}\NormalTok{SUPPRESSMSGBOXES}
+\FunctionTok{Start{-}Sleep} \OperatorTok{{-}}\NormalTok{Seconds }\DecValTok{3}
+
+\FunctionTok{Test{-}Path} \StringTok{"}\VariableTok{$env}\OperatorTok{:}\VariableTok{LOCALAPPDATA}\StringTok{\textbackslash{}Matrix Player\textbackslash{}matrix\_player.exe"}
+\FunctionTok{Test{-}Path} \StringTok{"}\VariableTok{$env}\OperatorTok{:}\VariableTok{LOCALAPPDATA}\StringTok{\textbackslash{}Matrix Player\textbackslash{}assets"}
+\FunctionTok{Test{-}Path} \StringTok{"}\VariableTok{$env}\OperatorTok{:}\VariableTok{LOCALAPPDATA}\StringTok{\textbackslash{}Matrix Player\textbackslash{}matrix\_player.db"}
+\end{Highlighting}
+\end{Shaded}
+
+Expected: the first two are \texttt{False} (program files and the \texttt{assets\textbackslash{}}
+directory Inno Setup created are removed), the third is \texttt{True} (the fake
+library file survives uninstall untouched).
+
+\begin{itemize}
+\tightlist
+\item[$\boxtimes$]
+  \textbf{Step 6: Clean up the fake data and do one real launch}
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{Remove{-}Item} \OperatorTok{{-}}\NormalTok{Recurse }\OperatorTok{{-}}\NormalTok{Force }\StringTok{"}\VariableTok{$env}\OperatorTok{:}\VariableTok{LOCALAPPDATA}\StringTok{\textbackslash{}Matrix Player"} \OperatorTok{{-}}\NormalTok{ErrorAction SilentlyContinue}
+\OperatorTok{\&} \StringTok{"dist\textbackslash{}windows\textbackslash{}matrix{-}player{-}setup{-}}\VariableTok{$Version}\StringTok{.exe"} \OperatorTok{/}\NormalTok{VERYSILENT }\OperatorTok{/}\NormalTok{SUPPRESSMSGBOXES }\OperatorTok{/}\NormalTok{NORESTART}
+\FunctionTok{Start{-}Sleep} \OperatorTok{{-}}\NormalTok{Seconds }\DecValTok{2}
+\FunctionTok{Start{-}Process} \StringTok{"}\VariableTok{$env}\OperatorTok{:}\VariableTok{LOCALAPPDATA}\StringTok{\textbackslash{}Matrix Player\textbackslash{}matrix\_player.exe"}
+\end{Highlighting}
+\end{Shaded}
+
+Manually confirm the window opens and looks normal (per \texttt{CLAUDE.md}: GUI
+changes are validated by actually running the app, not by an assertion).
+Close it, then leave the install in place or remove it --- your call, this was
+the last verification step.
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 7: Commit the plan\textquotesingle s completion}
+\end{itemize}
+
+Nothing to commit from this task (no files were created or modified) --- skip
+\texttt{git\_wrapper} here.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{Self-review notes}\label{self-review-notes}
+
+\begin{itemize}
+\tightlist
+\item
+  Spec coverage: Inno Setup choice (Task 1), per-user no-admin install (Task 1 \texttt{{[}Setup{]}}), fixed AppId / upgrade-in-place (Task 1 + verified in Task 3 Step 4), explicit allowlist staging (Task 2), version from \texttt{manifest.json} (Task 2), uninstall preserves user data (Task 1 \texttt{{[}Files{]}} design + verified in Task 3 Step 5), output naming convention (Task 2) --- all covered. Code signing / in-app updater / CI are explicitly out of scope per the spec and this plan adds none of them.
+\item
+  No placeholders: every step has literal, runnable code or an exact expected result to check against.
+\item
+  Type/name consistency checked: \texttt{MyAppVersion}/\texttt{MyStageDir}/\texttt{MyOutDir} defines in Task 1\textquotesingle s \texttt{.iss} match the \texttt{/D} flags Task 2\textquotesingle s \texttt{package.ps1} passes, verbatim. The staged file list in Task 2 matches the \texttt{{[}Files{]}} section in Task 1 exactly (5 top-level files + \texttt{assets\textbackslash{}} + \texttt{fonts\textbackslash{}}).
+\end{itemize}
+
+\end{document}

@@ -1,0 +1,253 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{longtable,booktabs,array}
+\usepackage{caption}
+\captionsetup[table]{skip=6pt}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\section{\texorpdfstring{\texttt{matrix\_fixture\_gen} --- synthetic test library generator}{matrix\_fixture\_gen --- synthetic test library generator}}\label{matrix_fixture_gen--synthetic-test-library-generator}
+
+\subsection{Context}\label{context}
+
+Manual verification of the Windows/Clang port\textquotesingle s WASAPI output (see the port\textquotesingle s own
+notes) worked by copying Windows\textquotesingle{} built-in system-sound WAVs into a fake
+\texttt{Artist/Album} folder and pointing the real scanner at it. That worked but is
+Windows-only and not a real, repeatable fixture. This tool replaces that
+one-off with a permanent, cross-platform Debug dev tool: it writes a small,
+fixed synthetic music library to disk --- real (if trivial) WAV audio, laid out
+so the actual scanner (\texttt{core/src/library.cpp}) picks it up exactly like a real
+collection --- covering every \texttt{classifyReleaseType()} branch and the album
+variant-grouping/outranking rules, so those UI paths (and manual audio
+playback) can be exercised without a real music collection.
+
+\subsection{Scope}\label{scope}
+
+\textbf{In scope}: generating a fixed, deterministic set of WAV-only fixture
+albums on disk, self-verifying each one\textquotesingle s expected \texttt{classifyReleaseType()}
+result against the real function.
+
+\textbf{Out of scope} (and why):
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{FLAC fixtures.} WAV has zero tag support in this scanner (confirmed in
+  \texttt{library.cpp}\textquotesingle s \texttt{quickParseWAV} --- track title is the filename stem;
+  artist/album/discNumber/genre/year are never populated). FLAC would add
+  real tags (needed for multi-disc/genre/year fixtures) but requires linking
+  and driving libFLAC\textquotesingle s \emph{encoder}, real added complexity for a first version.
+  Every \texttt{classifyReleaseType()} branch (Album/EP/Single/Live/Remix/
+  Compilation) and the variant-grouping/outranking rules are reachable from
+  album-name and track-count signals alone, which WAV-only fixtures cover
+  completely. Multi-disc-specific behavior (\texttt{everyDiscIsMajority}\textquotesingle s
+  per-disc/bonus-disc rule) is the one thing this can\textquotesingle t exercise, since it
+  needs \texttt{DISCNUMBER} tags --- left for a future FLAC-capable version if ever
+  needed.
+\item
+  \textbf{Self-verifying variant \emph{grouping}} (\texttt{groupAlbumVariants}/\texttt{variantKey}/
+  \texttt{variantOutranks}). Self-verification is scoped to \texttt{classifyReleaseType()}
+  only --- cheap, well-isolated, exactly what \texttt{variants\_test} already links in
+  isolation. Reproducing \texttt{variantKey()}\textquotesingle s Album-struct field population would
+  duplicate scanner logic for a second, separate check. The variant-pair
+  fixture is still generated (folders 7a/7b/8 below) --- it\textquotesingle s verified by
+  looking at the real app\textquotesingle s grid (Settings → Add Music Folder → the real
+  scan/UI), which is the actual thing being tested.
+\item
+  \textbf{Configurability.} No CLI flags to pick a subset or vary counts. One
+  fixed scenario, regenerated fully every run. Simpler to maintain, and the
+  whole point is a known-good, always-complete set.
+\end{itemize}
+
+\subsection{Architecture}\label{architecture}
+
+One standalone translation unit, \texttt{tools/fixture\_gen.cpp}, building to
+\texttt{matrix\_fixture\_gen}. No \texttt{matrix\_core} link, no Vulkan/sqlite/audio\_engine ---
+mirrors \texttt{matrix\_ab\_test}\textquotesingle s standalone-tool shape (root \texttt{CMakeLists.txt}, not
+\texttt{gui/CMakeLists.txt}), not the GUI-linked shape of \texttt{icon\_preview}/
+\texttt{matrix\_ui\_capture}.
+
+Dependencies:
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{third\_party/dr\_wav.h}, this TU\textquotesingle s own \texttt{DR\_WAV\_IMPLEMENTATION} --- safe
+  because this tool never links \texttt{core/src/decoder.cpp} (the only other TU
+  defining that macro), so there\textquotesingle s no ODR collision.
+\item
+  \texttt{core/src/variants.cpp} compiled directly as an extra source (not through
+  \texttt{matrix\_core}) for \texttt{classifyReleaseType()} --- the same pattern
+  \texttt{core/CMakeLists.txt}\textquotesingle s \texttt{variants\_test} already uses; \texttt{variants.cpp} is
+  documented as deliberately kept dependency-free for exactly this kind of
+  isolated reuse.
+\item
+  \texttt{\textless{}filesystem\textgreater{}}, \texttt{\textless{}cmath\textgreater{}}, \texttt{\textless{}cstdint\textgreater{}} --- nothing else.
+\end{itemize}
+
+CMake: new block in root \texttt{CMakeLists.txt}, gated
+\texttt{if(CMAKE\_BUILD\_TYPE\ STREQUAL\ "Debug")}, \textbf{both platforms} (no \texttt{WIN32}/
+\texttt{NOT\ WIN32} restriction --- the tool touches no OS-specific API, unlike
+\texttt{icon\_preview}/\texttt{matrix\_ui\_capture}\textquotesingle s Wayland dependency or \texttt{matrix\_ab\_test}\textquotesingle s
+Windows-only USB headers). No opt-in \texttt{option()} flag --- light enough to just
+always build in Debug, like \texttt{icon\_preview} does.
+
+\subsection{The fixture scenario}\label{the-fixture-scenario}
+
+Output root: \texttt{./fixture\_library/} (relative to current working directory),
+overridable with one optional positional CLI argument. If the target
+directory already exists, it is deleted and recreated --- the content is
+disposable and regenerated fresh every run, so silently going stale is worse
+than silently overwriting.
+
+All audio: 44.1 kHz, 16-bit, stereo, \textasciitilde2 s/track, a sine tone per track
+(ascending chromatic steps from a 220 Hz base --- \texttt{220\ *\ 2\^{}(n/12)}, \texttt{n} = track
+index within its album) at 30\% full-scale amplitude (\texttt{0.3\ *\ INT16\_MAX}) with
+a short linear fade-in/out (\textasciitilde5 ms, \textasciitilde220 samples at 44.1 kHz) to avoid
+boundary clicks. Filenames are zero-padded \texttt{NN\ Title.wav}
+(e.g. \texttt{01\ Opening.wav}) --- this matters because WAV tracks are never tagged
+with a track number either (only title-from-filename), so lexical filename
+order has to already be the intended play order.
+
+One artist, \texttt{Fixture\ Artist}, eight album folders under it:
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}llll@{}}
+\toprule\noalign{}
+\# & Folder name & Tracks & Exercises \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+1 & \texttt{Full\ Length\ Album} & 5 & Album (track-count fallback, ≥5) \\
+2 & \texttt{Short\ Stories\ EP} & 3 & EP (track-count fallback, 2--4) \\
+3 & \texttt{One\ More\ Time} & 1 & Single (track-count fallback, ==1) \\
+4 & \texttt{Live\ at\ the\ Fixture\ Hall} & 3 & Live (album-name term match) \\
+5 & \texttt{Remix\ Collection} & 3 & Remix (album-name term match) \\
+6 & \texttt{Greatest\ Hits} & 6 & Compilation (album-name term match) \\
+7a & \texttt{Second\ Album} & 5 & Variant pair, base tile \\
+7b & \texttt{Second\ Album\ (Deluxe\ Edition)} & 7 & Variant pair, same group as 7a --- "Deluxe Edition" is a recognized Edition modifier, so it merges with 7a into one grid tile; the extra 2 tracks make 7b outrank 7a as the group\textquotesingle s primary (\texttt{variantOutranks}\textquotesingle s track-count tie-break) \\
+8 & \texttt{Second\ Album\ (feat.\ Someone\ Else)} & 5 & Variant \textbf{control} --- same artist/base name as 7a/7b, but \texttt{"feat."} isn\textquotesingle t an Edition/Remix term, so \texttt{classifyModifier()} leaves it as an "Other" differentiator and it must stay a \textbf{separate} tile, not merge into 7\textquotesingle s group \\
+\end{longtable}
+}
+
+Track titles inside each album are simple placeholders (\texttt{Opening}, \texttt{Second\ Wind}, ...) except where the album-name signal alone isn\textquotesingle t the point being
+tested --- none of the current scenarios need track-title-level remix/live
+markers, since album-name matching already covers both, so every album here
+relies on the folder name (the simpler, lower-precedence-independent trigger).
+
+Precedence sanity check (the real \texttt{classifyReleaseType()} order is Remix →
+Live → Compilation → track-count fallback): none of the chosen folder names
+cross-trigger a higher-precedence category by accident (\texttt{Live\ at\ the\ Fixture\ Hall} contains no remix term, \texttt{Remix\ Collection} contains no live term,
+\texttt{Greatest\ Hits} contains neither) --- verified by reasoning against the actual
+term tables in \texttt{variants.cpp}, and re-verified for real at generation time by
+the self-check below.
+
+\subsection{Self-verification}\label{self-verification}
+
+After writing each album\textquotesingle s files, the tool calls the real
+\texttt{classifyReleaseType(albumName,\ tracks)} with the same folder name and a
+\texttt{Track} list matching what was just written, and compares the result against
+the expected type from the table above. Any mismatch prints the album,
+expected vs. actual type, and the tool exits non-zero without leaving a
+half-correct \texttt{fixture\_library/} around silently passing as fine --- a
+mismatch means either this spec\textquotesingle s understanding of the classifier is stale
+or a real regression, and either way a human needs to look.
+
+\subsection{Error handling}\label{error-handling}
+
+\begin{itemize}
+\tightlist
+\item
+  Target directory exists → removed and recreated (see above; not an error).
+\item
+  Filesystem write failure (disk full, permissions, path-too-long) → print
+  the failing path and \texttt{std::strerror}-equivalent, exit non-zero. No partial
+  retry logic --- this is a dev tool, not something that needs to be robust
+  against transient failure.
+\item
+  \texttt{classifyReleaseType()} mismatch → see Self-verification above.
+\end{itemize}
+
+\subsection{Testing}\label{testing}
+
+No automated test \emph{of} the tool itself (it\textquotesingle s a test-fixture generator, not
+production code the way \texttt{variants\_test}/\texttt{stats\_test} guard \texttt{core/}). Its own
+correctness is exercised by:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  The self-verification step above, every run.
+\item
+  Manually pointing the real \texttt{matrix\_player} at the generated
+  \texttt{fixture\_library/} (Settings → Add Music Folder) and confirming: all six
+  release-type sections show the right tile, the 7a/7b pair renders as one
+  tile (with 7b\textquotesingle s cover --- more tracks wins), and 8 renders as a separate
+  tile from that group.
+\end{enumerate}
+
+\end{document}

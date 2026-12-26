@@ -1,0 +1,312 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\section{Theme chips, folder import, and cover match --- implementation plan}\label{theme-chips-folder-import-and-cover-match--implementation-plan}
+
+\begin{quote}
+\textbf{For agentic workers:} REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (\texttt{-\ {[}x{]}}) syntax for tracking.
+\end{quote}
+
+\textbf{Goal:} The Themes page is a chip grid grouped Night then Day, a folder of theme files can be copied in at once, and Dynamic mode (off unless chosen) rests on Matrix and follows the playing cover.
+
+\textbf{Architecture:} Order, the cover histogram, the match, and \texttt{chooseTheme} live in \texttt{theme\_catalog.cc} and are asserted by \texttt{theme\_test} with no window. \texttt{PlayerWindow} only calls them and applies the result through \texttt{applyTheme}. Dynamic never writes \texttt{ui\_theme}.
+
+\textbf{Tech Stack:} C++17, the existing Terminus settings chrome, assert-based Debug \texttt{theme\_test}, no new libraries. OKLab is Ottosson\textquotesingle s published transform.
+
+\textbf{Spec:} \texttt{docs/superpowers/specs/2026-10-10-theme-chips-and-cover-match-design.md}
+
+\subsection{Global Constraints}\label{global-constraints}
+
+\begin{itemize}
+\tightlist
+\item
+  Static is the default. \texttt{ui\_theme\_mode} is \texttt{static} or \texttt{dynamic}; anything else, including absent, is static. Dynamic never writes \texttt{ui\_theme}.
+\item
+  \texttt{chooseTheme(mode,\ playing,\ coverReady,\ matchId,\ savedId,\ heldId)} returns \texttt{savedId} or \texttt{matrix} when static; \texttt{matrix} when dynamic and not playing; the listed \texttt{matchId} or else \texttt{matrix} when dynamic, playing, and the cover is ready (no fall-through to \texttt{heldId}); \texttt{heldId} when dynamic, playing, the cover is not ready, and \texttt{heldId} is listed; otherwise \texttt{matrix}.
+\item
+  \texttt{heldId} is cleared when playback ends. Playback ends in \texttt{onStop} and in the \texttt{onTimer} drain block that calls \texttt{media\_session::end()} after \texttt{kDrainIdleTicksToEnd}. That block leaves \texttt{isPlaying\_} true. \texttt{themePlaying\_} is set only after \texttt{output\_-\textgreater{}start()} succeeds, and cleared on those two ends and on the three \texttt{onPlay} returns that set \texttt{isPlaying\_} false.
+\item
+  A new cover holds the current dynamic palette until its colors exist. The same \texttt{artPath} does not switch. No pass through Matrix between albums.
+\item
+  Chip stroke marks the saved static id (\texttt{matrix} when that string is empty), not the live match.
+\item
+  Groups are computed: Night then Day by \texttt{themeLuma(bgMain)\ \textgreater{}\ 0.45}. Quiet accents (OKLab chroma \texttt{\textless{}\ 0.04}) first, by id; then hue \texttt{atan2(b,\ a)} with negative angles shifted by \texttt{2π}, then id. \texttt{Palette::group} is not read by the page.
+\item
+  Chip is \texttt{space(64)}, page fill, inset type bar, accent square, hairline in the type color when \texttt{themeChannelDist(accent,\ page)\ \textless{}\ 48}. Name underneath in \texttt{metrics\_.text.secondary}, dim, \texttt{terminusEllipsize}d to the chip width. Hover is \texttt{CLR\_HOVER} behind the chip. Columns from the content width, gap \texttt{space(SP\_SM)}.
+\item
+  \texttt{thRowRc\_{[}i{]}} is the chip of \texttt{themeAt(i)}. \texttt{thBody\_} is the viewport under the pinned mode row. Wheel pitch is one chip row.
+\item
+  Mode row: \texttt{STATIC\ MODE\ -\ CLICK\ TO\ SWITCH} / \texttt{DYNAMIC\ MODE\ -\ CLICK\ TO\ SWITCH}, \texttt{TAP} when \texttt{Host::inputIsTouch()}. Dynamic adds a dim line naming the live palette. Hit rect covers both lines.
+\item
+  Import copies one directory, extensions \texttt{.theme} and \texttt{.toml} case-insensitively, into \texttt{app\_paths::stateDir()\ +\ "themes"}. An existing destination stays and counts as already there. Then \texttt{reloadImportedThemes}. Contrast failures and built-in ids stay refused and count as left out. Return and Escape from that picker land on Themes. The flag clears as the picker leaves. \texttt{kBuiltins} is not rewritten.
+\item
+  Cover samples: step \texttt{max(1,\ w/32)}, \texttt{max(1,\ h/32)}, skip alpha \texttt{\textless{}\ 128}, fewer than 16 kept samples means not ready. 8×8×8 OKLab histogram, bin \texttt{L*64\ +\ a*8\ +\ b}. Ground is the highest count, tie lower index. Signal is the highest mean chroma among other bins with at least 8\% of samples and mean chroma at least \texttt{0.03}; ties higher count, then lower index. Score is OKLab distance of \texttt{bgMain} to the ground plus \texttt{0.35} times accent-to-signal when a signal exists. Equal scores (within \texttt{1e-9}) take the lesser id. Only the ground\textquotesingle s side is scored.
+\item
+  Artist jobs (\texttt{kArtistArtKey}) are not covers. Transport art decodes once in \texttt{loadTransportArtTexture} and samples that buffer. No second decoder and no GPU read.
+\item
+  Settings stay Terminus. The music surface stays New Computer Modern. Contrast rules, frozen literals, and the original eight ids are unchanged.
+\item
+  Do not commit with \texttt{git\_wrapper} or \texttt{git\ add\ -A}. The working tree already holds unrelated edits.
+\end{itemize}
+
+\subsection{Review Focus}\label{review-focus}
+
+\begin{itemize}
+\tightlist
+\item
+  Natural end leaves \texttt{isPlaying\_} true. Dynamic must still return to Matrix, once, from the drain-idle block. Pinned by \texttt{chooseTheme(...,\ playing=false)} and by calling \texttt{themePlaybackEnded()} only while \texttt{themePlaying\_} is still set.
+\item
+  \texttt{onPlay} sets \texttt{isPlaying\_} true before \texttt{configure} / \texttt{start} can fail. \texttt{themePlaying\_} is armed only after \texttt{start()} returns true. The three failure returns call \texttt{themePlaybackEnded()}.
+\item
+  Transport art does not pass through \texttt{onArtDecoded}. Sampling only there would miss a cover that was never a grid tile. One \texttt{decodeImageScaled} inside \texttt{loadTransportArtTexture} fills the same path cache, including when the GPU texture is already current and the colors are not.
+\item
+  A cover-ready match that is not listed applies Matrix and does not keep \texttt{heldId}. Pinned by \texttt{chooseTheme}.
+\item
+  Flat black ties \texttt{chicago95}, \texttt{hyper}, and \texttt{ink}. The dark-ground assertion is the side, not an id.
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsubsection{Task 1: Catalogue order, cover match, chooseTheme, copy}\label{task-1-catalogue-order-cover-match-choosetheme-copy}
+
+\textbf{Files:}
+
+\begin{itemize}
+\tightlist
+\item
+  Modify: \texttt{gui/src/theme.hh} (declarations after \texttt{reloadImportedThemes})
+\item
+  Modify: \texttt{gui/src/theme\_catalog.cc} (definitions after \texttt{reloadImportedThemes}, skip counter inside \texttt{reloadImportedThemes})
+\item
+  Test: \texttt{gui/src/theme\_test.cc}
+\end{itemize}
+
+\textbf{Interfaces:}
+
+\begin{itemize}
+\tightlist
+\item
+  Consumes: \texttt{themeAt}, \texttt{themeCount}, \texttt{themeLuma}, \texttt{themeChannel}, \texttt{reloadImportedThemes}
+\item
+  Produces:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \texttt{enum\ class\ ThemeMode\ \{\ Static,\ Dynamic\ \}}
+  \item
+    \texttt{struct\ CoverColors\ \{\ bool\ ready;\ bool\ hasSignal;\ ColorRef\ ground;\ ColorRef\ signal;\ \}}
+  \item
+    \texttt{struct\ ThemeCopyResult\ \{\ int\ copied;\ int\ already;\ \}}
+  \item
+    \texttt{void\ themeDisplayOrder(std::vector\textless{}int\textgreater{}\&\ out)}
+  \item
+    \texttt{bool\ themeIsDay(const\ Palette\&)}
+  \item
+    \texttt{bool\ themeAccentQuiet(const\ Palette\&)}
+  \item
+    \texttt{double\ themeAccentHue(const\ Palette\&)}
+  \item
+    \texttt{CoverColors\ coverColorsFromRgba(const\ uint8\_t*\ rgba,\ int\ w,\ int\ h)}
+  \item
+    \texttt{int\ matchTheme(const\ CoverColors\&,\ const\ Palette*\ pals,\ int\ n)} --- index, or \texttt{-1}
+  \item
+    \texttt{const\ char*\ chooseTheme(ThemeMode,\ bool\ playing,\ bool\ coverReady,\ const\ char*\ matchId,\ const\ char*\ savedId,\ const\ char*\ heldId)} --- an argument pointer or the literal \texttt{"matrix"}
+  \item
+    \texttt{int\ themeSkipCount()}
+  \item
+    \texttt{ThemeCopyResult\ copyThemeFiles(const\ std::string\&\ fromDir,\ const\ std::string\&\ toDir)}
+  \end{itemize}
+\end{itemize}
+
+\begin{itemize}
+\tightlist
+\item[$\boxtimes$]
+  \textbf{Step 1: Write the failing test}
+\end{itemize}
+
+Append to \texttt{theme\_test.cc}, and assert \texttt{themeSkipCount()\ ==\ 3} beside \texttt{added\ ==\ 2}, \texttt{==\ 3} after the second reload, and \texttt{==\ 2} after the removal reload (matrix.theme + garbage.theme remain).
+
+Assertions, using the built-in catalogue (\texttt{themeCount()\ ==\ 24}):
+
+\begin{itemize}
+\tightlist
+\item
+  Display order: every index once; Night before Day; quiet before chromatic on each side; hue non-decreasing inside each chromatic run; equal hue breaks by id; Ink quiet Night, Paper quiet Day, Matrix chromatic Night.
+\item
+  Mostly \texttt{\#1E1E2E} with a 10×10 \texttt{\#CBA6F7} block on 32×32 picks \texttt{catppuccin}. Mostly \texttt{\#2E3440} with \texttt{\#88C0D0} picks \texttt{nord}. Flat 16×16 white has no signal and picks \texttt{paper}. Flat black\textquotesingle s winner is not Day. A day-only list does not match black. A night-only list does not match white. Two identical Paper clones, ids \texttt{bbb} then \texttt{aaa}, white image, picks \texttt{aaa}.
+\item
+  Alpha 0, alpha 100, and 3×3 opaque are not ready. 4×4 opaque is ready. Null pixels are not ready.
+\item
+  \texttt{chooseTheme}: static returns the saved id, or \texttt{matrix} when empty or unlisted. Dynamic and not playing returns \texttt{matrix} even with a held id (the natural end). Dynamic, playing, cover ready returns the listed match, and \texttt{matrix} rather than the held id when the match is unlisted. Dynamic, playing, cover not ready returns the held id, or \texttt{matrix} when it is empty or unlisted.
+\item
+  \texttt{copyThemeFiles}: \texttt{a.toml} and \texttt{B.THEME} copy; \texttt{notes.txt} and \texttt{sub/skip.toml} do not; a second call reports \texttt{already\ ==\ 2}, \texttt{copied\ ==\ 0}.
+\end{itemize}
+
+\begin{itemize}
+\tightlist
+\item[$\boxtimes$]
+  \textbf{Step 2: Run test to verify it fails}
+\end{itemize}
+
+Run: \texttt{ninja\ -C\ build/linux\_debug\ theme\_test\ \&\&\ ./build/linux\_debug/gui/theme\_test}
+
+Expected: link fails with undefined references, or the binary is not produced.
+
+\begin{itemize}
+\tightlist
+\item[$\boxtimes$]
+  \textbf{Step 3: Implement the catalogue functions}
+\end{itemize}
+
+OKLab in the anonymous namespace of \texttt{theme\_catalog.cc}. \texttt{gThemeSkips} resets at the start of \texttt{reloadImportedThemes} and counts unreadable files, parse failures, built-in ids, and duplicate ids. Non-theme files are not counted. A directory that cannot be created leaves the skip count at 0.
+
+\begin{itemize}
+\tightlist
+\item[$\boxtimes$]
+  \textbf{Step 4: Run test to verify it passes}
+\end{itemize}
+
+Run: \texttt{ninja\ -C\ build/linux\_debug\ theme\_test\ \&\&\ ./build/linux\_debug/gui/theme\_test}
+
+Expected: exit 0.
+
+\begin{itemize}
+\tightlist
+\item[$\boxtimes$]
+  \textbf{Step 5: Do not commit}
+\end{itemize}
+
+\texttt{git\_wrapper} runs \texttt{git\ add\ -A} and would take the unrelated dirty tree.
+
+\subsubsection{Task 2: Themes page, import picker, playback wiring}\label{task-2-themes-page-import-picker-playback-wiring}
+
+\textbf{Files:}
+
+\begin{itemize}
+\tightlist
+\item
+  Modify: \texttt{gui/src/player\_view.hh} (members and the four methods)
+\item
+  Modify: \texttt{gui/src/player\_view.cc} (\texttt{drawThemes}, hit testing, wheel, startup, \texttt{onPlay}, \texttt{onStop}, drain idle, \texttt{applyTrackMetadata}, \texttt{onArtDecoded}, \texttt{loadTransportArtTexture}, folder picker)
+\item
+  Modify: \texttt{docs/UI\_DESIGN\_SYSTEM.md} (Themes paragraph)
+\item
+  Modify: \texttt{CLAUDE.md} (Themes sentences)
+\end{itemize}
+
+\textbf{Interfaces:}
+
+\begin{itemize}
+\tightlist
+\item
+  Consumes: Task 1\textquotesingle s functions, \texttt{applyTheme}, \texttt{loadSetting} / \texttt{saveSetting}
+\item
+  Produces: \texttt{applyPlaybackTheme()}, \texttt{themePlaybackEnded()}, \texttt{noteCoverColors(path,\ rgba,\ w,\ h)}, \texttt{openThemeImport()}. Members \texttt{themeDynamic\_}, \texttt{themePlaying\_}, \texttt{themeSavedId\_}, \texttt{themeHeldId\_}, \texttt{themeArtPath\_}, \texttt{themeAlready\_}, \texttt{fpForThemes\_}, \texttt{thModeRc\_}, \texttt{thImportRc\_}, \texttt{thHoverMode\_}, \texttt{thHoverImport\_}, \texttt{thChipPitch\_}, \texttt{coverColors\_}.
+\end{itemize}
+
+\begin{itemize}
+\tightlist
+\item[$\boxtimes$]
+  \textbf{Step 1: Wire the page and the call sites}
+\end{itemize}
+
+\texttt{applyPlaybackTheme} builds a \texttt{Palette} array from \texttt{themeAt}, calls \texttt{matchTheme} and \texttt{chooseTheme}, stores \texttt{themeHeldId\_} only when dynamic, playing, the cover is ready, and the returned id equals the match id, then \texttt{applyTheme}. It does not save \texttt{ui\_theme}.
+
+Startup loads \texttt{ui\_theme} into \texttt{themeSavedId\_} and \texttt{ui\_theme\_mode} into \texttt{themeDynamic\_}, then \texttt{applyPlaybackTheme()} with nothing playing.
+
+A chip sets static, saves both keys, clears \texttt{themeHeldId\_}, and applies that id. The mode row toggles \texttt{ui\_theme\_mode} only. Turning dynamic off clears \texttt{themeHeldId\_}.
+
+\texttt{closeActivePanel} while \texttt{fpForThemes\_} returns to Themes and clears the flag. Select on that visit copies, reloads, stores \texttt{themeAlready\_}, sets the panel to Themes, and clears the flag without \texttt{commitAddFolder}. \texttt{onAddFolder} clears the flag. The picker title is \texttt{Select\ Theme\ Folder} on that visit.
+
+\texttt{noteCoverColors} skips empty paths. \texttt{onArtDecoded} calls it for every non-artist result that has pixels, before the key-specific continues. \texttt{loadTransportArtTexture} decodes with \texttt{ImageFit::kPerAxis} and \texttt{mips=true} when the texture must be rebuilt, and still decodes when the texture is current but this path has no \texttt{CoverColors} yet.
+
+\texttt{themePlaying\_\ =\ true} and \texttt{themeArtPath\_} update sit after \texttt{output\_-\textgreater{}start()} succeeds. \texttt{applyTrackMetadata} updates \texttt{themeArtPath\_} and calls \texttt{applyPlaybackTheme} only when the path changed. \texttt{themePlaybackEnded} runs from \texttt{onStop}, from the three failed-start returns, and once from the drain-idle block.
+
+\begin{itemize}
+\tightlist
+\item[$\boxtimes$]
+  \textbf{Step 2: Update the two docs}
+\end{itemize}
+
+Replace the Themes paragraph in \texttt{docs/UI\_DESIGN\_SYSTEM.md} and the Themes sentences in \texttt{CLAUDE.md} so they describe chips, Night/Day, the mode row, import, and Dynamic. Leave contrast rules and the original eight ids as they are.
+
+\begin{itemize}
+\tightlist
+\item[$\boxtimes$]
+  \textbf{Step 3: Build and run theme\_test again}
+\end{itemize}
+
+Run: \texttt{ninja\ -C\ build/linux\_debug\ theme\_test\ matrix\_player\ \&\&\ ./build/linux\_debug/gui/theme\_test}
+
+Expected: exit 0, and \texttt{matrix\_player} links.
+
+\begin{itemize}
+\tightlist
+\item[$\boxtimes$]
+  \textbf{Step 4: Regenerate the two theme captures if the capture tool runs}
+\end{itemize}
+
+States \texttt{3d-theme-paper} and \texttt{3e-theme-hyper}. If the tool cannot open a surface, say so. Do not rename the states.
+
+\begin{itemize}
+\tightlist
+\item[$\boxtimes$]
+  \textbf{Step 5: Do not commit}
+\end{itemize}
+
+\end{document}

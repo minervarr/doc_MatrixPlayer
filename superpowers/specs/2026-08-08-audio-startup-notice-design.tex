@@ -1,0 +1,167 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\section{Startup audio backend default + unified error notice}\label{startup-audio-backend-default--unified-error-notice}
+
+Date: 2026-08-08
+
+\subsection{Problem}\label{problem}
+
+On a fresh install (no \texttt{audio\_backend} setting saved), the app defaults to
+\texttt{AudioBackend::Usb} and probes for the USB DAC at startup, before the window
+is even shown. When no DAC is present (or libusbK/Zadig isn\textquotesingle t set up), this
+throws a native \texttt{MessageBoxA} (Windows) --- a modal dialog with OS chrome that
+clashes with the app\textquotesingle s own dark/serif visual language, and is the first thing
+a new user sees, reading as "the app is already broken."
+
+Two more sites duplicate this: \texttt{player\_view.cc:5417} (configure failed) and
+\texttt{:6080} (device fault mid-playback) both set the existing non-modal
+\texttt{audioNotice\_} strip (Canvas-drawn, documented in \texttt{UI\_DESIGN\_SYSTEM.md} §8.7)
+\textbf{and} fire the same native \texttt{MessageBoxA} right after --- redundant, and the
+same visual clash.
+
+A fourth site, \texttt{applyAudioSettingsPanel()}, does the opposite: when a user
+explicitly picks USB in Audio Settings and the DAC doesn\textquotesingle t open, nothing is
+shown at all --- silent failure.
+
+\subsection{Design}\label{design}
+
+\subsubsection{\texorpdfstring{1. Backend default (\texttt{player\_view.cc:426-439})}{1. Backend default (player\_view.cc:426-439)}}\label{1-backend-default-player_viewcc426-439}
+
+When no \texttt{audio\_backend} setting is saved:
+
+\begin{itemize}
+\tightlist
+\item
+  Windows → \texttt{AudioBackend::Wasapi}, with \texttt{wasapiMode\_} defaulting to
+  \texttt{Exclusive} (currently defaults to \texttt{Shared}; a saved \texttt{"shared"} still wins).
+\item
+  Linux → \texttt{AudioBackend::Alsa} when \texttt{MATRIX\_HAVE\_ALSA} is compiled in,
+  otherwise \texttt{AudioBackend::Usb} (no other safe fallback exists).
+\end{itemize}
+
+An explicitly saved value (\texttt{"usb"}, \texttt{"wasapi"}, \texttt{"alsa"}, \texttt{"jack"}) always
+overrides the default, same as today.
+
+Effect: the USB-open block (\texttt{player\_view.cc:471-499}) only ever runs when
+\texttt{audioBackend\_\ ==\ Usb}, which after this change can only happen because the
+user previously chose USB on purpose. The libusbK/Zadig check is now tied to
+an explicit opt-in into direct USB output, never to a fresh install.
+
+\subsubsection{2. One notice mechanism, never the native dialog}\label{2-one-notice-mechanism-never-the-native-dialog}
+
+\begin{itemize}
+\tightlist
+\item
+  Remove \texttt{host\_-\textgreater{}showErrorMessage(...)} from all three audio call sites
+  (\texttt{:496} startup USB-not-found, \texttt{:5417} configure failed, \texttt{:6080} device
+  fault). All three keep only the existing \texttt{audioNotice\_} strip.
+\item
+  The startup USB-not-found message shortens to one line (no embedded
+  Zadig/libusbK step list --- that content belongs in the app\textquotesingle s manual/docs,
+  not in a runtime string): \texttt{"USB\ DAC\ not\ found\ (VID=XXXX\ PID=XXXX)\ —\ check\ Audio\ Settings."}
+\item
+  \texttt{applyAudioSettingsPanel()} gains the same short \texttt{audioNotice\_} message when
+  the explicitly-chosen USB device fails to open (today: silent).
+\item
+  \texttt{Host::showErrorMessage} stops being used for anything audio-related. Its
+  one remaining call site is the Vulkan init failure (\texttt{:222}), a genuinely
+  different case --- it fires before any Canvas surface exists, so the strip
+  isn\textquotesingle t drawable yet.
+\end{itemize}
+
+\subsubsection{Out of scope}\label{out-of-scope}
+
+\begin{itemize}
+\tightlist
+\item
+  No new UI widget or overlay panel --- this reuses the existing \texttt{audioNotice\_}
+  strip exactly as documented in \texttt{UI\_DESIGN\_SYSTEM.md} §8.7.
+\item
+  No change to \texttt{Host::showErrorMessage}\textquotesingle s implementation itself (still a
+  native \texttt{MessageBoxA} on Windows, stderr-only on Linux) --- it\textquotesingle s simply no
+  longer called from audio code paths.
+\item
+  No documentation of the Zadig/libusbK setup steps is written as part of
+  this change (the user will handle the manual separately).
+\end{itemize}
+
+\subsection{Testing}\label{testing}
+
+Manual only, per project convention (\texttt{CLAUDE.md}: "validate audio/DSP changes
+by building and listening; validate GUI changes by building and running
+\texttt{matrix\_player}"):
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Fresh DB (no \texttt{audio\_backend} setting), no DAC plugged in → app opens
+  straight to WASAPI Exclusive, no dialog, no strip.
+\item
+  \texttt{audio\_backend\ =\ "usb"} saved, no DAC plugged in → app opens, short strip
+  appears, no native dialog.
+\item
+  Audio Settings → pick USB with no DAC plugged in → Apply → short strip
+  appears, no native dialog, panel still closes.
+\item
+  Trigger a configure failure and a mid-playback device fault (e.g. pull the
+  DAC while playing) → strip shows the driver\textquotesingle s own error text, no native
+  dialog in either case.
+\end{enumerate}
+
+\end{document}

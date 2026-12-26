@@ -1,0 +1,1745 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\newenvironment{Shaded}{}{}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.49,0.56,0.16}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.53,0.00,0.00}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.56,0.13,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.73,0.13,0.13}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.02,0.16,0.49}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{\textbf{#1}}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.40,0.40,0.40}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.74,0.48,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.73,0.40,0.53}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.10,0.09,0.49}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\usepackage{longtable,booktabs,array}
+\usepackage{caption}
+\captionsetup[table]{skip=6pt}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\section{Release-Type Classification + Quality-Color Aura Implementation Plan}\label{release-type-classification--quality-color-aura-implementation-plan}
+
+\begin{quote}
+\textbf{For agentic workers:} REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (\texttt{-\ {[}\ {]}}) syntax for tracking.
+\end{quote}
+
+\textbf{Goal:} Classify each scanned album as Album/EP/Single/Remix, color-code album art and track lists by audio quality tier, and let the user browse by type from the sidebar --- all cached in Matrix Player\textquotesingle s own database, never touching the read-only external \texttt{.streamer} database.
+
+\textbf{Architecture:} Port the sibling Android player\textquotesingle s exact classification/color logic (verified directly against \texttt{/home/nava/Documents/Files/code/reference/media\_player}) into \texttt{core/} (pure C++, no OS deps) for classification/quality-stat computation, persist the results as new columns on \texttt{Db}\textquotesingle s own \texttt{albums} table, add a small color-tier helper to \texttt{theme.hh}, and restructure the sidebar to expose four type filters plus a spatially-separated Settings gear.
+
+\textbf{Tech Stack:} C++17, SQLite (via the existing vendored \texttt{sqlite3.c}), vk\_canvas (Vulkan) for rendering --- no new dependencies.
+
+\subsection{Global Constraints}\label{global-constraints}
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{core/} has zero OS headers (the project\textquotesingle s one rule, see root \texttt{CLAUDE.md}) --- all classification/quality-stat code goes in \texttt{core/src/library.cpp} / \texttt{core/include/core/library.h}, no GUI/OS includes.
+\item
+  Never write to or alter the schema of the external \texttt{.streamer/library.db} (\texttt{core/src/streamer\_db.cpp}) --- this feature only adds columns to \texttt{Db}\textquotesingle s own \texttt{matrix\_player.db} (\texttt{core/src/db.cpp}). Verify this stays true after every task.
+\item
+  No animation, square corners only (\texttt{UI\_CORNER\_RADIUS\ =\ 0}), green (\texttt{CLR\_ACCENT}) reserved for UI state --- the new quality-color tokens are an explicitly documented second palette, never used for hover/selection.
+\item
+  No automated test suite exists in this repo (confirmed in root \texttt{CLAUDE.md}) --- "run the test" steps below use small standalone \texttt{g++}-compiled harnesses in the scratchpad directory (not committed to the repo), plus the final task\textquotesingle s full manual build+run against the real library at \texttt{/home/nava/Documents/Usick}.
+\item
+  Full spec: \texttt{docs/superpowers/specs/2026-07-27-release-type-and-quality-color-design.md}.
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsubsection{Task 1: Release-type classification (pure core logic)}\label{task-1-release-type-classification-pure-core-logic}
+
+\textbf{Files:}
+
+\begin{itemize}
+\tightlist
+\item
+  Modify: \texttt{core/include/core/library.h} (add \texttt{Album::ReleaseType} enum + fields, declare \texttt{classifyReleaseType})
+\item
+  Modify: \texttt{core/src/library.cpp} (implement classification, ported from \texttt{AlbumDao.java:130-168} in the reference repo)
+\item
+  Test: standalone harness at \texttt{/tmp/claude-1000/-home-nava-Documents-Files-code-done-Matrix-Player/2f19d568-6362-48f5-8722-1b5ed48925be/scratchpad/test\_classify.cpp}
+\end{itemize}
+
+\textbf{Interfaces:}
+
+\begin{itemize}
+\tightlist
+\item
+  Produces: \texttt{enum\ class\ Album::ReleaseType\ \{\ Album\ =\ 0,\ Ep\ =\ 1,\ Single\ =\ 2,\ Remix\ =\ 3\ \};} and
+  \texttt{Album::ReleaseType\ classifyReleaseType(const\ std::string\&\ albumName,\ const\ std::vector\textless{}Track\textgreater{}\&\ tracks);}
+  declared in \texttt{core/include/core/library.h}, usable by any later task without further includes.
+\end{itemize}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 1: Add the enum and fields to \texttt{Album}, and declare \texttt{classifyReleaseType}}
+\end{itemize}
+
+In \texttt{core/include/core/library.h}, inside \texttt{struct\ Album} (right after the existing \texttt{std::vector\textless{}Track\textgreater{}\ tracks;} line, before \texttt{void\ sortTracks();}):
+
+\begin{Shaded}
+\begin{Highlighting}[]
+    \CommentTok{// Release{-}type classification (Album/EP/Single/Remix) and quality{-}tier}
+    \CommentTok{// inputs, computed once in buildAlbums() and cached in Db\textquotesingle{}s own albums}
+    \CommentTok{// table (never touches the external streamer db) — see}
+    \CommentTok{// classifyReleaseType()/computeAlbumQualityStats() below.}
+    \KeywordTok{enum} \KeywordTok{class}\NormalTok{ ReleaseType }\OperatorTok{\{}\NormalTok{ Album }\OperatorTok{=} \DecValTok{0}\OperatorTok{,}\NormalTok{ Ep }\OperatorTok{=} \DecValTok{1}\OperatorTok{,}\NormalTok{ Single }\OperatorTok{=} \DecValTok{2}\OperatorTok{,}\NormalTok{ Remix }\OperatorTok{=} \DecValTok{3} \OperatorTok{\};}
+\NormalTok{    ReleaseType releaseType   }\OperatorTok{=}\NormalTok{ ReleaseType}\OperatorTok{::}\NormalTok{Album}\OperatorTok{;}
+    \DataTypeTok{int}\NormalTok{         avgSampleRate }\OperatorTok{=} \DecValTok{0}\OperatorTok{;}
+    \DataTypeTok{bool}\NormalTok{        hasDsd        }\OperatorTok{=} \KeywordTok{false}\OperatorTok{;}
+\end{Highlighting}
+\end{Shaded}
+
+And after the \texttt{Album} struct\textquotesingle s closing \texttt{\};}, add these two free-function declarations:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{// Classifies a release from its track list, mirroring the sibling Android}
+\CommentTok{// player\textquotesingle{}s AlbumDao.classifyRelease() exactly: track{-}count thresholds}
+\CommentTok{// (1=Single, 2{-}4=EP, \textgreater{}4=Album), overridden by remix detection (album name}
+\CommentTok{// or a strict majority of track titles matching remix patterns).}
+\NormalTok{Album}\OperatorTok{::}\NormalTok{ReleaseType classifyReleaseType}\OperatorTok{(}\AttributeTok{const} \BuiltInTok{std::}\NormalTok{string}\OperatorTok{\&}\NormalTok{ albumName}\OperatorTok{,}
+                                       \AttributeTok{const} \BuiltInTok{std::}\NormalTok{vector}\OperatorTok{\textless{}}\NormalTok{Track}\OperatorTok{\textgreater{}\&}\NormalTok{ tracks}\OperatorTok{);}
+
+\CommentTok{// Mean sample rate across tracks with sampleRate \textgreater{} 0 (0 if none), and}
+\CommentTok{// whether any track is DSD. hasDsd is always false today — this app has no}
+\CommentTok{// DSD/DSF file decoding yet (see root CLAUDE.md\textquotesingle{}s "Not yet wired: DoP") —}
+\CommentTok{// the field exists for forward compatibility with the quality{-}color palette.}
+\DataTypeTok{void}\NormalTok{ computeAlbumQualityStats}\OperatorTok{(}\AttributeTok{const} \BuiltInTok{std::}\NormalTok{vector}\OperatorTok{\textless{}}\NormalTok{Track}\OperatorTok{\textgreater{}\&}\NormalTok{ tracks}\OperatorTok{,}
+                              \DataTypeTok{int}\OperatorTok{\&}\NormalTok{ avgSampleRate}\OperatorTok{,} \DataTypeTok{bool}\OperatorTok{\&}\NormalTok{ hasDsd}\OperatorTok{);}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 2: Write the standalone test harness (will fail to compile --- the functions don\textquotesingle t exist yet)}
+\end{itemize}
+
+Create \texttt{/tmp/claude-1000/-home-nava-Documents-Files-code-done-Matrix-Player/2f19d568-6362-48f5-8722-1b5ed48925be/scratchpad/test\_classify.cpp}:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\PreprocessorTok{\#include }\ImportTok{"core/library.h"}
+\PreprocessorTok{\#include }\ImportTok{\textless{}cassert\textgreater{}}
+\PreprocessorTok{\#include }\ImportTok{\textless{}cstdio\textgreater{}}
+
+\AttributeTok{static}\NormalTok{ Track mk}\OperatorTok{(}\AttributeTok{const} \BuiltInTok{std::}\NormalTok{string}\OperatorTok{\&}\NormalTok{ title}\OperatorTok{,} \DataTypeTok{int}\NormalTok{ sampleRate }\OperatorTok{=} \DecValTok{44100}\OperatorTok{)} \OperatorTok{\{}
+\NormalTok{    Track t}\OperatorTok{;}
+\NormalTok{    t}\OperatorTok{.}\NormalTok{title }\OperatorTok{=}\NormalTok{ title}\OperatorTok{;}
+\NormalTok{    t}\OperatorTok{.}\NormalTok{sampleRate }\OperatorTok{=}\NormalTok{ sampleRate}\OperatorTok{;}
+    \ControlFlowTok{return}\NormalTok{ t}\OperatorTok{;}
+\OperatorTok{\}}
+
+\DataTypeTok{int}\NormalTok{ main}\OperatorTok{()} \OperatorTok{\{}
+    \CommentTok{// 1 track {-}\textgreater{} Single}
+    \OperatorTok{\{} \BuiltInTok{std::}\NormalTok{vector}\OperatorTok{\textless{}}\NormalTok{Track}\OperatorTok{\textgreater{}} \FunctionTok{tr} \OperatorTok{=} \OperatorTok{\{}\NormalTok{ mk}\OperatorTok{(}\StringTok{"Solo"}\OperatorTok{)} \OperatorTok{\};}
+      \OtherTok{assert}\OperatorTok{(}\NormalTok{classifyReleaseType}\OperatorTok{(}\StringTok{"Solo"}\OperatorTok{,} \FunctionTok{tr}\OperatorTok{)} \OperatorTok{==}\NormalTok{ Album}\OperatorTok{::}\NormalTok{ReleaseType}\OperatorTok{::}\NormalTok{Single}\OperatorTok{);} \OperatorTok{\}}
+
+    \CommentTok{// 3 tracks {-}\textgreater{} EP}
+    \OperatorTok{\{} \BuiltInTok{std::}\NormalTok{vector}\OperatorTok{\textless{}}\NormalTok{Track}\OperatorTok{\textgreater{}} \FunctionTok{tr} \OperatorTok{=} \OperatorTok{\{}\NormalTok{ mk}\OperatorTok{(}\StringTok{"A"}\OperatorTok{),}\NormalTok{ mk}\OperatorTok{(}\StringTok{"B"}\OperatorTok{),}\NormalTok{ mk}\OperatorTok{(}\StringTok{"C"}\OperatorTok{)} \OperatorTok{\};}
+      \OtherTok{assert}\OperatorTok{(}\NormalTok{classifyReleaseType}\OperatorTok{(}\StringTok{"Claire"}\OperatorTok{,} \FunctionTok{tr}\OperatorTok{)} \OperatorTok{==}\NormalTok{ Album}\OperatorTok{::}\NormalTok{ReleaseType}\OperatorTok{::}\NormalTok{Ep}\OperatorTok{);} \OperatorTok{\}}
+
+    \CommentTok{// 4 tracks {-}\textgreater{} EP (boundary)}
+    \OperatorTok{\{} \BuiltInTok{std::}\NormalTok{vector}\OperatorTok{\textless{}}\NormalTok{Track}\OperatorTok{\textgreater{}} \FunctionTok{tr} \OperatorTok{=} \OperatorTok{\{}\NormalTok{ mk}\OperatorTok{(}\StringTok{"A"}\OperatorTok{),}\NormalTok{ mk}\OperatorTok{(}\StringTok{"B"}\OperatorTok{),}\NormalTok{ mk}\OperatorTok{(}\StringTok{"C"}\OperatorTok{),}\NormalTok{ mk}\OperatorTok{(}\StringTok{"D"}\OperatorTok{)} \OperatorTok{\};}
+      \OtherTok{assert}\OperatorTok{(}\NormalTok{classifyReleaseType}\OperatorTok{(}\StringTok{"Sentient EP"}\OperatorTok{,} \FunctionTok{tr}\OperatorTok{)} \OperatorTok{==}\NormalTok{ Album}\OperatorTok{::}\NormalTok{ReleaseType}\OperatorTok{::}\NormalTok{Ep}\OperatorTok{);} \OperatorTok{\}}
+
+    \CommentTok{// 5 tracks {-}\textgreater{} Album (boundary)}
+    \OperatorTok{\{} \BuiltInTok{std::}\NormalTok{vector}\OperatorTok{\textless{}}\NormalTok{Track}\OperatorTok{\textgreater{}} \FunctionTok{tr} \OperatorTok{=} \OperatorTok{\{}\NormalTok{ mk}\OperatorTok{(}\StringTok{"A"}\OperatorTok{),}\NormalTok{ mk}\OperatorTok{(}\StringTok{"B"}\OperatorTok{),}\NormalTok{ mk}\OperatorTok{(}\StringTok{"C"}\OperatorTok{),}\NormalTok{ mk}\OperatorTok{(}\StringTok{"D"}\OperatorTok{),}\NormalTok{ mk}\OperatorTok{(}\StringTok{"E"}\OperatorTok{)} \OperatorTok{\};}
+      \OtherTok{assert}\OperatorTok{(}\NormalTok{classifyReleaseType}\OperatorTok{(}\StringTok{"Big Album"}\OperatorTok{,} \FunctionTok{tr}\OperatorTok{)} \OperatorTok{==}\NormalTok{ Album}\OperatorTok{::}\NormalTok{ReleaseType}\OperatorTok{::}\NormalTok{Album}\OperatorTok{);} \OperatorTok{\}}
+
+    \CommentTok{// 34 tracks {-}\textgreater{} Album}
+    \OperatorTok{\{} \BuiltInTok{std::}\NormalTok{vector}\OperatorTok{\textless{}}\NormalTok{Track}\OperatorTok{\textgreater{}} \FunctionTok{tr}\OperatorTok{;} \ControlFlowTok{for} \OperatorTok{(}\DataTypeTok{int}\NormalTok{ i }\OperatorTok{=} \DecValTok{0}\OperatorTok{;}\NormalTok{ i }\OperatorTok{\textless{}} \DecValTok{34}\OperatorTok{;}\NormalTok{ i}\OperatorTok{++)} \FunctionTok{tr}\OperatorTok{.}\NormalTok{push\_back}\OperatorTok{(}\NormalTok{mk}\OperatorTok{(}\StringTok{"T"} \OperatorTok{+} \BuiltInTok{std::}\NormalTok{to\_string}\OperatorTok{(}\NormalTok{i}\OperatorTok{)));}
+      \OtherTok{assert}\OperatorTok{(}\NormalTok{classifyReleaseType}\OperatorTok{(}\StringTok{"F*CK U SKRILLEX"}\OperatorTok{,} \FunctionTok{tr}\OperatorTok{)} \OperatorTok{==}\NormalTok{ Album}\OperatorTok{::}\NormalTok{ReleaseType}\OperatorTok{::}\NormalTok{Album}\OperatorTok{);} \OperatorTok{\}}
+
+    \CommentTok{// Album name matches remix regex {-}\textgreater{} Remix regardless of track count}
+    \OperatorTok{\{} \BuiltInTok{std::}\NormalTok{vector}\OperatorTok{\textless{}}\NormalTok{Track}\OperatorTok{\textgreater{}} \FunctionTok{tr} \OperatorTok{=} \OperatorTok{\{}\NormalTok{ mk}\OperatorTok{(}\StringTok{"A"}\OperatorTok{),}\NormalTok{ mk}\OperatorTok{(}\StringTok{"B"}\OperatorTok{),}\NormalTok{ mk}\OperatorTok{(}\StringTok{"C"}\OperatorTok{),}\NormalTok{ mk}\OperatorTok{(}\StringTok{"D"}\OperatorTok{),}\NormalTok{ mk}\OperatorTok{(}\StringTok{"E"}\OperatorTok{),}\NormalTok{ mk}\OperatorTok{(}\StringTok{"F"}\OperatorTok{)} \OperatorTok{\};}
+      \OtherTok{assert}\OperatorTok{(}\NormalTok{classifyReleaseType}\OperatorTok{(}\StringTok{"Greatest Hits (Remixes)"}\OperatorTok{,} \FunctionTok{tr}\OperatorTok{)} \OperatorTok{==}\NormalTok{ Album}\OperatorTok{::}\NormalTok{ReleaseType}\OperatorTok{::}\NormalTok{Remix}\OperatorTok{);} \OperatorTok{\}}
+
+    \CommentTok{// All track titles are remixes {-}\textgreater{} Remix}
+    \OperatorTok{\{} \BuiltInTok{std::}\NormalTok{vector}\OperatorTok{\textless{}}\NormalTok{Track}\OperatorTok{\textgreater{}} \FunctionTok{tr} \OperatorTok{=} \OperatorTok{\{}\NormalTok{ mk}\OperatorTok{(}\StringTok{"Song A (Radio Remix)"}\OperatorTok{),}\NormalTok{ mk}\OperatorTok{(}\StringTok{"Song A (Club Rmx)"}\OperatorTok{)} \OperatorTok{\};}
+      \OtherTok{assert}\OperatorTok{(}\NormalTok{classifyReleaseType}\OperatorTok{(}\StringTok{"Song A Remixed"}\OperatorTok{,} \FunctionTok{tr}\OperatorTok{)} \OperatorTok{==}\NormalTok{ Album}\OperatorTok{::}\NormalTok{ReleaseType}\OperatorTok{::}\NormalTok{Remix}\OperatorTok{);} \OperatorTok{\}}
+    \OperatorTok{\{} \BuiltInTok{std::}\NormalTok{vector}\OperatorTok{\textless{}}\NormalTok{Track}\OperatorTok{\textgreater{}}\NormalTok{ tr2 }\OperatorTok{=} \OperatorTok{\{}\NormalTok{ mk}\OperatorTok{(}\StringTok{"Song A (Radio Remix)"}\OperatorTok{),}\NormalTok{ mk}\OperatorTok{(}\StringTok{"Song A (Club Rmx)"}\OperatorTok{)} \OperatorTok{\};}
+      \OtherTok{assert}\OperatorTok{(}\NormalTok{classifyReleaseType}\OperatorTok{(}\StringTok{"Song A"}\OperatorTok{,}\NormalTok{ tr2}\OperatorTok{)} \OperatorTok{==}\NormalTok{ Album}\OperatorTok{::}\NormalTok{ReleaseType}\OperatorTok{::}\NormalTok{Remix}\OperatorTok{);} \OperatorTok{\}}
+
+    \CommentTok{// Strict majority (2 of 3) remix titles {-}\textgreater{} Remix}
+    \OperatorTok{\{} \BuiltInTok{std::}\NormalTok{vector}\OperatorTok{\textless{}}\NormalTok{Track}\OperatorTok{\textgreater{}} \FunctionTok{tr} \OperatorTok{=} \OperatorTok{\{}\NormalTok{ mk}\OperatorTok{(}\StringTok{"Track One Remix"}\OperatorTok{),}\NormalTok{ mk}\OperatorTok{(}\StringTok{"Track Two Rmx"}\OperatorTok{),}\NormalTok{ mk}\OperatorTok{(}\StringTok{"Track Three"}\OperatorTok{)} \OperatorTok{\};}
+      \OtherTok{assert}\OperatorTok{(}\NormalTok{classifyReleaseType}\OperatorTok{(}\StringTok{"Various"}\OperatorTok{,} \FunctionTok{tr}\OperatorTok{)} \OperatorTok{==}\NormalTok{ Album}\OperatorTok{::}\NormalTok{ReleaseType}\OperatorTok{::}\NormalTok{Remix}\OperatorTok{);} \OperatorTok{\}}
+
+    \CommentTok{// Exactly half (1 of 2) is NOT a strict majority {-}\textgreater{} not Remix (falls to count rule)}
+    \OperatorTok{\{} \BuiltInTok{std::}\NormalTok{vector}\OperatorTok{\textless{}}\NormalTok{Track}\OperatorTok{\textgreater{}} \FunctionTok{tr} \OperatorTok{=} \OperatorTok{\{}\NormalTok{ mk}\OperatorTok{(}\StringTok{"Track One Remix"}\OperatorTok{),}\NormalTok{ mk}\OperatorTok{(}\StringTok{"Track Two"}\OperatorTok{)} \OperatorTok{\};}
+      \OtherTok{assert}\OperatorTok{(}\NormalTok{classifyReleaseType}\OperatorTok{(}\StringTok{"Various"}\OperatorTok{,} \FunctionTok{tr}\OperatorTok{)} \OperatorTok{==}\NormalTok{ Album}\OperatorTok{::}\NormalTok{ReleaseType}\OperatorTok{::}\NormalTok{Single }\OperatorTok{?} \KeywordTok{false} \OperatorTok{:} \KeywordTok{true}\OperatorTok{);} \OperatorTok{\}}
+    \CommentTok{// (2 tracks, 1 remix: not majority {-}\textgreater{} EP, since trackCount\textless{}=4)}
+    \OperatorTok{\{} \BuiltInTok{std::}\NormalTok{vector}\OperatorTok{\textless{}}\NormalTok{Track}\OperatorTok{\textgreater{}} \FunctionTok{tr} \OperatorTok{=} \OperatorTok{\{}\NormalTok{ mk}\OperatorTok{(}\StringTok{"Track One Remix"}\OperatorTok{),}\NormalTok{ mk}\OperatorTok{(}\StringTok{"Track Two"}\OperatorTok{)} \OperatorTok{\};}
+      \OtherTok{assert}\OperatorTok{(}\NormalTok{classifyReleaseType}\OperatorTok{(}\StringTok{"Various"}\OperatorTok{,} \FunctionTok{tr}\OperatorTok{)} \OperatorTok{==}\NormalTok{ Album}\OperatorTok{::}\NormalTok{ReleaseType}\OperatorTok{::}\NormalTok{Ep}\OperatorTok{);} \OperatorTok{\}}
+
+    \CommentTok{// Literal title "Remix" alone must NOT count as a remix track}
+    \OperatorTok{\{} \BuiltInTok{std::}\NormalTok{vector}\OperatorTok{\textless{}}\NormalTok{Track}\OperatorTok{\textgreater{}} \FunctionTok{tr} \OperatorTok{=} \OperatorTok{\{}\NormalTok{ mk}\OperatorTok{(}\StringTok{"Remix"}\OperatorTok{),}\NormalTok{ mk}\OperatorTok{(}\StringTok{"Intro"}\OperatorTok{)} \OperatorTok{\};}
+      \OtherTok{assert}\OperatorTok{(}\NormalTok{classifyReleaseType}\OperatorTok{(}\StringTok{"Various"}\OperatorTok{,} \FunctionTok{tr}\OperatorTok{)} \OperatorTok{==}\NormalTok{ Album}\OperatorTok{::}\NormalTok{ReleaseType}\OperatorTok{::}\NormalTok{Ep}\OperatorTok{);} \OperatorTok{\}}
+
+    \CommentTok{// computeAlbumQualityStats: mean of positive sample rates, hasDsd always false}
+    \OperatorTok{\{} \BuiltInTok{std::}\NormalTok{vector}\OperatorTok{\textless{}}\NormalTok{Track}\OperatorTok{\textgreater{}} \FunctionTok{tr} \OperatorTok{=} \OperatorTok{\{}\NormalTok{ mk}\OperatorTok{(}\StringTok{"A"}\OperatorTok{,} \DecValTok{44100}\OperatorTok{),}\NormalTok{ mk}\OperatorTok{(}\StringTok{"B"}\OperatorTok{,} \DecValTok{48000}\OperatorTok{),}\NormalTok{ mk}\OperatorTok{(}\StringTok{"C"}\OperatorTok{,} \DecValTok{96000}\OperatorTok{)} \OperatorTok{\};}
+      \DataTypeTok{int}\NormalTok{ avg }\OperatorTok{=} \DecValTok{0}\OperatorTok{;} \DataTypeTok{bool}\NormalTok{ dsd }\OperatorTok{=} \KeywordTok{true}\OperatorTok{;}
+\NormalTok{      computeAlbumQualityStats}\OperatorTok{(}\FunctionTok{tr}\OperatorTok{,}\NormalTok{ avg}\OperatorTok{,}\NormalTok{ dsd}\OperatorTok{);}
+      \OtherTok{assert}\OperatorTok{(}\NormalTok{avg }\OperatorTok{==} \OperatorTok{(}\DecValTok{44100} \OperatorTok{+} \DecValTok{48000} \OperatorTok{+} \DecValTok{96000}\OperatorTok{)} \OperatorTok{/} \DecValTok{3}\OperatorTok{);}
+      \OtherTok{assert}\OperatorTok{(}\NormalTok{dsd }\OperatorTok{==} \KeywordTok{false}\OperatorTok{);} \OperatorTok{\}}
+
+    \CommentTok{// computeAlbumQualityStats: ignores sampleRate \textless{}= 0}
+    \OperatorTok{\{} \BuiltInTok{std::}\NormalTok{vector}\OperatorTok{\textless{}}\NormalTok{Track}\OperatorTok{\textgreater{}} \FunctionTok{tr} \OperatorTok{=} \OperatorTok{\{}\NormalTok{ mk}\OperatorTok{(}\StringTok{"A"}\OperatorTok{,} \DecValTok{0}\OperatorTok{),}\NormalTok{ mk}\OperatorTok{(}\StringTok{"B"}\OperatorTok{,} \DecValTok{44100}\OperatorTok{)} \OperatorTok{\};}
+      \DataTypeTok{int}\NormalTok{ avg }\OperatorTok{=} \DecValTok{0}\OperatorTok{;} \DataTypeTok{bool}\NormalTok{ dsd }\OperatorTok{=} \KeywordTok{false}\OperatorTok{;}
+\NormalTok{      computeAlbumQualityStats}\OperatorTok{(}\FunctionTok{tr}\OperatorTok{,}\NormalTok{ avg}\OperatorTok{,}\NormalTok{ dsd}\OperatorTok{);}
+      \OtherTok{assert}\OperatorTok{(}\NormalTok{avg }\OperatorTok{==} \DecValTok{44100}\OperatorTok{);} \OperatorTok{\}}
+
+\NormalTok{    printf}\OperatorTok{(}\StringTok{"ALL CLASSIFY TESTS PASSED}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\OperatorTok{);}
+    \ControlFlowTok{return} \DecValTok{0}\OperatorTok{;}
+\OperatorTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 3: Attempt to compile the harness and confirm it fails}
+\end{itemize}
+
+Run:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{g++} \AttributeTok{{-}std}\OperatorTok{=}\NormalTok{c++17 }\AttributeTok{{-}I}\NormalTok{/home/nava/Documents/Files/code/done/Matrix\_Player/core/include }\DataTypeTok{\textbackslash{}}
+\NormalTok{  /tmp/claude{-}1000/{-}home{-}nava{-}Documents{-}Files{-}code{-}done{-}Matrix{-}Player/2f19d568{-}6362{-}48f5{-}8722{-}1b5ed48925be/scratchpad/test\_classify.cpp }\DataTypeTok{\textbackslash{}}
+\NormalTok{  /home/nava/Documents/Files/code/done/Matrix\_Player/core/src/library.cpp }\DataTypeTok{\textbackslash{}}
+  \AttributeTok{{-}o}\NormalTok{ /tmp/claude{-}1000/{-}home{-}nava{-}Documents{-}Files{-}code{-}done{-}Matrix{-}Player/2f19d568{-}6362{-}48f5{-}8722{-}1b5ed48925be/scratchpad/test\_classify}
+\end{Highlighting}
+\end{Shaded}
+
+Expected: compile error --- \texttt{classifyReleaseType}/\texttt{computeAlbumQualityStats} undefined reference (declared in Step 1 but not yet implemented).
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 4: Implement \texttt{classifyReleaseType} and \texttt{computeAlbumQualityStats} in \texttt{core/src/library.cpp}}
+\end{itemize}
+
+Add near the top of \texttt{core/src/library.cpp}, after the existing \texttt{namespace\ fs\ =\ std::filesystem;} line and before \texttt{parseAlbumFolder}:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{// ── Release{-}type classification (Album/EP/Single/Remix) ─────────────────────}
+\CommentTok{// Ported verbatim from the sibling Android player\textquotesingle{}s AlbumDao.java}
+\CommentTok{// (isRemixTrack/isRemixAlbum/classifyRelease) — see the design spec at}
+\CommentTok{// docs/superpowers/specs/2026{-}07{-}27{-}release{-}type{-}and{-}quality{-}color{-}design.md.}
+\KeywordTok{namespace} \OperatorTok{\{}
+
+\DataTypeTok{bool}\NormalTok{ isRemixTrackTitle}\OperatorTok{(}\AttributeTok{const} \BuiltInTok{std::}\NormalTok{string}\OperatorTok{\&}\NormalTok{ title}\OperatorTok{)} \OperatorTok{\{}
+    \ControlFlowTok{if} \OperatorTok{(}\NormalTok{title}\OperatorTok{.}\NormalTok{empty}\OperatorTok{())} \ControlFlowTok{return} \KeywordTok{false}\OperatorTok{;}
+    \BuiltInTok{std::}\NormalTok{string lower }\OperatorTok{=}\NormalTok{ title}\OperatorTok{;}
+    \BuiltInTok{std::}\NormalTok{transform}\OperatorTok{(}\NormalTok{lower}\OperatorTok{.}\NormalTok{begin}\OperatorTok{(),}\NormalTok{ lower}\OperatorTok{.}\NormalTok{end}\OperatorTok{(),}\NormalTok{ lower}\OperatorTok{.}\NormalTok{begin}\OperatorTok{(),}
+                    \OperatorTok{[](}\DataTypeTok{unsigned} \DataTypeTok{char}\NormalTok{ c}\OperatorTok{)} \OperatorTok{\{} \ControlFlowTok{return} \BuiltInTok{std::}\NormalTok{tolower}\OperatorTok{(}\NormalTok{c}\OperatorTok{);} \OperatorTok{\});}
+    \DataTypeTok{size\_t}\NormalTok{ b }\OperatorTok{=}\NormalTok{ lower}\OperatorTok{.}\NormalTok{find\_first\_not\_of}\OperatorTok{(}\StringTok{" }\SpecialCharTok{\textbackslash{}t}\StringTok{"}\OperatorTok{);}
+    \DataTypeTok{size\_t}\NormalTok{ e }\OperatorTok{=}\NormalTok{ lower}\OperatorTok{.}\NormalTok{find\_last\_not\_of}\OperatorTok{(}\StringTok{" }\SpecialCharTok{\textbackslash{}t}\StringTok{"}\OperatorTok{);}
+    \BuiltInTok{std::}\NormalTok{string trimmed }\OperatorTok{=} \OperatorTok{(}\NormalTok{b }\OperatorTok{==} \BuiltInTok{std::}\NormalTok{string::npos}\OperatorTok{)} \OperatorTok{?} \StringTok{""} \OperatorTok{:}\NormalTok{ lower}\OperatorTok{.}\NormalTok{substr}\OperatorTok{(}\NormalTok{b}\OperatorTok{,}\NormalTok{ e }\OperatorTok{{-}}\NormalTok{ b }\OperatorTok{+} \DecValTok{1}\OperatorTok{);}
+    \ControlFlowTok{if} \OperatorTok{(}\NormalTok{trimmed }\OperatorTok{==} \StringTok{"remix"} \OperatorTok{||}\NormalTok{ trimmed }\OperatorTok{==} \StringTok{"mix"} \OperatorTok{||}
+\NormalTok{        trimmed }\OperatorTok{==} \StringTok{"the remix"} \OperatorTok{||}\NormalTok{ trimmed }\OperatorTok{==} \StringTok{"the mix"}\OperatorTok{)} \ControlFlowTok{return} \KeywordTok{false}\OperatorTok{;}
+    \ControlFlowTok{if} \OperatorTok{(}\NormalTok{lower}\OperatorTok{.}\NormalTok{find}\OperatorTok{(}\StringTok{"remix"}\OperatorTok{)} \OperatorTok{!=} \BuiltInTok{std::}\NormalTok{string::npos}\OperatorTok{)} \ControlFlowTok{return} \KeywordTok{true}\OperatorTok{;}
+    \ControlFlowTok{if} \OperatorTok{(}\NormalTok{lower}\OperatorTok{.}\NormalTok{find}\OperatorTok{(}\StringTok{"rmx"}\OperatorTok{)} \OperatorTok{!=} \BuiltInTok{std::}\NormalTok{string::npos}\OperatorTok{)} \ControlFlowTok{return} \KeywordTok{true}\OperatorTok{;}
+    \AttributeTok{static} \AttributeTok{const} \BuiltInTok{std::}\NormalTok{regex kWordMix}\OperatorTok{(}\StringTok{R"(}\VerbatimStringTok{\textbackslash{}b\textbackslash{}w+\textbackslash{}s+mix\textbackslash{}b}\StringTok{)"}\OperatorTok{,} \BuiltInTok{std::}\NormalTok{regex::icase}\OperatorTok{);}
+    \AttributeTok{static} \AttributeTok{const} \BuiltInTok{std::}\NormalTok{regex kParenMix}\OperatorTok{(}\StringTok{R"(}\VerbatimStringTok{\textbackslash{}(.*mix.*\textbackslash{})}\StringTok{)"}\OperatorTok{,} \BuiltInTok{std::}\NormalTok{regex::icase}\OperatorTok{);}
+    \AttributeTok{static} \AttributeTok{const} \BuiltInTok{std::}\NormalTok{regex kBracketMix}\OperatorTok{(}\StringTok{R"(}\VerbatimStringTok{\textbackslash{}[.*mix.*\textbackslash{}]}\StringTok{)"}\OperatorTok{,} \BuiltInTok{std::}\NormalTok{regex::icase}\OperatorTok{);}
+    \ControlFlowTok{if} \OperatorTok{(}\BuiltInTok{std::}\NormalTok{regex\_search}\OperatorTok{(}\NormalTok{title}\OperatorTok{,}\NormalTok{ kWordMix}\OperatorTok{))}    \ControlFlowTok{return} \KeywordTok{true}\OperatorTok{;}
+    \ControlFlowTok{if} \OperatorTok{(}\BuiltInTok{std::}\NormalTok{regex\_search}\OperatorTok{(}\NormalTok{title}\OperatorTok{,}\NormalTok{ kParenMix}\OperatorTok{))}   \ControlFlowTok{return} \KeywordTok{true}\OperatorTok{;}
+    \ControlFlowTok{if} \OperatorTok{(}\BuiltInTok{std::}\NormalTok{regex\_search}\OperatorTok{(}\NormalTok{title}\OperatorTok{,}\NormalTok{ kBracketMix}\OperatorTok{))} \ControlFlowTok{return} \KeywordTok{true}\OperatorTok{;}
+    \ControlFlowTok{return} \KeywordTok{false}\OperatorTok{;}
+\OperatorTok{\}}
+
+\DataTypeTok{bool}\NormalTok{ isRemixAlbum}\OperatorTok{(}\AttributeTok{const} \BuiltInTok{std::}\NormalTok{string}\OperatorTok{\&}\NormalTok{ albumName}\OperatorTok{,} \AttributeTok{const} \BuiltInTok{std::}\NormalTok{vector}\OperatorTok{\textless{}}\NormalTok{Track}\OperatorTok{\textgreater{}\&}\NormalTok{ tracks}\OperatorTok{)} \OperatorTok{\{}
+    \AttributeTok{static} \AttributeTok{const} \BuiltInTok{std::}\NormalTok{regex kRemixName}\OperatorTok{(}\StringTok{R"(}\VerbatimStringTok{\textbackslash{}b(remix|remixes|remixed|rmx)\textbackslash{}b}\StringTok{)"}\OperatorTok{,} \BuiltInTok{std::}\NormalTok{regex::icase}\OperatorTok{);}
+    \ControlFlowTok{if} \OperatorTok{(!}\NormalTok{albumName}\OperatorTok{.}\NormalTok{empty}\OperatorTok{()} \OperatorTok{\&\&} \BuiltInTok{std::}\NormalTok{regex\_search}\OperatorTok{(}\NormalTok{albumName}\OperatorTok{,}\NormalTok{ kRemixName}\OperatorTok{))} \ControlFlowTok{return} \KeywordTok{true}\OperatorTok{;}
+    \DataTypeTok{int}\NormalTok{ trackCount }\OperatorTok{=} \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)}\NormalTok{tracks}\OperatorTok{.}\NormalTok{size}\OperatorTok{();}
+    \ControlFlowTok{if} \OperatorTok{(}\NormalTok{trackCount }\OperatorTok{==} \DecValTok{0}\OperatorTok{)} \ControlFlowTok{return} \KeywordTok{false}\OperatorTok{;}
+    \DataTypeTok{int}\NormalTok{ remixCount }\OperatorTok{=} \DecValTok{0}\OperatorTok{;}
+    \ControlFlowTok{for} \OperatorTok{(}\KeywordTok{auto}\OperatorTok{\&}\NormalTok{ t }\OperatorTok{:}\NormalTok{ tracks}\OperatorTok{)}
+        \ControlFlowTok{if} \OperatorTok{(}\NormalTok{isRemixTrackTitle}\OperatorTok{(}\NormalTok{t}\OperatorTok{.}\NormalTok{title}\OperatorTok{))}\NormalTok{ remixCount}\OperatorTok{++;}
+    \ControlFlowTok{return}\NormalTok{ remixCount }\OperatorTok{==}\NormalTok{ trackCount }\OperatorTok{||} \OperatorTok{(}\NormalTok{remixCount }\OperatorTok{\textgreater{}=} \DecValTok{2} \OperatorTok{\&\&}\NormalTok{ remixCount }\OperatorTok{*} \DecValTok{2} \OperatorTok{\textgreater{}}\NormalTok{ trackCount}\OperatorTok{);}
+\OperatorTok{\}}
+
+\OperatorTok{\}} \CommentTok{// namespace}
+
+\NormalTok{Album}\OperatorTok{::}\NormalTok{ReleaseType classifyReleaseType}\OperatorTok{(}\AttributeTok{const} \BuiltInTok{std::}\NormalTok{string}\OperatorTok{\&}\NormalTok{ albumName}\OperatorTok{,}
+                                       \AttributeTok{const} \BuiltInTok{std::}\NormalTok{vector}\OperatorTok{\textless{}}\NormalTok{Track}\OperatorTok{\textgreater{}\&}\NormalTok{ tracks}\OperatorTok{)} \OperatorTok{\{}
+    \ControlFlowTok{if} \OperatorTok{(}\NormalTok{isRemixAlbum}\OperatorTok{(}\NormalTok{albumName}\OperatorTok{,}\NormalTok{ tracks}\OperatorTok{))} \ControlFlowTok{return}\NormalTok{ Album}\OperatorTok{::}\NormalTok{ReleaseType}\OperatorTok{::}\NormalTok{Remix}\OperatorTok{;}
+    \DataTypeTok{int}\NormalTok{ trackCount }\OperatorTok{=} \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)}\NormalTok{tracks}\OperatorTok{.}\NormalTok{size}\OperatorTok{();}
+    \ControlFlowTok{if} \OperatorTok{(}\NormalTok{trackCount }\OperatorTok{==} \DecValTok{1}\OperatorTok{)} \ControlFlowTok{return}\NormalTok{ Album}\OperatorTok{::}\NormalTok{ReleaseType}\OperatorTok{::}\NormalTok{Single}\OperatorTok{;}
+    \ControlFlowTok{if} \OperatorTok{(}\NormalTok{trackCount }\OperatorTok{\textless{}=} \DecValTok{4}\OperatorTok{)} \ControlFlowTok{return}\NormalTok{ Album}\OperatorTok{::}\NormalTok{ReleaseType}\OperatorTok{::}\NormalTok{Ep}\OperatorTok{;}
+    \ControlFlowTok{return}\NormalTok{ Album}\OperatorTok{::}\NormalTok{ReleaseType}\OperatorTok{::}\NormalTok{Album}\OperatorTok{;}
+\OperatorTok{\}}
+
+\DataTypeTok{void}\NormalTok{ computeAlbumQualityStats}\OperatorTok{(}\AttributeTok{const} \BuiltInTok{std::}\NormalTok{vector}\OperatorTok{\textless{}}\NormalTok{Track}\OperatorTok{\textgreater{}\&}\NormalTok{ tracks}\OperatorTok{,}
+                              \DataTypeTok{int}\OperatorTok{\&}\NormalTok{ avgSampleRate}\OperatorTok{,} \DataTypeTok{bool}\OperatorTok{\&}\NormalTok{ hasDsd}\OperatorTok{)} \OperatorTok{\{}
+    \DataTypeTok{long} \DataTypeTok{long}\NormalTok{ sum }\OperatorTok{=} \DecValTok{0}\OperatorTok{;}
+    \DataTypeTok{int}\NormalTok{ count }\OperatorTok{=} \DecValTok{0}\OperatorTok{;}
+    \ControlFlowTok{for} \OperatorTok{(}\KeywordTok{auto}\OperatorTok{\&}\NormalTok{ t }\OperatorTok{:}\NormalTok{ tracks}\OperatorTok{)} \OperatorTok{\{}
+        \ControlFlowTok{if} \OperatorTok{(}\NormalTok{t}\OperatorTok{.}\NormalTok{sampleRate }\OperatorTok{\textgreater{}} \DecValTok{0}\OperatorTok{)} \OperatorTok{\{}\NormalTok{ sum }\OperatorTok{+=}\NormalTok{ t}\OperatorTok{.}\NormalTok{sampleRate}\OperatorTok{;}\NormalTok{ count}\OperatorTok{++;} \OperatorTok{\}}
+    \OperatorTok{\}}
+\NormalTok{    avgSampleRate }\OperatorTok{=}\NormalTok{ count }\OperatorTok{\textgreater{}} \DecValTok{0} \OperatorTok{?} \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)(}\NormalTok{sum }\OperatorTok{/}\NormalTok{ count}\OperatorTok{)} \OperatorTok{:} \DecValTok{0}\OperatorTok{;}
+\NormalTok{    hasDsd }\OperatorTok{=} \KeywordTok{false}\OperatorTok{;}  \CommentTok{// no DSD/DSF decode yet — see the declaration\textquotesingle{}s comment}
+\OperatorTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 5: Recompile and run the harness --- confirm it passes}
+\end{itemize}
+
+Run the same \texttt{g++} command from Step 3, then run the produced binary. Expected output: \texttt{ALL\ CLASSIFY\ TESTS\ PASSED} with exit code 0.
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 6: Delete the scratch harness (not part of the repo)}
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{rm} \AttributeTok{{-}f}\NormalTok{ /tmp/claude{-}1000/{-}home{-}nava{-}Documents{-}Files{-}code{-}done{-}Matrix{-}Player/2f19d568{-}6362{-}48f5{-}8722{-}1b5ed48925be/scratchpad/test\_classify.cpp }\DataTypeTok{\textbackslash{}}
+\NormalTok{      /tmp/claude{-}1000/{-}home{-}nava{-}Documents{-}Files{-}code{-}done{-}Matrix{-}Player/2f19d568{-}6362{-}48f5{-}8722{-}1b5ed48925be/scratchpad/test\_classify}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 7: Commit}
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\BuiltInTok{cd}\NormalTok{ /home/nava/Documents/Files/code/done/Matrix\_Player}
+\FunctionTok{git}\NormalTok{ add core/include/core/library.h core/src/library.cpp}
+\FunctionTok{git}\NormalTok{ status}
+\end{Highlighting}
+\end{Shaded}
+
+(Use \texttt{git\_wrapper\ commit} per this repo\textquotesingle s convention --- see root \texttt{CLAUDE.md}\textquotesingle s Committing section --- with a message describing the new classification/quality-stat functions.)
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsubsection{\texorpdfstring{Task 2: Wire classification into \texttt{buildAlbums()}}{Task 2: Wire classification into buildAlbums()}}\label{task-2-wire-classification-into-buildalbums}
+
+\textbf{Files:}
+
+\begin{itemize}
+\tightlist
+\item
+  Modify: \texttt{core/src/library.cpp} (\texttt{buildAlbums}, currently lines 107-137)
+\end{itemize}
+
+\textbf{Interfaces:}
+
+\begin{itemize}
+\tightlist
+\item
+  Consumes: \texttt{classifyReleaseType}, \texttt{computeAlbumQualityStats} from Task 1 (\texttt{core/include/core/library.h}).
+\item
+  Produces: every \texttt{Album} returned by \texttt{scanLibrary}/\texttt{scanLibraryIncremental}/\texttt{scanLibraryParallel} now has \texttt{releaseType}/\texttt{avgSampleRate}/\texttt{hasDsd} populated (all three funnel through \texttt{buildAlbums}).
+\end{itemize}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 1: Add the classification/stats calls in \texttt{buildAlbums}}
+\end{itemize}
+
+In \texttt{core/src/library.cpp}, inside \texttt{buildAlbums} (the \texttt{static\ std::vector\textless{}Album\textgreater{}\ buildAlbums(...)} function), find:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+        \ControlFlowTok{if} \OperatorTok{(!}\NormalTok{metaAlbum}\OperatorTok{.}\NormalTok{empty}\OperatorTok{())}\NormalTok{ album}\OperatorTok{.}\NormalTok{displayName }\OperatorTok{=}\NormalTok{ metaAlbum}\OperatorTok{;}
+\NormalTok{        album}\OperatorTok{.}\NormalTok{sortTracks}\OperatorTok{();}
+\NormalTok{        albums}\OperatorTok{.}\NormalTok{push\_back}\OperatorTok{(}\BuiltInTok{std::}\NormalTok{move}\OperatorTok{(}\NormalTok{album}\OperatorTok{));}
+\end{Highlighting}
+\end{Shaded}
+
+Replace with:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+        \ControlFlowTok{if} \OperatorTok{(!}\NormalTok{metaAlbum}\OperatorTok{.}\NormalTok{empty}\OperatorTok{())}\NormalTok{ album}\OperatorTok{.}\NormalTok{displayName }\OperatorTok{=}\NormalTok{ metaAlbum}\OperatorTok{;}
+\NormalTok{        album}\OperatorTok{.}\NormalTok{releaseType }\OperatorTok{=}\NormalTok{ classifyReleaseType}\OperatorTok{(}\NormalTok{album}\OperatorTok{.}\NormalTok{displayName}\OperatorTok{,}\NormalTok{ album}\OperatorTok{.}\NormalTok{tracks}\OperatorTok{);}
+\NormalTok{        computeAlbumQualityStats}\OperatorTok{(}\NormalTok{album}\OperatorTok{.}\NormalTok{tracks}\OperatorTok{,}\NormalTok{ album}\OperatorTok{.}\NormalTok{avgSampleRate}\OperatorTok{,}\NormalTok{ album}\OperatorTok{.}\NormalTok{hasDsd}\OperatorTok{);}
+\NormalTok{        album}\OperatorTok{.}\NormalTok{sortTracks}\OperatorTok{();}
+\NormalTok{        albums}\OperatorTok{.}\NormalTok{push\_back}\OperatorTok{(}\BuiltInTok{std::}\NormalTok{move}\OperatorTok{(}\NormalTok{album}\OperatorTok{));}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 2: Rebuild \texttt{matrix\_core} to confirm it compiles}
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{cmake} \AttributeTok{{-}{-}build}\NormalTok{ /home/nava/Documents/Files/code/done/Matrix\_Player/build/linux\_native }\AttributeTok{{-}{-}}\NormalTok{ matrix\_core}
+\end{Highlighting}
+\end{Shaded}
+
+Expected: builds cleanly (no errors). This is the verification step for this task --- \texttt{buildAlbums} is a file-local \texttt{static} function, so Task 1\textquotesingle s exported functions are what\textquotesingle s independently testable; this task\textquotesingle s own correctness is that the call sites match the signatures from Task 1 exactly (verified by successful compilation) and is re-verified end-to-end in Task 8 against the real library.
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 3: Commit}
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\BuiltInTok{cd}\NormalTok{ /home/nava/Documents/Files/code/done/Matrix\_Player}
+\FunctionTok{git}\NormalTok{ add core/src/library.cpp}
+\end{Highlighting}
+\end{Shaded}
+
+(Commit via \texttt{git\_wrapper\ commit}.)
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsubsection{\texorpdfstring{Task 3: Persist \texttt{release\_type}/\texttt{avg\_sample\_rate}/\texttt{has\_dsd} in \texttt{Db}\textquotesingle s own \texttt{albums} table}{Task 3: Persist release\_type/avg\_sample\_rate/has\_dsd in Db\textquotesingle s own albums table}}\label{task-3-persist-release_typeavg_sample_ratehas_dsd-in-dbs-own-albums-table}
+
+\textbf{Files:}
+
+\begin{itemize}
+\tightlist
+\item
+  Modify: \texttt{core/src/db.cpp} (\texttt{SCHEMA}, \texttt{MIGRATIONS}, \texttt{Db::saveAlbums}, \texttt{Db::loadAlbums})
+\item
+  Test: standalone harness at \texttt{/tmp/claude-1000/-home-nava-Documents-Files-code-done-Matrix-Player/2f19d568-6362-48f5-8722-1b5ed48925be/scratchpad/test\_db\_schema.cpp}
+\end{itemize}
+
+\textbf{Interfaces:}
+
+\begin{itemize}
+\tightlist
+\item
+  Consumes: \texttt{Album::releaseType} (\texttt{Album::ReleaseType}), \texttt{Album::avgSampleRate} (int), \texttt{Album::hasDsd} (bool) from Task 1.
+\item
+  Produces: \texttt{Db::saveAlbums}/\texttt{Db::loadAlbums} round-trip these three fields; this is the ONLY place they\textquotesingle re persisted, and only in \texttt{Db}\textquotesingle s own SQLite file --- \texttt{core/src/streamer\_db.cpp} is untouched by this task.
+\end{itemize}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 1: Add the columns to the base \texttt{SCHEMA} (fresh installs)}
+\end{itemize}
+
+In \texttt{core/src/db.cpp}, inside the \texttt{albums} \texttt{CREATE\ TABLE} block of the \texttt{SCHEMA} string (currently lines 25-34), add three lines right before the closing \texttt{);}:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{CREATE TABLE IF NOT EXISTS albums }\OperatorTok{(}
+\NormalTok{    id           INTEGER PRIMARY KEY AUTOINCREMENT}\OperatorTok{,}
+\NormalTok{    name         TEXT}\OperatorTok{,}
+\NormalTok{    artist       TEXT}\OperatorTok{,}
+\NormalTok{    art\_path     TEXT}\OperatorTok{,}
+\NormalTok{    display\_name TEXT DEFAULT }\CharTok{\textquotesingle{}}\ErrorTok{\textquotesingle{}}\OperatorTok{,}
+\NormalTok{    quality      TEXT DEFAULT }\CharTok{\textquotesingle{}}\ErrorTok{\textquotesingle{}}\OperatorTok{,}
+\NormalTok{    mode         TEXT DEFAULT }\CharTok{\textquotesingle{}}\ErrorTok{\textquotesingle{}}\OperatorTok{,}
+\NormalTok{    country      TEXT DEFAULT }\CharTok{\textquotesingle{}}\ErrorTok{\textquotesingle{}}\OperatorTok{,}
+    \DataTypeTok{release\_type}\NormalTok{    INTEGER DEFAULT }\DecValTok{0}\OperatorTok{,}
+\NormalTok{    avg\_sample\_rate INTEGER DEFAULT }\DecValTok{0}\OperatorTok{,}
+\NormalTok{    has\_dsd         INTEGER DEFAULT }\DecValTok{0}
+\OperatorTok{);}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 2: Add migrations for existing installs (the user\textquotesingle s own \texttt{matrix\_player.db} already exists without these columns)}
+\end{itemize}
+
+In \texttt{core/src/db.cpp}, append to the \texttt{MIGRATIONS{[}{]}} array (currently ending at line 60 with \texttt{"ALTER\ TABLE\ albums\ ADD\ COLUMN\ country\ TEXT\ DEFAULT\ \textquotesingle{}\textquotesingle{};",}):
+
+\begin{Shaded}
+\begin{Highlighting}[]
+    \StringTok{"ALTER TABLE albums ADD COLUMN release\_type INTEGER DEFAULT 0;"}\OperatorTok{,}
+    \StringTok{"ALTER TABLE albums ADD COLUMN avg\_sample\_rate INTEGER DEFAULT 0;"}\OperatorTok{,}
+    \StringTok{"ALTER TABLE albums ADD COLUMN has\_dsd INTEGER DEFAULT 0;"}\OperatorTok{,}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 3: Update \texttt{Db::saveAlbums} to write the three new columns}
+\end{itemize}
+
+Replace the current \texttt{Db::saveAlbums} body\textquotesingle s SQL and bindings:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\DataTypeTok{void}\NormalTok{ Db}\OperatorTok{::}\NormalTok{saveAlbums}\OperatorTok{(}\AttributeTok{const} \BuiltInTok{std::}\NormalTok{vector}\OperatorTok{\textless{}}\NormalTok{Album}\OperatorTok{\textgreater{}\&}\NormalTok{ albums}\OperatorTok{)} \OperatorTok{\{}
+    \ControlFlowTok{if} \OperatorTok{(!}\VariableTok{impl\_}\OperatorTok{{-}\textgreater{}}\NormalTok{db}\OperatorTok{)} \ControlFlowTok{return}\OperatorTok{;}
+\NormalTok{    sqlite3\_exec}\OperatorTok{(}\VariableTok{impl\_}\OperatorTok{{-}\textgreater{}}\NormalTok{db}\OperatorTok{,} \StringTok{"BEGIN;"}\OperatorTok{,} \KeywordTok{nullptr}\OperatorTok{,} \KeywordTok{nullptr}\OperatorTok{,} \KeywordTok{nullptr}\OperatorTok{);}
+\NormalTok{    sqlite3\_exec}\OperatorTok{(}\VariableTok{impl\_}\OperatorTok{{-}\textgreater{}}\NormalTok{db}\OperatorTok{,} \StringTok{"DELETE FROM albums;"}\OperatorTok{,} \KeywordTok{nullptr}\OperatorTok{,} \KeywordTok{nullptr}\OperatorTok{,} \KeywordTok{nullptr}\OperatorTok{);}
+    \AttributeTok{const} \DataTypeTok{char}\OperatorTok{*}\NormalTok{ sql }\OperatorTok{=} \StringTok{"INSERT INTO albums (name, artist, art\_path, "}
+                      \StringTok{"display\_name, quality, mode, country, "}
+                      \StringTok{"release\_type, avg\_sample\_rate, has\_dsd) VALUES (?,?,?,?,?,?,?,?,?,?);"}\OperatorTok{;}
+\NormalTok{    sqlite3\_stmt}\OperatorTok{*}\NormalTok{ stmt }\OperatorTok{=} \KeywordTok{nullptr}\OperatorTok{;}
+\NormalTok{    sqlite3\_prepare\_v2}\OperatorTok{(}\VariableTok{impl\_}\OperatorTok{{-}\textgreater{}}\NormalTok{db}\OperatorTok{,}\NormalTok{ sql}\OperatorTok{,} \OperatorTok{{-}}\DecValTok{1}\OperatorTok{,} \OperatorTok{\&}\NormalTok{stmt}\OperatorTok{,} \KeywordTok{nullptr}\OperatorTok{);}
+    \ControlFlowTok{for} \OperatorTok{(}\KeywordTok{auto}\OperatorTok{\&}\NormalTok{ a }\OperatorTok{:}\NormalTok{ albums}\OperatorTok{)} \OperatorTok{\{}
+\NormalTok{        sqlite3\_bind\_text}\OperatorTok{(}\NormalTok{stmt}\OperatorTok{,} \DecValTok{1}\OperatorTok{,}\NormalTok{ a}\OperatorTok{.}\NormalTok{name}\OperatorTok{.}\NormalTok{c\_str}\OperatorTok{(),}        \OperatorTok{{-}}\DecValTok{1}\OperatorTok{,}\NormalTok{ SQLITE\_TRANSIENT}\OperatorTok{);}
+\NormalTok{        sqlite3\_bind\_text}\OperatorTok{(}\NormalTok{stmt}\OperatorTok{,} \DecValTok{2}\OperatorTok{,}\NormalTok{ a}\OperatorTok{.}\NormalTok{artist}\OperatorTok{.}\NormalTok{c\_str}\OperatorTok{(),}      \OperatorTok{{-}}\DecValTok{1}\OperatorTok{,}\NormalTok{ SQLITE\_TRANSIENT}\OperatorTok{);}
+\NormalTok{        sqlite3\_bind\_text}\OperatorTok{(}\NormalTok{stmt}\OperatorTok{,} \DecValTok{3}\OperatorTok{,}\NormalTok{ a}\OperatorTok{.}\NormalTok{artPath}\OperatorTok{.}\NormalTok{c\_str}\OperatorTok{(),}     \OperatorTok{{-}}\DecValTok{1}\OperatorTok{,}\NormalTok{ SQLITE\_TRANSIENT}\OperatorTok{);}
+\NormalTok{        sqlite3\_bind\_text}\OperatorTok{(}\NormalTok{stmt}\OperatorTok{,} \DecValTok{4}\OperatorTok{,}\NormalTok{ a}\OperatorTok{.}\NormalTok{displayName}\OperatorTok{.}\NormalTok{c\_str}\OperatorTok{(),} \OperatorTok{{-}}\DecValTok{1}\OperatorTok{,}\NormalTok{ SQLITE\_TRANSIENT}\OperatorTok{);}
+\NormalTok{        sqlite3\_bind\_text}\OperatorTok{(}\NormalTok{stmt}\OperatorTok{,} \DecValTok{5}\OperatorTok{,}\NormalTok{ a}\OperatorTok{.}\NormalTok{quality}\OperatorTok{.}\NormalTok{c\_str}\OperatorTok{(),}     \OperatorTok{{-}}\DecValTok{1}\OperatorTok{,}\NormalTok{ SQLITE\_TRANSIENT}\OperatorTok{);}
+\NormalTok{        sqlite3\_bind\_text}\OperatorTok{(}\NormalTok{stmt}\OperatorTok{,} \DecValTok{6}\OperatorTok{,}\NormalTok{ a}\OperatorTok{.}\NormalTok{mode}\OperatorTok{.}\NormalTok{c\_str}\OperatorTok{(),}        \OperatorTok{{-}}\DecValTok{1}\OperatorTok{,}\NormalTok{ SQLITE\_TRANSIENT}\OperatorTok{);}
+\NormalTok{        sqlite3\_bind\_text}\OperatorTok{(}\NormalTok{stmt}\OperatorTok{,} \DecValTok{7}\OperatorTok{,}\NormalTok{ a}\OperatorTok{.}\NormalTok{country}\OperatorTok{.}\NormalTok{c\_str}\OperatorTok{(),}     \OperatorTok{{-}}\DecValTok{1}\OperatorTok{,}\NormalTok{ SQLITE\_TRANSIENT}\OperatorTok{);}
+\NormalTok{        sqlite3\_bind\_int }\OperatorTok{(}\NormalTok{stmt}\OperatorTok{,} \DecValTok{8}\OperatorTok{,} \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)}\NormalTok{a}\OperatorTok{.}\NormalTok{releaseType}\OperatorTok{);}
+\NormalTok{        sqlite3\_bind\_int }\OperatorTok{(}\NormalTok{stmt}\OperatorTok{,} \DecValTok{9}\OperatorTok{,}\NormalTok{ a}\OperatorTok{.}\NormalTok{avgSampleRate}\OperatorTok{);}
+\NormalTok{        sqlite3\_bind\_int }\OperatorTok{(}\NormalTok{stmt}\OperatorTok{,} \DecValTok{10}\OperatorTok{,}\NormalTok{ a}\OperatorTok{.}\NormalTok{hasDsd }\OperatorTok{?} \DecValTok{1} \OperatorTok{:} \DecValTok{0}\OperatorTok{);}
+\NormalTok{        sqlite3\_step}\OperatorTok{(}\NormalTok{stmt}\OperatorTok{);}
+\NormalTok{        sqlite3\_reset}\OperatorTok{(}\NormalTok{stmt}\OperatorTok{);}
+    \OperatorTok{\}}
+\NormalTok{    sqlite3\_finalize}\OperatorTok{(}\NormalTok{stmt}\OperatorTok{);}
+\NormalTok{    sqlite3\_exec}\OperatorTok{(}\VariableTok{impl\_}\OperatorTok{{-}\textgreater{}}\NormalTok{db}\OperatorTok{,} \StringTok{"COMMIT;"}\OperatorTok{,} \KeywordTok{nullptr}\OperatorTok{,} \KeywordTok{nullptr}\OperatorTok{,} \KeywordTok{nullptr}\OperatorTok{);}
+\OperatorTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 4: Update \texttt{Db::loadAlbums} to read the three new columns}
+\end{itemize}
+
+Replace the current \texttt{Db::loadAlbums} body:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\BuiltInTok{std::}\NormalTok{vector}\OperatorTok{\textless{}}\NormalTok{Album}\OperatorTok{\textgreater{}}\NormalTok{ Db}\OperatorTok{::}\NormalTok{loadAlbums}\OperatorTok{()} \OperatorTok{\{}
+    \BuiltInTok{std::}\NormalTok{vector}\OperatorTok{\textless{}}\NormalTok{Album}\OperatorTok{\textgreater{}}\NormalTok{ out}\OperatorTok{;}
+    \ControlFlowTok{if} \OperatorTok{(!}\VariableTok{impl\_}\OperatorTok{{-}\textgreater{}}\NormalTok{db}\OperatorTok{)} \ControlFlowTok{return}\NormalTok{ out}\OperatorTok{;}
+    \AttributeTok{const} \DataTypeTok{char}\OperatorTok{*}\NormalTok{ sql }\OperatorTok{=} \StringTok{"SELECT name, artist, art\_path, "}
+                      \StringTok{"display\_name, quality, mode, country, "}
+                      \StringTok{"release\_type, avg\_sample\_rate, has\_dsd FROM albums;"}\OperatorTok{;}
+\NormalTok{    sqlite3\_stmt}\OperatorTok{*}\NormalTok{ stmt }\OperatorTok{=} \KeywordTok{nullptr}\OperatorTok{;}
+\NormalTok{    sqlite3\_prepare\_v2}\OperatorTok{(}\VariableTok{impl\_}\OperatorTok{{-}\textgreater{}}\NormalTok{db}\OperatorTok{,}\NormalTok{ sql}\OperatorTok{,} \OperatorTok{{-}}\DecValTok{1}\OperatorTok{,} \OperatorTok{\&}\NormalTok{stmt}\OperatorTok{,} \KeywordTok{nullptr}\OperatorTok{);}
+    \ControlFlowTok{while} \OperatorTok{(}\NormalTok{sqlite3\_step}\OperatorTok{(}\NormalTok{stmt}\OperatorTok{)} \OperatorTok{==}\NormalTok{ SQLITE\_ROW}\OperatorTok{)} \OperatorTok{\{}
+\NormalTok{        Album a}\OperatorTok{;}
+        \KeywordTok{auto}\NormalTok{ col }\OperatorTok{=} \OperatorTok{[\&](}\DataTypeTok{int}\NormalTok{ i}\OperatorTok{)} \OperatorTok{{-}\textgreater{}} \BuiltInTok{std::}\NormalTok{string }\OperatorTok{\{}
+            \KeywordTok{auto}\OperatorTok{*}\NormalTok{ s }\OperatorTok{=} \OperatorTok{(}\AttributeTok{const} \DataTypeTok{char}\OperatorTok{*)}\NormalTok{sqlite3\_column\_text}\OperatorTok{(}\NormalTok{stmt}\OperatorTok{,}\NormalTok{ i}\OperatorTok{);}
+            \ControlFlowTok{return}\NormalTok{ s }\OperatorTok{?}\NormalTok{ s }\OperatorTok{:} \StringTok{""}\OperatorTok{;}
+        \OperatorTok{\};}
+\NormalTok{        a}\OperatorTok{.}\NormalTok{name        }\OperatorTok{=}\NormalTok{ col}\OperatorTok{(}\DecValTok{0}\OperatorTok{);}
+\NormalTok{        a}\OperatorTok{.}\NormalTok{artist      }\OperatorTok{=}\NormalTok{ col}\OperatorTok{(}\DecValTok{1}\OperatorTok{);}
+\NormalTok{        a}\OperatorTok{.}\NormalTok{artPath     }\OperatorTok{=}\NormalTok{ col}\OperatorTok{(}\DecValTok{2}\OperatorTok{);}
+\NormalTok{        a}\OperatorTok{.}\NormalTok{displayName }\OperatorTok{=}\NormalTok{ col}\OperatorTok{(}\DecValTok{3}\OperatorTok{);}
+\NormalTok{        a}\OperatorTok{.}\NormalTok{quality     }\OperatorTok{=}\NormalTok{ col}\OperatorTok{(}\DecValTok{4}\OperatorTok{);}
+\NormalTok{        a}\OperatorTok{.}\NormalTok{mode        }\OperatorTok{=}\NormalTok{ col}\OperatorTok{(}\DecValTok{5}\OperatorTok{);}
+\NormalTok{        a}\OperatorTok{.}\NormalTok{country     }\OperatorTok{=}\NormalTok{ col}\OperatorTok{(}\DecValTok{6}\OperatorTok{);}
+\NormalTok{        a}\OperatorTok{.}\NormalTok{releaseType   }\OperatorTok{=} \OperatorTok{(}\NormalTok{Album}\OperatorTok{::}\NormalTok{ReleaseType}\OperatorTok{)}\NormalTok{sqlite3\_column\_int}\OperatorTok{(}\NormalTok{stmt}\OperatorTok{,} \DecValTok{7}\OperatorTok{);}
+\NormalTok{        a}\OperatorTok{.}\NormalTok{avgSampleRate }\OperatorTok{=}\NormalTok{ sqlite3\_column\_int}\OperatorTok{(}\NormalTok{stmt}\OperatorTok{,} \DecValTok{8}\OperatorTok{);}
+\NormalTok{        a}\OperatorTok{.}\NormalTok{hasDsd        }\OperatorTok{=}\NormalTok{ sqlite3\_column\_int}\OperatorTok{(}\NormalTok{stmt}\OperatorTok{,} \DecValTok{9}\OperatorTok{)} \OperatorTok{!=} \DecValTok{0}\OperatorTok{;}
+        \CommentTok{// Rows written before the display\_name migration: fall back to the}
+        \CommentTok{// raw folder name so the grid never renders empty titles.}
+        \ControlFlowTok{if} \OperatorTok{(}\NormalTok{a}\OperatorTok{.}\NormalTok{displayName}\OperatorTok{.}\NormalTok{empty}\OperatorTok{())}\NormalTok{ a}\OperatorTok{.}\NormalTok{displayName }\OperatorTok{=}\NormalTok{ a}\OperatorTok{.}\NormalTok{name}\OperatorTok{;}
+\NormalTok{        out}\OperatorTok{.}\NormalTok{push\_back}\OperatorTok{(}\BuiltInTok{std::}\NormalTok{move}\OperatorTok{(}\NormalTok{a}\OperatorTok{));}
+    \OperatorTok{\}}
+\NormalTok{    sqlite3\_finalize}\OperatorTok{(}\NormalTok{stmt}\OperatorTok{);}
+    \ControlFlowTok{return}\NormalTok{ out}\OperatorTok{;}
+\OperatorTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 5: Write the round-trip test harness (will fail to compile first --- the new columns/bindings don\textquotesingle t exist until Steps 1-4 are done; if you\textquotesingle re implementing top-to-bottom they\textquotesingle ll already exist, so instead run it once before Step 1\textquotesingle s edits are applied to a \emph{scratch copy} of db.cpp is unnecessary --- just run it after Steps 1-4 and confirm PASS, since this is schema/round-trip code where "does it compile against the old 7-column INSERT" isn\textquotesingle t a meaningful red state)}
+\end{itemize}
+
+Create \texttt{/tmp/claude-1000/-home-nava-Documents-Files-code-done-Matrix-Player/2f19d568-6362-48f5-8722-1b5ed48925be/scratchpad/test\_db\_schema.cpp}:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\PreprocessorTok{\#include }\ImportTok{"core/db.h"}
+\PreprocessorTok{\#include }\ImportTok{\textless{}cassert\textgreater{}}
+\PreprocessorTok{\#include }\ImportTok{\textless{}cstdio\textgreater{}}
+\PreprocessorTok{\#include }\ImportTok{\textless{}cstdio\textgreater{}}
+
+\DataTypeTok{int}\NormalTok{ main}\OperatorTok{()} \OperatorTok{\{}
+    \AttributeTok{const} \DataTypeTok{char}\OperatorTok{*}\NormalTok{ path }\OperatorTok{=} \StringTok{"/tmp/claude{-}1000/{-}home{-}nava{-}Documents{-}Files{-}code{-}done{-}Matrix{-}Player/2f19d568{-}6362{-}48f5{-}8722{-}1b5ed48925be/scratchpad/test\_schema.db"}\OperatorTok{;}
+\NormalTok{    remove}\OperatorTok{(}\NormalTok{path}\OperatorTok{);}
+
+\NormalTok{    Db db}\OperatorTok{;}
+    \DataTypeTok{bool}\NormalTok{ ok }\OperatorTok{=}\NormalTok{ db}\OperatorTok{.}\NormalTok{open}\OperatorTok{(}\NormalTok{path}\OperatorTok{);}
+    \OtherTok{assert}\OperatorTok{(}\NormalTok{ok}\OperatorTok{);}
+
+\NormalTok{    Album a}\OperatorTok{;}
+\NormalTok{    a}\OperatorTok{.}\NormalTok{name }\OperatorTok{=} \StringTok{"test{-}codename"}\OperatorTok{;}
+\NormalTok{    a}\OperatorTok{.}\NormalTok{artist }\OperatorTok{=} \StringTok{"Test Artist"}\OperatorTok{;}
+\NormalTok{    a}\OperatorTok{.}\NormalTok{displayName }\OperatorTok{=} \StringTok{"Test Album"}\OperatorTok{;}
+\NormalTok{    a}\OperatorTok{.}\NormalTok{releaseType }\OperatorTok{=}\NormalTok{ Album}\OperatorTok{::}\NormalTok{ReleaseType}\OperatorTok{::}\NormalTok{Ep}\OperatorTok{;}
+\NormalTok{    a}\OperatorTok{.}\NormalTok{avgSampleRate }\OperatorTok{=} \DecValTok{96000}\OperatorTok{;}
+\NormalTok{    a}\OperatorTok{.}\NormalTok{hasDsd }\OperatorTok{=} \KeywordTok{false}\OperatorTok{;}
+\NormalTok{    db}\OperatorTok{.}\NormalTok{saveAlbums}\OperatorTok{(\{}\NormalTok{ a }\OperatorTok{\});}
+
+    \KeywordTok{auto}\NormalTok{ loaded }\OperatorTok{=}\NormalTok{ db}\OperatorTok{.}\NormalTok{loadAlbums}\OperatorTok{();}
+    \OtherTok{assert}\OperatorTok{(}\NormalTok{loaded}\OperatorTok{.}\NormalTok{size}\OperatorTok{()} \OperatorTok{==} \DecValTok{1}\OperatorTok{);}
+    \OtherTok{assert}\OperatorTok{(}\NormalTok{loaded}\OperatorTok{[}\DecValTok{0}\OperatorTok{].}\NormalTok{name }\OperatorTok{==} \StringTok{"test{-}codename"}\OperatorTok{);}
+    \OtherTok{assert}\OperatorTok{(}\NormalTok{loaded}\OperatorTok{[}\DecValTok{0}\OperatorTok{].}\NormalTok{releaseType }\OperatorTok{==}\NormalTok{ Album}\OperatorTok{::}\NormalTok{ReleaseType}\OperatorTok{::}\NormalTok{Ep}\OperatorTok{);}
+    \OtherTok{assert}\OperatorTok{(}\NormalTok{loaded}\OperatorTok{[}\DecValTok{0}\OperatorTok{].}\NormalTok{avgSampleRate }\OperatorTok{==} \DecValTok{96000}\OperatorTok{);}
+    \OtherTok{assert}\OperatorTok{(}\NormalTok{loaded}\OperatorTok{[}\DecValTok{0}\OperatorTok{].}\NormalTok{hasDsd }\OperatorTok{==} \KeywordTok{false}\OperatorTok{);}
+
+\NormalTok{    printf}\OperatorTok{(}\StringTok{"DB SCHEMA ROUND{-}TRIP TEST PASSED}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\OperatorTok{);}
+\NormalTok{    remove}\OperatorTok{(}\NormalTok{path}\OperatorTok{);}
+    \ControlFlowTok{return} \DecValTok{0}\OperatorTok{;}
+\OperatorTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 6: Compile and run the harness}
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{g++} \AttributeTok{{-}std}\OperatorTok{=}\NormalTok{c++17 }\AttributeTok{{-}I}\NormalTok{/home/nava/Documents/Files/code/done/Matrix\_Player/core/include }\DataTypeTok{\textbackslash{}}
+  \AttributeTok{{-}I}\NormalTok{/home/nava/Documents/Files/code/done/Matrix\_Player/third\_party }\DataTypeTok{\textbackslash{}}
+\NormalTok{  /tmp/claude{-}1000/{-}home{-}nava{-}Documents{-}Files{-}code{-}done{-}Matrix{-}Player/2f19d568{-}6362{-}48f5{-}8722{-}1b5ed48925be/scratchpad/test\_db\_schema.cpp }\DataTypeTok{\textbackslash{}}
+\NormalTok{  /home/nava/Documents/Files/code/done/Matrix\_Player/core/src/db.cpp }\DataTypeTok{\textbackslash{}}
+  \AttributeTok{{-}lsqlite3} \AttributeTok{{-}o}\NormalTok{ /tmp/claude{-}1000/{-}home{-}nava{-}Documents{-}Files{-}code{-}done{-}Matrix{-}Player/2f19d568{-}6362{-}48f5{-}8722{-}1b5ed48925be/scratchpad/test\_db\_schema}
+\ExtensionTok{/tmp/claude{-}1000/{-}home{-}nava{-}Documents{-}Files{-}code{-}done{-}Matrix{-}Player/2f19d568{-}6362{-}48f5{-}8722{-}1b5ed48925be/scratchpad/test\_db\_schema}
+\end{Highlighting}
+\end{Shaded}
+
+Expected: \texttt{DB\ SCHEMA\ ROUND-TRIP\ TEST\ PASSED}, exit code 0.
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 7: Delete the scratch harness}
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{rm} \AttributeTok{{-}f}\NormalTok{ /tmp/claude{-}1000/{-}home{-}nava{-}Documents{-}Files{-}code{-}done{-}Matrix{-}Player/2f19d568{-}6362{-}48f5{-}8722{-}1b5ed48925be/scratchpad/test\_db\_schema.cpp }\DataTypeTok{\textbackslash{}}
+\NormalTok{      /tmp/claude{-}1000/{-}home{-}nava{-}Documents{-}Files{-}code{-}done{-}Matrix{-}Player/2f19d568{-}6362{-}48f5{-}8722{-}1b5ed48925be/scratchpad/test\_db\_schema}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 8: Audit that \texttt{.streamer} is still untouched}
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{grep} \AttributeTok{{-}n} \StringTok{"sqlite3\_exec\textbackslash{}|INSERT\textbackslash{}|UPDATE\textbackslash{}|DELETE\textbackslash{}|ALTER"}\NormalTok{ /home/nava/Documents/Files/code/done/Matrix\_Player/core/src/streamer\_db.cpp}
+\end{Highlighting}
+\end{Shaded}
+
+Expected: no output (confirms this task added nothing write-related to \texttt{streamer\_db.cpp}).
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 9: Commit}
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\BuiltInTok{cd}\NormalTok{ /home/nava/Documents/Files/code/done/Matrix\_Player}
+\FunctionTok{git}\NormalTok{ add core/src/db.cpp}
+\end{Highlighting}
+\end{Shaded}
+
+(Commit via \texttt{git\_wrapper\ commit}.)
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsubsection{\texorpdfstring{Task 4: Quality-color palette tokens + \texttt{qualityColorFor()} helper}{Task 4: Quality-color palette tokens + qualityColorFor() helper}}\label{task-4-quality-color-palette-tokens--qualitycolorfor-helper}
+
+\textbf{Files:}
+
+\begin{itemize}
+\tightlist
+\item
+  Modify: \texttt{gui/src/theme.hh}
+\item
+  Modify: \texttt{docs/UI\_DESIGN\_SYSTEM.md} (document the new tokens)
+\item
+  Test: standalone harness at \texttt{/tmp/claude-1000/-home-nava-Documents-Files-code-done-Matrix-Player/2f19d568-6362-48f5-8722-1b5ed48925be/scratchpad/test\_quality\_color.cpp}
+\end{itemize}
+
+\textbf{Interfaces:}
+
+\begin{itemize}
+\tightlist
+\item
+  Produces: \texttt{CLR\_QUALITY\_DSD}/\texttt{CLR\_QUALITY\_DXD}/\texttt{CLR\_QUALITY\_HIRES}/\texttt{CLR\_QUALITY\_STANDARD} (\texttt{ColorRef}), \texttt{struct\ QualityColor\ \{\ bool\ hasColor;\ ColorRef\ color;\ \};}, and
+  \texttt{inline\ QualityColor\ qualityColorFor(int\ sampleRate,\ bool\ isDsd);} --- all in \texttt{gui/src/theme.hh}, usable by \texttt{player\_view.cc} with no extra includes (Tasks 6-7 depend on this).
+\end{itemize}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 1: Write the test harness first (will fail to compile --- nothing exists yet)}
+\end{itemize}
+
+Create \texttt{/tmp/claude-1000/-home-nava-Documents-Files-code-done-Matrix-Player/2f19d568-6362-48f5-8722-1b5ed48925be/scratchpad/test\_quality\_color.cpp}:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\PreprocessorTok{\#include }\ImportTok{"theme.hh"}
+\PreprocessorTok{\#include }\ImportTok{\textless{}cassert\textgreater{}}
+\PreprocessorTok{\#include }\ImportTok{\textless{}cstdio\textgreater{}}
+
+\DataTypeTok{int}\NormalTok{ main}\OperatorTok{()} \OperatorTok{\{}
+    \KeywordTok{auto}\NormalTok{ dsd }\OperatorTok{=}\NormalTok{ qualityColorFor}\OperatorTok{(}\DecValTok{0}\OperatorTok{,} \KeywordTok{true}\OperatorTok{);}
+    \OtherTok{assert}\OperatorTok{(}\NormalTok{dsd}\OperatorTok{.}\NormalTok{hasColor }\OperatorTok{\&\&}\NormalTok{ dsd}\OperatorTok{.}\NormalTok{color }\OperatorTok{==}\NormalTok{ CLR\_QUALITY\_DSD}\OperatorTok{);}
+
+    \KeywordTok{auto}\NormalTok{ dxd }\OperatorTok{=}\NormalTok{ qualityColorFor}\OperatorTok{(}\DecValTok{352800}\OperatorTok{,} \KeywordTok{false}\OperatorTok{);}
+    \OtherTok{assert}\OperatorTok{(}\NormalTok{dxd}\OperatorTok{.}\NormalTok{hasColor }\OperatorTok{\&\&}\NormalTok{ dxd}\OperatorTok{.}\NormalTok{color }\OperatorTok{==}\NormalTok{ CLR\_QUALITY\_DXD}\OperatorTok{);}
+
+    \KeywordTok{auto}\NormalTok{ dxdAbove }\OperatorTok{=}\NormalTok{ qualityColorFor}\OperatorTok{(}\DecValTok{384000}\OperatorTok{,} \KeywordTok{false}\OperatorTok{);}
+    \OtherTok{assert}\OperatorTok{(}\NormalTok{dxdAbove}\OperatorTok{.}\NormalTok{hasColor }\OperatorTok{\&\&}\NormalTok{ dxdAbove}\OperatorTok{.}\NormalTok{color }\OperatorTok{==}\NormalTok{ CLR\_QUALITY\_DXD}\OperatorTok{);}
+
+    \KeywordTok{auto}\NormalTok{ hires }\OperatorTok{=}\NormalTok{ qualityColorFor}\OperatorTok{(}\DecValTok{96000}\OperatorTok{,} \KeywordTok{false}\OperatorTok{);}
+    \OtherTok{assert}\OperatorTok{(}\NormalTok{hires}\OperatorTok{.}\NormalTok{hasColor }\OperatorTok{\&\&}\NormalTok{ hires}\OperatorTok{.}\NormalTok{color }\OperatorTok{==}\NormalTok{ CLR\_QUALITY\_HIRES}\OperatorTok{);}
+
+    \KeywordTok{auto}\NormalTok{ hiresBoundary }\OperatorTok{=}\NormalTok{ qualityColorFor}\OperatorTok{(}\DecValTok{64000}\OperatorTok{,} \KeywordTok{false}\OperatorTok{);}
+    \OtherTok{assert}\OperatorTok{(}\NormalTok{hiresBoundary}\OperatorTok{.}\NormalTok{hasColor }\OperatorTok{\&\&}\NormalTok{ hiresBoundary}\OperatorTok{.}\NormalTok{color }\OperatorTok{==}\NormalTok{ CLR\_QUALITY\_HIRES}\OperatorTok{);}
+
+    \KeywordTok{auto}\NormalTok{ standard }\OperatorTok{=}\NormalTok{ qualityColorFor}\OperatorTok{(}\DecValTok{44100}\OperatorTok{,} \KeywordTok{false}\OperatorTok{);}
+    \OtherTok{assert}\OperatorTok{(}\NormalTok{standard}\OperatorTok{.}\NormalTok{hasColor }\OperatorTok{\&\&}\NormalTok{ standard}\OperatorTok{.}\NormalTok{color }\OperatorTok{==}\NormalTok{ CLR\_QUALITY\_STANDARD}\OperatorTok{);}
+
+    \KeywordTok{auto}\NormalTok{ standard48 }\OperatorTok{=}\NormalTok{ qualityColorFor}\OperatorTok{(}\DecValTok{48000}\OperatorTok{,} \KeywordTok{false}\OperatorTok{);}
+    \OtherTok{assert}\OperatorTok{(}\NormalTok{standard48}\OperatorTok{.}\NormalTok{hasColor }\OperatorTok{\&\&}\NormalTok{ standard48}\OperatorTok{.}\NormalTok{color }\OperatorTok{==}\NormalTok{ CLR\_QUALITY\_STANDARD}\OperatorTok{);}
+
+    \KeywordTok{auto}\NormalTok{ none }\OperatorTok{=}\NormalTok{ qualityColorFor}\OperatorTok{(}\DecValTok{22050}\OperatorTok{,} \KeywordTok{false}\OperatorTok{);}
+    \OtherTok{assert}\OperatorTok{(!}\NormalTok{none}\OperatorTok{.}\NormalTok{hasColor}\OperatorTok{);}
+
+    \KeywordTok{auto}\NormalTok{ zero }\OperatorTok{=}\NormalTok{ qualityColorFor}\OperatorTok{(}\DecValTok{0}\OperatorTok{,} \KeywordTok{false}\OperatorTok{);}
+    \OtherTok{assert}\OperatorTok{(!}\NormalTok{zero}\OperatorTok{.}\NormalTok{hasColor}\OperatorTok{);}
+
+    \CommentTok{// DSD wins regardless of sampleRate value passed alongside it}
+    \KeywordTok{auto}\NormalTok{ dsdWins }\OperatorTok{=}\NormalTok{ qualityColorFor}\OperatorTok{(}\DecValTok{44100}\OperatorTok{,} \KeywordTok{true}\OperatorTok{);}
+    \OtherTok{assert}\OperatorTok{(}\NormalTok{dsdWins}\OperatorTok{.}\NormalTok{hasColor }\OperatorTok{\&\&}\NormalTok{ dsdWins}\OperatorTok{.}\NormalTok{color }\OperatorTok{==}\NormalTok{ CLR\_QUALITY\_DSD}\OperatorTok{);}
+
+\NormalTok{    printf}\OperatorTok{(}\StringTok{"QUALITY COLOR TESTS PASSED}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\OperatorTok{);}
+    \ControlFlowTok{return} \DecValTok{0}\OperatorTok{;}
+\OperatorTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 2: Compile and confirm it fails}
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{g++} \AttributeTok{{-}std}\OperatorTok{=}\NormalTok{c++17 }\AttributeTok{{-}I}\NormalTok{/home/nava/Documents/Files/code/done/Matrix\_Player/gui/src }\DataTypeTok{\textbackslash{}}
+\NormalTok{  /tmp/claude{-}1000/{-}home{-}nava{-}Documents{-}Files{-}code{-}done{-}Matrix{-}Player/2f19d568{-}6362{-}48f5{-}8722{-}1b5ed48925be/scratchpad/test\_quality\_color.cpp }\DataTypeTok{\textbackslash{}}
+  \AttributeTok{{-}o}\NormalTok{ /tmp/claude{-}1000/{-}home{-}nava{-}Documents{-}Files{-}code{-}done{-}Matrix{-}Player/2f19d568{-}6362{-}48f5{-}8722{-}1b5ed48925be/scratchpad/test\_quality\_color}
+\end{Highlighting}
+\end{Shaded}
+
+Expected: compile error --- \texttt{qualityColorFor}/\texttt{CLR\_QUALITY\_*} undeclared.
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 3: Add the tokens and helper to \texttt{gui/src/theme.hh}}
+\end{itemize}
+
+Append to the end of \texttt{gui/src/theme.hh} (after the existing \texttt{UI\_SELECT\_TINT\_ALPHA} line):
+
+\begin{Shaded}
+\begin{Highlighting}[]
+
+\CommentTok{// ── Audio{-}quality color tiers ────────────────────────────────────────────────}
+\CommentTok{// A second, deliberately scoped palette for OBJECTIVE audio{-}quality metadata}
+\CommentTok{// (sample rate / DSD), shown as a border/"aura" on album art and track lists}
+\CommentTok{// — never for UI state (state stays CLR\_ACCENT{-}only, see design principle}
+\CommentTok{// \#4 in docs/UI\_DESIGN\_SYSTEM.md). Thresholds/colors ported verbatim from}
+\CommentTok{// the sibling Android player\textquotesingle{}s CategoryAdapter/GroupedFragment quality{-}tier}
+\CommentTok{// logic (see docs/superpowers/specs/2026{-}07{-}27{-}release{-}type{-}and{-}quality{-}color{-}design.md).}
+\AttributeTok{static} \KeywordTok{constexpr}\NormalTok{ ColorRef CLR\_QUALITY\_DSD      }\OperatorTok{=}\NormalTok{ RGB}\OperatorTok{(}\DecValTok{255}\OperatorTok{,} \DecValTok{255}\OperatorTok{,} \DecValTok{255}\OperatorTok{);}
+\AttributeTok{static} \KeywordTok{constexpr}\NormalTok{ ColorRef CLR\_QUALITY\_DXD      }\OperatorTok{=}\NormalTok{ RGB}\OperatorTok{(}\DecValTok{255}\OperatorTok{,} \DecValTok{165}\OperatorTok{,} \DecValTok{0}\OperatorTok{);}   \CommentTok{// \#FFA500, \textgreater{}=352.8kHz}
+\AttributeTok{static} \KeywordTok{constexpr}\NormalTok{ ColorRef CLR\_QUALITY\_HIRES    }\OperatorTok{=}\NormalTok{ RGB}\OperatorTok{(}\DecValTok{0}\OperatorTok{,} \DecValTok{255}\OperatorTok{,} \DecValTok{255}\OperatorTok{);}   \CommentTok{// \#00FFFF, \textgreater{}=64kHz}
+\AttributeTok{static} \KeywordTok{constexpr}\NormalTok{ ColorRef CLR\_QUALITY\_STANDARD }\OperatorTok{=}\NormalTok{ RGB}\OperatorTok{(}\DecValTok{255}\OperatorTok{,} \DecValTok{255}\OperatorTok{,} \DecValTok{0}\OperatorTok{);}   \CommentTok{// \textgreater{}=44.1kHz (CD quality)}
+
+\KeywordTok{struct}\NormalTok{ QualityColor }\OperatorTok{\{}
+    \DataTypeTok{bool}\NormalTok{     hasColor }\OperatorTok{=} \KeywordTok{false}\OperatorTok{;}
+\NormalTok{    ColorRef color    }\OperatorTok{=} \DecValTok{0}\OperatorTok{;}
+\OperatorTok{\};}
+
+\CommentTok{// sampleRate in Hz (e.g. 44100, not 44.1). isDsd wins over sampleRate tiers.}
+\CommentTok{// Below 44.1kHz there\textquotesingle{}s no tier — this deliberately mirrors the Android}
+\CommentTok{// reference\textquotesingle{}s TRANSPARENT ("no border") case, not an error.}
+\KeywordTok{inline}\NormalTok{ QualityColor qualityColorFor}\OperatorTok{(}\DataTypeTok{int}\NormalTok{ sampleRate}\OperatorTok{,} \DataTypeTok{bool}\NormalTok{ isDsd}\OperatorTok{)} \OperatorTok{\{}
+    \ControlFlowTok{if} \OperatorTok{(}\NormalTok{isDsd}\OperatorTok{)}                \ControlFlowTok{return} \OperatorTok{\{} \KeywordTok{true}\OperatorTok{,}\NormalTok{ CLR\_QUALITY\_DSD }\OperatorTok{\};}
+    \ControlFlowTok{if} \OperatorTok{(}\NormalTok{sampleRate }\OperatorTok{\textgreater{}=} \DecValTok{352800}\OperatorTok{)} \ControlFlowTok{return} \OperatorTok{\{} \KeywordTok{true}\OperatorTok{,}\NormalTok{ CLR\_QUALITY\_DXD }\OperatorTok{\};}
+    \ControlFlowTok{if} \OperatorTok{(}\NormalTok{sampleRate }\OperatorTok{\textgreater{}=} \DecValTok{64000}\OperatorTok{)}  \ControlFlowTok{return} \OperatorTok{\{} \KeywordTok{true}\OperatorTok{,}\NormalTok{ CLR\_QUALITY\_HIRES }\OperatorTok{\};}
+    \ControlFlowTok{if} \OperatorTok{(}\NormalTok{sampleRate }\OperatorTok{\textgreater{}=} \DecValTok{44100}\OperatorTok{)}  \ControlFlowTok{return} \OperatorTok{\{} \KeywordTok{true}\OperatorTok{,}\NormalTok{ CLR\_QUALITY\_STANDARD }\OperatorTok{\};}
+    \ControlFlowTok{return} \OperatorTok{\{} \KeywordTok{false}\OperatorTok{,} \DecValTok{0} \OperatorTok{\};}
+\OperatorTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 4: Recompile and run the harness --- confirm it passes}
+\end{itemize}
+
+Run the same \texttt{g++} command from Step 2, then run the binary. Expected: \texttt{QUALITY\ COLOR\ TESTS\ PASSED}, exit code 0.
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 5: Delete the scratch harness}
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{rm} \AttributeTok{{-}f}\NormalTok{ /tmp/claude{-}1000/{-}home{-}nava{-}Documents{-}Files{-}code{-}done{-}Matrix{-}Player/2f19d568{-}6362{-}48f5{-}8722{-}1b5ed48925be/scratchpad/test\_quality\_color.cpp }\DataTypeTok{\textbackslash{}}
+\NormalTok{      /tmp/claude{-}1000/{-}home{-}nava{-}Documents{-}Files{-}code{-}done{-}Matrix{-}Player/2f19d568{-}6362{-}48f5{-}8722{-}1b5ed48925be/scratchpad/test\_quality\_color}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 6: Document the new tokens in \texttt{docs/UI\_DESIGN\_SYSTEM.md}}
+\end{itemize}
+
+In \texttt{docs/UI\_DESIGN\_SYSTEM.md}, right after the "\#\# 2. Color tokens" table\textquotesingle s closing row (\texttt{\textbar{}\ CLR\_ERROR\ \textbar{}\ ...\ \textbar{}}) and before the "\textbf{Contrast note:}" paragraph, add a new subsection:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+
+\NormalTok{**Quality{-}color tier (a second, scoped palette).** Album art borders and}
+\NormalTok{track{-}list "auras" (§8.2/§8.4) are colored by objective audio quality, not}
+\NormalTok{UI state — this is the one deliberate exception to "one palette":}
+
+\PreprocessorTok{|}\NormalTok{ Token }\PreprocessorTok{|}\NormalTok{ RGB }\PreprocessorTok{|}\NormalTok{ Tier }\PreprocessorTok{|}
+\PreprocessorTok{|{-}{-}{-}|{-}{-}{-}|{-}{-}{-}|}
+\PreprocessorTok{|} \InformationTok{\textasciigrave{}CLR\_QUALITY\_DSD\textasciigrave{}} \PreprocessorTok{|}\NormalTok{ 255,255,255 }\PreprocessorTok{|}\NormalTok{ DSD }\PreprocessorTok{|}
+\PreprocessorTok{|} \InformationTok{\textasciigrave{}CLR\_QUALITY\_DXD\textasciigrave{}} \PreprocessorTok{|}\NormalTok{ 255,165,0 }\PreprocessorTok{|}\NormalTok{ \textgreater{}=352.8kHz (DXD) }\PreprocessorTok{|}
+\PreprocessorTok{|} \InformationTok{\textasciigrave{}CLR\_QUALITY\_HIRES\textasciigrave{}} \PreprocessorTok{|}\NormalTok{ 0,255,255 }\PreprocessorTok{|}\NormalTok{ \textgreater{}=64kHz (hi{-}res PCM) }\PreprocessorTok{|}
+\PreprocessorTok{|} \InformationTok{\textasciigrave{}CLR\_QUALITY\_STANDARD\textasciigrave{}} \PreprocessorTok{|}\NormalTok{ 255,255,0 }\PreprocessorTok{|}\NormalTok{ \textgreater{}=44.1kHz (CD quality) }\PreprocessorTok{|}
+
+\NormalTok{Below 44.1kHz, no border is drawn. }\InformationTok{\textasciigrave{}qualityColorFor(sampleRate, isDsd)\textasciigrave{}}
+\NormalTok{(}\InformationTok{\textasciigrave{}gui/src/theme.hh\textasciigrave{}}\NormalTok{) is the single place this mapping lives.}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 7: Commit}
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\BuiltInTok{cd}\NormalTok{ /home/nava/Documents/Files/code/done/Matrix\_Player}
+\FunctionTok{git}\NormalTok{ add gui/src/theme.hh docs/UI\_DESIGN\_SYSTEM.md}
+\end{Highlighting}
+\end{Shaded}
+
+(Commit via \texttt{git\_wrapper\ commit}.)
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsubsection{Task 5: Sidebar restructure --- four type filters + a separated Settings gear}\label{task-5-sidebar-restructure--four-type-filters--a-separated-settings-gear}
+
+\textbf{Files:}
+
+\begin{itemize}
+\tightlist
+\item
+  Modify: \texttt{gui/src/player\_view.hh} (replace \texttt{activeNavItem\_}; add \texttt{AlbumTypeFilter}, \texttt{settingsOpen\_}, new nav rects)
+\item
+  Modify: \texttt{gui/src/player\_view.cc} (\texttt{drawUiIcon}, sidebar draw block, \texttt{recalcLayout}, \texttt{sidebarHitTest}, click handler, \texttt{rebuildGridIndices}, and every other \texttt{activeNavItem\_} call site)
+\end{itemize}
+
+\textbf{Interfaces:}
+
+\begin{itemize}
+\tightlist
+\item
+  Consumes: nothing new from other tasks (this task is UI-state-only; it reads \texttt{Album::releaseType} from Task 1/2 in \texttt{rebuildGridIndices}).
+\item
+  Produces: \texttt{bool\ settingsOpen\_}, \texttt{enum\ class\ AlbumTypeFilter\ \{\ Album,\ Ep,\ Single,\ Remix\ \}}, \texttt{AlbumTypeFilter\ albumTypeFilter\_} on \texttt{PlayerWindow} --- later tasks (6, 7) don\textquotesingle t consume these directly, but Task 8\textquotesingle s manual verification exercises them.
+\end{itemize}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 1: Replace \texttt{activeNavItem\_} with \texttt{settingsOpen\_} + \texttt{AlbumTypeFilter} in \texttt{player\_view.hh}}
+\end{itemize}
+
+Find (currently \texttt{player\_view.hh:444}):
+
+\begin{Shaded}
+\begin{Highlighting}[]
+    \DataTypeTok{int}  \VariableTok{activeNavItem\_}     \OperatorTok{=} \DecValTok{0}\OperatorTok{;}  \CommentTok{// 0=Albums, 1=Settings}
+\end{Highlighting}
+\end{Shaded}
+
+Replace with:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+    \CommentTok{// Sidebar is two independent things: which album TYPE is being browsed}
+    \CommentTok{// (Albums/EPs/Singles/Remixes — filters the grid), and whether the}
+    \CommentTok{// Settings gear is open (replaces the whole content area). They\textquotesingle{}re}
+    \CommentTok{// deliberately separate state: leaving Settings returns to whichever}
+    \CommentTok{// type filter was active, never hardcoded back to Albums.}
+    \KeywordTok{enum} \KeywordTok{class}\NormalTok{ AlbumTypeFilter }\OperatorTok{\{}\NormalTok{ Album}\OperatorTok{,}\NormalTok{ Ep}\OperatorTok{,}\NormalTok{ Single}\OperatorTok{,}\NormalTok{ Remix }\OperatorTok{\};}
+\NormalTok{    AlbumTypeFilter }\VariableTok{albumTypeFilter\_} \OperatorTok{=}\NormalTok{ AlbumTypeFilter}\OperatorTok{::}\NormalTok{Album}\OperatorTok{;}
+    \DataTypeTok{bool}            \VariableTok{settingsOpen\_}    \OperatorTok{=} \KeywordTok{false}\OperatorTok{;}
+    \AttributeTok{static} \KeywordTok{constexpr} \DataTypeTok{int}\NormalTok{ kSidebarGearHit }\OperatorTok{=} \DecValTok{4}\OperatorTok{;}  \CommentTok{// sidebarHitTest() sentinel for the gear}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 2: Replace \texttt{rcNavAlbums\_}/\texttt{rcNavSettings\_} with five rects in \texttt{player\_view.hh}}
+\end{itemize}
+
+Find (currently \texttt{player\_view.hh:296-297}):
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{    LayoutRect }\VariableTok{rcNavAlbums\_}   \OperatorTok{=} \OperatorTok{\{\};}
+\NormalTok{    LayoutRect }\VariableTok{rcNavSettings\_} \OperatorTok{=} \OperatorTok{\{\};}
+\end{Highlighting}
+\end{Shaded}
+
+Replace with:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{    LayoutRect }\VariableTok{rcNavAlbum\_}    \OperatorTok{=} \OperatorTok{\{\};}
+\NormalTok{    LayoutRect }\VariableTok{rcNavEp\_}       \OperatorTok{=} \OperatorTok{\{\};}
+\NormalTok{    LayoutRect }\VariableTok{rcNavSingle\_}   \OperatorTok{=} \OperatorTok{\{\};}
+\NormalTok{    LayoutRect }\VariableTok{rcNavRemix\_}    \OperatorTok{=} \OperatorTok{\{\};}
+\NormalTok{    LayoutRect }\VariableTok{rcNavGear\_}     \OperatorTok{=} \OperatorTok{\{\};}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 3: Update \texttt{recalcLayout()} in \texttt{player\_view.cc}}
+\end{itemize}
+
+Find (currently \texttt{player\_view.cc:1457-1458}):
+
+\begin{Shaded}
+\begin{Highlighting}[]
+    \VariableTok{rcNavAlbums\_}   \OperatorTok{=} \OperatorTok{\{} \DecValTok{0}\OperatorTok{,} \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)(}\DecValTok{102} \OperatorTok{*}\NormalTok{ us}\OperatorTok{),}\NormalTok{ sidebarW}\OperatorTok{,} \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)(}\DecValTok{142} \OperatorTok{*}\NormalTok{ us}\OperatorTok{)} \OperatorTok{\};}
+    \VariableTok{rcNavSettings\_} \OperatorTok{=} \OperatorTok{\{} \DecValTok{0}\OperatorTok{,} \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)(}\DecValTok{142} \OperatorTok{*}\NormalTok{ us}\OperatorTok{),}\NormalTok{ sidebarW}\OperatorTok{,} \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)(}\DecValTok{182} \OperatorTok{*}\NormalTok{ us}\OperatorTok{)} \OperatorTok{\};}
+\end{Highlighting}
+\end{Shaded}
+
+Replace with:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+    \DataTypeTok{float}\NormalTok{ navRowH }\OperatorTok{=} \FloatTok{40.0}\BuiltInTok{f} \OperatorTok{*}\NormalTok{ us}\OperatorTok{,}\NormalTok{ navTop }\OperatorTok{=} \FloatTok{102.0}\BuiltInTok{f} \OperatorTok{*}\NormalTok{ us}\OperatorTok{;}
+    \VariableTok{rcNavAlbum\_}  \OperatorTok{=} \OperatorTok{\{} \DecValTok{0}\OperatorTok{,} \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)(}\NormalTok{navTop}\OperatorTok{),}\NormalTok{               sidebarW}\OperatorTok{,} \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)(}\NormalTok{navTop }\OperatorTok{+}\NormalTok{ navRowH}\OperatorTok{)} \OperatorTok{\};}
+    \VariableTok{rcNavEp\_}     \OperatorTok{=} \OperatorTok{\{} \DecValTok{0}\OperatorTok{,} \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)(}\NormalTok{navTop }\OperatorTok{+}\NormalTok{ navRowH}\OperatorTok{),}\NormalTok{     sidebarW}\OperatorTok{,} \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)(}\NormalTok{navTop }\OperatorTok{+}\NormalTok{ navRowH }\OperatorTok{*} \DecValTok{2}\OperatorTok{)} \OperatorTok{\};}
+    \VariableTok{rcNavSingle\_} \OperatorTok{=} \OperatorTok{\{} \DecValTok{0}\OperatorTok{,} \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)(}\NormalTok{navTop }\OperatorTok{+}\NormalTok{ navRowH }\OperatorTok{*} \DecValTok{2}\OperatorTok{),}\NormalTok{ sidebarW}\OperatorTok{,} \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)(}\NormalTok{navTop }\OperatorTok{+}\NormalTok{ navRowH }\OperatorTok{*} \DecValTok{3}\OperatorTok{)} \OperatorTok{\};}
+    \VariableTok{rcNavRemix\_}  \OperatorTok{=} \OperatorTok{\{} \DecValTok{0}\OperatorTok{,} \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)(}\NormalTok{navTop }\OperatorTok{+}\NormalTok{ navRowH }\OperatorTok{*} \DecValTok{3}\OperatorTok{),}\NormalTok{ sidebarW}\OperatorTok{,} \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)(}\NormalTok{navTop }\OperatorTok{+}\NormalTok{ navRowH }\OperatorTok{*} \DecValTok{4}\OperatorTok{)} \OperatorTok{\};}
+    \VariableTok{rcNavGear\_}   \OperatorTok{=} \OperatorTok{\{} \DecValTok{0}\OperatorTok{,} \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)(}\NormalTok{navTop }\OperatorTok{+}\NormalTok{ navRowH }\OperatorTok{*} \DecValTok{4} \OperatorTok{+} \FloatTok{8.0}\BuiltInTok{f} \OperatorTok{*}\NormalTok{ us}\OperatorTok{),}
+\NormalTok{                        sidebarW}\OperatorTok{,} \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)(}\NormalTok{navTop }\OperatorTok{+}\NormalTok{ navRowH }\OperatorTok{*} \DecValTok{5} \OperatorTok{+} \FloatTok{8.0}\BuiltInTok{f} \OperatorTok{*}\NormalTok{ us}\OperatorTok{)} \OperatorTok{\};}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 4: Add the \texttt{Settings} gear icon to \texttt{drawUiIcon}}
+\end{itemize}
+
+In \texttt{player\_view.cc}, find the \texttt{enum\ class\ UiIcon\ \{\ Play,\ Stop,\ Prev,\ Next\ \};} line and replace with:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\KeywordTok{enum} \KeywordTok{class}\NormalTok{ UiIcon }\OperatorTok{\{}\NormalTok{ Play}\OperatorTok{,}\NormalTok{ Stop}\OperatorTok{,}\NormalTok{ Prev}\OperatorTok{,}\NormalTok{ Next}\OperatorTok{,}\NormalTok{ Settings }\OperatorTok{\};}
+\end{Highlighting}
+\end{Shaded}
+
+In \texttt{drawUiIcon}\textquotesingle s \texttt{switch\ (icon)}, add a new case (after the existing \texttt{Next} case, before the closing \texttt{\}} of the switch):
+
+\begin{Shaded}
+\begin{Highlighting}[]
+    \ControlFlowTok{case}\NormalTok{ UiIcon}\OperatorTok{::}\NormalTok{Settings}\OperatorTok{:} \OperatorTok{\{}
+        \CommentTok{// 5{-}tooth gear: circular hub + 5 teeth at 72° increments, using the}
+        \CommentTok{// same rotation transform vk\_canvas already exposes — no new}
+        \CommentTok{// primitive needed.}
+        \DataTypeTok{float}\NormalTok{ cx }\OperatorTok{=}\NormalTok{ X}\OperatorTok{(}\DecValTok{18}\OperatorTok{),}\NormalTok{ cy }\OperatorTok{=}\NormalTok{ Y}\OperatorTok{(}\DecValTok{18}\OperatorTok{);}
+        \DataTypeTok{float}\NormalTok{ hubR }\OperatorTok{=}\NormalTok{ s }\OperatorTok{*} \FloatTok{10.0}\BuiltInTok{f} \OperatorTok{/} \FloatTok{36.0}\BuiltInTok{f}\OperatorTok{;}
+\NormalTok{        c}\OperatorTok{.}\NormalTok{rect}\OperatorTok{(}\NormalTok{cx }\OperatorTok{{-}}\NormalTok{ hubR}\OperatorTok{,}\NormalTok{ cy }\OperatorTok{{-}}\NormalTok{ hubR}\OperatorTok{,}\NormalTok{ hubR }\OperatorTok{*} \DecValTok{2}\OperatorTok{,}\NormalTok{ hubR }\OperatorTok{*} \DecValTok{2}\OperatorTok{,}\NormalTok{ col}\OperatorTok{,}\NormalTok{ hubR}\OperatorTok{);}
+        \DataTypeTok{float}\NormalTok{ toothW }\OperatorTok{=}\NormalTok{ s }\OperatorTok{*} \FloatTok{7.0}\BuiltInTok{f} \OperatorTok{/} \FloatTok{36.0}\BuiltInTok{f}\OperatorTok{,}\NormalTok{ toothH }\OperatorTok{=}\NormalTok{ s }\OperatorTok{*} \FloatTok{9.0}\BuiltInTok{f} \OperatorTok{/} \FloatTok{36.0}\BuiltInTok{f}\OperatorTok{;}
+        \ControlFlowTok{for} \OperatorTok{(}\DataTypeTok{int}\NormalTok{ i }\OperatorTok{=} \DecValTok{0}\OperatorTok{;}\NormalTok{ i }\OperatorTok{\textless{}} \DecValTok{5}\OperatorTok{;}\NormalTok{ i}\OperatorTok{++)} \OperatorTok{\{}
+            \DataTypeTok{float}\NormalTok{ angle }\OperatorTok{=}\NormalTok{ i }\OperatorTok{*} \OperatorTok{(}\FloatTok{2.0}\BuiltInTok{f} \OperatorTok{*} \FloatTok{3.14159265}\BuiltInTok{f} \OperatorTok{/} \FloatTok{5.0}\BuiltInTok{f}\OperatorTok{);}
+\NormalTok{            c}\OperatorTok{.}\NormalTok{setRotation}\OperatorTok{(}\NormalTok{angle}\OperatorTok{,}\NormalTok{ cx}\OperatorTok{,}\NormalTok{ cy}\OperatorTok{);}
+\NormalTok{            c}\OperatorTok{.}\NormalTok{rect}\OperatorTok{(}\NormalTok{cx }\OperatorTok{{-}}\NormalTok{ toothW }\OperatorTok{*} \FloatTok{0.5}\BuiltInTok{f}\OperatorTok{,}\NormalTok{ cy }\OperatorTok{{-}}\NormalTok{ hubR }\OperatorTok{{-}}\NormalTok{ toothH }\OperatorTok{*} \FloatTok{0.55}\BuiltInTok{f}\OperatorTok{,}
+\NormalTok{                   toothW}\OperatorTok{,}\NormalTok{ toothH}\OperatorTok{,}\NormalTok{ col}\OperatorTok{,}\NormalTok{ toothW }\OperatorTok{*} \FloatTok{0.3}\BuiltInTok{f}\OperatorTok{);}
+\NormalTok{            c}\OperatorTok{.}\NormalTok{clearRotation}\OperatorTok{();}
+        \OperatorTok{\}}
+        \ControlFlowTok{break}\OperatorTok{;}
+    \OperatorTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 5: Rewrite the sidebar nav draw block in \texttt{player\_view.cc}}
+\end{itemize}
+
+Find the block from \texttt{struct\ NavItem\ \{\ const\ char*\ label;\ LayoutRect\ rc;\ int\ idx;\ \};} through the closing \texttt{\}} of its \texttt{for} loop (currently \texttt{player\_view.cc:851-871}):
+
+\begin{Shaded}
+\begin{Highlighting}[]
+        \KeywordTok{struct}\NormalTok{ NavItem }\OperatorTok{\{} \AttributeTok{const} \DataTypeTok{char}\OperatorTok{*}\NormalTok{ label}\OperatorTok{;}\NormalTok{ LayoutRect rc}\OperatorTok{;} \DataTypeTok{int}\NormalTok{ idx}\OperatorTok{;} \OperatorTok{\};}
+\NormalTok{        NavItem items}\OperatorTok{[]} \OperatorTok{=} \OperatorTok{\{}
+            \OperatorTok{\{} \StringTok{"Albums"}\OperatorTok{,}   \VariableTok{rcNavAlbums\_}\OperatorTok{,}   \DecValTok{0} \OperatorTok{\},}
+            \OperatorTok{\{} \StringTok{"Settings"}\OperatorTok{,} \VariableTok{rcNavSettings\_}\OperatorTok{,} \DecValTok{1} \OperatorTok{\},}
+        \OperatorTok{\};}
+        \ControlFlowTok{for} \OperatorTok{(}\KeywordTok{auto}\OperatorTok{\&}\NormalTok{ item }\OperatorTok{:}\NormalTok{ items}\OperatorTok{)} \OperatorTok{\{}
+            \DataTypeTok{bool}\NormalTok{ active }\OperatorTok{=} \OperatorTok{(}\VariableTok{activeNavItem\_} \OperatorTok{==}\NormalTok{ item}\OperatorTok{.}\NormalTok{idx}\OperatorTok{);}
+            \DataTypeTok{bool}\NormalTok{ hovered }\OperatorTok{=} \OperatorTok{(}\VariableTok{hoverSidebarItem\_} \OperatorTok{==}\NormalTok{ item}\OperatorTok{.}\NormalTok{idx }\OperatorTok{\&\&} \OperatorTok{!}\NormalTok{active}\OperatorTok{);}
+\NormalTok{            Rect r }\OperatorTok{=}\NormalTok{ toRect}\OperatorTok{(}\NormalTok{item}\OperatorTok{.}\NormalTok{rc}\OperatorTok{);}
+            \ControlFlowTok{if} \OperatorTok{(}\NormalTok{active}\OperatorTok{)} \OperatorTok{\{}
+                \CommentTok{// Selected: accent{-}tint fill + left bar, full height + square —}
+                \CommentTok{// matches the hover highlight exactly (one selection family).}
+\NormalTok{                canvas}\OperatorTok{.}\NormalTok{rect}\OperatorTok{(}\NormalTok{r}\OperatorTok{.}\NormalTok{x }\OperatorTok{+} \DecValTok{4}\OperatorTok{,}\NormalTok{ r}\OperatorTok{.}\NormalTok{y}\OperatorTok{,}\NormalTok{ r}\OperatorTok{.}\NormalTok{w }\OperatorTok{{-}} \DecValTok{8}\OperatorTok{,}\NormalTok{ r}\OperatorTok{.}\NormalTok{h}\OperatorTok{,}
+\NormalTok{                            toColor}\OperatorTok{(}\NormalTok{CLR\_ACCENT}\OperatorTok{,}\NormalTok{ UI\_SELECT\_TINT\_ALPHA}\OperatorTok{),}\NormalTok{ UI\_CORNER\_RADIUS}\OperatorTok{);}
+\NormalTok{                canvas}\OperatorTok{.}\NormalTok{rect}\OperatorTok{(}\NormalTok{r}\OperatorTok{.}\NormalTok{x }\OperatorTok{+} \DecValTok{4}\OperatorTok{,}\NormalTok{ r}\OperatorTok{.}\NormalTok{y}\OperatorTok{,} \FloatTok{3.0}\BuiltInTok{f}\OperatorTok{,}\NormalTok{ r}\OperatorTok{.}\NormalTok{h}\OperatorTok{,}\NormalTok{ toColor}\OperatorTok{(}\NormalTok{CLR\_ACCENT}\OperatorTok{),}\NormalTok{ UI\_CORNER\_RADIUS}\OperatorTok{);}
+            \OperatorTok{\}} \ControlFlowTok{else} \ControlFlowTok{if} \OperatorTok{(}\NormalTok{hovered}\OperatorTok{)} \OperatorTok{\{}
+\NormalTok{                canvas}\OperatorTok{.}\NormalTok{rect}\OperatorTok{(}\NormalTok{r}\OperatorTok{.}\NormalTok{x }\OperatorTok{+} \DecValTok{4}\OperatorTok{,}\NormalTok{ r}\OperatorTok{.}\NormalTok{y}\OperatorTok{,}\NormalTok{ r}\OperatorTok{.}\NormalTok{w }\OperatorTok{{-}} \DecValTok{8}\OperatorTok{,}\NormalTok{ r}\OperatorTok{.}\NormalTok{h}\OperatorTok{,}\NormalTok{ toColor}\OperatorTok{(}\NormalTok{CLR\_HOVER}\OperatorTok{),}\NormalTok{ UI\_CORNER\_RADIUS}\OperatorTok{);}
+            \OperatorTok{\}}
+\NormalTok{            canvas}\OperatorTok{.}\NormalTok{text}\OperatorTok{(}\NormalTok{item}\OperatorTok{.}\NormalTok{label}\OperatorTok{,}\NormalTok{ r}\OperatorTok{.}\NormalTok{x }\OperatorTok{+} \DecValTok{20}\OperatorTok{,}\NormalTok{ r}\OperatorTok{.}\NormalTok{y }\OperatorTok{+}\NormalTok{ r}\OperatorTok{.}\NormalTok{h }\OperatorTok{*} \FloatTok{0.5}\BuiltInTok{f} \OperatorTok{{-}} \VariableTok{textSizes\_}\OperatorTok{.}\NormalTok{nav }\OperatorTok{*} \FloatTok{0.5}\BuiltInTok{f}\OperatorTok{,}
+                       \VariableTok{textSizes\_}\OperatorTok{.}\NormalTok{nav}\OperatorTok{,}\NormalTok{ toColor}\OperatorTok{(}\NormalTok{active }\OperatorTok{?}\NormalTok{ CLR\_ACCENT }\OperatorTok{:}\NormalTok{ CLR\_TEXT\_SECONDARY}\OperatorTok{));}
+        \OperatorTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+Replace with:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+        \KeywordTok{struct}\NormalTok{ NavItem }\OperatorTok{\{} \AttributeTok{const} \DataTypeTok{char}\OperatorTok{*}\NormalTok{ label}\OperatorTok{;}\NormalTok{ LayoutRect rc}\OperatorTok{;}\NormalTok{ AlbumTypeFilter filter}\OperatorTok{;} \OperatorTok{\};}
+\NormalTok{        NavItem items}\OperatorTok{[]} \OperatorTok{=} \OperatorTok{\{}
+            \OperatorTok{\{} \StringTok{"Albums"}\OperatorTok{,}  \VariableTok{rcNavAlbum\_}\OperatorTok{,}\NormalTok{  AlbumTypeFilter}\OperatorTok{::}\NormalTok{Album  }\OperatorTok{\},}
+            \OperatorTok{\{} \StringTok{"EPs"}\OperatorTok{,}     \VariableTok{rcNavEp\_}\OperatorTok{,}\NormalTok{     AlbumTypeFilter}\OperatorTok{::}\NormalTok{Ep     }\OperatorTok{\},}
+            \OperatorTok{\{} \StringTok{"Singles"}\OperatorTok{,} \VariableTok{rcNavSingle\_}\OperatorTok{,}\NormalTok{ AlbumTypeFilter}\OperatorTok{::}\NormalTok{Single }\OperatorTok{\},}
+            \OperatorTok{\{} \StringTok{"Remixes"}\OperatorTok{,} \VariableTok{rcNavRemix\_}\OperatorTok{,}\NormalTok{  AlbumTypeFilter}\OperatorTok{::}\NormalTok{Remix  }\OperatorTok{\},}
+        \OperatorTok{\};}
+        \ControlFlowTok{for} \OperatorTok{(}\KeywordTok{auto}\OperatorTok{\&}\NormalTok{ item }\OperatorTok{:}\NormalTok{ items}\OperatorTok{)} \OperatorTok{\{}
+            \DataTypeTok{bool}\NormalTok{ active }\OperatorTok{=} \OperatorTok{(!}\VariableTok{settingsOpen\_} \OperatorTok{\&\&} \VariableTok{albumTypeFilter\_} \OperatorTok{==}\NormalTok{ item}\OperatorTok{.}\NormalTok{filter}\OperatorTok{);}
+            \DataTypeTok{bool}\NormalTok{ hovered }\OperatorTok{=} \OperatorTok{(}\VariableTok{hoverSidebarItem\_} \OperatorTok{==} \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)}\NormalTok{item}\OperatorTok{.}\NormalTok{filter }\OperatorTok{\&\&} \OperatorTok{!}\NormalTok{active }\OperatorTok{\&\&} \OperatorTok{!}\VariableTok{settingsOpen\_}\OperatorTok{);}
+\NormalTok{            Rect r }\OperatorTok{=}\NormalTok{ toRect}\OperatorTok{(}\NormalTok{item}\OperatorTok{.}\NormalTok{rc}\OperatorTok{);}
+            \ControlFlowTok{if} \OperatorTok{(}\NormalTok{active}\OperatorTok{)} \OperatorTok{\{}
+                \CommentTok{// Selected: accent{-}tint fill + left bar, full height + square —}
+                \CommentTok{// matches the hover highlight exactly (one selection family).}
+\NormalTok{                canvas}\OperatorTok{.}\NormalTok{rect}\OperatorTok{(}\NormalTok{r}\OperatorTok{.}\NormalTok{x }\OperatorTok{+} \DecValTok{4}\OperatorTok{,}\NormalTok{ r}\OperatorTok{.}\NormalTok{y}\OperatorTok{,}\NormalTok{ r}\OperatorTok{.}\NormalTok{w }\OperatorTok{{-}} \DecValTok{8}\OperatorTok{,}\NormalTok{ r}\OperatorTok{.}\NormalTok{h}\OperatorTok{,}
+\NormalTok{                            toColor}\OperatorTok{(}\NormalTok{CLR\_ACCENT}\OperatorTok{,}\NormalTok{ UI\_SELECT\_TINT\_ALPHA}\OperatorTok{),}\NormalTok{ UI\_CORNER\_RADIUS}\OperatorTok{);}
+\NormalTok{                canvas}\OperatorTok{.}\NormalTok{rect}\OperatorTok{(}\NormalTok{r}\OperatorTok{.}\NormalTok{x }\OperatorTok{+} \DecValTok{4}\OperatorTok{,}\NormalTok{ r}\OperatorTok{.}\NormalTok{y}\OperatorTok{,} \FloatTok{3.0}\BuiltInTok{f}\OperatorTok{,}\NormalTok{ r}\OperatorTok{.}\NormalTok{h}\OperatorTok{,}\NormalTok{ toColor}\OperatorTok{(}\NormalTok{CLR\_ACCENT}\OperatorTok{),}\NormalTok{ UI\_CORNER\_RADIUS}\OperatorTok{);}
+            \OperatorTok{\}} \ControlFlowTok{else} \ControlFlowTok{if} \OperatorTok{(}\NormalTok{hovered}\OperatorTok{)} \OperatorTok{\{}
+\NormalTok{                canvas}\OperatorTok{.}\NormalTok{rect}\OperatorTok{(}\NormalTok{r}\OperatorTok{.}\NormalTok{x }\OperatorTok{+} \DecValTok{4}\OperatorTok{,}\NormalTok{ r}\OperatorTok{.}\NormalTok{y}\OperatorTok{,}\NormalTok{ r}\OperatorTok{.}\NormalTok{w }\OperatorTok{{-}} \DecValTok{8}\OperatorTok{,}\NormalTok{ r}\OperatorTok{.}\NormalTok{h}\OperatorTok{,}\NormalTok{ toColor}\OperatorTok{(}\NormalTok{CLR\_HOVER}\OperatorTok{),}\NormalTok{ UI\_CORNER\_RADIUS}\OperatorTok{);}
+            \OperatorTok{\}}
+\NormalTok{            canvas}\OperatorTok{.}\NormalTok{text}\OperatorTok{(}\NormalTok{item}\OperatorTok{.}\NormalTok{label}\OperatorTok{,}\NormalTok{ r}\OperatorTok{.}\NormalTok{x }\OperatorTok{+} \DecValTok{20}\OperatorTok{,}\NormalTok{ r}\OperatorTok{.}\NormalTok{y }\OperatorTok{+}\NormalTok{ r}\OperatorTok{.}\NormalTok{h }\OperatorTok{*} \FloatTok{0.5}\BuiltInTok{f} \OperatorTok{{-}} \VariableTok{textSizes\_}\OperatorTok{.}\NormalTok{nav }\OperatorTok{*} \FloatTok{0.5}\BuiltInTok{f}\OperatorTok{,}
+                       \VariableTok{textSizes\_}\OperatorTok{.}\NormalTok{nav}\OperatorTok{,}\NormalTok{ toColor}\OperatorTok{(}\NormalTok{active }\OperatorTok{?}\NormalTok{ CLR\_ACCENT }\OperatorTok{:}\NormalTok{ CLR\_TEXT\_SECONDARY}\OperatorTok{));}
+        \OperatorTok{\}}
+
+        \CommentTok{// Settings gear — spatially separated below a hairline, never mixed}
+        \CommentTok{// into the content{-}type list above (the user\textquotesingle{}s explicit ask: a}
+        \CommentTok{// music player should read as albums{-}and{-}music first, configuration}
+        \CommentTok{// second).}
+\NormalTok{        canvas}\OperatorTok{.}\NormalTok{rect}\OperatorTok{((}\DataTypeTok{float}\OperatorTok{)}\VariableTok{rcNavGear\_}\OperatorTok{.}\NormalTok{left}\OperatorTok{,} \OperatorTok{(}\DataTypeTok{float}\OperatorTok{)}\VariableTok{rcNavGear\_}\OperatorTok{.}\NormalTok{top}\OperatorTok{,}\NormalTok{ sb}\OperatorTok{.}\NormalTok{w}\OperatorTok{,} \DecValTok{1}\OperatorTok{,}\NormalTok{ toColor}\OperatorTok{(}\NormalTok{CLR\_SEPARATOR}\OperatorTok{));}
+        \OperatorTok{\{}
+            \DataTypeTok{bool}\NormalTok{ hovered }\OperatorTok{=} \OperatorTok{(}\VariableTok{hoverSidebarItem\_} \OperatorTok{==}\NormalTok{ kSidebarGearHit }\OperatorTok{\&\&} \OperatorTok{!}\VariableTok{settingsOpen\_}\OperatorTok{);}
+\NormalTok{            Rect r }\OperatorTok{=}\NormalTok{ toRect}\OperatorTok{(}\VariableTok{rcNavGear\_}\OperatorTok{);}
+            \ControlFlowTok{if} \OperatorTok{(}\VariableTok{settingsOpen\_}\OperatorTok{)} \OperatorTok{\{}
+\NormalTok{                canvas}\OperatorTok{.}\NormalTok{rect}\OperatorTok{(}\NormalTok{r}\OperatorTok{.}\NormalTok{x }\OperatorTok{+} \DecValTok{4}\OperatorTok{,}\NormalTok{ r}\OperatorTok{.}\NormalTok{y}\OperatorTok{,}\NormalTok{ r}\OperatorTok{.}\NormalTok{w }\OperatorTok{{-}} \DecValTok{8}\OperatorTok{,}\NormalTok{ r}\OperatorTok{.}\NormalTok{h}\OperatorTok{,}
+\NormalTok{                            toColor}\OperatorTok{(}\NormalTok{CLR\_ACCENT}\OperatorTok{,}\NormalTok{ UI\_SELECT\_TINT\_ALPHA}\OperatorTok{),}\NormalTok{ UI\_CORNER\_RADIUS}\OperatorTok{);}
+\NormalTok{                canvas}\OperatorTok{.}\NormalTok{rect}\OperatorTok{(}\NormalTok{r}\OperatorTok{.}\NormalTok{x }\OperatorTok{+} \DecValTok{4}\OperatorTok{,}\NormalTok{ r}\OperatorTok{.}\NormalTok{y}\OperatorTok{,} \FloatTok{3.0}\BuiltInTok{f}\OperatorTok{,}\NormalTok{ r}\OperatorTok{.}\NormalTok{h}\OperatorTok{,}\NormalTok{ toColor}\OperatorTok{(}\NormalTok{CLR\_ACCENT}\OperatorTok{),}\NormalTok{ UI\_CORNER\_RADIUS}\OperatorTok{);}
+            \OperatorTok{\}} \ControlFlowTok{else} \ControlFlowTok{if} \OperatorTok{(}\NormalTok{hovered}\OperatorTok{)} \OperatorTok{\{}
+\NormalTok{                canvas}\OperatorTok{.}\NormalTok{rect}\OperatorTok{(}\NormalTok{r}\OperatorTok{.}\NormalTok{x }\OperatorTok{+} \DecValTok{4}\OperatorTok{,}\NormalTok{ r}\OperatorTok{.}\NormalTok{y}\OperatorTok{,}\NormalTok{ r}\OperatorTok{.}\NormalTok{w }\OperatorTok{{-}} \DecValTok{8}\OperatorTok{,}\NormalTok{ r}\OperatorTok{.}\NormalTok{h}\OperatorTok{,}\NormalTok{ toColor}\OperatorTok{(}\NormalTok{CLR\_HOVER}\OperatorTok{),}\NormalTok{ UI\_CORNER\_RADIUS}\OperatorTok{);}
+            \OperatorTok{\}}
+\NormalTok{            LayoutRect gearIconRc }\OperatorTok{=} \OperatorTok{\{} \VariableTok{rcNavGear\_}\OperatorTok{.}\NormalTok{left }\OperatorTok{+} \DecValTok{16}\OperatorTok{,} \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)(}\NormalTok{r}\OperatorTok{.}\NormalTok{y }\OperatorTok{+}\NormalTok{ r}\OperatorTok{.}\NormalTok{h }\OperatorTok{*} \FloatTok{0.5}\BuiltInTok{f} \OperatorTok{{-}} \DecValTok{9}\OperatorTok{),}
+                                      \VariableTok{rcNavGear\_}\OperatorTok{.}\NormalTok{left }\OperatorTok{+} \DecValTok{34}\OperatorTok{,} \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)(}\NormalTok{r}\OperatorTok{.}\NormalTok{y }\OperatorTok{+}\NormalTok{ r}\OperatorTok{.}\NormalTok{h }\OperatorTok{*} \FloatTok{0.5}\BuiltInTok{f} \OperatorTok{+} \DecValTok{9}\OperatorTok{)} \OperatorTok{\};}
+\NormalTok{            drawUiIcon}\OperatorTok{(}\NormalTok{canvas}\OperatorTok{,}\NormalTok{ gearIconRc}\OperatorTok{,}\NormalTok{ UiIcon}\OperatorTok{::}\NormalTok{Settings}\OperatorTok{,}
+\NormalTok{                      toColor}\OperatorTok{(}\VariableTok{settingsOpen\_} \OperatorTok{?}\NormalTok{ CLR\_ACCENT }\OperatorTok{:}\NormalTok{ CLR\_TEXT\_SECONDARY}\OperatorTok{));}
+        \OperatorTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 6: Rewrite \texttt{sidebarHitTest}}
+\end{itemize}
+
+Find (currently \texttt{player\_view.cc:1889-1893}):
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\DataTypeTok{int}\NormalTok{ PlayerWindow}\OperatorTok{::}\NormalTok{sidebarHitTest}\OperatorTok{(}\DataTypeTok{int}\NormalTok{ x}\OperatorTok{,} \DataTypeTok{int}\NormalTok{ y}\OperatorTok{)} \AttributeTok{const} \OperatorTok{\{}
+    \ControlFlowTok{if} \OperatorTok{(}\NormalTok{ptInRect}\OperatorTok{(}\VariableTok{rcNavAlbums\_}\OperatorTok{,}\NormalTok{ x}\OperatorTok{,}\NormalTok{ y}\OperatorTok{))} \ControlFlowTok{return} \DecValTok{0}\OperatorTok{;}
+    \ControlFlowTok{if} \OperatorTok{(}\NormalTok{ptInRect}\OperatorTok{(}\VariableTok{rcNavSettings\_}\OperatorTok{,}\NormalTok{ x}\OperatorTok{,}\NormalTok{ y}\OperatorTok{))} \ControlFlowTok{return} \DecValTok{1}\OperatorTok{;}
+    \ControlFlowTok{return} \OperatorTok{{-}}\DecValTok{1}\OperatorTok{;}
+\OperatorTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+Replace with:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\DataTypeTok{int}\NormalTok{ PlayerWindow}\OperatorTok{::}\NormalTok{sidebarHitTest}\OperatorTok{(}\DataTypeTok{int}\NormalTok{ x}\OperatorTok{,} \DataTypeTok{int}\NormalTok{ y}\OperatorTok{)} \AttributeTok{const} \OperatorTok{\{}
+    \ControlFlowTok{if} \OperatorTok{(}\NormalTok{ptInRect}\OperatorTok{(}\VariableTok{rcNavAlbum\_}\OperatorTok{,}\NormalTok{ x}\OperatorTok{,}\NormalTok{ y}\OperatorTok{))}  \ControlFlowTok{return} \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)}\NormalTok{AlbumTypeFilter}\OperatorTok{::}\NormalTok{Album}\OperatorTok{;}
+    \ControlFlowTok{if} \OperatorTok{(}\NormalTok{ptInRect}\OperatorTok{(}\VariableTok{rcNavEp\_}\OperatorTok{,}\NormalTok{ x}\OperatorTok{,}\NormalTok{ y}\OperatorTok{))}     \ControlFlowTok{return} \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)}\NormalTok{AlbumTypeFilter}\OperatorTok{::}\NormalTok{Ep}\OperatorTok{;}
+    \ControlFlowTok{if} \OperatorTok{(}\NormalTok{ptInRect}\OperatorTok{(}\VariableTok{rcNavSingle\_}\OperatorTok{,}\NormalTok{ x}\OperatorTok{,}\NormalTok{ y}\OperatorTok{))} \ControlFlowTok{return} \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)}\NormalTok{AlbumTypeFilter}\OperatorTok{::}\NormalTok{Single}\OperatorTok{;}
+    \ControlFlowTok{if} \OperatorTok{(}\NormalTok{ptInRect}\OperatorTok{(}\VariableTok{rcNavRemix\_}\OperatorTok{,}\NormalTok{ x}\OperatorTok{,}\NormalTok{ y}\OperatorTok{))}  \ControlFlowTok{return} \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)}\NormalTok{AlbumTypeFilter}\OperatorTok{::}\NormalTok{Remix}\OperatorTok{;}
+    \ControlFlowTok{if} \OperatorTok{(}\NormalTok{ptInRect}\OperatorTok{(}\VariableTok{rcNavGear\_}\OperatorTok{,}\NormalTok{ x}\OperatorTok{,}\NormalTok{ y}\OperatorTok{))}   \ControlFlowTok{return}\NormalTok{ kSidebarGearHit}\OperatorTok{;}
+    \ControlFlowTok{return} \OperatorTok{{-}}\DecValTok{1}\OperatorTok{;}
+\OperatorTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 7: Rewrite the sidebar click handler}
+\end{itemize}
+
+Find (currently \texttt{player\_view.cc:2025-2033}):
+
+\begin{Shaded}
+\begin{Highlighting}[]
+    \CommentTok{// Sidebar}
+    \ControlFlowTok{if} \OperatorTok{(}\NormalTok{ptInRect}\OperatorTok{(}\VariableTok{rcSidebar\_}\OperatorTok{,}\NormalTok{ x}\OperatorTok{,}\NormalTok{ y}\OperatorTok{))} \OperatorTok{\{}
+        \DataTypeTok{int}\NormalTok{ nav }\OperatorTok{=}\NormalTok{ sidebarHitTest}\OperatorTok{(}\NormalTok{x}\OperatorTok{,}\NormalTok{ y}\OperatorTok{);}
+        \ControlFlowTok{if} \OperatorTok{(}\NormalTok{nav }\OperatorTok{\textgreater{}=} \DecValTok{0} \OperatorTok{\&\&}\NormalTok{ nav }\OperatorTok{!=} \VariableTok{activeNavItem\_}\OperatorTok{)} \OperatorTok{\{}
+            \VariableTok{activeNavItem\_} \OperatorTok{=}\NormalTok{ nav}\OperatorTok{;}
+\NormalTok{            invalidate}\OperatorTok{();}
+        \OperatorTok{\}}
+        \ControlFlowTok{return}\OperatorTok{;}
+    \OperatorTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+Replace with:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+    \CommentTok{// Sidebar}
+    \ControlFlowTok{if} \OperatorTok{(}\NormalTok{ptInRect}\OperatorTok{(}\VariableTok{rcSidebar\_}\OperatorTok{,}\NormalTok{ x}\OperatorTok{,}\NormalTok{ y}\OperatorTok{))} \OperatorTok{\{}
+        \DataTypeTok{int}\NormalTok{ nav }\OperatorTok{=}\NormalTok{ sidebarHitTest}\OperatorTok{(}\NormalTok{x}\OperatorTok{,}\NormalTok{ y}\OperatorTok{);}
+        \ControlFlowTok{if} \OperatorTok{(}\NormalTok{nav }\OperatorTok{==}\NormalTok{ kSidebarGearHit}\OperatorTok{)} \OperatorTok{\{}
+            \ControlFlowTok{if} \OperatorTok{(!}\VariableTok{settingsOpen\_}\OperatorTok{)} \OperatorTok{\{} \VariableTok{settingsOpen\_} \OperatorTok{=} \KeywordTok{true}\OperatorTok{;}\NormalTok{ invalidate}\OperatorTok{();} \OperatorTok{\}}
+        \OperatorTok{\}} \ControlFlowTok{else} \ControlFlowTok{if} \OperatorTok{(}\NormalTok{nav }\OperatorTok{\textgreater{}=} \DecValTok{0} \OperatorTok{\&\&}
+                   \OperatorTok{(}\VariableTok{settingsOpen\_} \OperatorTok{||} \VariableTok{albumTypeFilter\_} \OperatorTok{!=} \OperatorTok{(}\NormalTok{AlbumTypeFilter}\OperatorTok{)}\NormalTok{nav}\OperatorTok{))} \OperatorTok{\{}
+            \VariableTok{settingsOpen\_} \OperatorTok{=} \KeywordTok{false}\OperatorTok{;}
+            \VariableTok{albumTypeFilter\_} \OperatorTok{=} \OperatorTok{(}\NormalTok{AlbumTypeFilter}\OperatorTok{)}\NormalTok{nav}\OperatorTok{;}
+\NormalTok{            rebuildGridIndices}\OperatorTok{();}
+\NormalTok{            invalidate}\OperatorTok{();}
+        \OperatorTok{\}}
+        \ControlFlowTok{return}\OperatorTok{;}
+    \OperatorTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 8: Migrate every remaining \texttt{activeNavItem\_} call site to \texttt{settingsOpen\_}}
+\end{itemize}
+
+Each of these is a mechanical substitution --- \texttt{activeNavItem\_\ ==\ 0} becomes \texttt{!settingsOpen\_}, \texttt{activeNavItem\_\ !=\ 0} and \texttt{activeNavItem\_\ ==\ 1} both become \texttt{settingsOpen\_} (only two states exist now: type-browsing or settings):
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lll@{}}
+\toprule\noalign{}
+File:line (before this task) & Before & After \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{player\_view.cc:881} & \texttt{if\ (activeNavItem\_\ ==\ 0\ \&\&\ !trackPanelOpen\_)\ \{} & \texttt{if\ (!settingsOpen\_\ \&\&\ !trackPanelOpen\_)\ \{} \\
+\texttt{player\_view.cc:983} & \texttt{\}\ else\ if\ (activeNavItem\_\ !=\ 0\ \&\&\ activePanel\_\ !=\ SettingsPanel::None)\ \{} & \texttt{\}\ else\ if\ (settingsOpen\_\ \&\&\ activePanel\_\ !=\ SettingsPanel::None)\ \{} \\
+\texttt{player\_view.cc:987} & \texttt{\}\ else\ if\ (activeNavItem\_\ !=\ 0)\ \{} & \texttt{\}\ else\ if\ (settingsOpen\_)\ \{} \\
+\texttt{player\_view.cc:1044} & \texttt{if\ (activeNavItem\_\ ==\ 0\ \&\&\ trackPanelOpen\_)\ \{} & \texttt{if\ (!settingsOpen\_\ \&\&\ trackPanelOpen\_)\ \{} \\
+\texttt{player\_view.cc:1876} & \texttt{if\ (!trackPanelOpen\_\ \textbar{}\textbar{}\ activeNavItem\_\ !=\ 0)\ return\ -1;} & \texttt{if\ (!trackPanelOpen\_\ \textbar{}\textbar{}\ settingsOpen\_)\ return\ -1;} \\
+\texttt{player\_view.cc:1954} & \texttt{\}\ else\ if\ (trackPanelOpen\_\ \&\&\ activeNavItem\_\ ==\ 0\ \&\&\ ptInRect(rcTrackPanel\_,\ x,\ y))\ \{} & \texttt{\}\ else\ if\ (trackPanelOpen\_\ \&\&\ !settingsOpen\_\ \&\&\ ptInRect(rcTrackPanel\_,\ x,\ y))\ \{} \\
+\texttt{player\_view.cc:1957} & \texttt{if\ (activeNavItem\_\ ==\ 0)} & \texttt{if\ (!settingsOpen\_)} \\
+\texttt{player\_view.cc:2038} & \texttt{if\ (trackPanelOpen\_\ \&\&\ activeNavItem\_\ ==\ 0\ \&\&\ ptInRect(rcTrackPanel\_,\ x,\ y))\ \{} & \texttt{if\ (trackPanelOpen\_\ \&\&\ !settingsOpen\_\ \&\&\ ptInRect(rcTrackPanel\_,\ x,\ y))\ \{} \\
+\texttt{player\_view.cc:2054} & \texttt{if\ (activeNavItem\_\ ==\ 0\ \&\&\ !trackPanelOpen\_\ \&\&\ ptInRect(rcGrid\_,\ x,\ y))\ \{} & \texttt{if\ (!settingsOpen\_\ \&\&\ !trackPanelOpen\_\ \&\&\ ptInRect(rcGrid\_,\ x,\ y))\ \{} \\
+\texttt{player\_view.cc:2061} & \texttt{if\ (activeNavItem\_\ ==\ 1\ \&\&\ ptInRect(rcGrid\_,\ x,\ y))\ \{} & \texttt{if\ (settingsOpen\_\ \&\&\ ptInRect(rcGrid\_,\ x,\ y))\ \{} \\
+\texttt{player\_view.cc:2086} & \texttt{if\ (activeNavItem\_\ ==\ 0\ \&\&\ !trackPanelOpen\_\ \&\&\ ptInRect(rcGrid\_,\ x,\ y))\ \{} & \texttt{if\ (!settingsOpen\_\ \&\&\ !trackPanelOpen\_\ \&\&\ ptInRect(rcGrid\_,\ x,\ y))\ \{} \\
+\texttt{player\_view.cc:2115} & \texttt{if\ (trackPanelOpen\_\ \&\&\ activeNavItem\_\ ==\ 0\ \&\&\ ptInRect(rcTrackPanel\_,\ x,\ y))\ \{} & \texttt{if\ (trackPanelOpen\_\ \&\&\ !settingsOpen\_\ \&\&\ ptInRect(rcTrackPanel\_,\ x,\ y))\ \{} \\
+\end{longtable}
+}
+
+After this step, \texttt{grep\ -n\ "activeNavItem\_"\ gui/src/player\_view.cc\ gui/src/player\_view.hh} must return \textbf{no results} --- confirms every call site migrated (Step 1 already removed the declaration, so leftover references would now be compile errors anyway).
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 9: Filter \texttt{rebuildGridIndices()} by \texttt{albumTypeFilter\_}}
+\end{itemize}
+
+Find (currently \texttt{player\_view.cc:1818-1832}):
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\DataTypeTok{void}\NormalTok{ PlayerWindow}\OperatorTok{::}\NormalTok{rebuildGridIndices}\OperatorTok{()} \OperatorTok{\{}
+    \VariableTok{gridIndices\_}\OperatorTok{.}\NormalTok{clear}\OperatorTok{();}
+    \VariableTok{gridIndices\_}\OperatorTok{.}\NormalTok{reserve}\OperatorTok{(}\VariableTok{albums\_}\OperatorTok{.}\NormalTok{size}\OperatorTok{());}
+    \ControlFlowTok{for} \OperatorTok{(}\DataTypeTok{int}\NormalTok{ i }\OperatorTok{=} \DecValTok{0}\OperatorTok{;}\NormalTok{ i }\OperatorTok{\textless{}} \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)}\VariableTok{albums\_}\OperatorTok{.}\NormalTok{size}\OperatorTok{();}\NormalTok{ i}\OperatorTok{++)} \OperatorTok{\{}
+        \ControlFlowTok{if} \OperatorTok{(!}\VariableTok{searchQuery\_}\OperatorTok{.}\NormalTok{empty}\OperatorTok{())} \OperatorTok{\{}
+            \AttributeTok{const}\NormalTok{ Album}\OperatorTok{\&}\NormalTok{ a }\OperatorTok{=} \VariableTok{albums\_}\OperatorTok{[}\NormalTok{i}\OperatorTok{];}
+            \DataTypeTok{bool}\NormalTok{ hit }\OperatorTok{=}\NormalTok{ containsNoCase}\OperatorTok{(}\NormalTok{a}\OperatorTok{.}\NormalTok{displayName}\OperatorTok{,} \VariableTok{searchQuery\_}\OperatorTok{)} \OperatorTok{||}
+\NormalTok{                       containsNoCase}\OperatorTok{(}\NormalTok{a}\OperatorTok{.}\NormalTok{artist}\OperatorTok{,} \VariableTok{searchQuery\_}\OperatorTok{);}
+            \ControlFlowTok{for} \OperatorTok{(}\DataTypeTok{size\_t}\NormalTok{ t }\OperatorTok{=} \DecValTok{0}\OperatorTok{;} \OperatorTok{!}\NormalTok{hit }\OperatorTok{\&\&}\NormalTok{ t }\OperatorTok{\textless{}}\NormalTok{ a}\OperatorTok{.}\NormalTok{tracks}\OperatorTok{.}\NormalTok{size}\OperatorTok{();}\NormalTok{ t}\OperatorTok{++)}
+\NormalTok{                hit }\OperatorTok{=}\NormalTok{ containsNoCase}\OperatorTok{(}\NormalTok{a}\OperatorTok{.}\NormalTok{tracks}\OperatorTok{[}\NormalTok{t}\OperatorTok{].}\NormalTok{title}\OperatorTok{,} \VariableTok{searchQuery\_}\OperatorTok{);}
+            \ControlFlowTok{if} \OperatorTok{(!}\NormalTok{hit}\OperatorTok{)} \ControlFlowTok{continue}\OperatorTok{;}
+        \OperatorTok{\}}
+        \VariableTok{gridIndices\_}\OperatorTok{.}\NormalTok{push\_back}\OperatorTok{(}\NormalTok{i}\OperatorTok{);}
+    \OperatorTok{\}}
+\OperatorTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+Replace with:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\DataTypeTok{void}\NormalTok{ PlayerWindow}\OperatorTok{::}\NormalTok{rebuildGridIndices}\OperatorTok{()} \OperatorTok{\{}
+    \VariableTok{gridIndices\_}\OperatorTok{.}\NormalTok{clear}\OperatorTok{();}
+    \VariableTok{gridIndices\_}\OperatorTok{.}\NormalTok{reserve}\OperatorTok{(}\VariableTok{albums\_}\OperatorTok{.}\NormalTok{size}\OperatorTok{());}
+    \ControlFlowTok{for} \OperatorTok{(}\DataTypeTok{int}\NormalTok{ i }\OperatorTok{=} \DecValTok{0}\OperatorTok{;}\NormalTok{ i }\OperatorTok{\textless{}} \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)}\VariableTok{albums\_}\OperatorTok{.}\NormalTok{size}\OperatorTok{();}\NormalTok{ i}\OperatorTok{++)} \OperatorTok{\{}
+        \AttributeTok{const}\NormalTok{ Album}\OperatorTok{\&}\NormalTok{ a }\OperatorTok{=} \VariableTok{albums\_}\OperatorTok{[}\NormalTok{i}\OperatorTok{];}
+        \ControlFlowTok{if} \OperatorTok{((}\DataTypeTok{int}\OperatorTok{)}\NormalTok{a}\OperatorTok{.}\NormalTok{releaseType }\OperatorTok{!=} \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)}\VariableTok{albumTypeFilter\_}\OperatorTok{)} \ControlFlowTok{continue}\OperatorTok{;}
+        \ControlFlowTok{if} \OperatorTok{(!}\VariableTok{searchQuery\_}\OperatorTok{.}\NormalTok{empty}\OperatorTok{())} \OperatorTok{\{}
+            \DataTypeTok{bool}\NormalTok{ hit }\OperatorTok{=}\NormalTok{ containsNoCase}\OperatorTok{(}\NormalTok{a}\OperatorTok{.}\NormalTok{displayName}\OperatorTok{,} \VariableTok{searchQuery\_}\OperatorTok{)} \OperatorTok{||}
+\NormalTok{                       containsNoCase}\OperatorTok{(}\NormalTok{a}\OperatorTok{.}\NormalTok{artist}\OperatorTok{,} \VariableTok{searchQuery\_}\OperatorTok{);}
+            \ControlFlowTok{for} \OperatorTok{(}\DataTypeTok{size\_t}\NormalTok{ t }\OperatorTok{=} \DecValTok{0}\OperatorTok{;} \OperatorTok{!}\NormalTok{hit }\OperatorTok{\&\&}\NormalTok{ t }\OperatorTok{\textless{}}\NormalTok{ a}\OperatorTok{.}\NormalTok{tracks}\OperatorTok{.}\NormalTok{size}\OperatorTok{();}\NormalTok{ t}\OperatorTok{++)}
+\NormalTok{                hit }\OperatorTok{=}\NormalTok{ containsNoCase}\OperatorTok{(}\NormalTok{a}\OperatorTok{.}\NormalTok{tracks}\OperatorTok{[}\NormalTok{t}\OperatorTok{].}\NormalTok{title}\OperatorTok{,} \VariableTok{searchQuery\_}\OperatorTok{);}
+            \ControlFlowTok{if} \OperatorTok{(!}\NormalTok{hit}\OperatorTok{)} \ControlFlowTok{continue}\OperatorTok{;}
+        \OperatorTok{\}}
+        \VariableTok{gridIndices\_}\OperatorTok{.}\NormalTok{push\_back}\OperatorTok{(}\NormalTok{i}\OperatorTok{);}
+    \OperatorTok{\}}
+\OperatorTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 10: Rebuild the full app and confirm it compiles and links}
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{cmake} \AttributeTok{{-}{-}build}\NormalTok{ /home/nava/Documents/Files/code/done/Matrix\_Player/build/linux\_native }\AttributeTok{{-}{-}}\NormalTok{ matrix\_player}
+\end{Highlighting}
+\end{Shaded}
+
+Expected: builds cleanly. (This task is GUI-state wiring with no pure-logic subset to unit-test in isolation --- its correctness is verified by clean compilation now and manual interaction in Task 8.)
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 11: Commit}
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\BuiltInTok{cd}\NormalTok{ /home/nava/Documents/Files/code/done/Matrix\_Player}
+\FunctionTok{git}\NormalTok{ add gui/src/player\_view.hh gui/src/player\_view.cc}
+\end{Highlighting}
+\end{Shaded}
+
+(Commit via \texttt{git\_wrapper\ commit}.)
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsubsection{Task 6: Grid tile quality-color border}\label{task-6-grid-tile-quality-color-border}
+
+\textbf{Files:}
+
+\begin{itemize}
+\tightlist
+\item
+  Modify: \texttt{gui/src/player\_view.cc} (grid draw loop)
+\end{itemize}
+
+\textbf{Interfaces:}
+
+\begin{itemize}
+\tightlist
+\item
+  Consumes: \texttt{qualityColorFor} (Task 4), \texttt{Album::avgSampleRate}/\texttt{Album::hasDsd} (Task 1/2).
+\end{itemize}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 1: Add the border draw call in the grid tile loop}
+\end{itemize}
+
+In \texttt{player\_view.cc}, find the now-playing/selected ring block (currently lines 920-929):
+
+\begin{Shaded}
+\begin{Highlighting}[]
+                    \CommentTok{// Now{-}playing: unmistakable green glow border (stronger}
+                    \CommentTok{// than hover, stronger than selection).}
+                    \ControlFlowTok{if} \OperatorTok{(}\NormalTok{nowPlaying}\OperatorTok{)} \OperatorTok{\{}
+\NormalTok{                        canvas}\OperatorTok{.}\NormalTok{rect}\OperatorTok{(}\NormalTok{x }\OperatorTok{{-}} \DecValTok{9}\OperatorTok{,}\NormalTok{ y }\OperatorTok{{-}} \DecValTok{9}\OperatorTok{,}\NormalTok{ a }\OperatorTok{+} \DecValTok{18}\OperatorTok{,}\NormalTok{ a }\OperatorTok{+} \DecValTok{18}\OperatorTok{,}\NormalTok{ toColor}\OperatorTok{(}\NormalTok{CLR\_ACCENT}\OperatorTok{,} \FloatTok{0.20}\BuiltInTok{f}\OperatorTok{),} \FloatTok{12.0}\BuiltInTok{f}\OperatorTok{);}
+\NormalTok{                        canvas}\OperatorTok{.}\NormalTok{rect}\OperatorTok{(}\NormalTok{x }\OperatorTok{{-}} \DecValTok{6}\OperatorTok{,}\NormalTok{ y }\OperatorTok{{-}} \DecValTok{6}\OperatorTok{,}\NormalTok{ a }\OperatorTok{+} \DecValTok{12}\OperatorTok{,}\NormalTok{ a }\OperatorTok{+} \DecValTok{12}\OperatorTok{,}\NormalTok{ toColor}\OperatorTok{(}\NormalTok{CLR\_ACCENT}\OperatorTok{,} \FloatTok{0.45}\BuiltInTok{f}\OperatorTok{),} \FloatTok{10.0}\BuiltInTok{f}\OperatorTok{);}
+\NormalTok{                        canvas}\OperatorTok{.}\NormalTok{rect}\OperatorTok{(}\NormalTok{x }\OperatorTok{{-}} \DecValTok{3}\OperatorTok{,}\NormalTok{ y }\OperatorTok{{-}} \DecValTok{3}\OperatorTok{,}\NormalTok{ a }\OperatorTok{+} \DecValTok{6}\OperatorTok{,}\NormalTok{  a }\OperatorTok{+} \DecValTok{6}\OperatorTok{,}\NormalTok{  toColor}\OperatorTok{(}\NormalTok{CLR\_ACCENT}\OperatorTok{),}        \FloatTok{8.0}\BuiltInTok{f}\OperatorTok{);}
+                    \OperatorTok{\}} \ControlFlowTok{else} \ControlFlowTok{if} \OperatorTok{(}\VariableTok{selectedAlbumIdx\_} \OperatorTok{==}\NormalTok{ idx}\OperatorTok{)} \OperatorTok{\{}
+\NormalTok{                        canvas}\OperatorTok{.}\NormalTok{rect}\OperatorTok{(}\NormalTok{x }\OperatorTok{{-}} \DecValTok{3}\OperatorTok{,}\NormalTok{ y }\OperatorTok{{-}} \DecValTok{3}\OperatorTok{,}\NormalTok{ a }\OperatorTok{+} \DecValTok{6}\OperatorTok{,}\NormalTok{ a }\OperatorTok{+} \DecValTok{6}\OperatorTok{,}\NormalTok{ toColor}\OperatorTok{(}\NormalTok{CLR\_ACCENT}\OperatorTok{,} \FloatTok{0.8}\BuiltInTok{f}\OperatorTok{),} \FloatTok{8.0}\BuiltInTok{f}\OperatorTok{);}
+                    \OperatorTok{\}}
+
+\NormalTok{                    drawArtOrPlaceholder}\OperatorTok{(}\NormalTok{canvas}\OperatorTok{,}\NormalTok{ getGridArtTexture}\OperatorTok{(}\NormalTok{idx}\OperatorTok{),}\NormalTok{ x}\OperatorTok{,}\NormalTok{ y}\OperatorTok{,}\NormalTok{ a}\OperatorTok{,}\NormalTok{ a}\OperatorTok{);}
+\end{Highlighting}
+\end{Shaded}
+
+Replace with (adds a quality-color frame hugging the art\textquotesingle s exact bounds --- inside the accent glow rings, so it never competes with them):
+
+\begin{Shaded}
+\begin{Highlighting}[]
+                    \CommentTok{// Now{-}playing: unmistakable green glow border (stronger}
+                    \CommentTok{// than hover, stronger than selection).}
+                    \ControlFlowTok{if} \OperatorTok{(}\NormalTok{nowPlaying}\OperatorTok{)} \OperatorTok{\{}
+\NormalTok{                        canvas}\OperatorTok{.}\NormalTok{rect}\OperatorTok{(}\NormalTok{x }\OperatorTok{{-}} \DecValTok{9}\OperatorTok{,}\NormalTok{ y }\OperatorTok{{-}} \DecValTok{9}\OperatorTok{,}\NormalTok{ a }\OperatorTok{+} \DecValTok{18}\OperatorTok{,}\NormalTok{ a }\OperatorTok{+} \DecValTok{18}\OperatorTok{,}\NormalTok{ toColor}\OperatorTok{(}\NormalTok{CLR\_ACCENT}\OperatorTok{,} \FloatTok{0.20}\BuiltInTok{f}\OperatorTok{),} \FloatTok{12.0}\BuiltInTok{f}\OperatorTok{);}
+\NormalTok{                        canvas}\OperatorTok{.}\NormalTok{rect}\OperatorTok{(}\NormalTok{x }\OperatorTok{{-}} \DecValTok{6}\OperatorTok{,}\NormalTok{ y }\OperatorTok{{-}} \DecValTok{6}\OperatorTok{,}\NormalTok{ a }\OperatorTok{+} \DecValTok{12}\OperatorTok{,}\NormalTok{ a }\OperatorTok{+} \DecValTok{12}\OperatorTok{,}\NormalTok{ toColor}\OperatorTok{(}\NormalTok{CLR\_ACCENT}\OperatorTok{,} \FloatTok{0.45}\BuiltInTok{f}\OperatorTok{),} \FloatTok{10.0}\BuiltInTok{f}\OperatorTok{);}
+\NormalTok{                        canvas}\OperatorTok{.}\NormalTok{rect}\OperatorTok{(}\NormalTok{x }\OperatorTok{{-}} \DecValTok{3}\OperatorTok{,}\NormalTok{ y }\OperatorTok{{-}} \DecValTok{3}\OperatorTok{,}\NormalTok{ a }\OperatorTok{+} \DecValTok{6}\OperatorTok{,}\NormalTok{  a }\OperatorTok{+} \DecValTok{6}\OperatorTok{,}\NormalTok{  toColor}\OperatorTok{(}\NormalTok{CLR\_ACCENT}\OperatorTok{),}        \FloatTok{8.0}\BuiltInTok{f}\OperatorTok{);}
+                    \OperatorTok{\}} \ControlFlowTok{else} \ControlFlowTok{if} \OperatorTok{(}\VariableTok{selectedAlbumIdx\_} \OperatorTok{==}\NormalTok{ idx}\OperatorTok{)} \OperatorTok{\{}
+\NormalTok{                        canvas}\OperatorTok{.}\NormalTok{rect}\OperatorTok{(}\NormalTok{x }\OperatorTok{{-}} \DecValTok{3}\OperatorTok{,}\NormalTok{ y }\OperatorTok{{-}} \DecValTok{3}\OperatorTok{,}\NormalTok{ a }\OperatorTok{+} \DecValTok{6}\OperatorTok{,}\NormalTok{ a }\OperatorTok{+} \DecValTok{6}\OperatorTok{,}\NormalTok{ toColor}\OperatorTok{(}\NormalTok{CLR\_ACCENT}\OperatorTok{,} \FloatTok{0.8}\BuiltInTok{f}\OperatorTok{),} \FloatTok{8.0}\BuiltInTok{f}\OperatorTok{);}
+                    \OperatorTok{\}}
+
+                    \CommentTok{// Quality{-}color frame — objective audio{-}quality metadata,}
+                    \CommentTok{// hugging the art\textquotesingle{}s own bounds (not the outer state rings}
+                    \CommentTok{// above, which sit further out and never overlap this).}
+\NormalTok{                    QualityColor qc }\OperatorTok{=}\NormalTok{ qualityColorFor}\OperatorTok{(}\NormalTok{alb}\OperatorTok{.}\NormalTok{avgSampleRate}\OperatorTok{,}\NormalTok{ alb}\OperatorTok{.}\NormalTok{hasDsd}\OperatorTok{);}
+                    \ControlFlowTok{if} \OperatorTok{(}\NormalTok{qc}\OperatorTok{.}\NormalTok{hasColor}\OperatorTok{)} \OperatorTok{\{}
+                        \DataTypeTok{float}\NormalTok{ bw }\OperatorTok{=} \FloatTok{2.0}\BuiltInTok{f} \OperatorTok{*} \VariableTok{uiScale\_}\OperatorTok{;}
+\NormalTok{                        canvas}\OperatorTok{.}\NormalTok{rect}\OperatorTok{(}\NormalTok{x }\OperatorTok{{-}}\NormalTok{ bw}\OperatorTok{,}\NormalTok{ y }\OperatorTok{{-}}\NormalTok{ bw}\OperatorTok{,}\NormalTok{ a }\OperatorTok{+}\NormalTok{ bw }\OperatorTok{*} \DecValTok{2}\OperatorTok{,}\NormalTok{ bw}\OperatorTok{,}\NormalTok{ toColor}\OperatorTok{(}\NormalTok{qc}\OperatorTok{.}\NormalTok{color}\OperatorTok{));}
+\NormalTok{                        canvas}\OperatorTok{.}\NormalTok{rect}\OperatorTok{(}\NormalTok{x }\OperatorTok{{-}}\NormalTok{ bw}\OperatorTok{,}\NormalTok{ y }\OperatorTok{+}\NormalTok{ a}\OperatorTok{,}\NormalTok{ a }\OperatorTok{+}\NormalTok{ bw }\OperatorTok{*} \DecValTok{2}\OperatorTok{,}\NormalTok{ bw}\OperatorTok{,}\NormalTok{ toColor}\OperatorTok{(}\NormalTok{qc}\OperatorTok{.}\NormalTok{color}\OperatorTok{));}
+\NormalTok{                        canvas}\OperatorTok{.}\NormalTok{rect}\OperatorTok{(}\NormalTok{x }\OperatorTok{{-}}\NormalTok{ bw}\OperatorTok{,}\NormalTok{ y }\OperatorTok{{-}}\NormalTok{ bw}\OperatorTok{,}\NormalTok{ bw}\OperatorTok{,}\NormalTok{ a }\OperatorTok{+}\NormalTok{ bw }\OperatorTok{*} \DecValTok{2}\OperatorTok{,}\NormalTok{ toColor}\OperatorTok{(}\NormalTok{qc}\OperatorTok{.}\NormalTok{color}\OperatorTok{));}
+\NormalTok{                        canvas}\OperatorTok{.}\NormalTok{rect}\OperatorTok{(}\NormalTok{x }\OperatorTok{+}\NormalTok{ a}\OperatorTok{,}\NormalTok{ y }\OperatorTok{{-}}\NormalTok{ bw}\OperatorTok{,}\NormalTok{ bw}\OperatorTok{,}\NormalTok{ a }\OperatorTok{+}\NormalTok{ bw }\OperatorTok{*} \DecValTok{2}\OperatorTok{,}\NormalTok{ toColor}\OperatorTok{(}\NormalTok{qc}\OperatorTok{.}\NormalTok{color}\OperatorTok{));}
+                    \OperatorTok{\}}
+
+\NormalTok{                    drawArtOrPlaceholder}\OperatorTok{(}\NormalTok{canvas}\OperatorTok{,}\NormalTok{ getGridArtTexture}\OperatorTok{(}\NormalTok{idx}\OperatorTok{),}\NormalTok{ x}\OperatorTok{,}\NormalTok{ y}\OperatorTok{,}\NormalTok{ a}\OperatorTok{,}\NormalTok{ a}\OperatorTok{);}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 2: Rebuild and confirm it compiles}
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{cmake} \AttributeTok{{-}{-}build}\NormalTok{ /home/nava/Documents/Files/code/done/Matrix\_Player/build/linux\_native }\AttributeTok{{-}{-}}\NormalTok{ matrix\_player}
+\end{Highlighting}
+\end{Shaded}
+
+Expected: builds cleanly.
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 3: Commit}
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\BuiltInTok{cd}\NormalTok{ /home/nava/Documents/Files/code/done/Matrix\_Player}
+\FunctionTok{git}\NormalTok{ add gui/src/player\_view.cc}
+\end{Highlighting}
+\end{Shaded}
+
+(Commit via \texttt{git\_wrapper\ commit}.)
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsubsection{Task 7: Track-panel quality "aura" (homogeneous) / per-row border (mixed)}\label{task-7-track-panel-quality-aura-homogeneous--per-row-border-mixed}
+
+\textbf{Files:}
+
+\begin{itemize}
+\tightlist
+\item
+  Modify: \texttt{gui/src/player\_view.cc} (album view / track panel draw block)
+\end{itemize}
+
+\textbf{Interfaces:}
+
+\begin{itemize}
+\tightlist
+\item
+  Consumes: \texttt{qualityColorFor} (Task 4), \texttt{Track::sampleRate}.
+\end{itemize}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 1: Compute homogeneity before the track-row loop}
+\end{itemize}
+
+In \texttt{player\_view.cc}, find (currently lines 1119-1122):
+
+\begin{Shaded}
+\begin{Highlighting}[]
+            \CommentTok{// Duration column width measured once (widest realistic stamp),}
+            \CommentTok{// so titles reserve real space instead of a guessed constant.}
+            \DataTypeTok{float}\NormalTok{ durColW }\OperatorTok{=}\NormalTok{ canvas}\OperatorTok{.}\NormalTok{textWidthStyled}\OperatorTok{(}\StringTok{"88:88"}\OperatorTok{,} \VariableTok{textSizes\_}\OperatorTok{.}\NormalTok{secondary}\OperatorTok{,}\NormalTok{ FontStyle}\OperatorTok{::}\NormalTok{Math}\OperatorTok{);}
+            \ControlFlowTok{for} \OperatorTok{(}\DataTypeTok{int}\NormalTok{ i }\OperatorTok{=} \DecValTok{0}\OperatorTok{;}\NormalTok{ i }\OperatorTok{\textless{}} \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)}\NormalTok{album}\OperatorTok{.}\NormalTok{tracks}\OperatorTok{.}\NormalTok{size}\OperatorTok{();}\NormalTok{ i}\OperatorTok{++)} \OperatorTok{\{}
+\end{Highlighting}
+\end{Shaded}
+
+Replace with:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+            \CommentTok{// Duration column width measured once (widest realistic stamp),}
+            \CommentTok{// so titles reserve real space instead of a guessed constant.}
+            \DataTypeTok{float}\NormalTok{ durColW }\OperatorTok{=}\NormalTok{ canvas}\OperatorTok{.}\NormalTok{textWidthStyled}\OperatorTok{(}\StringTok{"88:88"}\OperatorTok{,} \VariableTok{textSizes\_}\OperatorTok{.}\NormalTok{secondary}\OperatorTok{,}\NormalTok{ FontStyle}\OperatorTok{::}\NormalTok{Math}\OperatorTok{);}
+
+            \CommentTok{// Quality{-}color "aura": if every track shares the same tier, the}
+            \CommentTok{// whole list gets one border below; otherwise each row gets its}
+            \CommentTok{// own (drawn per{-}row in the loop). Recomputed live each time the}
+            \CommentTok{// album view opens — cheap (O(track count), already in RAM),}
+            \CommentTok{// exactly like the Android reference does (it doesn\textquotesingle{}t cache}
+            \CommentTok{// this check either — only the per{-}album inputs are cached).}
+            \DataTypeTok{bool}\NormalTok{ qualityMixed }\OperatorTok{=} \KeywordTok{false}\OperatorTok{;}
+\NormalTok{            QualityColor unifiedQuality}\OperatorTok{\{\};}
+            \DataTypeTok{bool}\NormalTok{ unifiedSet }\OperatorTok{=} \KeywordTok{false}\OperatorTok{;}
+            \ControlFlowTok{for} \OperatorTok{(}\KeywordTok{auto}\OperatorTok{\&}\NormalTok{ t }\OperatorTok{:}\NormalTok{ album}\OperatorTok{.}\NormalTok{tracks}\OperatorTok{)} \OperatorTok{\{}
+\NormalTok{                QualityColor tc }\OperatorTok{=}\NormalTok{ qualityColorFor}\OperatorTok{(}\NormalTok{t}\OperatorTok{.}\NormalTok{sampleRate}\OperatorTok{,} \KeywordTok{false}\OperatorTok{);}
+                \ControlFlowTok{if} \OperatorTok{(!}\NormalTok{unifiedSet}\OperatorTok{)} \OperatorTok{\{}\NormalTok{ unifiedQuality }\OperatorTok{=}\NormalTok{ tc}\OperatorTok{;}\NormalTok{ unifiedSet }\OperatorTok{=} \KeywordTok{true}\OperatorTok{;} \OperatorTok{\}}
+                \ControlFlowTok{else} \ControlFlowTok{if} \OperatorTok{(}\NormalTok{tc}\OperatorTok{.}\NormalTok{hasColor }\OperatorTok{!=}\NormalTok{ unifiedQuality}\OperatorTok{.}\NormalTok{hasColor }\OperatorTok{||}\NormalTok{ tc}\OperatorTok{.}\NormalTok{color }\OperatorTok{!=}\NormalTok{ unifiedQuality}\OperatorTok{.}\NormalTok{color}\OperatorTok{)} \OperatorTok{\{}
+\NormalTok{                    qualityMixed }\OperatorTok{=} \KeywordTok{true}\OperatorTok{;}
+                    \ControlFlowTok{break}\OperatorTok{;}
+                \OperatorTok{\}}
+            \OperatorTok{\}}
+
+            \ControlFlowTok{for} \OperatorTok{(}\DataTypeTok{int}\NormalTok{ i }\OperatorTok{=} \DecValTok{0}\OperatorTok{;}\NormalTok{ i }\OperatorTok{\textless{}} \OperatorTok{(}\DataTypeTok{int}\OperatorTok{)}\NormalTok{album}\OperatorTok{.}\NormalTok{tracks}\OperatorTok{.}\NormalTok{size}\OperatorTok{();}\NormalTok{ i}\OperatorTok{++)} \OperatorTok{\{}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 2: Draw the per-row border when mixed}
+\end{itemize}
+
+Find (currently lines 1136-1138):
+
+\begin{Shaded}
+\begin{Highlighting}[]
+                \OperatorTok{\}} \ControlFlowTok{else} \ControlFlowTok{if} \OperatorTok{(}\VariableTok{hoverTrackIdx\_} \OperatorTok{==}\NormalTok{ i}\OperatorTok{)} \OperatorTok{\{}
+\NormalTok{                    canvas}\OperatorTok{.}\NormalTok{rect}\OperatorTok{(}\NormalTok{rpx}\OperatorTok{,}\NormalTok{ rowY}\OperatorTok{,}\NormalTok{ rpw}\OperatorTok{,} \OperatorTok{(}\DataTypeTok{float}\OperatorTok{)}\VariableTok{trackRowHeight\_}\OperatorTok{,}\NormalTok{ toColor}\OperatorTok{(}\NormalTok{CLR\_HOVER}\OperatorTok{),}\NormalTok{ UI\_CORNER\_RADIUS}\OperatorTok{);}
+                \OperatorTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+Replace with:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+                \OperatorTok{\}} \ControlFlowTok{else} \ControlFlowTok{if} \OperatorTok{(}\VariableTok{hoverTrackIdx\_} \OperatorTok{==}\NormalTok{ i}\OperatorTok{)} \OperatorTok{\{}
+\NormalTok{                    canvas}\OperatorTok{.}\NormalTok{rect}\OperatorTok{(}\NormalTok{rpx}\OperatorTok{,}\NormalTok{ rowY}\OperatorTok{,}\NormalTok{ rpw}\OperatorTok{,} \OperatorTok{(}\DataTypeTok{float}\OperatorTok{)}\VariableTok{trackRowHeight\_}\OperatorTok{,}\NormalTok{ toColor}\OperatorTok{(}\NormalTok{CLR\_HOVER}\OperatorTok{),}\NormalTok{ UI\_CORNER\_RADIUS}\OperatorTok{);}
+                \OperatorTok{\}}
+
+                \ControlFlowTok{if} \OperatorTok{(}\NormalTok{qualityMixed}\OperatorTok{)} \OperatorTok{\{}
+\NormalTok{                    QualityColor tc }\OperatorTok{=}\NormalTok{ qualityColorFor}\OperatorTok{(}\NormalTok{album}\OperatorTok{.}\NormalTok{tracks}\OperatorTok{[}\NormalTok{i}\OperatorTok{].}\NormalTok{sampleRate}\OperatorTok{,} \KeywordTok{false}\OperatorTok{);}
+                    \ControlFlowTok{if} \OperatorTok{(}\NormalTok{tc}\OperatorTok{.}\NormalTok{hasColor}\OperatorTok{)} \OperatorTok{\{}
+                        \DataTypeTok{float}\NormalTok{ bw }\OperatorTok{=} \FloatTok{1.5}\BuiltInTok{f} \OperatorTok{*} \VariableTok{uiScale\_}\OperatorTok{;}
+\NormalTok{                        canvas}\OperatorTok{.}\NormalTok{rect}\OperatorTok{(}\NormalTok{rpx}\OperatorTok{,}\NormalTok{ rowY}\OperatorTok{,}\NormalTok{ rpw}\OperatorTok{,}\NormalTok{ bw}\OperatorTok{,}\NormalTok{ toColor}\OperatorTok{(}\NormalTok{tc}\OperatorTok{.}\NormalTok{color}\OperatorTok{));}
+\NormalTok{                        canvas}\OperatorTok{.}\NormalTok{rect}\OperatorTok{(}\NormalTok{rpx}\OperatorTok{,}\NormalTok{ rowY }\OperatorTok{+} \VariableTok{trackRowHeight\_} \OperatorTok{{-}}\NormalTok{ bw}\OperatorTok{,}\NormalTok{ rpw}\OperatorTok{,}\NormalTok{ bw}\OperatorTok{,}\NormalTok{ toColor}\OperatorTok{(}\NormalTok{tc}\OperatorTok{.}\NormalTok{color}\OperatorTok{));}
+\NormalTok{                        canvas}\OperatorTok{.}\NormalTok{rect}\OperatorTok{(}\NormalTok{rpx}\OperatorTok{,}\NormalTok{ rowY}\OperatorTok{,}\NormalTok{ bw}\OperatorTok{,} \OperatorTok{(}\DataTypeTok{float}\OperatorTok{)}\VariableTok{trackRowHeight\_}\OperatorTok{,}\NormalTok{ toColor}\OperatorTok{(}\NormalTok{tc}\OperatorTok{.}\NormalTok{color}\OperatorTok{));}
+\NormalTok{                        canvas}\OperatorTok{.}\NormalTok{rect}\OperatorTok{(}\NormalTok{rpx }\OperatorTok{+}\NormalTok{ rpw }\OperatorTok{{-}}\NormalTok{ bw}\OperatorTok{,}\NormalTok{ rowY}\OperatorTok{,}\NormalTok{ bw}\OperatorTok{,} \OperatorTok{(}\DataTypeTok{float}\OperatorTok{)}\VariableTok{trackRowHeight\_}\OperatorTok{,}\NormalTok{ toColor}\OperatorTok{(}\NormalTok{tc}\OperatorTok{.}\NormalTok{color}\OperatorTok{));}
+                    \OperatorTok{\}}
+                \OperatorTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 3: Draw the whole-list aura border when homogeneous}
+\end{itemize}
+
+Find (currently line 1171, right after the track-row \texttt{for} loop closes):
+
+\begin{Shaded}
+\begin{Highlighting}[]
+            \DataTypeTok{float}\NormalTok{ tracksBottom }\OperatorTok{=}\NormalTok{ y }\OperatorTok{+} \OperatorTok{(}\DataTypeTok{float}\OperatorTok{)}\NormalTok{album}\OperatorTok{.}\NormalTok{tracks}\OperatorTok{.}\NormalTok{size}\OperatorTok{()} \OperatorTok{*} \VariableTok{trackRowHeight\_}\OperatorTok{;}
+\end{Highlighting}
+\end{Shaded}
+
+Replace with:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+            \DataTypeTok{float}\NormalTok{ tracksBottom }\OperatorTok{=}\NormalTok{ y }\OperatorTok{+} \OperatorTok{(}\DataTypeTok{float}\OperatorTok{)}\NormalTok{album}\OperatorTok{.}\NormalTok{tracks}\OperatorTok{.}\NormalTok{size}\OperatorTok{()} \OperatorTok{*} \VariableTok{trackRowHeight\_}\OperatorTok{;}
+
+            \ControlFlowTok{if} \OperatorTok{(!}\NormalTok{qualityMixed }\OperatorTok{\&\&}\NormalTok{ unifiedQuality}\OperatorTok{.}\NormalTok{hasColor}\OperatorTok{)} \OperatorTok{\{}
+                \DataTypeTok{float}\NormalTok{ lb }\OperatorTok{=} \FloatTok{2.0}\BuiltInTok{f} \OperatorTok{*} \VariableTok{uiScale\_}\OperatorTok{;}
+                \DataTypeTok{float}\NormalTok{ lx }\OperatorTok{=} \OperatorTok{(}\DataTypeTok{float}\OperatorTok{)}\VariableTok{trackListLeft\_}\OperatorTok{,}\NormalTok{ rx }\OperatorTok{=} \OperatorTok{(}\DataTypeTok{float}\OperatorTok{)}\VariableTok{trackListRight\_}\OperatorTok{;}
+\NormalTok{                canvas}\OperatorTok{.}\NormalTok{rect}\OperatorTok{(}\NormalTok{lx }\OperatorTok{{-}}\NormalTok{ lb}\OperatorTok{,}\NormalTok{ y }\OperatorTok{{-}}\NormalTok{ lb}\OperatorTok{,} \OperatorTok{(}\NormalTok{rx }\OperatorTok{{-}}\NormalTok{ lx}\OperatorTok{)} \OperatorTok{+}\NormalTok{ lb }\OperatorTok{*} \DecValTok{2}\OperatorTok{,}\NormalTok{ lb}\OperatorTok{,}\NormalTok{ toColor}\OperatorTok{(}\NormalTok{unifiedQuality}\OperatorTok{.}\NormalTok{color}\OperatorTok{));}
+\NormalTok{                canvas}\OperatorTok{.}\NormalTok{rect}\OperatorTok{(}\NormalTok{lx }\OperatorTok{{-}}\NormalTok{ lb}\OperatorTok{,}\NormalTok{ tracksBottom}\OperatorTok{,} \OperatorTok{(}\NormalTok{rx }\OperatorTok{{-}}\NormalTok{ lx}\OperatorTok{)} \OperatorTok{+}\NormalTok{ lb }\OperatorTok{*} \DecValTok{2}\OperatorTok{,}\NormalTok{ lb}\OperatorTok{,}\NormalTok{ toColor}\OperatorTok{(}\NormalTok{unifiedQuality}\OperatorTok{.}\NormalTok{color}\OperatorTok{));}
+\NormalTok{                canvas}\OperatorTok{.}\NormalTok{rect}\OperatorTok{(}\NormalTok{lx }\OperatorTok{{-}}\NormalTok{ lb}\OperatorTok{,}\NormalTok{ y }\OperatorTok{{-}}\NormalTok{ lb}\OperatorTok{,}\NormalTok{ lb}\OperatorTok{,} \OperatorTok{(}\NormalTok{tracksBottom }\OperatorTok{{-}}\NormalTok{ y}\OperatorTok{)} \OperatorTok{+}\NormalTok{ lb }\OperatorTok{*} \DecValTok{2}\OperatorTok{,}\NormalTok{ toColor}\OperatorTok{(}\NormalTok{unifiedQuality}\OperatorTok{.}\NormalTok{color}\OperatorTok{));}
+\NormalTok{                canvas}\OperatorTok{.}\NormalTok{rect}\OperatorTok{(}\NormalTok{rx}\OperatorTok{,}\NormalTok{ y }\OperatorTok{{-}}\NormalTok{ lb}\OperatorTok{,}\NormalTok{ lb}\OperatorTok{,} \OperatorTok{(}\NormalTok{tracksBottom }\OperatorTok{{-}}\NormalTok{ y}\OperatorTok{)} \OperatorTok{+}\NormalTok{ lb }\OperatorTok{*} \DecValTok{2}\OperatorTok{,}\NormalTok{ toColor}\OperatorTok{(}\NormalTok{unifiedQuality}\OperatorTok{.}\NormalTok{color}\OperatorTok{));}
+            \OperatorTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 4: Rebuild and confirm it compiles}
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{cmake} \AttributeTok{{-}{-}build}\NormalTok{ /home/nava/Documents/Files/code/done/Matrix\_Player/build/linux\_native }\AttributeTok{{-}{-}}\NormalTok{ matrix\_player}
+\end{Highlighting}
+\end{Shaded}
+
+Expected: builds cleanly.
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 5: Commit}
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\BuiltInTok{cd}\NormalTok{ /home/nava/Documents/Files/code/done/Matrix\_Player}
+\FunctionTok{git}\NormalTok{ add gui/src/player\_view.cc}
+\end{Highlighting}
+\end{Shaded}
+
+(Commit via \texttt{git\_wrapper\ commit}.)
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsubsection{Task 8: Full manual verification against the real library}\label{task-8-full-manual-verification-against-the-real-library}
+
+\textbf{Files:} none (verification only)
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 1: Full rebuild}
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{cmake} \AttributeTok{{-}{-}build}\NormalTok{ /home/nava/Documents/Files/code/done/Matrix\_Player/build/linux\_native }\AttributeTok{{-}{-}}\NormalTok{ matrix\_player}
+\end{Highlighting}
+\end{Shaded}
+
+Expected: clean build.
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 2: Cross-check classification against known albums}
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{sqlite3}\NormalTok{ /home/nava/Documents/Usick/.streamer/library.db }\DataTypeTok{\textbackslash{}}
+  \StringTok{"SELECT id,title,tracks\_count,release\_type FROM albums WHERE id IN (\textquotesingle{}yx5nv8hwqxkoc\textquotesingle{},\textquotesingle{}yley5zl05nu8b\textquotesingle{},\textquotesingle{}lpgj56m5yxrzb\textquotesingle{},\textquotesingle{}i846oxcvfim0a\textquotesingle{});"}
+\end{Highlighting}
+\end{Shaded}
+
+Expected rows and how they should classify under this app\textquotesingle s own (track-count-based) logic:
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{yx5nv8hwqxkoc} "Claire", 3 tracks → \textbf{EP}
+\item
+  \texttt{yley5zl05nu8b} "Sentient EP", 4 tracks → \textbf{EP} (also independently tagged \texttt{epmini} by the source, a useful cross-check)
+\item
+  \texttt{lpgj56m5yxrzb} "Player Of Games", 1 track → \textbf{Single}
+\item
+  \texttt{i846oxcvfim0a}, 34 tracks → \textbf{Album}
+\end{itemize}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 3: Run the app and verify the sidebar}
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\BuiltInTok{cd}\NormalTok{ /home/nava/Documents/Files/code/done/Matrix\_Player/build/linux\_native/gui}
+\FunctionTok{timeout}\NormalTok{ 15 ./matrix\_player}
+\end{Highlighting}
+\end{Shaded}
+
+While it\textquotesingle s running (or use a longer/no timeout for interactive use), confirm visually:
+
+\begin{itemize}
+\tightlist
+\item
+  Sidebar shows \textbf{Albums / EPs / Singles / Remixes}, each filtering the grid correctly (cross-check counts against Step 2\textquotesingle s known albums).
+\item
+  A gear icon sits below a hairline separator at the bottom of the sidebar, visually separated from the four type items.
+\item
+  Clicking the gear opens Settings exactly as before; leaving Settings returns to whichever type filter was active.
+\item
+  Grid tiles show a thin colored border matching each album\textquotesingle s dominant sample rate (yellow for 44.1/48kHz FLACs, cyan for 88.2/96kHz+, etc.) --- check \texttt{avgSampleRate} is being populated (a \texttt{0} for any album disables the border, so an all-transparent grid post-migration would indicate the migration/save/load path has a bug worth investigating before treating this as done).
+\item
+  Opening an album with tracks of a single quality tier shows one border around the whole track list; if you can identify or construct a mixed-quality album, confirm each row instead gets its own border.
+\end{itemize}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 4: Confirm \texttt{.streamer/library.db} is still untouched}
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{md5sum}\NormalTok{ /home/nava/Documents/Usick/.streamer/library.db}
+\end{Highlighting}
+\end{Shaded}
+
+Run before and after the session in Step 3; the hash must be identical.
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Step 5: Final commit (if any stray changes remain uncommitted)}
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\BuiltInTok{cd}\NormalTok{ /home/nava/Documents/Files/code/done/Matrix\_Player}
+\FunctionTok{git}\NormalTok{ status }\AttributeTok{{-}{-}short}
+\end{Highlighting}
+\end{Shaded}
+
+If everything from Tasks 1-7 was already committed per-task, this should show nothing to commit --- this step is a safety net, not expected to do new work.
+
+\end{document}
