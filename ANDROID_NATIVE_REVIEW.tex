@@ -35,4 +35,18 @@ Once m\'etodos de \texttt{AppShellActivity} pasaron a JNI en C++ (\texttt{activi
 Verificaci\'on: \texttt{gradlew assembleDebug} compila; en un moto g06 la app arranca sin errores JNI y dibuja la
 interfaz con el mismo tama\~no que la versi\'on anterior. No se verific\'o en el tel\'efono la lectura de datos de un
 intent ni el portapapeles.
+
+\section{Decisiones: lo que se deja en Java a prop\'osito}
+\begin{itemize}
+\item \textbf{Cargador de la biblioteca} (\texttt{System.loadLibrary} en \texttt{MatrixPlayerActivity}): se queda.
+\texttt{NativeActivity} carga la biblioteca con \texttt{dlopen}, que no invoca \texttt{JNI\_OnLoad}, y
+\texttt{AppShellActivity.onCreate} ya llama a m\'etodos nativos antes de que arranque \texttt{android\_main}: registrar
+los nativos desde all\'i dar\'ia una carrera con \texttt{UnsatisfiedLinkError}. Adem\'as otras cuatro clases (\texttt{AoasClient},
+\texttt{MediaSessionBridge}, \texttt{BluetoothCodecManager}, \texttt{MediaIndex}) tienen su propio cargador.
+\item \textbf{\texttt{AoasClient}}: se queda. \texttt{bindService} exige un \texttt{ServiceConnection}, que es una interfaz Java,
+as\'i que la clase sobrevive de todos modos; el binder del NDK requiere API 29 con \texttt{minSdk} 26 (carga din\'amica) y es el
+camino del audio bit-perfect, que no se puede probar sin el servicio AOAS (no est\'a instalado en el tel\'efono de pruebas).
+Retomar si se instala AOAS en un dispositivo de pruebas.
+\item \textbf{Servicio, notificaci\'on, sesi\'on multimedia, Bluetooth, teclado}: Java obligatorio (ver tabla).
+\end{itemize}
 \end{document}
