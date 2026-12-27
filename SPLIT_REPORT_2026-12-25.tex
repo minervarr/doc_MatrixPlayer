@@ -1,0 +1,86 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\usepackage[margin=1.8cm]{geometry}\usepackage{fvextra}
+\title{MatrixPlayer: report of the split into src\_, doc\_ and test\_}\date{2026-12-25}
+\begin{document}\maketitle
+Historical record, in Spanish, as written that day: what was compared before and after, what passed, what was
+\textbf{not} tested and what was left to decide. Names and paths are those of that date and may have changed since.
+Lines about credentials and personal data were left out.
+\begin{Verbatim}[breaklines,breakanywhere,fontsize=\footnotesize]
+PRUEBA DE DIVISION Matrix_Player -> src_MatrixPlayer / doc_MatrixPlayer / test_MatrixPlayer   (2026-12-25)
+
+Origen: ~/code/minervarr/Matrix_Player, rama main (no se cambio de rama; arbol limpio; solo lectura, no tocado). Se trabajo sobre una copia de los
+ficheros VERSIONADOS de main incluyendo el contenido de los submodulos (git ls-files --recurse-submodules) en _scratch/orig_MatrixPlayer. Sin push, sin repos en GitHub.
+Repos nuevos: git init -b main, 1 commit "initial import" (git_wrapper, autor nava <nava@noreply.com>, sin trailers).
+  src_MatrixPlayer b720e5f (371 entradas: 365 ficheros + 6 gitlinks) | doc_MatrixPlayer 0e57af3 (53) | test_MatrixPlayer 6822fe9 (26)
+
+1. LINEA BASE (Debug, Ninja, original en copia; shared libs por -DVK_CANVAS_DIR/-DFONT_ENGINE_DIR/-DVKC_DIR a los originales Vk_Canvas_Lb_LAW, vulkan_font_engine, vk_compute)
+   configure rc=0, build rc=0 (567 pasos, 61 lineas con "warning"). OJO: el original NO registra ningun test en ctest (no hay enable_testing/add_test; "ctest" no encuentra tests).
+   Los tests son ejecutables assert() que se corren a mano. No son 7: son 19 (7 en core/tests + 12 en gui/src), todos Debug-only. Se ejecutaron los 19 directamente (cwd = su carpeta de build), 3 corridas:
+   rc=0 los 19 en las 3 corridas (sin intermitentes). Log: _scratch/log_MP_orig_tests.txt. (Los "7 tests" del encargo corresponden a los 7 de core.)
+   Ademas el original construye (sin registrar) ejecutables de los motores (dsp_null_test y 14 mas de audio_engine, 15 de vk_font_core): no entran en esta cuenta (ver 4).
+
+2. ARBOL
+src_MatrixPlayer: CMakeLists.txt .gitignore .gitmodules LICENSE manifest.json eq_profiles.json app.ico | core/(CMakeLists, include 10, src 14) gui/(CMakeLists, src 73 sin tests) android/(Gradle+wrapper jar, CMake, Java, aidl, res,
+  fonts y 14 .spv que ya estaban versionados) cmake/ patches/ packaging/{arch,windows}(sin README) scripts/{linux,windows,dev} third_party/{sqlite,json,stb,dr_*,aoas/shm_ring.hh} assets/{icons,themes 178}
+  tools/{decoder_probe,ab_test,icon_preview,ui_capture,theme_pack,eq_index,icon_font,terminus}
+  SUBMODULOS (gitlinks, .gitmodules): framework/audio_engine -> https://github.com/minervarr/src_AudioEngine.git @7ade2e05 (= HEAD remoto por git ls-remote; antes abe9166)
+    framework/archive_engine -> https://github.com/minervarr/src_ArchiveEngine.git @af4fa594 (= HEAD remoto; antes c2c9fcd)
+    framework/xboom -> https://github.com/minervarr/reapj_lgSpeaker.git @10b38132 (sin cambios, = HEAD remoto) | assets/fonts -> minervarr/fonts @0bb1f804 (datos, sin cambios)
+    third_party/soxr @945b592b (chirlu/soxr) y third_party/libjpeg-turbo @59660506 (libjpeg-turbo/libjpeg-turbo): sin cambios.
+doc_MatrixPlayer: CLAUDE.md (cabecera SPLIT LAYOUT con tabla vieja->nueva) README.md ESSENCE.md TODO.md USAGE_gitWrapper.md documentationApa.pdf UI_DESIGN_SYSTEM.md ref_eq_pipeline.md android-platform-reuse.md vkc_p45.tex
+  manual/(main.tex, README.tex, latexmkrc, refs.bib, chapters 5) superpowers/(26) .qwen/(2) packaging/{arch,windows}/README.md third_party/aoas/README.md tools/{icon_font,terminus}/README.md .gitignore
+test_MatrixPlayer: CMakeLists.txt .gitignore tests/core/(7 .cc) tests/gui/(11 .cc + panels/pixel_marks_test.cc + tests_placeholder vacio) tools/fixture_gen.cpp tools/vkc_bench_mp.cpp tools/vkc_bench/(2 .comp)
+Nada anidado entre los tres (solo los 6 submodulos reglamentarios dentro de src_).
+
+3. CTEST (desde test_MatrixPlayer; build en _scratch/b_MP_split; src con submodulos poblados en copia _scratch/sp_MP2 y motores hermanos por defecto ../src_VkCanvasLbLaw, ../src_VulkanFontEngine, ../src_VkCompute)
+   configure rc=0, build rc=0 (437 pasos, 32 "warning:" igual que el original), ctest x3: 19/19 las tres veces (100% passed). Logs: _scratch/log_MP_split_*.txt
+test                 linea base (binario directo x3) | reparto (ctest x3)
+variants_test        Passed | Passed          stats_test         Passed | Passed
+facets_test          Passed | Passed          credits_test       Passed | Passed
+streamer_db_test     Passed | Passed          scan_source_test   Passed | Passed
+mp3_scan_test        Passed | Passed          rail_layout_test   Passed | Passed
+ui_icons_test        Passed | Passed          scroll_test        Passed | Passed
+wrap_cache_test      Passed | Passed          speaker_volume_test Passed | Passed
+album_stage_test     Passed | Passed          grid_layout_test   Passed | Passed
+terminus_glyph_test  Passed | Passed          pixel_marks_test   Passed | Passed
+theme_test           Passed | Passed          bt_claim_test      Passed | Passed
+ui_text_test         Passed | Passed
+Totales 19/19 vs 19/19. Mismo conjunto, mismos nombres de target y de test. Tambien se construyen igual: matrix_player, matrix_decoder_probe, theme_pack, icon_preview, matrix_ui_capture,
+matrix_fixture_gen, matrix_vkc_bench (src_VkCompute y glslc presentes), idle_sample, min_text_size.
+Solo src (cmake -S src_MatrixPlayer, Release, copia poblada): configure+build rc=0 (304 pasos). Negativo: -DMP_SRC_DIR=/nonexistent -> FATAL_ERROR claro.
+4. DIFERENCIAS reportadas
+ - Pasos de build 567 vs 437: el original compilaba (sin registrar) los ejecutables de los motores (framework/audio_engine: dsp_null_test, dsp_bench, a2dp_sbc_test, requantize_test, ring_buffer_test, tools smoke...; vk_font_core: 15 tests);
+   ya no se compilan aqui porque sus tests viven en test_AudioEngine / test_VulkanFontEngine. No hay otro ejecutable de la app ausente.
+ - Los tests ahora SI estan registrados en ctest (antes no) y se registran tambien en Release (en el original eran Debug-only; test_ usa Debug por defecto).
+ - El nuevo audio_engine (7ade2e0) y archive_engine (af4fa59) compilan y enlazan con el app sin cambios de codigo del app.
+
+5. CAMBIOS vs ORIGINAL (dentro de los repos)
+ - CMakeLists raiz: defaults VK_CANVAS_DIR/FONT_ENGINE_DIR -> ../src_VkCanvasLbLaw, ../src_VulkanFontEngine (variables siguen como override). CMAKE_SOURCE_DIR -> MATRIX_SRC_ROOT (para poder ser subproyecto de test_).
+   Quitado VKC_DIR y el bloque matrix_vkc_bench (pasa a test_). Al final exporta CMAKE_CXX_FLAGS/C_FLAGS al padre (para que los tests se compilen con -ffp-contract=off etc., como en el monolito).
+ - core/CMakeLists.txt: quitado el bloque de tests y matrix_fixture_gen. gui/CMakeLists.txt: quitados los 12 tests; quedan en Debug solo icon_preview y matrix_ui_capture (usan variables internas de gui/).
+ - android/CMakeLists.txt: defaults de los motores a src_*, quitado VKC_DIR. android/app/build.gradle: srcDirs ../../../src_VkCanvasLbLaw/...; FIRMA (ver 6).
+ - doc: CLAUDE.md y README.md con aviso/tabla de rutas; cap. 04 del manual actualizado (comandos nuevos). El resto del manual/CLAUDE.md conserva rutas viejas (historico).
+ - test: CMakeLists nuevo: MP_SRC_DIR (../src_MatrixPlayer, FATAL_ERROR si falta), MP_DOC_DIR (../doc_MatrixPlayer, solo aviso), VKC_DIR (../src_VkCompute, opcional). Debug por defecto.
+
+6. SEGURIDAD
+ - Rutas ~: ninguna en src_ ni test_; en doc_ solo manual/latexmkrc (ruta a la clase apa7x, historico, sin tocar).
+ - git_wrapper.exe (binario Windows) no copiado.
+
+7. DOCS: manual compilado en copia privada con latexmk -lualatex main.tex, original y reparto: rc=0 ambos, main.pdf, 14 lineas "warning" en ambos (_scratch/latex_mp_o.log, latex_mp_s.log).
+
+8. DECISIONES A CONFIRMAR / NO CLASIFICADO
+ a) xboom/reapj_lgSpeaker: ES un proyecto propio con codigo (189 ficheros, 5.5 MB, 75 .cpp/.hpp/.py: cliente Python, biblioteca C++17 ccxxVersion con tests, frontend GTK, evidencias, su propio AGENTS.md). Queda como submodulo (gitlink 10b38132 = HEAD remoto), NO se dividio.
+ b) Windows fuera de alcance: se reparte tal cual lo que existe (win32 en CMake, scripts/windows, packaging/windows/*.iss, app.ico, tools/ab_test.cpp); no se probo ni se mantiene.
+ c) LICENSE: existe en el original (en src). manifest.json sin cambios.
+ d) icon_preview y matrix_ui_capture (herramientas de desarrollo Debug) + scripts/dev/ui_*.sh + scripts/linux/bt-capture.sh se quedaron en src (dependen de variables internas de gui/CMakeLists). Alternativa: moverlas a test_.
+ e) tools/terminus y tools/icon_font (generadores de fuentes/glifos), tools/eq_index: en src (producen recursos). tools/decoder_probe.cpp en src (lo usa musicAudioCreator).
+ f) audio_engine.log (log de ejecucion suelto, 110 KB, versionado por error) no copiado. Los .spv de android/app/src/main/assets/shaders siguen versionados en src (como en VideoPlayer).
+ g) tools/min_text_size: ya vive en src_VulkanFontEngine; el build lo encontro (min_text_size se compilo en el reparto con los src_Vk* hermanos).
+ h) PKGBUILD: check() construye el target dsp_null_test, que ya no existe en src_AudioEngine (vive en test_AudioEngine): esa fase fallaria. Sin resolver; no se probo makepkg.
+ i) Docs siguen en .md/.tex del original (no se reescribieron a .tex).
+
+9. NO COMPROBADO: Android (no se compilo Gradle ni NDK; la sintaxis nueva de firma en build.gradle no se ejecuto), GPU/ventana (no se arranco matrix_player ni matrix_ui_capture), audio real/DAC/Bluetooth, PKGBUILD/makepkg, Windows.
+   CONSUMIDORES: musicAudioCreator (usa matrix_decoder_probe) y quien use el repo antiguo: cambiar la URL a src_MatrixPlayer; clonar los hermanos src_VkCanvasLbLaw/src_VulkanFontEngine/src_VkCompute; los motores embebidos ya no traen sus tests.
+
+\end{Verbatim}
+\end{document}
