@@ -1,11 +1,11 @@
 % SPDX-License-Identifier: AGPL-3.0-or-later
 \chapter{Building and Testing}
 \section{Getting the Source}
-The project is split in three sibling repositories, \texttt{src\_MatrixPlayer} (program), \texttt{test\_MatrixPlayer} (tests) and \texttt{doc\_MatrixPlayer} (this manual). Clone them side by side, together with the shared engines \texttt{src\_VkCanvasLbLaw} and \texttt{src\_VulkanFontEngine} (and, optionally, \texttt{src\_VkCompute}), and fetch the submodules of the program:
+The project is split in three sibling repositories, \texttt{src\_MatrixPlayer} (program), \texttt{test\_MatrixPlayer} (tests) and \texttt{doc\_MatrixPlayer} (this manual). Clone them side by side, together with the shared engines \texttt{src\_VulkanCanvas} and \texttt{src\_VulkanFontEngine} (and, optionally, \texttt{src\_VulkanCompute}), and fetch the submodules of the program:
 \begin{quote}
 \texttt{git -C src\_MatrixPlayer submodule update --init --recursive}
 \end{quote}
-The MP3 decoder source is downloaded once by \texttt{framework/audio\_engine/initialize\_files.py}. The canvas and font engines are reached through the variables \texttt{VK\_CANVAS\_DIR} and \texttt{FONT\_ENGINE\_DIR}, whose defaults are the sibling folders \texttt{../src\_VkCanvasLbLaw} and \texttt{../src\_VulkanFontEngine}; the root \texttt{CMakeLists.txt} and the Android build both read them.
+The MP3 decoder source is downloaded once by \texttt{framework/audio\_engine/initialize\_files.py}. The canvas and font engines are reached through the variables \texttt{VK\_CANVAS\_DIR} and \texttt{FONT\_ENGINE\_DIR}, whose defaults are the sibling folders \texttt{../src\_VulkanCanvas} and \texttt{../src\_VulkanFontEngine}; the root \texttt{CMakeLists.txt} and the Android build both read them.
 
 \section{Building}
 On Linux, \texttt{scripts/linux/build.sh --release} produces the optimized program and \texttt{--debug} produces the Debug build with the developer tools \texttt{icon\_preview} and \texttt{matrix\_ui\_capture} (the tests are built from \texttt{test\_MatrixPlayer}). The Android project builds with \texttt{./gradlew assembleDebug} inside \texttt{android/}. The package is built from \texttt{packaging/arch/PKGBUILD}, which clones the latest pushed commit, or a local copy when \texttt{MATRIX\_LOCAL\_SRC} is set.

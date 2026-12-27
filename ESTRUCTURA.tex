@@ -13,7 +13,7 @@
 \item[\code{test\_MatrixPlayer}] tests (ctest), developer tools (\code{decoder\_probe}, \code{fixture\_gen}, \code{theme\_pack}, \code{icon\_preview}, \code{ui\_capture}, the Python generators of icons, Terminus glyphs and the EQ index), benchmarks, dev scripts, and the top-level build that compiles \code{src\_MatrixPlayer} (through \code{src\_linux\_MatrixPlayer} on Linux).
 \item[\code{doc\_MatrixPlayer}] this repository.
 \end{description}
-Dependency direction is upward: platform repositories contain the essential one; it never contains them. The canvas and font engines (\code{src\_VkCanvasLbLaw}, \code{src\_VulkanFontEngine}) are bundled as submodules (\code{third\_party/src\_VkCanvasLbLaw}, which nests \code{src\_VulkanFontEngine}); the \code{framework/} folders carry the exact repository names.
+Dependency direction is upward: platform repositories contain the essential one; it never contains them. The canvas and font engines (\code{src\_VulkanCanvas}, \code{src\_VulkanFontEngine}) are bundled as submodules (\code{third\_party/src\_VulkanCanvas}, which nests \code{src\_VulkanFontEngine}); the \code{framework/} folders carry the exact repository names.
 
 \section{Where things moved (2026-12-26)}
 \begin{longtable}{p{6.2cm}p{9cm}}\toprule
