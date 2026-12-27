@@ -1,0 +1,38 @@
+\documentclass{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\title{Matrix Player en Android: cu\'anto Java queda y qu\'e puede ser C++}
+\date{2026-12-27}
+\begin{document}
+\maketitle
+
+\section{Estado}
+La aplicaci\'on ya es una actividad nativa (\texttt{android\_main}). El audio (decodificaci\'on, DSP, AAudio,
+AOAS), la interfaz y el motor de fuentes son C++. El Java restante es capa de control: se ejecuta en eventos
+raros (cambio de pista, conexi\'on Bluetooth, mostrar el teclado), as\'i que pasarlo a C++ no acelera la
+reproducci\'on; su valor es de mantenimiento y de coherencia con la regla ``C++ en todas partes''.
+
+\section{Clasificaci\'on}
+\begin{tabular}{lll}
+Pieza & Se puede en C++ & Observaci\'on\\\hline
+Cargador de la biblioteca & s\'i & registrar nativos desde \texttt{android\_main}\\
+Display, DPI, HDR, portapapeles, URL, intent, MediaStore & s\'i (hecho) & \texttt{activity\_sys.cc}\\
+Orientaci\'on, ventana encendida & no sin Java & requieren el hilo de interfaz y un \texttt{Runnable}\\
+Teclado (IME) & no & \texttt{AKEY\_EVENT} no lleva composici\'on (CJK, dictado)\\
+\texttt{AoasClient} & s\'i, con el binder del NDK & queda \texttt{bindService} por JNI\\
+\texttt{MediaIndex} & s\'i & sin ganancia: es una consulta de MediaStore\\
+\texttt{PlaybackService} & esqueleto Java obligatorio & todo servicio es una clase Java\\
+\texttt{BluetoothCodecManager} & no & APIs sin versi\'on NDK\\
+\end{tabular}
+
+\section{Hecho (paso 2, parte 1)}
+Once m\'etodos de \texttt{AppShellActivity} pasaron a JNI en C++ (\texttt{activity\_sys.cc}): \texttt{displayDpi},
+\texttt{displayHdrHeadroom}, \texttt{externalStorageRoot}, \texttt{publishImage}, \texttt{readIntentData},
+\texttt{openIntentDataFd}, \texttt{getIntentDataPath}, \texttt{openUrl}, \texttt{setClipboard}, \texttt{getClipboard}.
+\texttt{AppShellActivity.java} baj\'o de 716 a unas 340 l\'ineas; solo quedan el teclado, la orientaci\'on,
+\texttt{setKeepScreenOn} y la petici\'on HDR de \texttt{onCreate}.
+
+Verificaci\'on: \texttt{gradlew assembleDebug} compila; en un moto g06 la app arranca sin errores JNI y dibuja la
+interfaz con el mismo tama\~no que la versi\'on anterior. No se verific\'o en el tel\'efono la lectura de datos de un
+intent ni el portapapeles.
+\end{document}
