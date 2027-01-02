@@ -368,6 +368,70 @@ replacing the \texttt{DISC\ n} label.}
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
+\subsection{Performance and profiling}\label{performance-and-profiling}
+
+Profit first, then optimize: profile the workload before changing it.
+The tools here are \texttt{MATRIX\_TIMING=1} for startup phases,
+\texttt{gprofng collect app}/\texttt{display text -functions} for sampled CPU
+profiles (there is no \texttt{perf} installed on the development machine),
+\texttt{matrix\_decoder\_probe} for the decoder path and
+\texttt{matrix\_vkc\_bench} for the image/GPU path. A profile of the headless
+Debug capture at 1600$\times$1000 found startup glyph baking dominating:
+\texttt{RasterFont::rasterizeJobs} was 95\% inclusive of 4.5 CPU seconds,
+inside \texttt{vfe::areaRasterize} / \texttt{vfe::areaAccumulateEdge} /
+\texttt{vfe::RasterFace::emitOutline}. Built-in startup phases were:
+db open 1\,ms, library restore 24--26\,ms, layout 37--42\,ms, glyph bake
+526--563\,ms, watchers+scan 1\,ms; the background EQ JSON parse was
+130--140\,ms CPU.
+
+\begin{itemize}
+\tightlist
+\item[$\boxtimes$]
+  \textbf{Stop eager-baking Unicode blocks the library does not contain.}
+  \texttt{refreshGlyphs()} eagerly baked ASCII, Latin-1, all of Latin
+  Extended-A/B (336 codepoints), Greek and Cyrillic (400 codepoints), then
+  multiplied every codepoint by the four styles, four type sizes and up to
+  eight subpixel phases. On the 34-album test library that produced 119,776
+  cells / 13 atlas pages / 52\,MB and 563\,ms wall in a Debug capture.
+  The eager set is now ASCII+Latin-1 plus the codepoints actually present in
+  library metadata (plus punctuation/icons); anything met later goes through
+  the existing miss path (named scripts, bios, EQ names, search input).
+  Same capture: 31,200 cells / 3 pages / 12\,MB and 116\,ms, a roughly 4.8x
+  wall-time reduction and 4x atlas-memory reduction, with screenshots
+  unchanged. Also deduplicates the type-role size list before baking.
+\item[$\square$]
+  \textbf{Profile the Release desktop build under real workloads.} The
+  numbers above are from the Debug capture tool; profile
+  \texttt{src\_linux\_MatrixPlayer/build/linux/matrix\_player} while opening
+  albums, scrolling credits/track details, opening fullscreen art/lyrics,
+  scanning a large library and decoding/playing 24/96 FLAC-in-MP4. Capture
+  PNG encoding (\texttt{stbi\_write\_png\_to\_mem}) is test-tool work, never
+  an app target.
+\item[$\square$]
+  \textbf{Font rasterization is still the first place to look for further
+  gains.} The font-engine profile is the area rasterizer
+  (\texttt{areaAccumulateEdge} / \texttt{areaUnionEdges} / \texttt{Sink::cubicTo}),
+  and \texttt{kPhaseCount=8} multiplies small-size bake work and atlas memory.
+  Any change there belongs in \texttt{src\_VulkanFontEngine} with its
+  reference/parity tests and hashes re-run; then re-measure startup and
+  atlas pages. A disk atlas cache was deliberately removed before; do not
+  bring it back without proving a bounded, version-safe format.
+\item[$\square$]
+  \textbf{EQ profile loading} is already off the startup path on a thread;
+  if it becomes noticeable, replace the JSON parse with a compact prebuilt
+  catalogue or lazy per-source loading, keeping
+  \texttt{EqProfileStore::loadFromMemory} as the testable source format.
+\item[$\square$]
+  \textbf{Keep per-scenario hardening next to the optimization.} Every
+  full-page scene owns its cursor and hover state: hidden scenes'
+  hit-tests must reject before \texttt{overlay\_}, stale hovers are cleared
+  when a scene opens, and the cursor is recomputed on open/close without
+  waiting for a mouse move. Regression captures assert this
+  (\texttt{27-signal-chain}).
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
 \subsection{P4.5 --- vk\_compute (GPU) vs the CPU path}\label{p45--vk_compute-gpu-vs-the-cpu-path}
 
 \begin{itemize}
