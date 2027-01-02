@@ -1752,8 +1752,16 @@ Four things here will bite whoever adds the third scene:
 
 \subsubsection{\texorpdfstring{The signal chain (\texttt{SignalChain} in \texttt{player\_view.hh}, \texttt{drawSignalChain})}{The signal chain (SignalChain in player\_view.hh, drawSignalChain)}}\label{the-signal-chain-signalchain-in-player_viewhh-drawsignalchain}
 
-Touching the DSP tag in bar B opens a per-stage readout: SOURCE, DSP, OUTPUT.
-It replaced a hover expansion that could only ever hold one sentence.
+Touching the DSP tag in bar B opens a per-stage readout: Source, DSP, Output
+(and Bluetooth when active). It replaced a hover expansion that could only
+ever hold one sentence. The page is laid out as an APA document through the
+shared \texttt{gui/src/apa\_style.hh} vocabulary: centered 820-unit reading
+column, flush-left Bold section headings, double-spaced indented paragraphs
+with bold field labels and closing periods, italic notes and indented
+monospace biquads. Its only click target is Close (plus the AutoEQ switcher
+rows in their own scene); the pointer is an arrow over the page, Hand over a
+clickable control, and hidden grid hover targets are cleared while a scene
+is open.
 
 \texttt{chain\_} is filled \textbf{once, in \texttt{onPlay()}}, where every fact is still in scope,
 and cleared in \texttt{onStop()} and at the top of \texttt{onPlay()} so it can never describe

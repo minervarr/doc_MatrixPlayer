@@ -1068,6 +1068,25 @@ falling back to the manifest or the M4A \texttt{cprt}/\texttt{LABEL}/\texttt{ORG
 atoms. Both parsers are pinned by \texttt{credits\_test}. WAV files contribute
 nothing here. The section is Computer Modern, with the rest of this page.
 
+\textbf{APA style is one shared vocabulary, not a copy per page.}
+\texttt{gui/src/apa\_style.hh} holds the ladder used by every document
+scenario: heading 1 (\texttt{text.title}, Bold, centered), heading 2
+(\texttt{text.body}, Bold, flush left), body (\texttt{text.secondary},
+regular), double-spaced body advance ($2\times$ body size), the $3$\,em
+($0.5$\,in) first-line indent, the gap between paragraphs, wrapped labeled
+paragraphs (bold label + colon, value, closing period), and line/run drawing.
+The artist page (biography, album description, Track details, Credits) and
+the Signal chain page both read from it, so a change to the APA rules lands
+in every scenario at once. The Signal chain page is an APA document: the
+same centered 820-unit reading column, "Source", "DSP", "Output" and
+"Bluetooth" as Level-2 headings, each field as an indented double-spaced
+paragraph (\texttt{File: FLAC \textperiodcentered\ 96 000 Hz \textperiodcentered\ 24-bit.}),
+notes as italic body paragraphs, and the biquad list in indented monospace.
+Its scene chrome is not a hand target: over the page the cursor is the arrow; only
+the Close button (and, in the AutoEQ switcher, its rows and Close) is a hand.
+Hover targets under a full-page scene are cleared, so the hidden grid can
+never leak a hand cursor through the page.
+
 The down-arrow on the album page is a different sentence from the disc
 arrow. It sits lower, in a taller band (\texttt{space(SP\_XL)}) under the whole
 content area, and it is centered horizontally on that area --- the panel
