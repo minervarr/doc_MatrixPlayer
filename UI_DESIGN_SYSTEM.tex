@@ -1006,19 +1006,26 @@ The heading is "Credits", at the same \texttt{text.title}, centred, Bold,
 primary (APA Level 1). Under it the names are grouped by the kind of work,
 and each kind is a heading at \texttt{text.body}, Bold, primary, left-aligned,
 the same weight for every kind: Music, Arrangement, Performance, Recording,
-Release (APA Level 2). A kind with nobody in it is absent. APA 7 uses the
-same font size for headings and body (Table 2.3); the levels are separated
-by weight and alignment, not by shrinking the content. Accordingly every
-name and every kind heading in the credits uses \texttt{text.body}, in the
-primary colour; the only smaller type is the role caption, which is an
-annotation, not body text. Release entries are italic. Lines are
-double-spaced (line pitch twice the font size, APA 2.21), with no extra
-blank line inside an entry.
-The role is a dim italic caption at the right of the line
-(\texttt{composer}, \texttt{lyricist}), so one role is not a heading over
-the next. On a column too narrow for the caption, the role drops under
-its names, still dim italic. A name that appears on several tracks of
-the release is one line. Roles come from the source instead of being
+Release (APA Level 2). The act heading is one size step above the body
+(\texttt{text.body} Bold versus \texttt{text.secondary}) because bold alone on
+the same size did not separate ``Music'' from the names beneath it. A kind
+with nobody in it is absent.
+
+Each role is its own APA-style paragraph: the first line carries the
+\texttt{0.5 in} (3 em) first-line indent and starts with the role label in
+Bold primary (\texttt{Composer:}, \texttt{Lyricist:}, \texttt{Label:}), then the
+names in \texttt{text.secondary}, separated by middle dots
+(\texttt{\textperiodcentered}) and closed with a period. Wrapped lines are
+flush left. The middle-dot separators and closing period make where one
+role's list ends and the next begins unambiguous; there is no separate
+right-hand role caption and therefore no narrow-column fallback needed.
+Lines are double-spaced (line pitch twice the font size, APA 2.21), with a
+small gap between role paragraphs and a larger gap between acts. Arrangement
+names use the primary colour when the release has no author (\texttt{settingIsTheWork});
+Release names are italic. A name that appears on several tracks of the
+release is one item.
+
+Roles come from the source instead of being
 flattened into "composer": Streamer\textquotesingle s \texttt{release.json}
 \texttt{tracks[].performers} (Qobuz\textquotesingle s full role string), or the same string
 embedded in each M4A as \texttt{INVOLVEDPEOPLE} (and \texttt{INVOLVEDPEOPLE}/
@@ -1435,6 +1442,16 @@ Every panel that scrolls draws it.
 A separate window with its own swapchain. Renders only the album texture,
 aspect-fit and centered on \texttt{CLR\_BG\_MAIN}; empty state is centered "No artwork" in
 \texttt{CLR\_TEXT\_DIM} --- the same app palette as the main window.
+
+\textbf{The in-window fullscreen art scene} (\texttt{PlayerWindow::drawArtOverlay}, the
+click-cycled Artwork / Artwork+Lyrics / Lyrics-only view) is different: its wall
+is a fixed opaque black, and all of its text uses fixed overlay inks (active
+lyric \texttt{RGB(242,242,242)}, inactive lyric and placeholders
+\texttt{RGB(128,128,128)}), never the live theme tokens. In Dynamic mode a light
+cover palette legitimately has a dark \texttt{CLR\_TEXT\_PRIMARY} (readable on its
+light page), which would become black-on-black for the active lyric against
+this always-black wall. The fixed inks keep the current line bright and the
+neighbouring lines visibly dim under every static or dynamic theme.
 
 \subsubsection{\texorpdfstring{8.10 Going back (\texttt{PlayerWindow::goBack})}{8.10 Going back (PlayerWindow::goBack)}}\label{810-going-back-playerwindowgoback}
 
