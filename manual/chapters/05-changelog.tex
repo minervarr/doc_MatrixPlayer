@@ -1,5 +1,10 @@
 % SPDX-License-Identifier: AGPL-3.0-or-later
 \chapter{Changelog}
+\section{2027-01-02: Page-per-notch wheel scrolling}
+\begin{itemize}
+  \item A desktop wheel notch now turns one whole page of rows, like a document page, on every scrollable surface: album track list, artist page, playlists, settings lists, signal chain, EQ switcher and grids. Touch drags keep the row-snapped continuous scroll.
+  \item The page is the whole rows fitting the viewport (minus fixed headers such as the multi-disc label), and page stops retrace symmetrically forward and backward.
+\end{itemize}
 \section{2026-12-19: Framework Upgrade}
 \begin{itemize}
   \item \textbf{Submodules.} \texttt{vk\_canvas} moved to commit \texttt{e7bb0a0}. The font engine, which used to live inside \texttt{vk\_canvas}, is now its own submodule \texttt{framework/vulkan\_font\_engine} at commit \texttt{c7e514a}, with FreeType and msdfgen inside it.

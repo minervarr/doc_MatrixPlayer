@@ -1892,8 +1892,10 @@ padded content canvas, on both axes. Its centre is that canvas centre or
 higher, and it is never lower --- admiration for the artist, the regard
 kept for the person who made the music. The name, the biography, the
 album text and the credits sit below the portrait and are reached by
-scrolling. A wheel turns the page on the second of two detents close
-together, after the roll that arrived there has gone quiet
+scrolling. A wheel notch turns a whole page of track rows or artist-document
+rows at once (\texttt{grid::scrollPages}); a touch drag still snaps one row at a
+time. At either boundary a wheel turns the page on the second of two detents
+close together, after the roll that arrived there has gone quiet
 (\texttt{kAlbumPageGestureMs}); the second detent does not start another wait.
 The same stop applies scrolling up off the artist page: a continuous roll
 settles on the portrait, and the next gesture is what leaves. A touch

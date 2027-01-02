@@ -432,12 +432,21 @@ so the picture can take the row. Playlists still reserve their name block.
 
 \textbf{Every list scrolls by whole steps and never animates.} \texttt{scrollDiscrete()}
 tracks the input continuously (\texttt{grid::RowScroll}) but the drawn offset is only
-ever a whole number of the surface\textquotesingle s pitch: a step after 0.2 of a pitch\textquotesingle s
-travel and then once per pitch, a wheel notch is one step, a finger drag is
-1:1 into wheel units, and a lift is a stop --- there is no fling. The album
-grid\textquotesingle s pitch is a row (\texttt{gridStepY\_}); album-view tracks, playlists, the EQ
-switcher, Settings lists and the signal chain each use their own. No partial
-grid row is drawn --- \texttt{lastRow} is exactly \texttt{firstRow\ +\ gridRows\_\ −\ 1}.
+ever a whole number of the surface\textquotesingle s pitch. A finger drag is 1:1 into
+wheel units and snaps a row after 0.2 of a pitch\textquotesingle s travel, then once per
+pitch; a lift is a stop --- there is no fling. A desktop wheel notch turns one
+whole \textbf{page} of rows (\texttt{grid::scrollPages}): the page is the whole rows that
+fit the viewport (the visible rows minus any fixed header), it turns after 0.2
+of a page\textquotesingle s travel and then once per whole page, and it lands on a page
+stop --- 0, one page, two pages, \ldots, clamped to the last row --- so the next
+screenful replaces the current one instead of walking row by row. A wheel event
+larger than one detent turns that many pages; a smooth wheel\textquotesingle s small
+deltas accumulate in detents. The album grid\textquotesingle s pitch is a row
+(\texttt{gridStepY\_}) and its page is the whole visible rows
+(\texttt{gridRows\_}); album-view tracks (minus the pinned disc label), the
+artist page, playlists, the EQ switcher, Settings lists and the signal chain
+each use their own. No partial grid row is drawn --- \texttt{lastRow} is
+exactly \texttt{firstRow\ +\ gridRows\_\ −\ 1}.
 
 \textbf{Row heights} (three, by context): \texttt{kPanelRowH\ 44} (settings list rows --- note
 it is passed \emph{bare}, never pre-scaled, so it keeps the number 44),
@@ -810,7 +819,9 @@ reading and the state read as one run of text pushed against the edge.
 Full-page (replaces grid). \textbf{Two territories, never both on screen.}
 
 \textbf{Album world.} Cover + name + details are FIXED. Only the track list (and
-OTHER VERSIONS tiles) scroll, with the same discrete snap as every other list.
+OTHER VERSIONS tiles) scroll, with the same discrete snap as every other list:
+a wheel notch turns one page of whole track rows, while a touch drag snaps one
+row at a time.
 The album name wraps and is never ellipsized. Layout follows \texttt{curOrientation\_}:
 
 \begin{itemize}
@@ -1339,8 +1350,8 @@ alone. The part page lists every theme, the name beside the strip in
 primary ink, and the next theme on the same row when the pair fits.
 Hover is \texttt{CLR\_HOVER} behind the strip, and behind the name on the part
 page. A group heading is one Terminus strike taller than the names,
-primary ink, with a \texttt{CLR\_TEXT\_SECONDARY} rule under it. The wheel moves
-one row.
+primary ink, with a \texttt{CLR\_TEXT\_SECONDARY} rule under it. The wheel turns
+one page of whole chip rows per notch.
 
 At the bottom of the scroll, a secondary button says Import themes.
 Choosing a folder copies the \texttt{.theme} and \texttt{.toml} files in that
