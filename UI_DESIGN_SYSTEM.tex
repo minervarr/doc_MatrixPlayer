@@ -966,10 +966,11 @@ is dropped before the list shrinks. The tall layout uses the same column.
 It sits to the right of the list and is centred on the list\textquotesingle s full height.
 In the wide layout the column stays centred on the sleeve.
 
-\textbf{Artist world is a second page, not a sticky header.} It is reached only
-from the last disc, and only when the page has something to show: an album
-description, an artist biography, an artist image, or a credits list. No
-album cover, no track list.
+\textbf{Artist world is a second page, not a sticky header.} It is reached
+from the last disc, or directly by right-clicking a track row in the track
+list, and only when the page has something to show: an album description,
+an artist biography, an artist image, per-track details, or a credits list.
+No album cover, no track list.
 
 The portrait is centred in the content canvas --- the panel between the bars,
 inside the pad --- on both axes (\texttt{layoutArtistPage}). Its centre is that
@@ -995,11 +996,35 @@ The name sits under the portrait by \texttt{space(SP\_MD)}, the gap under a cove
 It is the page heading: \texttt{text.header}, Bold, primary, centred. \texttt{space(SP\_XL)}
 then separates that group from the prose. The biography is a section: the
 heading "About the artist" at \texttt{text.title} (one step under the name), then
-the body at \texttt{text.secondary}. The album description is the next section,
-same heading size, and its heading is the album\textquotesingle s name --- a subtitle, not
+the body at \texttt{text.secondary}. The album description follows the same
+heading size, and its heading is the album\textquotesingle s name --- a subtitle, not
 another page title. An edition modifier sits under that name in dim italic.
 Both bodies are left-aligned in a column no wider than the track list\textquotesingle s
-reading measure, and that column is centred on the page.
+reading measure, and that column is centred on the page. Prose goes through
+\texttt{rich\_text::parseRichText}; HTML entities are decoded with or without a
+semicolon (Qobuz\textquotesingle s artist bios end in ``\texttt{\&copy\ \ Heather Phares /TiVo}''
+with no semicolon), including numeric entities, while unknown entities stay
+literal. Entities are decoded in plain text too, not only when a tag is present.
+
+\textbf{Track details} immediately follow the artist biography (or the page
+heading when there is no biography), before the album description and Credits.
+The heading "Track details" is the same \texttt{text.title} section heading.
+Each track has a flush-left \texttt{text.body} Bold heading carrying its
+track-list order number and title (\texttt{Track 5 \textperiodcentered\ Mio Cristo Piange Diamanti};
+multi-disc albums prepend \texttt{Disc D \textperiodcentered}). A compact
+\texttt{text.secondary} metadata line carries duration, bit-depth/rate,
+channels and ISRC. Then every track role is its own indented APA paragraph
+(\texttt{Composer: Rosalía Vila Tobella.}, \texttt{Lyricist: ...},
+\texttt{Producer: ...}, instruments, \texttt{Publisher: ...},
+\texttt{Copyright: ...}) in the same paragraph style as Credits. Roles come
+from the manifest\textquotesingle s per-track \texttt{performers}, falling back to the
+file\textquotesingle s \texttt{INVOLVEDPEOPLE}/\texttt{PERFORMERS} block and then its
+\texttt{COMPOSER}/\texttt{PRODUCER} tags; publishers/copyright come from the
+manifest lyrics metadata or the file tags. \textbf{Right-clicking a track row}
+in album world jumps to that track\textquotesingle s details block: the jump index is
+resolved after layout measures each heading\textquotesingle s document Y, then the page
+scrolls so that heading sits at the top of the content area. The desktop
+hosts deliver the secondary mouse button through \texttt{AppView::onRButtonDown}.
 
 \textbf{Credits} follow the album description when the release names anyone.
 The heading is "Credits", at the same \texttt{text.title}, centred, Bold,
