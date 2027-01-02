@@ -1002,27 +1002,39 @@ Both bodies are left-aligned in a column no wider than the track list\textquotes
 reading measure, and that column is centred on the page.
 
 \textbf{Credits} follow the album description when the release names anyone.
-The heading is "Credits", at the same \texttt{text.title}. Under it the names
-are grouped by the kind of work, and each kind is a heading at
-\texttt{text.body}, Bold, primary, left-aligned, the same weight for every
-kind: Music, Arrangement, Performance, Recording, Release. A kind with
-nobody in it is absent. Inside a kind every name is the same size and
-the same colour, and the role is a dim italic caption at the right of
-the line (\texttt{composer}, \texttt{lyricist}), so one role is not a heading over
-the next. Music is \texttt{text.body}, primary: composer, lyricist, writer.
-Arrangement is that same size in the secondary colour when the release
-also names an author, and primary when it does not --- the arranger or
-the remixer is then who made the music that is playing. Performance
-(conductor, ensemble, soloist, performer, featured) is \texttt{text.secondary}
-in the secondary colour. Recording (producer, engineer, mixer) and
-Release (label, copyright) are \texttt{text.secondary} in dim; a release line
-is italic. On a column too narrow for the caption, the role drops under
+The heading is "Credits", at the same \texttt{text.title}, centred, Bold,
+primary (APA Level 1). Under it the names are grouped by the kind of work,
+and each kind is a heading at \texttt{text.body}, Bold, primary, left-aligned,
+the same weight for every kind: Music, Arrangement, Performance, Recording,
+Release (APA Level 2). A kind with nobody in it is absent. APA 7 uses the
+same font size for headings and body (Table 2.3); the levels are separated
+by weight and alignment, not by shrinking the content. Accordingly every
+name and every kind heading in the credits uses \texttt{text.body}, in the
+primary colour; the only smaller type is the role caption, which is an
+annotation, not body text. Release entries are italic. Lines are
+double-spaced (line pitch twice the font size, APA 2.21), with no extra
+blank line inside an entry.
+The role is a dim italic caption at the right of the line
+(\texttt{composer}, \texttt{lyricist}), so one role is not a heading over
+the next. On a column too narrow for the caption, the role drops under
 its names, still dim italic. A name that appears on several tracks of
-the release is one line. The words come from the FLAC Vorbis comments
-on those tracks (\texttt{credits::fromTags}, pinned by \texttt{credits\_test}), plus
-the downloader database\textquotesingle s label and copyright when that row exists.
-WAV files contribute nothing here. The section is Computer Modern, with
-the rest of this page.
+the release is one line. Roles come from the source instead of being
+flattened into "composer": Streamer\textquotesingle s \texttt{release.json}
+\texttt{tracks[].performers} (Qobuz\textquotesingle s full role string), or the same string
+embedded in each M4A as \texttt{INVOLVEDPEOPLE} (and \texttt{INVOLVEDPEOPLE}/
+\texttt{PERFORMERS} Vorbis comments on FLAC). Those blocks are parsed by
+\texttt{credits::fromQobuzPerformers}, which maps the role tokens
+(Composer, Lyricist, Producer, Co-producer, Recording Engineer, Mixing
+Engineer, Mastering Engineer, Arranger, Violin, Choir, ...), keeps
+first-seen order for unexplained instrument roles, and handles Qobuz
+quirks such as \texttt{ComposerLyricist}, \texttt{RecordingArranger},
+\texttt{Name: Role} entries and \texttt{Jr.} suffixes. When no such block
+exists, \texttt{credits::fromTags} reads the individual Vorbis/freeform
+tags (\texttt{COMPOSER}, \texttt{PRODUCER}, \texttt{LABEL}, \texttt{COPYRIGHT}, ...).
+The downloader database\textquotesingle s label and copyright are added when that row exists,
+falling back to the manifest or the M4A \texttt{cprt}/\texttt{LABEL}/\texttt{ORGANIZATION}
+atoms. Both parsers are pinned by \texttt{credits\_test}. WAV files contribute
+nothing here. The section is Computer Modern, with the rest of this page.
 
 The down-arrow on the album page is a different sentence from the disc
 arrow. It sits lower, in a taller band (\texttt{space(SP\_XL)}) under the whole
