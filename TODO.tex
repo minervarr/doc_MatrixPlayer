@@ -229,6 +229,54 @@ lists the rest under \texttt{OTHER\ VERSIONS} (\texttt{MORE\ REMIXES} on a remix
   with \texttt{scripts\textbackslash{}windows\textbackslash{}build.ps1} and fix what falls out.
 \end{itemize}
 
+\subsection{Per-device speaker volume calibration (idea --- measurement project)}\label{per-device-speaker-volume-calibration}
+
+\textbf{Idea, not started.} Measure each speaker (a phone speaker, laptop, PC
+monitor, or external speaker; \emph{not} headphones, which couple differently to
+the ear and need their own method) with a microphone and produce a
+device-specific volume scale. The goal is that the numbers on Matrix Player's
+custom volume slider mean the same good listening level on that device: if the
+measurement says 45 is the clean sweet spot and 90 starts degrading the sound,
+the slider can expose that recommendation instead of making the listener guess.
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Reference source and capture.} A small separate measurement
+  application/project generates known electronic music or synthetic sounds
+  (sweeps, multitone, noise, musical phrases) as the reference. The same
+  device plays them at each volume step while a microphone close enough to the
+  speaker records what actually comes out. For a phone, its own microphone
+  and speaker are the first natural test bed; a close external microphone is
+  the better reference when available.
+\item[$\square$]
+  \textbf{Compare against the reference.} Analyze the recording against the
+  known source per volume step: level linearity, clipping/harmonic distortion,
+  compression and frequency response. The measurement must notice what the ear
+  hears: at higher volume the bass and low/mid vocal band can stop scaling with
+  the rest, leaving the sound thin or harsh even when it is not obviously
+  clipping. Find the volume range where the response stays balanced and
+  clean.
+\item[$\square$]
+  \textbf{Store a per-device profile.} Save device identity/route, the usable
+  volume window, recommended maximum and a calibrated curve or mapping from
+  slider positions to measured values. Keep the format separate from
+  MatrixPlayer so another player can consume it too; later the app can key it
+  by the active output/device (the same output identity used for device EQ)
+  and show the calibrated numbers on the custom volume slider.
+\item[$\square$]
+  \textbf{Measurement caveats to design for.} Built-in microphones have unknown
+  sensitivity, AGC/noise suppression and their own frequency response; speaker
+  placement, distance and room reflections change the result. Record the
+  measurement conditions and repeatability, and validate a profile against an
+  external microphone before trusting its absolute numbers.
+\item[$\square$]
+  \textbf{Project boundary.} The measurement/capture tool can live as its own
+  project; MatrixPlayer should only need to read the resulting profile and map
+  the slider to it. The two deliverables are therefore (1) the measurement app
+  and method, and (2) this app's profile consumer plus calibrated slider.
+\end{itemize}
+
 \subsection{Listening analytics}\label{listening-analytics}
 
 Built. \texttt{play\_events} (\texttt{core/src/db\_stats.cpp}) is the one stored truth about
